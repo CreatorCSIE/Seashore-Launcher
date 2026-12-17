@@ -1,22 +1,51 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- ★★★ 1.5.0：**夜间模式主题**（用户要求「全应用主题配色也都用系统夜间模式的」）。
          与 values/themes.xml 同名同结构，只在系统夜间模式下生效。
-         关键：把 Light 主题里"默认近白"的那几个窗口属性改成深色。 -->
-    <style name="Theme.HelloMinecraftLauncherPocketEdition" parent="Theme.AppCompat.Light.NoActionBar">
-        <!-- Primary brand color：斑驳森林色在深浅底上都成立，保持不变 -->
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryVariant">@color/colorPrimary</item>
-        <item name="colorOnPrimary">@color/colorPrimary</item>
-        <item name="colorSecondary">@color/colorPrimary</item>
-        <item name="colorSecondaryVariant">@color/colorPrimary</item>
-        <item name="colorOnSecondary">@color/colorPrimary</item>
-        <item name="android:statusBarColor" tools:targetApi="l">@color/colorPrimary</item>
+         ★ 批 5a：parent 与 values 侧同步直切 Material3 DayNight（不用 Bridge）。
+         原「固定 Light 父主题 + 色资源反转」单腿方案升级为双保险：
+         DayNight 父主题自己翻面 + values-night 色资源反转链照旧（946 处 @color 引用不受影响）。
+         ★ 同步删除 M2/Bridge 系的 colorPrimaryVariant / colorSecondaryVariant。 -->
+    <style name="Theme.HelloMinecraftLauncherPocketEdition" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- ★ 批 5a 种子色链（夜间静态默认态）：md3_* 在本目录解析为暗色板
+             （values-night/md3_colors.xml），与 Md3Palette 运行时推导同算法恒等。 -->
+        <item name="colorPrimary">@color/md3_primary</item>
+        <item name="colorOnPrimary">@color/md3_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/md3_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/md3_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/md3_secondary</item>
+        <item name="colorOnSecondary">@color/md3_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/md3_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/md3_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/md3_tertiary</item>
+        <item name="colorOnTertiary">@color/md3_onTertiary</item>
+        <item name="colorTertiaryContainer">@color/md3_tertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">@color/md3_onTertiaryContainer</item>
+        <item name="colorError">@color/md3_error</item>
+        <item name="colorOnError">@color/md3_onError</item>
+        <item name="colorErrorContainer">@color/md3_errorContainer</item>
+        <item name="colorOnErrorContainer">@color/md3_onErrorContainer</item>
+        <item name="colorSurface">@color/md3_surface</item>
+        <item name="colorOnSurface">@color/md3_onSurface</item>
+        <item name="colorSurfaceVariant">@color/md3_surfaceVariant</item>
+        <item name="colorOnSurfaceVariant">@color/md3_onSurfaceVariant</item>
+        <item name="colorSurfaceContainer">@color/md3_surfaceContainer</item>
+        <item name="colorSurfaceContainerLow">@color/md3_surfaceContainerLow</item>
+        <item name="colorSurfaceContainerHigh">@color/md3_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/md3_surfaceContainerHighest</item>
+        <item name="colorSurfaceContainerLowest">@color/md3_surfaceContainerLowest</item>
+        <item name="colorOutline">@color/md3_outline</item>
+        <item name="colorOutlineVariant">@color/md3_outlineVariant</item>
+        <item name="colorPrimaryInverse">@color/md3_inversePrimary</item>
+        <item name="colorSurfaceInverse">@color/md3_inverseSurface</item>
+        <item name="colorOnSurfaceInverse">@color/md3_inverseOnSurface</item>
+        <item name="android:statusBarColor" tools:targetApi="l">@color/md3_primary</item>
         <item name="colorAccent">@color/colorAccent</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowTranslucentNavigation">true</item>
-        <!-- ★★ 夜间：窗口底色改成深色，避免对话框/二级页面在窗口创建那一瞬闪白 -->
+        <!-- ★★ 夜间：窗口底色**不用** md3 surface（#1A1110 偏暖），继续钉自家冷灰面板色
+             qcl_panel_gray——存量 120+ 布局的观感基线，5b–5d 逐页重做时再对齐 surface 层次。 -->
         <item name="android:windowBackground">@color/qcl_panel_gray</item>
         <item name="android:colorBackground">@color/qcl_panel_gray</item>
         <item name="android:textColorPrimary">@color/colorPureBlack</item>
@@ -32,10 +61,12 @@
 
     <!-- ★★★ 1.5.0：系统 AlertDialog 的主题（**夜间**版）。
          ★★ 为什么不能只靠 `Theme.AppCompat.DayNight.Dialog.Alert`：
-           本工程的宿主主题 `Theme.HelloMinecraftLauncherPocketEdition` 父主题是
-           **固定 Light**（`Theme.AppCompat.Light.NoActionBar`），Dialog 通过
+           平台 `android.app.AlertDialog` 吃不了 Material 主题对象（1.5.0 实测教训），
+           QCLDialogTheme 必须留在 AppCompat dialog 父主题上；而 Dialog 通过
            `alertDialogTheme` 继承下来的 context 仍是 Light 系 → DayNight 父主题
            在部分 ROM/API 上仍解析成浅色面板（实测：对话框纯白底）。
+         ★ 批 5a：宿主主题已直切 Material3.DayNight，本 dialog 主题的「显式钉深」
+           策略**不变**（务实路线：AppCompat 父主题 + 显式 android: 深色）。
          ⇒ 这里**显式钉死窗口与面板的深色**，不依赖父主题的 DayNight 判断。
            文字色用 colorPureBlack（本目录里已翻成 #FFFFFF）。 -->
     <style name="QCLDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">

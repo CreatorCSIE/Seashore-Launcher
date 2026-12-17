@@ -101,7 +101,11 @@ public final class ThemeRefreshUtils {
             try {
                 Activity a = FCLApp.getActivity();
                 if (a != null) {
-                    apply(a, ThemeEngine.getInstance().getTheme().getColor());
+                    int color = ThemeEngine.getInstance().getTheme().getColor();
+                    // ★ 批 5a：链尾先重推导 MD3 主题 attr（种子=同一 ThemeEngine 色，
+                    //   不新增色源），再跑批 4 的命令式重染（左栏/tint 按钮）。
+                    Md3Palette.apply(a, color);
+                    apply(a, color);
                 }
             } catch (Throwable ignored) {
             }

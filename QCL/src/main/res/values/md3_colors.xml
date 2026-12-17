@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5a：MD3 tonal palette 静态默认值（浅色态）。
+     来源：种子色 = 斑驳森林 colorAccent #865D58（§5 决策 1），
+     经 material-color-utilities（SchemeTonalSpot, contrast 0.0）离线推导，
+     与运行时 Md3Palette 种子色链同一算法——默认主题下两者结果恒等。
+     玩家改主题色后由 Md3Palette 运行时覆盖主题 attr（ThemeRefreshUtils 链尾），
+     本文件只兜「首帧渲染」与「DEFAULT 主题」两态。勿手改单值，改种子需重跑推导。 -->
+<resources>
+    <color name="md3_primary">#904A43</color>
+    <color name="md3_onPrimary">#FFFFFF</color>
+    <color name="md3_primaryContainer">#FFDAD5</color>
+    <color name="md3_onPrimaryContainer">#3B0907</color>
+    <color name="md3_secondary">#775652</color>
+    <color name="md3_onSecondary">#FFFFFF</color>
+    <color name="md3_secondaryContainer">#FFDAD5</color>
+    <color name="md3_onSecondaryContainer">#2C1512</color>
+    <color name="md3_tertiary">#715B2E</color>
+    <color name="md3_onTertiary">#FFFFFF</color>
+    <color name="md3_tertiaryContainer">#FDDFA6</color>
+    <color name="md3_onTertiaryContainer">#261A00</color>
+    <color name="md3_error">#BA1A1A</color>
+    <color name="md3_onError">#FFFFFF</color>
+    <color name="md3_errorContainer">#FFDAD6</color>
+    <color name="md3_onErrorContainer">#410002</color>
+    <color name="md3_background">#FFF8F7</color>
+    <color name="md3_onBackground">#231918</color>
+    <color name="md3_surface">#FFF8F7</color>
+    <color name="md3_onSurface">#231918</color>
+    <color name="md3_surfaceVariant">#F5DDDA</color>
+    <color name="md3_onSurfaceVariant">#534341</color>
+    <color name="md3_surfaceDim">#E8D6D4</color>
+    <color name="md3_surfaceBright">#FFF8F7</color>
+    <color name="md3_surfaceContainerLowest">#FFFFFF</color>
+    <color name="md3_surfaceContainerLow">#FFF0EE</color>
+    <color name="md3_surfaceContainer">#FCEAE7</color>
+    <color name="md3_surfaceContainerHigh">#F6E4E2</color>
+    <color name="md3_surfaceContainerHighest">#F1DEDC</color>
+    <color name="md3_outline">#857371</color>
+    <color name="md3_outlineVariant">#D8C2BF</color>
+    <color name="md3_inverseSurface">#392E2D</color>
+    <color name="md3_inverseOnSurface">#FFEDEA</color>
+    <color name="md3_inversePrimary">#FFB4AA</color>
+    <color name="md3_surfaceTint">#904A43</color>
+</resources>

@@ -187,6 +187,11 @@ implements View.OnClickListener {
         // ★ Phase 1.5 批 4：把「QCL 原生 UI 全局重染」挂到 ThemeEngine 刷新链尾，
         //   形成 FCL 改色/改亮暗 → QCL 界面跟色的单向链（幂等，recreate 不重复挂）。
         com.seashore.launcher.utils.ui.ThemeRefreshUtils.ensureGlobalRecolorHook();
+        // ★ Phase 1.5 批 5a：首帧主题对象挂好后立即应用一次 MD3 种子色板
+        //   （链尾钩子只在 ThemeEngine refresh 时触发，这里补「进入即正确」的初值；
+        //   种子仍走唯一色源 currentThemeColor → ThemeEngine，不新增色源）。
+        com.seashore.launcher.utils.ui.Md3Palette.apply(this,
+                com.seashore.launcher.utils.ui.ThemeRefreshUtils.currentThemeColor(this));
         // ★★★★★ 2026-10-11（用户实测「下载页里的模组一个中文也没有，只有一堆英文原名」）：
         //   在这里**显式**把 Context 交给翻译表并主动预热。
         //   原来只靠 AppGlobals 反射拿 Application 去读 assets，

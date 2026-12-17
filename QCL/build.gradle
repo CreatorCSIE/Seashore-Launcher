@@ -288,7 +288,14 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     // ★ Phase 1.5 批 4：QCL 主题链退役 —— app-theme-engine（ATE）依赖删除，
     //   主题色唯一色源 = fcllibrary ThemeEngine。
-    implementation 'com.google.android.material:material:1.11.0'
+    // ★ Phase 1.5 批 5a：material 1.11.0 → 1.12.0（MD3 主题地基，方案书 batch5-md3-reskin.md §3）。
+    implementation 'com.google.android.material:material:1.12.0'
+    // ★ 批 5a 种子色链：MD3 tonal palette 推导（Hct/Scheme/TonalPalette）。
+    //   Google 官方 Java 实现（material-foundation/material-color-utilities）不发 Maven Central，
+    //   取 materialkolor 转发的同一份官方代码（Apache-2.0，零额外传递依赖）。
+    //   ★钉版说明：选 1.1.0 —— 其 JVM 腿编译于 kotlin-stdlib 1.8.20，与本工程 Kotlin 1.8.22
+    //   钉版严格兼容；1.2.9+ 起要求 1.9.x stdlib，会顶破钉版，故不取。
+    implementation 'com.materialkolor:material-color-utilities:1.1.0'
     implementation 'com.squareup.okhttp3:okhttp:4.9.3'
     implementation 'org.nanohttpd:nanohttpd:2.3.1'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
