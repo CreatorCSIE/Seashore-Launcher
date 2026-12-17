@@ -592,3 +592,40 @@ reference 克隆已切至 `1.5.9`（`e49f4b3`，1.5.8/1.5.9 同提交，tag v1.5
 2. **「查看上次启动日志」+ logcat 原生崩溃 tag 补白**（1.5.8）与 §3 崩溃界面参照同族——基座自带，Phase 1 白捡。
 3. **README"天花板"表述未动**：1.5.8/1.5.9 只增渲染器表与 26.3 根因段，远古色块的"第三方共有天花板"归因原样——issue #5 修订稿的更新建议依然成立，且他们 26.3 一案的取证文风（真根因=组合而非自家 bug）与我方两案同构。
 4. **cherry-pick 纪律再验**：1.5.8 改动密集在现代启动链（PojavLauncher/CheckJavaTask/JREUtils），恰属 Phase 2 砍面——摘取时按模块簇走，勿被"升级冲动"整分支同步。
+
+## 37. QCL 上游同步：1.5.9 → 1.6.0 判读（2026-11-10，SFPEW×MobileGlues 向下兼容专题）
+
+reference 新克隆 `reference/Quanta-Craft-Launcher`（上游 GitHub 实名 **ALLEN201123/Quanta-Craft-Launcher**，Rod123456 为 B 站号；blob:none 懒克隆，v1.6.0=`6a88112`）。**1.6.0 = 单提交**（versionCode 362，15 文件 +1201/−459），主题一句话：**内置 SimpleFPEWrapper（SFPEW）兼容层，MobileGlues 从此可跑远古/老版本**；附带渲染器选择卡片化。
+
+**SFPEW 机制（照 FCL 1.3.4.4 #1983，非独立渲染器、是叠加层）**：
+- 游戏 GL 符号解析改走 `libSimpleFPEWrapper.so`（FPE 即时模式 glBegin/glEnd/glMatrixMode → GLES 翻译），**MG 只承担 EGL 与驱动**——此前 mg 卡 1.17 的原因（MG 是 GLES 3.x 无 FPE）被拆掉。上游实测 `inf-20100618` + MG 于 Adreno 750/GLES 3.2 可跑（正是我方 §12/§35 的案发版本！）；FCL 侧实测 1.8.9。
+- 判定顺序（`SfpewLayer.isLayerEnabled`）：①装了自实现 FPE 模组（**Angelica/Actinium**）→ 整层跳过；②内置渲染器硬编码——自带 FPE/完整 GL 的 `ng_gl4es/opengles2/opengles3_vgpu/zink` **不叠**，其余（含 mg、默认 opengles3）**叠**；③外部插件渲染器看高级设置开关（默认关）。`SFPEW_RELAXED_CONTEXT` 默认**关**（严格模式，1.3.4.4 口径；1.3.4.3 曾默认开——坑）。
+- env/参数面：`SFPEW_LAYER=1`、`SFPEW_EGL` 指 Pojav EGL、`SDL_OPENGL_LIBRARY` 与 `-Dorg.lwjgl.opengl.libname` **必须改指包装层 so**。1.6.0 修了自家 1.5.9 系实现的**顺序 bug**：libname 行排在判定前 → 永远指 mg 本体 → env 全对仍黑屏（实测日志铁证）；修法 = 判定最先做，经 System property `qcl.sfpew.*` 跨模块传 JREUtils。
+- native 面：`ctxbridges/egl_loader.c/.h` 新增（dlopen 包装层导出真实 EGL，解析失败回落系统 EGL）、gl_bridge.c ±58、egl_bridge.c ±15、JREUtils.java +62。
+- 渲染器表：mg 条目 `minMcVer` 1.17→**空串**，显示名「全版本（SFPEW 兼容层，实验性）」；其余六条不动。
+- 26.3 结论修正存档（§36 补）：上游确认 **26.3 崩与 MG 无关**（根因 SDL3+GL 上下文，`--graphicsBackend vulkan` 规避）。
+
+**关键巧合：我方钉版 FCL 1.3.4.4 本就含全套机制**（CHANGELOG #1983/#1971 + MG 2.0.1「1.8.9 实测可跑、minMcVer 移除」+ SFPEW 26.11-dev「完整 EGL 导出面、自动 Context 模式」）——QCL 1.6.0 是 FCL 方案的 Pojav 侧移植版，两条参考源都已在本地。
+
+**对我方的判读**：
+1. **§210 结论作废**：「MG 挂老版本黑屏、GL 1.x 固定管线不可用」是**没有 FPE 层时**的 MG 行为；SFPEW 叠加后此天花板消失。Adreno 侧「MG+SFPW」成为 Krypton/Holy 之外的第三选项。
+2. **cherry-pick 面（若立项批 6）**：SfpewLayer.java（新类，仅依赖 RendererCompat.Info）、RendererCompat mg 行改表、PojavLauncher.java 判定前置+libname rebase、JREUtils env、native 三文件、SFPEW aar（8.5MB 四 ABI）+ MG aar 升级（8.18→8.28MB≈MG 2.0.1）。**哈希比对**：我方 `egl_bridge.c`/`gl_bridge.c` 与 v1.5.9 完全一致（可净打），`JREUtils.java` 有本地改动（需手工合）。
+3. **AVD 不可验**：MG 需真实 GPU 驱动（ANGLE 系），模拟器验不了 SFPEW×MG——批 6 若立项，验证面须真机（用户 Adreno 设备）。
+4. **未决项**：SFPEW 上游仓库/许可（QCL/FCL 均以 aar 二进制分发，md 未见声明）；渲染器卡片 UI（RendererPicker +365 纯代码构建）与批 5 MD3 方向同源，可并入观察。
+
+## 38. QCL 上游同步：1.6.0 → 1.6.5 判读（2026-11-28，加载器版本范围专题）
+
+v1.6.1~v1.6.5 五连发（13 文件 +1601/−451），主题高度集中：**加载器（mod loader）按版本收窄显示 + 快照/愚人节/后缀版本识别修复**。注意发布走 tag 线，`main` 分支停在旧内容（launcher_version.json 推送线），比对一律用 tag。
+
+- **1.6.1**：远古 **ModLoader 镜像重做**（`ModLoaderVersions.java` ±47）+ Wiki 语言可选（`LauncherSetting.wikiLanguage` 新字段，默认中文站，英文入口进设置页；`WikiUtils` ±56）+ Fabric/NeoForge 按版本收窄。Gitee 镜像分支 master→main（`UpdateChecker` ±41）。
+- **1.6.2**：**全部加载器**按版本收窄显示（Cleanroom/LiteLoader/ModLoader/Babric/Quilt 补齐）。
+- **1.6.3**：收窄范围补齐快照/愚人节/带后缀版本。
+- **1.6.4**：愚人节版本不再一刀切排除 + 修 Legacy Fabric 版本名对不上（`LegacyFabricSupport.java` ±92）。
+- **1.6.5**：**修快照被误判成新版本**（`11w47a` 显示 NeoForge 选项）——版本串解析对 2011 系快照的判定修正。
+- 新增 **`InstallGameUI.java`（636 行）**：安装整合页整屏化（各加载器版本输入框+清除钮，View 基座、BaseUI 家族），配 `UniversalGameSettingUI` +78 与 `ui_setting_global_game.xml` +39。
+
+**对我方的判读**：
+1. **同源 bug 推定**：我方基座 QCL 1.5.9 早于 1.6.2~1.6.5 的收窄/快照识别修复——**11w47a 类远古快照在我方安装页同样会误列加载器**，属必摘面（版本解析函数 + 各 loader 支持区间表）。
+2. **远古 ModLoader 镜像重做**与我方 b1.x Mod 生态直接相关，优先核对镜像 URL/解析变更。
+3. `InstallGameUI` 整屏安装页 = 批 5「组整洁」同向资产（QCL 自家也在整屏化/卡片化），移植面可与批 5 合并观察。
+4. `wikiLanguage` 小件顺手可摘；`announcement.json` ±1001 为更新公告数据，与我方无关（我方公告体系独立）。
