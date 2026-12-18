@@ -151,3 +151,27 @@ ui_main_new、ui_main_new_left、ui_lab 外的 lab 系、ui_download_favorite、
 ### 8.3 遗留
 - 裸 `android.app.Activity` 三面（JarLaunch/LevelFileChooser/CrashReport）仍需真实启动游戏链路触达——**移交批 6 启动链回归一并过**。
 - 用户观感确认：当前仅设置页为 ZL2 形态，主页/左栏/账户/游戏管理仍 QCL 形态——即 5c/5d 排程对象，无意外。
+
+## 9. 批 5c 执行记录（2026-12-18 实机验证，用户拍板验收）
+
+### 9.1 落地内容（4 Java + 5 布局 + 6 新 MD3 drawable）
+- **ZL2 主页规格调研**（源码 reference/ZalithLauncher2）：主页本身无左栏（顶栏图标组）；设计语言取 LauncherScreen `ActionMenu`——BackgroundCard（surfaceBright 玻璃、shapes.extraLarge=28dp、零阴影，卡内账号头像垂直居中+版本行贴底）+ ScalingActionButton（filled primary 全圆角通栏贴底）；左栏导航项沿用 5b 已验收的 NavigationRailItem pill 三件套。
+- **左栏**（ui_main_new_left.xml 整页替换）：底板旧「ThemeRefreshUtils 命令式主题色 80% 实色」→ `md3_nav_panel_bg`（?attr/colorSurfaceContainer，MainActivity.inflateNewLayoutChrome 运行时 mutate().setAlpha(0xD9)≈85% 透壁纸）；根 tag="md3"，ThemeRefreshUtils.apply 左栏段（setBackgroundColor+tintNavIcons）对 md3 底板整段跳过。条目 → 64×36 pill 选中态（md3_nav_item_bg/icon/text 复用）——图标走 **background+backgroundTint**（非 src+tint）：MainUI.customTheme 的 Theme 目录 PNG 是 setBackground 覆盖，换 src 会双层叠加；MainUI.changeIcon 覆盖 PNG 后同步清 backgroundTint（彩色自定义图不被压单色）。
+- **选中态联动（新增机制）**：`UIManager.syncNavSelection()`（传 this 而非 activity.uiManager——构造期该字段未赋值，首帧也要点亮）挂 switchMainUI 尾 / removeUIIfExist 尾 / MainActivity.backToLastUI / closeCurrentUI 四条栈变更链路 → `MainUI.updateNavSelection` 按 currentUI 对 8 个导航项 setActivated（二级子页归拢：管理系→版本设置项、下载系→下载项；账户页等无入口项则全清）。
+- **右栏**（ui_main_new_right.xml 整页替换）：ZL2 ActionMenu 同构——MaterialCardView（surfaceContainerLow/28dp/零阴影）内 ConstraintLayout 装账号区（64dp 头像+titleSmall/labelSmall，垂直居中在上）+ MaterialDivider + 版本行（贴底，彩色版本图标不 tint，右 chevron）；启动按钮独立贴底 `md3_button_filled_bg`（filled primary 全圆角，onPrimary 字）——旧「浮壁纸 + qcl_nav_text 昼夜翻转色」补丁方案整体作废；`launcher_play_button` 旧 tag=tint_accent_color 摘除改 tag=md3。
+- **公告卡**（ui_main_new.xml 整页替换）：qcl_button_gray → `md3_card_bg`；文字/分隔线/链接全 ?attr（onSurface 系 + outlineVariant + primary 链接）；「隐藏」→ `md3_button_tonal_bg` tonal 胶囊居中；展开/翻页 → 文字按钮形态。
+- **旧排版清账**（ui_main.xml + activity_main 返回栏，§6.2「主页/导航」组 4 面全出账）：顶栏 → `md3_nav_panel_bg` 条（inflateMainUi 旧排版分支 setAlpha 0xCC）+ 条目 `md3_entry_bg`（surfaceContainerHigh 16dp）+ 白图标 backgroundTint onSurfaceVariant；启动按钮 → filled primary；qcl_back_bar → `md3_back_bar_bg` + 图标 tint（旧硬灰块 #B3545454 退役）。顺手修旧毛病：旧排版版本条目 no_version_alert_text 固定 26dp 裁副文案 → wrap_content。
+- **新资产**：md3_nav_panel_bg / card_bg / button_filled_bg / button_tonal_bg / entry_bg / back_bar_bg 六个 shape drawable（全 ?attr，仅 Material 主题树）。
+
+### 9.2 回归结果（截图 $TEMP/shot5c/ 01–16）
+- **新排版主页 vs ZL2** ✓：左栏半透 surface 板 + 首页项蓝 pill、公告 MD3 卡（tonal 隐藏胶囊）、右栏白卡 + filled primary 启动钮，全 ZL2 形态。
+- **切页选中态** ✓：设置→下载→回主页三跳 pill 全对（含二级页归拢）。
+- **暗色** ✓：设置→外观→主题模式→暗色：暗底板/暗卡/浅色启动钮对比正常（测毕还原「自动」）。★ recreate 中 1 帧空窗（5a 已知现象，3s 复查正常）。
+- **改色跟色** ✓：种子经取色盘改黄→橙棕，左栏 pill/底板、启动钮、状态栏全程跟色；「重置」还原 FF7797CF 蓝，终态截图复核 ✓。
+- **旧排版** ✓：顶栏/条目/启动钮/悬浮返回栏全 MD3；26dp 裁切修复后副文案完整（二轮增量构建 35s 验证）；测毕排版切回新。
+- **系统 uimode 夜间不驱动应用**（主题模式=应用内设置，非跟随系统时不响应）——既有行为，非本批引入。
+
+### 9.3 遗留
+- 下载页/版本列表页**内部**的分类 tab 条等仍是旧皮——5d（游戏管理/下载列表卡片化）责任面，本批不混改。
+- 取色盘 hex 框在 adb 注入下偶发丢字/回车即提交（人工手输不受影响），未计缺陷。
+- §6.2 底账更新：主页/导航组 4 面（ui_main / ui_main_new / ui_main_new_left / ui_main_new_right）+ activity_main 返回栏已出账；qcl_button_gray/qcl_launch_block_bg/qcl_nav_panel_bg 系旧 drawable 仍被其余 5d 页面引用，暂不删。
