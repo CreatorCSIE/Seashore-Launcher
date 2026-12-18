@@ -132,3 +132,22 @@ ui_main_new、ui_main_new_left、ui_lab 外的 lab 系、ui_download_favorite、
 - **FCL 对照装（com.tungsten.fcl）主色被误改**：回归中取色操作曾串窗到 FCL（hex 字段现值 FFFFFFFF）。对照装已完成使命（FCL×LMC 案卷收口），不影响 Seashore 本体配置（Seashore 种子实测仍 FF7797CF 原值）；如需还原在 FCL 外观页重置即可。
 - 裸 `android.app.Activity` 三面（JarLaunch/LevelFileChooser/CrashReport）本轮未实机触达（需启动游戏链路），5b 顺路补验。
 - Md3Palette 现带 3 条 I 级诊断日志（applied/resolved/recreate），拍板提交前可留可删——建议留（低频，排障有用）。
+
+## 8. 批 5b 执行记录（2026-12-18 实机验证，用户拍板验收）
+
+### 8.1 落地内容
+- **设置页骨架**（ui_setting.xml 整页替换）：顶部横 tab 条 → **左 108dp 导航栏**（图标 pill 选中态 + 组名，ZL2 SettingsScreen 同构），6 个 tab id 原样保留；亮暗态走 `res/color/` 两个 selector，pill/条目/输入框/图格底色 = 4 个新 MD3 shape drawable（md3_chip_bg/dialog_item_bg/field_bg/nav_item_bg/slot_bg），规格统一收敛 `values/settings_md3.xml`。
+- **七面整页重做**（MaterialCardView 分组 + MaterialDivider + 全 `?attr` MD3 色引用，零旧皮 drawable）：exterior（外观，用户点名优先）/ global_game / download / about / donate / feedback / dialog_select_server_type（平台弹窗吃不了 `?attr`，走 values(-night) 成对色资源）。
+- **死页清除**：ui_setting_universal.xml（无 Java 引用且 include 属性损坏）、ui_setting_help.xml（空壳）删除。
+- **运行时链保护**：SettingUI 增 selectTab（state_activated 选中态）；ThemeRefreshUtils 对 `tag="md3"` 视图跳过命令式重染（防双染）；FontColorUtils 加 colorOnSurface 基准（字体颜色自定义在新页继续生效）。
+- **回归中当场修两处**（二轮构建验证）：① 值胶囊空文本画空圈 → `UniversalGameSettingUI.setChipText` 统一赋值口（空值 GONE），game_directory_text/control_layout/check_update_state 全接入；② 6 个设置子类 onStart/onStop 硬挂 `launcher_button_white/parent` 旧 tab 高亮 → 全删，选中态归 selectTab。
+- **构建提速**（gradle.properties）：`org.gradle.parallel/caching=true` + daemon 堆 8G（机器 32G）——增量构建 1m36s。
+
+### 8.2 回归结果（截图 $TEMP/shot5b/ s01–s30）
+- 六页逐屏 ✓、服务器类型弹窗 ✓、文件选择页（FCL 钉版区，顺路触达）✓。
+- 亮暗切换 ✓（夜间卡片/文字/开关全对）；改色链 ✓（蓝→粉→黄→还原 ff7797cf，新页全量跟色，日志+截图双证，种子已还原）。
+- 面板色功能对已 MD3 化设置页不再生效（改即整页纪律的自然结果，用户验收知悉）。
+
+### 8.3 遗留
+- 裸 `android.app.Activity` 三面（JarLaunch/LevelFileChooser/CrashReport）仍需真实启动游戏链路触达——**移交批 6 启动链回归一并过**。
+- 用户观感确认：当前仅设置页为 ZL2 形态，主页/左栏/账户/游戏管理仍 QCL 形态——即 5c/5d 排程对象，无意外。
