@@ -417,6 +417,11 @@ implements View.OnClickListener {
             if (group.getChildCount() > 0) return;   // 幂等：别重复 inflate
             boolean useNew = this.launcherSetting == null || this.launcherSetting.useNewLayout();
             LayoutInflater.from(this).inflate(useNew ? R.layout.ui_main_new : R.layout.ui_main, group, true);
+            if (!useNew) {
+                // ★ Phase 1.5 批 5c：旧排版顶栏底板同样是 ?attr/colorSurfaceContainer
+                //   实色 shape，这里压 80% 不透明度（与新排版左栏同一手法）。
+                applyBackgroundAlpha(this.findViewById(R.id.main_top_bar), 0xCC);
+            }
             // ★★★ 1.5.0：新排版专属 —— 把「左侧常驻导航条」「右侧常驻栏」inflate 到
             //   activity_main 顶层的两个 host 里（照 FCL 的 left_menu / right_menu）。
             //   ★ 旧排版**完全不进这个分支**，两个 host 保持 GONE —— 旧排版行为零变化。
@@ -430,10 +435,26 @@ implements View.OnClickListener {
                 ViewGroup group = (ViewGroup) this.findViewById(R.id.main_ui_host);
                 if (group != null && group.getChildCount() == 0) {
                     LayoutInflater.from(this).inflate(R.layout.ui_main, group, true);
+                    applyBackgroundAlpha(this.findViewById(R.id.main_top_bar), 0xCC);
                 }
             } catch (Throwable ignored) {
                 // 连旧排版都 inflate 不了就真没救了，交给上层按空界面处理。
             }
+        }
+    }
+
+    /**
+     * ★ Phase 1.5 批 5c：给「?attr 实色 shape 底板」压不透明度（左栏 85% / 顶栏 80%），
+     * 让动态壁纸透出来，同时保持 MD3 surface tint 跟种子色链走。
+     * <p>★ 必须 mutate() 再 setAlpha——XML shape 走资源缓存的 ConstantState，
+     *   不隔离会把同 drawable 的其它实例一起染淡。
+     */
+    private static void applyBackgroundAlpha(View v, int alpha) {
+        try {
+            if (v != null && v.getBackground() != null) {
+                v.getBackground().mutate().setAlpha(alpha);
+            }
+        } catch (Throwable ignored) {
         }
     }
 
@@ -452,6 +473,11 @@ implements View.OnClickListener {
             if (leftHost instanceof ViewGroup && ((ViewGroup) leftHost).getChildCount() == 0) {
                 LayoutInflater.from(this).inflate(R.layout.ui_main_new_left, (ViewGroup) leftHost, true);
                 leftHost.setVisibility(View.VISIBLE);
+                // ★ Phase 1.5 批 5c：左栏底板 = MD3 colorSurfaceContainer（?attr，
+                //   跟种子色链 recreate 重解析）；XML 里 shape 是实色，这里压一层
+                //   85% 不透明度让动态壁纸透出来（旧实现是 ThemeRefreshUtils 命令式
+                //   setBackgroundColor(主题色 80%)，批 5c 起被 tag="md3" 跳过）。
+                applyBackgroundAlpha(((ViewGroup) leftHost).getChildAt(0), 0xD9);
             }
         } catch (Throwable t) {
             t.printStackTrace();
@@ -632,6 +658,8 @@ implements View.OnClickListener {
             this.uiManager.uis.remove(this.uiManager.uis.size() - 1);
             this.uiManager.currentUI = this.uiManager.uis.get(this.uiManager.uis.size() - 1);
             this.uiManager.uis.get(this.uiManager.uis.size() - 1).onStart();
+            // ★ Phase 1.5 批 5c：出栈返回同样要同步左栏导航选中态。
+            this.uiManager.syncNavSelection();
         }
     }
 
@@ -708,6 +736,8 @@ implements View.OnClickListener {
             this.uiManager.downloadQuiltAPIUI.onStop();
         }
         this.uiManager.currentUI = this.uiManager.uis.get(this.uiManager.uis.size() - 1);
+        // ★ Phase 1.5 批 5c：closeCurrentUI 直接改栈尾 currentUI，同样同步左栏选中态。
+        this.uiManager.syncNavSelection();
     }
 
     public void backToDeskTop() {

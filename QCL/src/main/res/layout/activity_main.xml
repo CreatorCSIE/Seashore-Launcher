@@ -197,16 +197,20 @@
         android:layout_alignParentEnd="true"/>
 
     <!-- 二级页面返回栏（1.0.6 新增）。
+         ★ Phase 1.5 批 5c：MD3 化——旧皮 qcl_back_bar_bg（硬编码深灰 #B3545454）
+           → md3_back_bar_bg（surfaceContainerHigh 16dp 圆角），图标统一
+           backgroundTint onSurfaceVariant（旧白图压在浅底上会糊）。
+           tag="md3" 躲 ThemeRefreshUtils 命令式重染。
          顶部标题栏已整体移除，但二级页面（下载 / 版本列表 / 账户 / 设置 / 游戏管理等）
-         仍需返回入口。这里用一层**悬浮**控件实现，不占布局空间、不引入标题栏：
-         只在进入二级页面时由 showBarTitle() 点亮，主界面保持隐藏。
+         仍需返回入口（旧排版用；新排版下 MainActivity 直接不点亮此栏）。
          放在 launcher_layout 之外，避免被 LinearLayout 垂直排版影响。 -->
     <LinearLayout
         android:id="@+id/qcl_back_bar"
+        android:tag="md3"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:visibility="gone"
-        android:background="@drawable/qcl_back_bar_bg"
+        android:background="@drawable/md3_back_bar_bg"
         android:paddingLeft="8dp"
         android:paddingRight="8dp"
         android:paddingTop="4dp"
@@ -223,7 +227,8 @@
             android:layout_height="22dp"
             android:scaleType="fitCenter"
             android:id="@+id/back_to_last_ui"
-            android:background="@drawable/ic_baseline_arrow_white"/>
+            android:background="@drawable/ic_baseline_arrow_white"
+            android:backgroundTint="?attr/colorOnSurfaceVariant"/>
 
         <ImageButton
             android:layout_width="22dp"
@@ -231,7 +236,8 @@
             android:layout_marginStart="10dp"
             android:scaleType="fitCenter"
             android:id="@+id/back_to_home"
-            android:background="@drawable/ic_baseline_home_white"/>
+            android:background="@drawable/ic_baseline_home_white"
+            android:backgroundTint="?attr/colorOnSurfaceVariant"/>
 
         <TextView
             android:singleLine="true"
@@ -243,7 +249,7 @@
             android:layout_marginStart="10dp"
             android:layout_gravity="center"
             android:id="@+id/text_current_ui"
-            android:textColor="@color/colorPureWhite"/>
+            android:textColor="?attr/colorOnSurface"/>
 
         <ImageButton
             android:layout_width="22dp"
@@ -251,7 +257,8 @@
             android:layout_marginStart="10dp"
             android:scaleType="fitCenter"
             android:id="@+id/close_current_ui"
-            android:background="@drawable/ic_baseline_close_white"/>
+            android:background="@drawable/ic_baseline_close_white"
+            android:backgroundTint="?attr/colorOnSurfaceVariant"/>
 
     </LinearLayout>
 

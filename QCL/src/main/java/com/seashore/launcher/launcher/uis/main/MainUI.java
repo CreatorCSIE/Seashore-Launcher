@@ -1961,6 +1961,57 @@ public static void markLocalCapeChanged() {
         if (path.exists()) {
             Bitmap bitmap = BitmapFactory.decodeFile(path.getAbsolutePath());
             view.setBackground(new BitmapDrawable(activity.getResources(), bitmap));
+            // ★ Phase 1.5 批 5c：左栏/顶栏图标现在带 MD3 backgroundTint
+            //   （md3_nav_item_icon selector）——自定义 PNG 图标是**彩色原图**，
+            //   覆盖背景后必须同时清掉 tint，否则 PNG 会被 onSurfaceVariant 压成单色。
+            try {
+                view.setBackgroundTintList(null);
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    /**
+     * ★ Phase 1.5 批 5c：左栏导航**选中态**驱动（方案书 §3-5c，ZL2
+     * NavigationRailItem 形态——md3_nav_item_bg/icon 吃 state_activated）。
+     *
+     * <p>由 {@code UIManager.syncNavSelection()} 在每次页面栈变化后调用
+     * （switchMainUI / backToLastUI / closeCurrentUI 链路）。
+     * 二级子页归拢到其入口项（下载系 → 下载，管理系 → 版本设置）；
+     * 无对应入口的页面（如账户页）清空全部选中。
+     * <p>★ 旧排版下这些控件是顶栏入口（无 pill 背景），setActivated 无副作用；
+     *   全部判空，任何一侧缺控件都不会崩。
+     */
+    public void updateNavSelection(com.seashore.launcher.launcher.uis.tools.UIManager m,
+                                   com.seashore.launcher.launcher.uis.tools.BaseUI ui) {
+        try {
+            if (m == null) {
+                return;
+            }
+            setNavActivated(startHomePageUI, ui == m.mainUI);
+            setNavActivated(startGameManagerUI,
+                    ui == m.gameManagerUI || ui == m.modUpdateUI || ui == m.packMcManagerUI
+                            || ui == m.exportWorldUI || ui == m.addGameDirectoryUI
+                            || ui == m.installPackageUI || ui == m.exportPackageTypeUI
+                            || ui == m.exportPackageInfoUI || ui == m.exportPackageFileUI);
+            setNavActivated(startVersionListUI, ui == m.versionListUI);
+            setNavActivated(startDownloadUI,
+                    ui == m.downloadUI || ui == m.installGameUI || ui == m.downloadForgeUI
+                            || ui == m.downloadNeoForgeUI || ui == m.downloadFabricUI
+                            || ui == m.simpleListUI || ui == m.downloadFabricAPIUI
+                            || ui == m.downloadLiteLoaderUI || ui == m.downloadOptifineUI
+                            || ui == m.downloadQuiltUI || ui == m.downloadQuiltAPIUI);
+            setNavActivated(startLabUI, ui == m.labUI);
+            setNavActivated(startJarLaunchUI, ui == m.jarLauncherUI);
+            setNavActivated(startMultiPlayerUI, ui == m.multiplayerUI);
+            setNavActivated(startSettingUI, ui == m.settingUI);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void setNavActivated(View v, boolean activated) {
+        if (v != null) {
+            v.setActivated(activated);
         }
     }
 }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5c：旧排版顶栏入口条目底（替代 qcl_button_gray）。
+     surfaceContainerHigh 圆角块——顶栏整体压在半透明 surface 条上，
+     条目再抬一层，符合 MD3 surface tint 层次（ZL2 itemColor 同思路）。
+     ★ ?attr 引用只可用于 Material3 主题树（MainActivity 内容）。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="16dp"/>
+    <solid android:color="?attr/colorSurfaceContainerHigh"/>
+</shape>

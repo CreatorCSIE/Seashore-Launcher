@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5c：主页卡片底（公告卡片等，替代旧皮 qcl_button_gray）。
+     规格照 ZL2 BackgroundCard（Palette.kt cardColor = surfaceBright 玻璃卡，
+     shapes.extraLarge=28dp，flatCardElevation 零阴影）——View 侧取
+     colorSurfaceContainerLow + 28dp 圆角，与 5b 设置页分组卡同一层次语言。
+     ★ ?attr 引用只可用于 Material3 主题树（MainActivity 内容）。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="28dp"/>
+    <solid android:color="?attr/colorSurfaceContainerLow"/>
+</shape>

@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★★★★★ Phase 1.5 批 5c：**旧排版主页整页 MD3 重做**（方案书 §3-5c + §6.2
+     底账「主页/导航」组旧皮面 ui_main 清账，替换纪律=不缝不混排）：
+
+     · 顶栏条：旧 qcl_gray_translucent_bar（#00000000 全透明，白字直接糊壁纸）→
+       @drawable/md3_nav_panel_bg（?attr/colorSurfaceContainer，MainActivity
+       .inflateMainUi 运行时 mutate().setAlpha(0xCC)≈80%，与新排版左栏同层次）。
+     · 入口条目：旧皮 qcl_button_gray + colorPureWhite/colorLightWhite 硬白字 →
+       md3_entry_bg（surfaceContainerHigh 16dp 圆角）+ ?attr onSurface 系文字，
+       白色图标统一 backgroundTint onSurfaceVariant（PNG 自定义图标由
+       MainUI.changeIcon 覆盖并清 tint，见 Java 侧 ★ 注释）。
+     · 启动按钮：旧 launcher_button_transparent + tag=tint_accent_color
+       命令式重染 → filled primary 胶囊（与新排版右栏同款 md3_button_filled_bg），
+       tag 改 md3 躲命令式重染；版本下拉 spinner 结构原样保留。
+     ★ 全部资源 id / 容器强转类型原样保留（MainUI.onCreate findViewById +
+       LinearLayout/TextView/Spinner 强转），一个都不能少。
+     ★ 顶部入口从左到右排列，可左右滑动，避免最左/最右看不到（结构不变）。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ui_main"
     android:visibility="invisible"
@@ -6,9 +22,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- 顶部：所有入口从左到右排列，可左右滑动，避免最左/最右看不到 -->
     <HorizontalScrollView
-        android:background="@color/qcl_gray_translucent_bar"
+        android:id="@+id/main_top_bar"
+        android:tag="md3"
+        android:background="@drawable/md3_nav_panel_bg"
         android:scrollbars="none"
         android:fillViewport="false"
         android:layout_width="match_parent"
@@ -23,12 +40,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content">
 
-
             <!-- 1. 玩家账户（含头像） -->
             <LinearLayout
-                android:background="@drawable/qcl_button_gray"
+                android:tag="md3"
+                android:background="@drawable/md3_entry_bg"
                 android:focusable="true"
                 android:clickable="true"
+                android:foreground="?attr/selectableItemBackground"
                 android:id="@+id/start_ui_account"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -68,7 +86,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:text="@string/launcher_scroll_account_name"
-                        android:textColor="@color/colorPureWhite"
+                        android:textColor="?attr/colorOnSurface"
                         android:textSize="@dimen/text_size_middle"/>
 
                     <TextView
@@ -78,7 +96,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:text="@string/launcher_scroll_account_state"
-                        android:textColor="@color/colorLightWhite"
+                        android:textColor="?attr/colorOnSurfaceVariant"
                         android:textSize="@dimen/text_size_small"/>
 
                 </LinearLayout>
@@ -87,10 +105,12 @@
 
             <!-- 2. 当前版本 -->
             <LinearLayout
-                android:background="@drawable/qcl_button_gray"
+                android:tag="md3"
+                android:background="@drawable/md3_entry_bg"
                 android:focusable="true"
                 android:id="@+id/start_ui_game_manager"
                 android:clickable="true"
+                android:foreground="?attr/selectableItemBackground"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -107,7 +127,7 @@
                 <LinearLayout
                     android:id="@+id/no_version_alert_text"
                     android:layout_width="wrap_content"
-                    android:layout_height="26dp"
+                    android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:orientation="vertical">
 
@@ -117,7 +137,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:text="@string/launcher_scroll_game_manager"
-                        android:textColor="@color/colorPureWhite"
+                        android:textColor="?attr/colorOnSurface"
                         android:textSize="@dimen/text_size_middle"/>
 
                     <TextView
@@ -126,7 +146,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:text="@string/launcher_scroll_game_none"
-                        android:textColor="@color/colorLightWhite"
+                        android:textColor="?attr/colorOnSurfaceVariant"
                         android:textSize="@dimen/text_size_small"/>
 
                 </LinearLayout>
@@ -140,17 +160,19 @@
                     android:gravity="center"
                     android:layout_marginStart="6dp"
                     android:id="@+id/current_version_name_text"
-                    android:textColor="@color/colorPureWhite"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="@dimen/text_size_middle"/>
 
             </LinearLayout>
 
             <!-- 3. 版本列表 -->
             <LinearLayout
-                android:background="@drawable/qcl_button_gray"
+                android:tag="md3"
+                android:background="@drawable/md3_entry_bg"
                 android:focusable="true"
                 android:id="@+id/start_ui_version_list"
                 android:clickable="true"
+                android:foreground="?attr/selectableItemBackground"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -162,7 +184,8 @@
                     android:layout_width="26dp"
                     android:layout_height="26dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/ic_qcl_version_list_white"/>
+                    android:background="@drawable/ic_qcl_version_list_white"
+                    android:backgroundTint="?attr/colorOnSurfaceVariant"/>
 
                 <TextView
                     android:singleLine="true"
@@ -172,17 +195,19 @@
                     android:gravity="center"
                     android:layout_marginStart="6dp"
                     android:text="@string/launcher_scroll_version_list"
-                    android:textColor="@color/colorPureWhite"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="@dimen/text_size_middle"/>
 
             </LinearLayout>
 
             <!-- 4. 下载 -->
             <LinearLayout
-                android:background="@drawable/qcl_button_gray"
+                android:tag="md3"
+                android:background="@drawable/md3_entry_bg"
                 android:focusable="true"
                 android:id="@+id/start_ui_download"
                 android:clickable="true"
+                android:foreground="?attr/selectableItemBackground"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -194,7 +219,8 @@
                     android:layout_width="26dp"
                     android:layout_height="26dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/ic_qcl_download_white"/>
+                    android:background="@drawable/ic_qcl_download_white"
+                    android:backgroundTint="?attr/colorOnSurfaceVariant"/>
 
                 <TextView
                     android:singleLine="true"
@@ -204,23 +230,21 @@
                     android:gravity="center"
                     android:layout_marginStart="6dp"
                     android:text="@string/launcher_scroll_download"
-                    android:textColor="@color/colorPureWhite"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="@dimen/text_size_middle"/>
 
             </LinearLayout>
 
+            <!-- ★ 1.5.0：原「5. 大厅」入口已整体移除（用户："没有实际用处"）。 -->
 
-            <!-- ★ 1.5.0：原「5. 大厅」入口（新闻 / 新发布模组 / 版本日历）已整体移除
-                 （用户："没有实际用处"）。配套改动：LobbyUI 类、ui_lobby.xml、
-                 activity_main 里的 include、UIManager 的 lobbyUI 字段、
-                 以及 launcher_scroll_lobby / strings_lobby.xml 全部删掉。 -->
-
-            <!-- 6. 实验室（★1.4.1 新增：多彩文字 / 种子 / 配方 / 数据包 / 投影工坊） -->
+            <!-- 6. 实验室 -->
             <LinearLayout
-                android:background="@drawable/qcl_button_gray"
+                android:tag="md3"
+                android:background="@drawable/md3_entry_bg"
                 android:focusable="true"
                 android:id="@+id/start_ui_lab"
                 android:clickable="true"
+                android:foreground="?attr/selectableItemBackground"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -242,17 +266,19 @@
                     android:gravity="center"
                     android:layout_marginStart="6dp"
                     android:text="@string/launcher_scroll_lab"
-                    android:textColor="@color/colorPureWhite"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="@dimen/text_size_middle"/>
 
             </LinearLayout>
 
             <!-- 7. 多人游戏（沿用原有隐藏状态） -->
             <LinearLayout
-                android:background="@drawable/qcl_button_gray"
+                android:tag="md3"
+                android:background="@drawable/md3_entry_bg"
                 android:focusable="true"
                 android:id="@+id/start_ui_multi_player"
                 android:clickable="true"
+                android:foreground="?attr/selectableItemBackground"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -261,10 +287,11 @@
 
                 <ImageView
                     android:id="@+id/multiplayer_icon"
-                    android:layout_gravity="center"
                     android:layout_width="26dp"
                     android:layout_height="26dp"
-                    android:background="@drawable/ic_qcl_multiplayer_white"/>
+                    android:layout_gravity="center"
+                    android:background="@drawable/ic_qcl_multiplayer_white"
+                    android:backgroundTint="?attr/colorOnSurfaceVariant"/>
 
                 <TextView
                     android:singleLine="true"
@@ -274,17 +301,19 @@
                     android:gravity="center"
                     android:layout_marginStart="6dp"
                     android:text="@string/launcher_scroll_multi_player"
-                    android:textColor="@color/colorPureWhite"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="@dimen/text_size_middle"/>
 
             </LinearLayout>
 
             <!-- 8. 设置 -->
             <LinearLayout
-                android:background="@drawable/qcl_button_gray"
+                android:tag="md3"
+                android:background="@drawable/md3_entry_bg"
                 android:focusable="true"
                 android:id="@+id/start_ui_setting"
                 android:clickable="true"
+                android:foreground="?attr/selectableItemBackground"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -292,10 +321,11 @@
 
                 <ImageView
                     android:id="@+id/setting_icon"
-                    android:layout_gravity="center"
                     android:layout_width="26dp"
                     android:layout_height="26dp"
-                    android:background="@drawable/ic_qcl_setting_white"/>
+                    android:layout_gravity="center"
+                    android:background="@drawable/ic_qcl_setting_white"
+                    android:backgroundTint="?attr/colorOnSurfaceVariant"/>
 
                 <TextView
                     android:singleLine="true"
@@ -305,7 +335,7 @@
                     android:gravity="center"
                     android:layout_marginStart="6dp"
                     android:text="@string/launcher_scroll_setting"
-                    android:textColor="@color/colorPureWhite"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="@dimen/text_size_middle"/>
 
             </LinearLayout>
@@ -331,18 +361,18 @@
 
     </FrameLayout>
 
-    <!-- 底部：启动游戏按钮，屏幕水平居中 -->
+    <!-- 底部：启动游戏按钮，屏幕水平居中（filled primary，与新排版右栏同款） -->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingBottom="24dp">
 
         <LinearLayout
-            android:tag="tint_accent_color"
+            android:tag="md3"
             android:id="@+id/launcher_play_button"
             android:focusable="true"
             android:clickable="true"
-            android:background="@drawable/launcher_button_transparent"
+            android:background="@drawable/md3_button_filled_bg"
             android:layout_width="200dp"
             android:layout_height="55dp"
             android:layout_centerHorizontal="true"
@@ -364,7 +394,7 @@
                     android:layout_gravity="center"
                     android:text="@string/launcher_button_launch"
                     android:textSize="14sp"
-                    android:textColor="@color/colorPureWhite"/>
+                    android:textColor="?attr/colorOnPrimary"/>
 
                 <TextView
                     android:paddingLeft="7dp"
@@ -378,7 +408,7 @@
                     android:singleLine="true"
                     android:text="@string/launcher_button_current_version"
                     android:textSize="@dimen/text_size_small"
-                    android:textColor="@color/colorPureWhite"/>
+                    android:textColor="?attr/colorOnPrimary"/>
 
             </LinearLayout>
 

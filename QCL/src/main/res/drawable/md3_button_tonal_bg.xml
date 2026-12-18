@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5c：tonal 胶囊按钮底（公告「隐藏」等次级动作，
+     ZL2 TonalButton 形态：secondaryContainer 底 + onSecondaryContainer 字）。
+     ★ ?attr 引用只可用于 Material3 主题树（MainActivity 内容）。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="20dp"/>
+    <solid android:color="?attr/colorSecondaryContainer"/>
+</shape>

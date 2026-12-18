@@ -347,7 +347,26 @@ public class UIManager {
             } catch (Throwable ignored) {
             }
         }
+        // ★ Phase 1.5 批 5c：页面栈变化后同步左栏导航选中态（pill）。
+        syncNavSelection();
         System.out.println("-----------------------------------------------------------------------------------------------------------------------------switch to new ui");
+    }
+
+    /**
+     * ★ Phase 1.5 批 5c：把当前页同步到主页左栏导航的**选中态**
+     * （ZL2 NavigationRailItem pill，见 MainUI.updateNavSelection）。
+     * <p>调用点：switchMainUI 尾部、removeUIIfExist 尾部、
+     * MainActivity.backToLastUI / closeCurrentUI（它们直接改 currentUI 不走 switchMainUI）。
+     */
+    public void syncNavSelection() {
+        try {
+            if (mainUI != null) {
+                // ★ 传 this 而非 activity.uiManager——UIManager 构造期那个字段还没赋值，
+                //   首帧 switchMainUI(mainUI) 也要能点亮「主界面」项。
+                mainUI.updateNavSelection(this, currentUI);
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -449,6 +468,8 @@ public class UIManager {
         }
         // ③ 去重：修掉「重复点击同一按钮导致同一页面在栈里出现多次」的历史遗留
         dedupeStack();
+        // ★ Phase 1.5 批 5c：栈被改动后同步左栏选中态（currentUI 可能已置 null）。
+        syncNavSelection();
     }
 
     /** 返回栈去重（同一页面只保留**最后一次**出现的位置，保持相对顺序）。 */

@@ -134,17 +134,23 @@ public final class ThemeRefreshUtils {
                 }
             }
             if (nav != null) {
-                // 与原来的 qcl_nav_panel_bg 同样的层次：主题色 + 80% 不透明，
-                // 保证壁纸还透得出来一点，同时图标/文字清晰。
-                nav.setBackgroundColor((color & 0x00FFFFFF) | 0xCC000000);
+                // ★ Phase 1.5 批 5c：左栏已 MD3 化（tag="md3"，底板/图标色走
+                //   ?attr/colorSurfaceContainer + md3_nav_item_icon selector，
+                //   种子色链 recreate 时整体重解析）——命令式重染一律跳过，
+                //   否则半透明主题色 + setColorFilter 会把 MD3 色板双染发浑。
+                if (!"md3".equals(nav.getTag())) {
+                    // 与原来的 qcl_nav_panel_bg 同样的层次：主题色 + 80% 不透明，
+                    // 保证壁纸还透得出来一点，同时图标/文字清晰。
+                    nav.setBackgroundColor((color & 0x00FFFFFF) | 0xCC000000);
+                    // ★★★★★ 1.5.2：**左栏所有图标也跟随主题色**。
+                    //   用户反馈：「你新加的那个 java 按钮也没有到那个主题色那里」。
+                    //   根因：左栏图标都是白色 drawable（ic_qcl_*_white），从来没有被 tint 过；
+                    //        新加的 JAR 图标（ic_qcl_jar_white）自然也一样"没到主题色"。
+                    //   ⇒ 统一给左栏里所有 ImageView 的图标设主题色 tint，
+                    //     这样无论新旧图标都跟着主题走（视觉统一）。
+                    tintNavIcons(nav, color);
+                }
             }
-            // ★★★★★ 1.5.2：**左栏所有图标也跟随主题色**。
-            //   用户反馈：「你新加的那个 java 按钮也没有到那个主题色那里」。
-            //   根因：左栏图标都是白色 drawable（ic_qcl_*_white），从来没有被 tint 过；
-            //        新加的 JAR 图标（ic_qcl_jar_white）自然也一样"没到主题色"。
-            //   ⇒ 统一给左栏里所有 ImageView 的图标设主题色 tint，
-            //     这样无论新旧图标都跟着主题走（视觉统一）。
-            tintNavIcons(nav, color);
         } catch (Throwable ignored) {
         }
         try {

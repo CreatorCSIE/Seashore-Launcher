@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ★★★ 1.5.0 新排版（玩家可在「设置 → 外观 → 排版」里切回旧排版 ui_main.xml）。
+<!-- ★★★★★ Phase 1.5 批 5c：新排版**中间内容区整页 MD3 重做**（方案书 §3-5c，
+     替换纪律=不缝不混排）。结构不变（公告卡左 + 3D 人物右，weight 分配照旧），
+     观感全部换成 ZL2 设计语言：
 
-     ★★★ 结构按「照 FCL」重构（2026-10-08 第二批）：
-       · **左侧常驻导航条** → `ui_main_new_left.xml`（新排版时 inflate 到 activity_main
-         顶层的 new_left_nav_host，切二级页面**不消失**；旧排版完全不受影响）。
-       · **右侧常驻栏**（账号卡片 + 版本行 + 启动按钮）→ `ui_main_new_right.xml`
-         （同理挂 activity_main 顶层，切页面也常驻）。
-       · **本文件 = 中间内容区**：照 FCL `ui_main.xml` 的样子 ——
-         **公告卡片在左（约 52% 宽）+ 3D 人物在右（约 48% 宽，垂直居中）**，
-         两者**左右并排、互不遮挡**（FCL 就是公告 40% / 人物 50% 并排）。
-
-     ★ 剩余 id 全部由 MainUI 按 id 查找绑定，一个都不能少：
-       ui_main / account_model_container / account_model_view /
-       announcement_container / announcement_title / announcement_text /
-       announcement_date / announcement_hide -->
+     · 公告卡底板：旧皮 qcl_button_gray（透明+按压白闪）→ @drawable/md3_card_bg
+       （surfaceContainerLow 28dp 圆角，ZL2 BackgroundCard 同层次）。
+     · 全部文字/分隔线/链接色 → ?attr MD3 token（onSurface / onSurfaceVariant /
+       outlineVariant / primary / secondaryContainer tonal 按钮）。
+     · 「隐藏」按钮：旧 qcl_button_gray 通栏块 → ZL2 TonalButton 形态
+       （secondaryContainer 胶囊 + onSecondaryContainer 字，居中）。
+     · ★ 所有上屏控件 tag="md3"：ThemeRefreshUtils.retintButtons /
+       applyPanelTint 的命令式重染一律跳过（避免双染）。
+     ★ 剩余 id 全部由 MainUI 按 id 查找绑定，一个都不能少，且强转类型不变：
+       ui_main(LinearLayout) / account_model_container(FrameLayout) /
+       account_model_view(LinearLayout) / announcement_container(LinearLayout) /
+       announcement_title(TextView) / announcement_text(TextView) /
+       announcement_date(TextView) / announcement_hide(LinearLayout) /
+       announcement_expand(TextView) / announcement_prev(TextView) /
+       announcement_next(TextView) / announcement_scroll(ScrollView) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ui_main"
     android:visibility="invisible"
@@ -22,11 +26,9 @@
     android:layout_height="match_parent"
     android:padding="10dp">
 
-    <!-- ★★★ 公告卡片（照 FCL announcement_container）：
-         标题「公告」+ 可滚动正文（可点链接）+ 更新时间 + 「隐藏」按钮。
-         ★ 没公告时整体 GONE（MainUI 控制），人物会自动回到中间。
-         ★ 1.5.8：宽度改成 weight=0.68（≈40%），人物区 1.32 —— 对齐 FCL 的
-            layout_constraintWidth_percent="0.4"。原来 52:48 会让公告显得又宽又长。 -->
+    <!-- ═══════════ 公告卡片（ZL2 BackgroundCard 形态） ═══════════
+         ★ 没公告时整体 GONE（MainUI 控制），人物区自动回到中间。
+         ★ weight 0.68:0.32 比例沿用 1.5.8 对齐 FCL 的公告宽度。 -->
     <LinearLayout
         android:id="@+id/announcement_container"
         android:layout_width="0dp"
@@ -36,12 +38,13 @@
         android:orientation="vertical">
 
         <LinearLayout
-            android:background="@drawable/qcl_button_gray"
+            android:tag="md3"
+            android:background="@drawable/md3_card_bg"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:padding="2dp">
+            android:padding="4dp">
 
             <TextView
                 android:id="@+id/announcement_title"
@@ -51,33 +54,31 @@
                 android:layout_gravity="center"
                 android:padding="10dp"
                 android:text="@string/qcl_announcement"
-                android:textColor="@color/colorPureWhite"
-                android:textSize="16sp"/>
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorOnSurface"/>
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#33FFFFFF"/>
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:background="?attr/colorOutlineVariant"/>
 
-            <!-- ★ 1.5.8：ScrollView 保留（展开后可滚动），但它不再「越高越撑」——
-                 真正的限制在正文的 maxLines 上（折叠时只占 6 行高度）。 -->
             <ScrollView
                 android:id="@+id/announcement_scroll"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1">
 
-                <!-- ★★★★★ 1.5.8 修「公告拉太长，挡住半屏」：
-                     默认只显示 6 行 + 末尾省略号，玩家想读全文点下面的「展开」。
-                     maxLines 由 MainUI 在展开/收起时切换。 -->
+                <!-- ★ 正文默认 6 行 + 省略号（maxLines 由 MainUI 展开/收起切换）。 -->
                 <TextView
                     android:id="@+id/announcement_text"
                     android:autoLink="web"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="10dp"
-                    android:textColor="@color/colorLightWhite"
-                    android:textColorLink="#77FF00"
+                    android:padding="12dp"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textColorLink="?attr/colorPrimary"
                     android:textSize="@dimen/text_size_small"/>
 
             </ScrollView>
@@ -85,29 +86,32 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#33FFFFFF"/>
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:background="?attr/colorOutlineVariant"/>
 
-            <!-- ★★★★★ 1.5.8：「展开 / 收起」按钮（正文默认 6 行，点它看全文）。 -->
+            <!-- 「展开 / 收起」（正文默认 6 行，点它看全文；MainUI 切文案）。
+                 MD3 文字按钮形态：primary 色 + 无边框水波纹。 -->
             <TextView
                 android:id="@+id/announcement_expand"
+                android:tag="md3"
                 android:singleLine="true"
                 android:focusable="true"
                 android:clickable="true"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
                 android:gravity="center"
-                android:paddingTop="6dp"
-                android:paddingBottom="6dp"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:text="@string/qcl_announcement_expand"
-                android:textColor="#88FFFFFF"
+                android:textColor="?attr/colorPrimary"
                 android:textSize="@dimen/text_size_small"/>
 
-            <!-- ★★★ 1.5.0（2026-10-10 用户要求）：「加一个左右切换公告按钮」。
-                 公告栏原来一次只显示**一条**（applyAnnouncement 里 for+break 只取第一条），
-                 拆成多条时玩家看不到其余的（用户实测「只看到 10-10，看不到 10-09」）。
-                 这里加「◀ / ▶」两个按钮在日期两侧，玩家可以自己翻阅所有公告。 -->
+            <!-- 左右翻页（1.5.0 用户要求「加一个左右切换公告按钮」） -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -116,17 +120,19 @@
 
                 <TextView
                     android:id="@+id/announcement_prev"
+                    android:tag="md3"
                     android:singleLine="true"
                     android:focusable="true"
                     android:clickable="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:paddingLeft="18dp"
+                    android:paddingRight="18dp"
                     android:paddingTop="10dp"
                     android:paddingBottom="10dp"
                     android:text="@string/qcl_announcement_prev"
-                    android:textColor="@color/colorPureWhite"
+                    android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="16sp"/>
 
                 <TextView
@@ -138,38 +144,45 @@
                     android:gravity="center"
                     android:paddingTop="10dp"
                     android:paddingBottom="10dp"
-                    android:textColor="@color/colorLightWhite"
-                    android:textSize="@dimen/text_size_small"/>
+                    android:textAppearance="?attr/textAppearanceLabelSmall"
+                    android:textColor="?attr/colorOnSurfaceVariant"/>
 
                 <TextView
                     android:id="@+id/announcement_next"
+                    android:tag="md3"
                     android:singleLine="true"
                     android:focusable="true"
                     android:clickable="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingLeft="14dp"
-                    android:paddingRight="14dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:paddingLeft="18dp"
+                    android:paddingRight="18dp"
                     android:paddingTop="10dp"
                     android:paddingBottom="10dp"
                     android:text="@string/qcl_announcement_next"
-                    android:textColor="@color/colorPureWhite"
+                    android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="16sp"/>
 
             </LinearLayout>
 
         </LinearLayout>
 
-        <!-- 「隐藏」按钮（照 FCL 的 hide）——点掉后记进设置，下次不再自动弹 -->
+        <!-- 「隐藏」按钮：ZL2 TonalButton 胶囊（点掉后记进设置，下次不再自动弹）。
+             ★ 必须 LinearLayout（MainUI 字段强转）。 -->
         <LinearLayout
             android:id="@+id/announcement_hide"
-            android:background="@drawable/qcl_button_gray"
+            android:tag="md3"
+            android:background="@drawable/md3_button_tonal_bg"
             android:focusable="true"
             android:clickable="true"
-            android:layout_marginTop="8dp"
-            android:layout_width="match_parent"
+            android:layout_marginTop="10dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center"
+            android:paddingLeft="24dp"
+            android:paddingRight="24dp"
             android:paddingTop="10dp"
             android:paddingBottom="10dp"
             android:orientation="horizontal">
@@ -179,16 +192,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/qcl_announcement_hide"
-                android:textColor="@color/colorPureWhite"
-                android:textSize="@dimen/text_size_middle"/>
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="?attr/colorOnSecondaryContainer"/>
 
         </LinearLayout>
 
     </LinearLayout>
 
-    <!-- ★ 3D 人物区（照 FCL 的 SkinViewer：占约 48% 宽、垂直居中）。
-         ★ 公告显示时它在右边；公告 GONE 时它自动扩张到整个中间区
-         （因为公告那个 LinearLayout 是 GONE，不参与 weight 分配）。 -->
+    <!-- ═══════════ 3D 人物区（照 FCL/ZL2：占约 32% 宽、垂直居中） ═══════════
+         ★ 公告显示时它在右边；公告 GONE 时自动扩张到整个中间区。 -->
     <FrameLayout
         android:id="@+id/account_model_container"
         android:layout_width="0dp"
