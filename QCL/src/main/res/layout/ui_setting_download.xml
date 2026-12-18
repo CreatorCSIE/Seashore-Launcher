@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★★★★★ Phase 1.5 批 5b：下载设置页**整页重做**（同外观页规格）。
+     旧皮 launcher_view_gray 下拉托 / launcher_view_blue 蓝提示块 / launcher_button_light_gray
+     行底色全部下线；提示块改 tertiaryContainer 调性卡。
+     ★ id 与强转类型全保留（DownloadSettingUI.java L153-185）。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/ui_setting_download"
     android:visibility="gone"
     android:orientation="vertical"
@@ -8,335 +13,296 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="10dp"
+            android:padding="12dp"
             android:orientation="vertical">
 
+            <!-- ══════════ 下载源 ══════════ -->
             <TextView
-                android:singleLine="true"
-                android:layout_marginTop="5dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/download_setting_ui_source"
-                android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/colorPureBlack"/>
+                style="@style/SettingGroupTitle"
+                android:text="@string/download_setting_ui_source"/>
 
-            <LinearLayout
-                android:layout_marginTop="10dp"
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SettingCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/launcher_view_light_gray">
-
-                <CheckBox
-                    android:singleLine="true"
-                    android:tag="tint_accent_color"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginStart="20dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
-                    android:textStyle="bold"
-                    android:text="@string/download_setting_ui_auto_select"
-                    android:id="@+id/auto_select_source"/>
+                android:layout_marginTop="10dp">
 
                 <LinearLayout
-                    android:id="@+id/auto_source_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingStart="45dp"
-                    android:paddingEnd="10dp"
-                    android:layout_marginTop="10dp">
-
-                    <TextView
-                        android:singleLine="true"
-                        android:layout_gravity="center"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/download_setting_ui_source"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:layout_weight="1"/>
-
-                    <RelativeLayout
-                        android:padding="3dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/launcher_view_gray"
-                        android:layout_gravity="center">
-
-                        <Spinner
-                            android:layout_width="300dp"
-                            android:layout_height="wrap_content"
-                            android:id="@+id/auto_source_spinner" />
-
-                    </RelativeLayout>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/fix_source_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingStart="45dp"
-                    android:paddingEnd="10dp"
-                    android:layout_marginTop="18dp"
-                    android:layout_marginBottom="20dp">
-
-                    <TextView
-                        android:singleLine="true"
-                        android:layout_gravity="center"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/download_setting_ui_select"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
-
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:layout_weight="1"/>
-
-                    <RelativeLayout
-                        android:padding="3dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/launcher_view_gray"
-                        android:layout_gravity="center">
-
-                        <Spinner
-                            android:layout_width="300dp"
-                            android:layout_height="wrap_content"
-                            android:id="@+id/fix_source_spinner" />
-
-                    </RelativeLayout>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <TextView
-                android:singleLine="true"
-                android:layout_marginTop="15dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/download_setting_ui_download"
-                android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/colorPureBlack"/>
-
-            <LinearLayout
-                android:layout_marginTop="10dp"
-                android:paddingBottom="20dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:background="@drawable/launcher_view_light_gray">
-
-                <CheckBox
-                    android:singleLine="true"
-                    android:tag="tint_accent_color"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginStart="20dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
-                    android:textStyle="bold"
-                    android:text="@string/download_setting_ui_auto_download"
-                    android:id="@+id/auto_select_download_num"/>
-
-                <LinearLayout
-                    android:id="@+id/task_size_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:paddingStart="45dp"
-                    android:paddingEnd="10dp"
-                    android:layout_marginTop="10dp">
-
-                    <TextView
-                        android:singleLine="true"
-                        android:layout_gravity="center"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/download_setting_ui_download_num"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
-
-                    <SeekBar
-                        android:tag="tint_accent_color"
-                        android:id="@+id/task_size_seekbar"
-                        android:max="128"
-                        android:min="1"
-                        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
-                        android:layout_gravity="center"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"/>
-
-                    <EditText
-                        android:singleLine="true"
-                        android:padding="8dp"
-                        android:background="@drawable/launcher_view_gray"
-                        android:layout_width="60dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"
-                        android:inputType="number"
-                        android:id="@+id/edit_download_task_size" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:padding="10dp"
-                    android:background="@drawable/launcher_view_blue"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginStart="45dp"
-                    android:layout_marginEnd="10dp"
-                    android:layout_marginTop="12dp">
+                    android:paddingTop="10dp"
+                    android:paddingBottom="14dp">
+
+                    <CheckBox
+                        android:id="@+id/auto_select_source"
+                        style="@style/SettingCheckText"
+                        android:layout_marginLeft="16dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:text="@string/download_setting_ui_auto_select"/>
 
                     <LinearLayout
-                        android:layout_width="wrap_content"
+                        android:id="@+id/auto_source_layout"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:layout_marginTop="10dp">
+
+                        <TextView
+                            style="@style/SettingRowTitle"
+                            android:text="@string/download_setting_ui_source"/>
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"/>
+
+                        <Spinner
+                            android:id="@+id/auto_source_spinner"
+                            android:layout_width="260dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/md3_field_bg"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/fix_source_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:layout_marginTop="14dp">
+
+                        <TextView
+                            style="@style/SettingRowTitle"
+                            android:text="@string/download_setting_ui_select"/>
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"/>
+
+                        <Spinner
+                            android:id="@+id/fix_source_spinner"
+                            android:layout_width="260dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/md3_field_bg"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ══════════ 下载行为 ══════════ -->
+            <TextView
+                style="@style/SettingGroupTitle"
+                android:layout_marginTop="18dp"
+                android:text="@string/download_setting_ui_download"/>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SettingCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="14dp">
+
+                    <CheckBox
+                        android:id="@+id/auto_select_download_num"
+                        style="@style/SettingCheckText"
+                        android:layout_marginLeft="16dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:text="@string/download_setting_ui_auto_download"/>
+
+                    <LinearLayout
+                        android:id="@+id/task_size_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:layout_marginTop="10dp">
+
+                        <TextView
+                            style="@style/SettingRowTitle"
+                            android:text="@string/download_setting_ui_download_num"/>
+
+                        <SeekBar
+                            android:id="@+id/task_size_seekbar"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="12dp"
+                            android:max="128"
+                            android:min="1"
+                            android:progressTint="?attr/colorPrimary"
+                            android:progressBackgroundTint="?attr/colorOutlineVariant"
+                            android:thumbTint="?attr/colorPrimary"/>
+
+                        <EditText
+                            android:id="@+id/edit_download_task_size"
+                            style="@style/SettingField"
+                            android:tag="md3"
+                            android:layout_width="64dp"
+                            android:layout_height="34dp"
+                            android:layout_marginStart="10dp"
+                            android:singleLine="true"
+                            android:gravity="center"
+                            android:inputType="number"/>
+
+                    </LinearLayout>
+
+                    <!-- 原 launcher_view_blue 蓝提示块 → MD3 tertiaryContainer 调性卡 -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="16dp"
+                        android:layout_marginRight="16dp"
+                        android:layout_marginTop="14dp"
+                        app:cardBackgroundColor="?attr/colorTertiaryContainer"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="12dp">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:src="@drawable/ic_outline_about_black"
+                                    android:tint="?attr/colorOnTertiaryContainer"/>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:singleLine="true"
+                                    android:text="@string/download_setting_ui_download_alert"
+                                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                                    android:textColor="?attr/colorOnTertiaryContainer"/>
+
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="@string/download_setting_ui_download_alert_text"
+                                android:textAppearance="?attr/textAppearanceBodySmall"
+                                android:textColor="?attr/colorOnTertiaryContainer"/>
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        style="@style/SettingDivider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"/>
+
+                    <!-- 远古版本汉化语言（1.3.0） -->
+                    <LinearLayout
+                        android:id="@+id/legacy_cn_lang_row"
+                        style="@style/SettingRow">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/SettingRowTitle"
+                                android:text="@string/setting_legacy_cn_lang"/>
+
+                            <TextView
+                                android:id="@+id/legacy_cn_lang_value"
+                                style="@style/SettingChip"
+                                android:layout_marginTop="6dp"/>
+
+                        </LinearLayout>
 
                         <ImageView
                             android:layout_width="20dp"
                             android:layout_height="20dp"
-                            android:layout_gravity="center"
-                            android:background="@drawable/ic_outline_about_black"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="center"
-                            android:layout_marginStart="5dp"
-                            android:text="@string/download_setting_ui_download_alert"
-                            android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorLinkBlueDark"/>
+                            android:src="@drawable/ic_baseline_keyboard_arrow_down_black"
+                            android:tint="?attr/colorOnSurfaceVariant"/>
 
                     </LinearLayout>
 
-                    <TextView
-                        android:layout_marginTop="5dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/download_setting_ui_download_alert_text"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorLinkBlueDark"/>
+                    <com.google.android.material.divider.MaterialDivider
+                        style="@style/SettingDivider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
 
-                </LinearLayout>
-
-
-                <!-- ★ 1.3.0：远古版本汉化语言（简体中文 / English） -->
-                <LinearLayout
-                    android:id="@+id/legacy_cn_lang_row"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="12dp"
-                    android:paddingLeft="15dp"
-                    android:paddingRight="15dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:background="@drawable/launcher_button_light_gray">
-
+                    <!-- 手动检查更新（1.2.9） -->
                     <LinearLayout
-                        android:layout_gravity="center"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:id="@+id/check_update_row"
+                        style="@style/SettingRow">
 
-                        <TextView
-                            android:singleLine="true"
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"
-                            android:text="@string/setting_legacy_cn_lang" />
+                            android:layout_weight="1"
+                            android:orientation="vertical">
 
-                        <TextView
-                            android:singleLine="true"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorLightWhite"
-                            android:textSize="@dimen/text_size_middle"
-                            android:id="@+id/legacy_cn_lang_value" />
+                            <TextView
+                                style="@style/SettingRowTitle"
+                                android:text="@string/setting_check_update"/>
+
+                            <TextView
+                                android:id="@+id/check_update_state"
+                                style="@style/SettingChip"
+                                android:layout_marginTop="6dp"/>
+
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_baseline_keyboard_arrow_down_black"
+                            android:tint="?attr/colorOnSurfaceVariant"/>
 
                     </LinearLayout>
 
-                    <ImageView
-                        android:layout_gravity="center"
-                        android:layout_width="18dp"
-                        android:layout_height="18dp"
-                        android:background="@drawable/ic_baseline_keyboard_arrow_down_black" />
-
                 </LinearLayout>
 
-                <!-- ★ 1.2.9：手动检查更新（放在启动器设置里） -->
-                <LinearLayout
-                    android:id="@+id/check_update_row"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="12dp"
-                    android:paddingLeft="15dp"
-                    android:paddingRight="15dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:background="@drawable/launcher_button_light_gray">
+            </com.google.android.material.card.MaterialCardView>
 
-                    <LinearLayout
-                        android:layout_gravity="center"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:singleLine="true"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"
-                            android:text="@string/setting_check_update" />
-
-                        <TextView
-                            android:singleLine="true"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorLightWhite"
-                            android:textSize="@dimen/text_size_middle"
-                            android:id="@+id/check_update_state" />
-
-                    </LinearLayout>
-
-                    <ImageView
-                        android:layout_gravity="center"
-                        android:layout_width="18dp"
-                        android:layout_height="18dp"
-                        android:background="@drawable/ic_baseline_keyboard_arrow_down_black" />
-
-                </LinearLayout>
-
-            </LinearLayout>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="12dp"/>
 
         </LinearLayout>
 

@@ -55,6 +55,8 @@
     <!-- ★ 1.5.0：对话框面板底色。浅色态 = 白；夜间在 values-night 里覆盖为实心深色。
          必须两个目录都有同名定义，否则某个模式下会找不到资源。 -->
     <color name="qcl_dialog_night_bg">#FFFFFFFF</color>
+    <!-- ★ Phase 1.5 批 5b：平台弹窗内 MD3 风格条目底色（md3_dialog_item_bg 用，白天态） -->
+    <color name="qcl_dialog_item_bg">#F2F3F7</color>
 
     <!-- ★★★ 1.5.0：**新排版左右栏底板**（用户要求「日间模式下图标/文字不再糊在壁纸上」）。
          背景：左侧导航栏与右侧面板原先完全没有底板（qcl_button_gray 是全透明，

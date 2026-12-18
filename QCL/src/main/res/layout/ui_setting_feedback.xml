@@ -1,56 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★★★★★ Phase 1.5 批 5b：反馈页**整页重做**（同外观页规格）。
+     单卡单行：GitHub Issues 入口。跳转键改 src+tint+borderless（同关于页）。
+     ★ id=ui_feedback / jump_to_git_issues 保留（FeedbackUI.java L26/L30，
+       后者 ImageButton 强转）。1.5.0 删 Discord 行的决定维持不变。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
     android:id="@+id/ui_feedback"
     android:visibility="gone"
+    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:scrollbars="none">
 
         <LinearLayout
-            android:padding="10dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:padding="12dp"
             android:orientation="vertical">
 
-            <!-- ★★★ 1.5.0：移除「加入 Discord」整行（用户明确要求）。
-                 这是 **HMCL PE 遗留**的 Discord 邀请（discord.gg/zeMNy8Wdgd），
-                 QCL 并没有自己的 Discord，留着只会让玩家加错群。
-                 反馈入口保留下面那一条 —— GitHub Issues（QCL 自己的仓库）。 -->
-
-            <LinearLayout
-                android:padding="15dp"
-                android:layout_marginTop="10dp"
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SettingCard"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:background="@drawable/launcher_view_light_gray">
+                android:layout_height="wrap_content">
 
-                <TextView
-                    android:singleLine="true"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:text="@string/feedback_ui_github_issues"
-                    android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
 
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"/>
+                    <TextView
+                        style="@style/SettingRowTitle"
+                        android:text="@string/feedback_ui_github_issues"/>
 
-                <ImageButton
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:id="@+id/jump_to_git_issues"
-                    android:background="@drawable/ic_baseline_jump_black"
-                    android:layout_gravity="center"/>
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"/>
 
-            </LinearLayout>
+                    <ImageButton
+                        android:id="@+id/jump_to_git_issues"
+                        style="@style/SettingIconButton"
+                        android:tag="md3"
+                        android:src="@drawable/ic_baseline_jump_black"
+                        android:tint="?attr/colorOnSurfaceVariant"/>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
 

@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★★★★★ Phase 1.5 批 5b：服务器类型选择弹窗**整页重做**。
+     ★ 这是 android.app.AlertDialog 的自定义内容视图，吃平台 QCLDialogTheme
+       （AppCompat 血统，无 Material3 token——1.5.0 教训），所以这里**不能用 ?attr**：
+       底色走成对色资源 qcl_dialog_night_bg / qcl_dialog_item_bg（values-night 各自定义），
+       文字走 colorPureBlack（夜间翻白），条目底 md3_dialog_item_bg（14dp 圆角 tonal）。
+     ★ id 全保留（SelectServerTypeDialog.java setContentView，两个条目行挂点击）。
+     ★ 旧皮 launcher_button_parent 方角按钮下线。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
     android:padding="20dp"
@@ -15,18 +22,20 @@
         android:textColor="@color/colorPureBlack"/>
 
     <LinearLayout
-        android:padding="10dp"
-        android:background="@drawable/launcher_button_parent"
-        android:layout_marginTop="10dp"
         android:id="@+id/server_type_authlib"
         android:layout_width="360dp"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_marginTop="14dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="14dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="@drawable/md3_dialog_item_bg">
 
         <TextView
             android:singleLine="true"
             android:layout_weight="1"
-            android:layout_gravity="center"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:textSize="@dimen/text_size_middle"
@@ -37,23 +46,26 @@
             android:layout_width="16dp"
             android:layout_height="16dp"
             android:layout_gravity="center"
-            android:background="@drawable/ic_baseline_arrow_forward_black"/>
+            android:src="@drawable/ic_baseline_arrow_forward_black"
+            android:tint="@color/colorPureBlack"/>
 
     </LinearLayout>
 
     <LinearLayout
-        android:padding="10dp"
-        android:background="@drawable/launcher_button_parent"
-        android:layout_marginTop="10dp"
         android:id="@+id/server_type_nide"
         android:layout_width="360dp"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="14dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="@drawable/md3_dialog_item_bg">
 
         <TextView
             android:singleLine="true"
             android:layout_weight="1"
-            android:layout_gravity="center"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:textSize="@dimen/text_size_middle"
@@ -64,7 +76,8 @@
             android:layout_width="16dp"
             android:layout_height="16dp"
             android:layout_gravity="center"
-            android:background="@drawable/ic_baseline_arrow_forward_black"/>
+            android:src="@drawable/ic_baseline_arrow_forward_black"
+            android:tint="@color/colorPureBlack"/>
 
     </LinearLayout>
 

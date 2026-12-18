@@ -1,519 +1,457 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★★★★★ Phase 1.5 批 5b：关于页**整页重做**（同外观页规格）。
+     单卡承载全部致谢行；跳转键改 src+tint+borderless（旧的是 background 挂图标，
+     会被 retintButtons 连图标一起染——现在 tag="md3" + src 路径双保险）。
+     ★ id 全保留（AboutUsUI.java L31-38，ImageButton 强转）。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
     android:id="@+id/ui_about"
     android:visibility="gone"
+    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="10dp"
-            android:orientation="vertical"
-            android:background="@drawable/launcher_view_light_gray">
+            android:padding="12dp"
+            android:orientation="vertical">
 
-            <!-- 下载镜像 -->
-            <LinearLayout
-                android:paddingTop="12dp"
-                android:paddingBottom="12dp"
-                android:paddingLeft="15dp"
-                android:paddingRight="15dp"
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SettingCard"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:background="@drawable/ic_bangbang93"
-                    android:layout_gravity="center"/>
+                android:layout_height="wrap_content">
 
                 <LinearLayout
-                    android:layout_gravity="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <!-- 下载镜像 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_bangbang93_main"
-                        android:textSize="14sp"
-                        android:textColor="@color/colorPureBlack" />
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="13dp"
+                        android:paddingBottom="13dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_bangbang93"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="15dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/SettingRowTitle"
+                                android:text="@string/ui_about_bangbang93_main"/>
+
+                            <TextView
+                                style="@style/SettingRowSummary"
+                                android:text="@string/ui_about_bangbang93_sub"/>
+
+                        </LinearLayout>
+
+                        <ImageButton
+                            android:id="@+id/download_mirror_link"
+                            style="@style/SettingIconButton"
+                            android:tag="md3"
+                            android:src="@drawable/ic_baseline_jump_black"
+                            android:tint="?attr/colorOnSurfaceVariant"/>
+
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        style="@style/SettingDivider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <!-- Mod 百科 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_bangbang93_sub"
-                        android:textColor="@color/colorPureBlack"
-                        android:textSize="12sp" />
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="13dp"
+                        android:paddingBottom="13dp">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_mcmod"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="15dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/SettingRowTitle"
+                                android:text="@string/ui_about_mcmod_main"/>
+
+                            <TextView
+                                style="@style/SettingRowSummary"
+                                android:text="@string/ui_about_mcmod_sub"/>
+
+                        </LinearLayout>
+
+                        <ImageButton
+                            android:id="@+id/mcmod_link"
+                            style="@style/SettingIconButton"
+                            android:tag="md3"
+                            android:src="@drawable/ic_baseline_jump_black"
+                            android:tint="?attr/colorOnSurfaceVariant"/>
+
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        style="@style/SettingDivider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <!-- 原版项目与原作者 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="13dp"
+                        android:paddingBottom="13dp">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_cosine"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="15dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/SettingRowTitle"
+                                android:text="@string/ui_about_upstream_main"/>
+
+                            <TextView
+                                style="@style/SettingRowSummary"
+                                android:text="@string/ui_about_upstream_sub"/>
+
+                        </LinearLayout>
+
+                        <ImageButton
+                            android:id="@+id/upstream_link"
+                            style="@style/SettingIconButton"
+                            android:tag="md3"
+                            android:src="@drawable/ic_baseline_jump_black"
+                            android:tint="?attr/colorOnSurfaceVariant"/>
+
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        style="@style/SettingDivider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <!-- PojavLauncher -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="13dp"
+                        android:paddingBottom="13dp">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_pojav"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="15dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/SettingRowTitle"
+                                android:text="@string/ui_about_pojav_main"/>
+
+                            <TextView
+                                style="@style/SettingRowSummary"
+                                android:text="@string/ui_about_pojav_sub"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        style="@style/SettingDivider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <!-- Terracotta 陶瓷联机 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="13dp"
+                        android:paddingBottom="13dp">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_terracotta"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="15dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/SettingRowTitle"
+                                android:text="@string/ui_about_terracotta_main"/>
+
+                            <TextView
+                                style="@style/SettingRowSummary"
+                                android:text="@string/ui_about_terracotta_sub"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        style="@style/SettingDivider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <!-- 第三方库 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="13dp"
+                        android:paddingBottom="13dp">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_baseline_cube_black"
+                            android:tint="?attr/colorOnSurfaceVariant"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="15dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/SettingRowTitle"
+                                android:text="@string/ui_about_libs_main"/>
+
+                            <TextView
+                                style="@style/SettingRowSummary"
+                                android:text="@string/ui_about_libs_sub"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        style="@style/SettingDivider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <!-- FoldCraftLauncher（部分实现借用了 FCL 的代码与思路） -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="13dp"
+                        android:paddingBottom="13dp">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_fcl"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="15dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/SettingRowTitle"
+                                android:text="@string/ui_about_fcl_main"/>
+
+                            <!-- 1.0.9：FCL 副标题较长，最多 3 行 + 省略（保留） -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:maxLines="3"
+                                android:ellipsize="end"
+                                android:text="@string/ui_about_fcl_sub"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
+                                android:textColor="?attr/colorOnSurfaceVariant"/>
+
+                        </LinearLayout>
+
+                        <ImageButton
+                            android:id="@+id/fcl_link"
+                            style="@style/SettingIconButton"
+                            android:tag="md3"
+                            android:src="@drawable/ic_baseline_jump_black"
+                            android:tint="?attr/colorOnSurfaceVariant"/>
+
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        style="@style/SettingDivider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <!-- HMCL-PE 仓库（已归档） -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="13dp"
+                        android:paddingBottom="13dp">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_craft_table"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="15dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/SettingRowTitle"
+                                android:text="@string/ui_about_hmclpe_main"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:maxLines="3"
+                                android:ellipsize="end"
+                                android:text="@string/ui_about_hmclpe_sub"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
+                                android:textColor="?attr/colorOnSurfaceVariant"/>
+
+                        </LinearLayout>
+
+                        <ImageButton
+                            android:id="@+id/hmclpe_link"
+                            style="@style/SettingIconButton"
+                            android:tag="md3"
+                            android:src="@drawable/ic_baseline_jump_black"
+                            android:tint="?attr/colorOnSurfaceVariant"/>
+
+                    </LinearLayout>
+
+                    <com.google.android.material.divider.MaterialDivider
+                        style="@style/SettingDivider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <!-- 本作作者 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp"
+                        android:paddingTop="13dp"
+                        android:paddingBottom="13dp">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:src="@drawable/ic_author"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="15dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                style="@style/SettingRowTitle"
+                                android:text="@string/ui_about_author_main"/>
+
+                            <TextView
+                                style="@style/SettingRowSummary"
+                                android:text="@string/ui_about_author_sub"/>
+
+                        </LinearLayout>
+
+                        <ImageButton
+                            android:id="@+id/author_link"
+                            style="@style/SettingIconButton"
+                            android:tag="md3"
+                            android:src="@drawable/ic_baseline_jump_black"
+                            android:tint="?attr/colorOnSurfaceVariant"/>
+
+                    </LinearLayout>
 
                 </LinearLayout>
 
-                <ImageButton
-                    android:layout_gravity="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_jump_black"
-                    android:id="@+id/download_mirror_link"/>
-
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
-
-            <!-- Mod 百科 -->
-            <LinearLayout
-                android:paddingTop="12dp"
-                android:paddingBottom="12dp"
-                android:paddingLeft="15dp"
-                android:paddingRight="15dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:background="@drawable/ic_mcmod"
-                    android:layout_gravity="center"/>
-
-                <LinearLayout
-                    android:layout_gravity="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_mcmod_main"
-                        android:textSize="14sp"
-                        android:textColor="@color/colorPureBlack" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_mcmod_sub"
-                        android:textColor="@color/colorPureBlack"
-                        android:textSize="12sp" />
-
-                </LinearLayout>
-
-                <ImageButton
-                    android:layout_gravity="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_jump_black"
-                    android:id="@+id/mcmod_link"/>
-
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
-
-            <!-- 原版项目与原作者 -->
-            <LinearLayout
-                android:paddingTop="12dp"
-                android:paddingBottom="12dp"
-                android:paddingLeft="15dp"
-                android:paddingRight="15dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:background="@drawable/ic_cosine"
-                    android:layout_gravity="center"/>
-
-                <LinearLayout
-                    android:layout_gravity="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_upstream_main"
-                        android:textSize="14sp"
-                        android:textColor="@color/colorPureBlack" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_upstream_sub"
-                        android:textColor="@color/colorPureBlack"
-                        android:textSize="12sp" />
-
-                </LinearLayout>
-
-                <ImageButton
-                    android:layout_gravity="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_jump_black"
-                    android:id="@+id/upstream_link"/>
-
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
-
-            <!-- PojavLauncher -->
-            <LinearLayout
-                android:paddingTop="12dp"
-                android:paddingBottom="12dp"
-                android:paddingLeft="15dp"
-                android:paddingRight="15dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:background="@drawable/ic_pojav"
-                    android:layout_gravity="center"/>
-
-                <LinearLayout
-                    android:layout_gravity="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_pojav_main"
-                        android:textSize="14sp"
-                        android:textColor="@color/colorPureBlack" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_pojav_sub"
-                        android:textColor="@color/colorPureBlack"
-                        android:textSize="12sp" />
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
-
-            <!-- Terracotta 陶瓷联机 -->
-            <LinearLayout
-                android:paddingTop="12dp"
-                android:paddingBottom="12dp"
-                android:paddingLeft="15dp"
-                android:paddingRight="15dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:background="@drawable/ic_terracotta"
-                    android:layout_gravity="center"/>
-
-                <LinearLayout
-                    android:layout_gravity="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_terracotta_main"
-                        android:textSize="14sp"
-                        android:textColor="@color/colorPureBlack" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_terracotta_sub"
-                        android:textColor="@color/colorPureBlack"
-                        android:textSize="12sp" />
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
-<!-- 第三方库 -->
-            <LinearLayout
-                android:paddingTop="12dp"
-                android:paddingBottom="12dp"
-                android:paddingLeft="15dp"
-                android:paddingRight="15dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:background="@drawable/ic_baseline_cube_black"
-                    android:layout_gravity="center"/>
-
-                <LinearLayout
-                    android:layout_gravity="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_libs_main"
-                        android:textSize="14sp"
-                        android:textColor="@color/colorPureBlack" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_libs_sub"
-                        android:textColor="@color/colorPureBlack"
-                        android:textSize="12sp" />
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
-
-            <!-- FoldCraftLauncher（部分实现借用了 FCL 的代码与思路） -->
-            <LinearLayout
-                android:paddingTop="12dp"
-                android:paddingBottom="12dp"
-                android:paddingLeft="15dp"
-                android:paddingRight="15dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:background="@drawable/ic_fcl"
-                    android:layout_gravity="center"/>
-
-                <LinearLayout
-                    android:layout_gravity="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_fcl_main"
-                        android:textSize="14sp"
-                        android:textColor="@color/colorPureBlack" />
-
-                    <!-- 1.0.9：FCL 副标题较长（约 67 字），原来 singleLine 会被截断看不全；
-                         改为最多 3 行 + 末尾省略 -->
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:maxLines="3"
-                        android:ellipsize="end"
-                        android:text="@string/ui_about_fcl_sub"
-                        android:textColor="@color/colorPureBlack"
-                        android:textSize="12sp" />
-
-                </LinearLayout>
-
-                <ImageButton
-                    android:layout_gravity="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_jump_black"
-                    android:id="@+id/fcl_link"/>
-
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
-
-            <!-- HMCL-PE 仓库（已归档） -->
-            <LinearLayout
-                android:paddingTop="12dp"
-                android:paddingBottom="12dp"
-                android:paddingLeft="15dp"
-                android:paddingRight="15dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:background="@drawable/ic_craft_table"
-                    android:layout_gravity="center"/>
-
-                <LinearLayout
-                    android:layout_gravity="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_hmclpe_main"
-                        android:textSize="14sp"
-                        android:textColor="@color/colorPureBlack" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:maxLines="3"
-                        android:ellipsize="end"
-                        android:text="@string/ui_about_hmclpe_sub"
-                        android:textColor="@color/colorPureBlack"
-                        android:textSize="12sp" />
-
-                </LinearLayout>
-
-                <ImageButton
-                    android:layout_gravity="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_jump_black"
-                    android:id="@+id/hmclpe_link"/>
-
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1px"
-                android:background="@color/colorDarkGray"/>
-
-            <!-- 本作作者 -->
-            <LinearLayout
-                android:paddingTop="12dp"
-                android:paddingBottom="12dp"
-                android:paddingLeft="15dp"
-                android:paddingRight="15dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
-                    android:background="@drawable/ic_author"
-                    android:layout_gravity="center"/>
-
-                <LinearLayout
-                    android:layout_gravity="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_author_main"
-                        android:textSize="14sp"
-                        android:textColor="@color/colorPureBlack" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:singleLine="true"
-                        android:text="@string/ui_about_author_sub"
-                        android:textColor="@color/colorPureBlack"
-                        android:textSize="12sp" />
-
-                </LinearLayout>
-
-                <ImageButton
-                    android:layout_gravity="center"
-                    android:layout_marginStart="15dp"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_jump_black"
-                    android:id="@+id/author_link"/>
-
-            </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
-                android:layout_marginTop="10dp"
-                android:layout_marginLeft="15dp"
-                android:layout_marginRight="15dp"
-                android:layout_marginBottom="10dp"
+                style="@style/SettingRowSummary"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/ui_about_author_style"
-                android:textColor="@color/colorPureBlack"
-                android:textSize="12sp"/>
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/ui_about_author_style"/>
 
         </LinearLayout>
 

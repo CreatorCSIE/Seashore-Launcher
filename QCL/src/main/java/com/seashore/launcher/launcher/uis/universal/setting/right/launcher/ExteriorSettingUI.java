@@ -594,9 +594,7 @@ CompoundButton.OnCheckedChangeListener {
             this.refreshFclThemeBlocks();
         }
         CustomAnimationUtils.showViewFromLeft((View)this.exteriorSettingUI, this.activity, this.context, false);
-        if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startExteriorSettingUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
-        }
+        // ★ 批 5b：旧「白底高亮当前 tab」删除——导航选中态归 SettingUI.selectTab。
         // ★ 批 4：主题色预览（colorView/colorText）随 QCL 主题行一起退役，
         //   FCL 主题区的色块由 refreshFclThemeBlocks() 负责同步。
         int pc = ExteriorSettingUI.getPanelColor(this.context, this.activity.launcherSetting.panelColor);
@@ -611,9 +609,7 @@ CompoundButton.OnCheckedChangeListener {
     public void onStop() {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft((View)this.exteriorSettingUI, this.activity, this.context, false);
-        if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startExteriorSettingUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
-        }
+        // ★ 批 5b：旧 tab 背景复位删除（同上）。
     }
 
     @Override

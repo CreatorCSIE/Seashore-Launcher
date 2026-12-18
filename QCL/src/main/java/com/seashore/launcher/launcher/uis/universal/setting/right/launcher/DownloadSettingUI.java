@@ -166,6 +166,10 @@ public class DownloadSettingUI extends BaseUI implements CompoundButton.OnChecke
         }
         this.checkUpdateRow = (LinearLayout) this.activity.findViewById(R.id.check_update_row);
         this.checkUpdateState = (TextView) this.activity.findViewById(R.id.check_update_state);
+        // ★ 批 5b：初值空 → 先隐藏胶囊（未点检查更新前不画空胶囊）。
+        com.seashore.launcher.launcher.uis.universal.setting.right.UniversalGameSettingUI
+                .setChipText(this.checkUpdateState, this.checkUpdateState == null
+                        ? null : this.checkUpdateState.getText());
         if (this.checkUpdateRow != null) {
             this.checkUpdateRow.setOnClickListener(new View.OnClickListener(){
                 @Override
@@ -215,9 +219,10 @@ public class DownloadSettingUI extends BaseUI implements CompoundButton.OnChecke
      */
     private void checkUpdate() {
         try {
-            if (this.checkUpdateState != null) {
-                this.checkUpdateState.setText(R.string.setting_check_update_checking);
-            }
+            // ★ 批 5b：走 setChipText——MD3 值胶囊空值时自动隐藏（防画空胶囊）。
+            com.seashore.launcher.launcher.uis.universal.setting.right.UniversalGameSettingUI
+                    .setChipText(this.checkUpdateState,
+                            this.activity.getString(R.string.setting_check_update_checking));
             if (this.checkUpdateRow != null) {
                 this.checkUpdateRow.setClickable(false);
             }
@@ -239,11 +244,10 @@ public class DownloadSettingUI extends BaseUI implements CompoundButton.OnChecke
                                 if (DownloadSettingUI.this.checkUpdateRow != null) {
                                     DownloadSettingUI.this.checkUpdateRow.setClickable(true);
                                 }
-                                if (DownloadSettingUI.this.checkUpdateState != null) {
-                                    DownloadSettingUI.this.checkUpdateState.setText(noUpdate
-                                            ? DownloadSettingUI.this.activity.getString(R.string.setting_check_update_none)
-                                            : "");
-                                }
+                                com.seashore.launcher.launcher.uis.universal.setting.right.UniversalGameSettingUI
+                                        .setChipText(DownloadSettingUI.this.checkUpdateState, noUpdate
+                                                ? DownloadSettingUI.this.activity.getString(R.string.setting_check_update_none)
+                                                : "");
                             }
                             catch (Throwable ignored) {
                             }
@@ -260,18 +264,14 @@ public class DownloadSettingUI extends BaseUI implements CompoundButton.OnChecke
     public void onStart() {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(this.downloadSettingUI, this.activity, this.context, false);
-        if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startDownloadSettingUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
-        }
+        // ★ 批 5b：旧「白底高亮当前 tab」删除——导航选中态归 SettingUI.selectTab。
     }
 
     @Override // com.seashore.launcher.launcher.uis.tools.BaseUI, com.seashore.launcher.launcher.uis.tools.UILifecycleCallbacks
     public void onStop() {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(this.downloadSettingUI, this.activity, this.context, false);
-        if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startDownloadSettingUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
-        }
+        // ★ 批 5b：旧 tab 背景复位删除（同上）。
     }
 
     private void refreshSourceLayout(boolean z) {

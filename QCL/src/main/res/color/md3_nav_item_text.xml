@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5b：设置页左导航标签色（选中=primary，未选=onSurfaceVariant，照 ZL2）。
+     ★ ?attr 色引用要求宿主主题带 Material3 attr——本文件只用于 MainActivity 内容树
+       （应用主题 = Theme.Material3.DayNight），平台弹窗（QCLDialogTheme）内禁用。 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true" android:color="?attr/colorPrimary"/>
+    <item android:color="?attr/colorOnSurfaceVariant"/>
+</selector>

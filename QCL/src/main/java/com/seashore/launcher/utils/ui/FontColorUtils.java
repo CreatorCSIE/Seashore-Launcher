@@ -62,7 +62,17 @@ public final class FontColorUtils {
             }
             // 原「正文色」= 布局里写的 @color/colorPureBlack（日间黑 / 夜间白）
             int bodyColor = activity.getResources().getColor(R.color.colorPureBlack);
-            recolor(root, color, bodyColor);
+            // ★ Phase 1.5 批 5b：新 MD3 页正文色是 ?attr/colorOnSurface（不再等于
+            //   colorPureBlack）——把它加为第二基准，「字体颜色自定义」在新页继续生效。
+            int onSurface = bodyColor;
+            try {
+                android.util.TypedValue tv = new android.util.TypedValue();
+                if (activity.getTheme().resolveAttribute(R.attr.colorOnSurface, tv, true)) {
+                    onSurface = tv.data;
+                }
+            } catch (Throwable ignored) {
+            }
+            recolor(root, color, bodyColor, onSurface);
         } catch (Throwable ignored) {
         }
     }
@@ -73,8 +83,9 @@ public final class FontColorUtils {
      * @param v         当前节点
      * @param want      用户想要的颜色
      * @param bodyColor 「正文色」基准（只有等于它的才改，避免误伤其它控件）
+     * @param onSurface ★ 批 5b 新增第二基准：MD3 正文色 ?attr/colorOnSurface
      */
-    private static void recolor(View v, int want, int bodyColor) {
+    private static void recolor(View v, int want, int bodyColor, int onSurface) {
         try {
             if (v == null) {
                 return;
@@ -82,7 +93,8 @@ public final class FontColorUtils {
             if (v instanceof TextView) {
                 TextView tv = (TextView) v;
                 // ★ 关键：只改「本来就是正文色」的，别把按钮白字/链接蓝/警示红也改掉
-                if (tv.getCurrentTextColor() == bodyColor) {
+                int cur = tv.getCurrentTextColor();
+                if (cur == bodyColor || cur == onSurface) {
                     tv.setTextColor(want);
                 }
             }
@@ -90,7 +102,7 @@ public final class FontColorUtils {
                 ViewGroup g = (ViewGroup) v;
                 int n = g.getChildCount();
                 for (int i = 0; i < n; i++) {
-                    recolor(g.getChildAt(i), want, bodyColor);
+                    recolor(g.getChildAt(i), want, bodyColor, onSurface);
                 }
             }
         } catch (Throwable ignored) {

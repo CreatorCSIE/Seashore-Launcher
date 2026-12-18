@@ -321,9 +321,8 @@ SeekBar.OnSeekBarChangeListener {
     public void onStart() {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft((View)this.universalGameSettingUI, this.activity, this.context, false);
-        if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startGlobalGameSettingUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
-        }
+        // ★ 批 5b：旧「白底高亮当前 tab」删除——设置导航已 MD3 化（SettingUI.selectTab
+        //   走 state_activated pill）。
         this.init();
     }
 
@@ -332,13 +331,27 @@ SeekBar.OnSeekBarChangeListener {
     public void onStop() {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft((View)this.universalGameSettingUI, this.activity, this.context, false);
-        if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startGlobalGameSettingUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
-        }
+        // ★ 批 5b：旧 tab 背景复位删除（同上，选中态归 selectTab 管）。
     }
 
+    // ★ Phase 1.5 批 5b：onLoaded() 里原来给「全局游戏设置」导航项硬挂
+    //   launcher_button_white 旧皮背景——设置页已 MD3 化（选中态走 state_activated），
+    //   该行删除，方法保留空实现（MainActivity.onLoad 还在调）。
     public void onLoaded() {
-        this.activity.uiManager.settingUI.startGlobalGameSettingUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+    }
+
+    /**
+     * ★ Phase 1.5 批 5b：MD3「值胶囊」统一赋值口。
+     * 新皮里当前值展示是带 secondaryContainer 底的 chip——文本为空时静态背景
+     * 仍会画出一个空胶囊（旧皮纯文字没这问题），所以统一走本方法：空值自动隐藏。
+     */
+    public static void setChipText(TextView chip, CharSequence text) {
+        if (chip == null) {
+            return;
+        }
+        boolean empty = text == null || text.length() == 0;
+        chip.setText(empty ? "" : text);
+        chip.setVisibility(empty ? android.view.View.GONE : android.view.View.VISIBLE);
     }
 
     @Override
@@ -347,7 +360,7 @@ SeekBar.OnSeekBarChangeListener {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == 1500 && data != null && resultCode == -1) {
             uri = data.getData();
-            this.gameDirText.setText((CharSequence)UriUtils.getRealPathFromUri_AboveApi19(this.context, uri));
+            setChipText(this.gameDirText, UriUtils.getRealPathFromUri_AboveApi19(this.context, uri));
             this.editGameDir.setText((CharSequence)UriUtils.getRealPathFromUri_AboveApi19(this.context, uri));
             this.activity.privateGameSetting.gameDirSetting.path = UriUtils.getRealPathFromUri_AboveApi19(this.context, uri);
             GsonUtils.savePrivateGameSetting(this.activity.privateGameSetting, AppManifest.SETTING_DIR + "/private_game_setting.json");
@@ -355,7 +368,7 @@ SeekBar.OnSeekBarChangeListener {
         if (requestCode == 3000 && this.controllerManagerDialog != null && data != null) {
             uri = data.getData();
             String pattern = uri.toString();
-            this.currentControlPattern.setText((CharSequence)pattern);
+            setChipText(this.currentControlPattern, pattern);
             this.activity.privateGameSetting.controlLayout = pattern;
             GsonUtils.savePrivateGameSetting(this.activity.privateGameSetting, AppManifest.SETTING_DIR + "/private_game_setting.json");
             this.controllerManagerDialog.currentPattern = pattern;
@@ -450,7 +463,7 @@ SeekBar.OnSeekBarChangeListener {
         this.editGameDir.setText((CharSequence)this.activity.privateGameSetting.gameDirSetting.path);
         this.editServer.setText((CharSequence)this.activity.privateGameSetting.server);
         this.editJVMArgs.setText((CharSequence)this.activity.privateGameSetting.extraJavaFlags);
-        this.currentControlPattern.setText((CharSequence)this.activity.privateGameSetting.controlLayout);
+        setChipText(this.currentControlPattern, this.activity.privateGameSetting.controlLayout);
         boolean autoJava = this.activity.privateGameSetting.javaSetting.autoSelect;
         String javaName = this.activity.privateGameSetting.javaSetting.name;
         this.javaPathText.setText((CharSequence)(autoJava ? this.context.getString(R.string.game_setting_ui_java_path_auto) : AppManifest.JAVA_DIR + "/" + javaName));
@@ -462,21 +475,21 @@ SeekBar.OnSeekBarChangeListener {
         if (this.activity.privateGameSetting.gameDirSetting.type == 0) {
             this.editGameDir.setEnabled(false);
             this.selectGameDir.setEnabled(false);
-            this.gameDirText.setText((CharSequence)this.activity.launcherSetting.gameFileDirectory);
+            setChipText(this.gameDirText, this.activity.launcherSetting.gameFileDirectory);
             this.checkGameDirDefault.setChecked(true);
             this.checkGameDirIsolate.setChecked(false);
             this.checkGameDirCustom.setChecked(false);
         } else if (this.activity.privateGameSetting.gameDirSetting.type == 1) {
             this.editGameDir.setEnabled(false);
             this.selectGameDir.setEnabled(false);
-            this.gameDirText.setText((CharSequence)this.activity.publicGameSetting.currentVersion);
+            setChipText(this.gameDirText, this.activity.publicGameSetting.currentVersion);
             this.checkGameDirDefault.setChecked(false);
             this.checkGameDirIsolate.setChecked(true);
             this.checkGameDirCustom.setChecked(false);
         } else {
             this.editGameDir.setEnabled(true);
             this.selectGameDir.setEnabled(true);
-            this.gameDirText.setText((CharSequence)this.activity.privateGameSetting.gameDirSetting.path);
+            setChipText(this.gameDirText, this.activity.privateGameSetting.gameDirSetting.path);
             this.checkGameDirDefault.setChecked(false);
             this.checkGameDirIsolate.setChecked(false);
             this.checkGameDirCustom.setChecked(true);
@@ -539,7 +552,7 @@ SeekBar.OnSeekBarChangeListener {
         if (v == this.checkGameDirDefault) {
             this.editGameDir.setEnabled(false);
             this.selectGameDir.setEnabled(false);
-            this.gameDirText.setText((CharSequence)this.activity.launcherSetting.gameFileDirectory);
+            setChipText(this.gameDirText, this.activity.launcherSetting.gameFileDirectory);
             this.checkGameDirIsolate.setChecked(false);
             this.checkGameDirCustom.setChecked(false);
             this.activity.privateGameSetting.gameDirSetting.type = 0;
@@ -548,7 +561,7 @@ SeekBar.OnSeekBarChangeListener {
         if (v == this.checkGameDirIsolate) {
             this.editGameDir.setEnabled(false);
             this.selectGameDir.setEnabled(false);
-            this.gameDirText.setText((CharSequence)this.activity.publicGameSetting.currentVersion);
+            setChipText(this.gameDirText, this.activity.publicGameSetting.currentVersion);
             this.checkGameDirDefault.setChecked(false);
             this.checkGameDirCustom.setChecked(false);
             this.activity.privateGameSetting.gameDirSetting.type = 1;
@@ -557,7 +570,7 @@ SeekBar.OnSeekBarChangeListener {
         if (v == this.checkGameDirCustom) {
             this.editGameDir.setEnabled(true);
             this.selectGameDir.setEnabled(true);
-            this.gameDirText.setText((CharSequence)this.activity.privateGameSetting.gameDirSetting.path);
+            setChipText(this.gameDirText, this.activity.privateGameSetting.gameDirSetting.path);
             this.checkGameDirDefault.setChecked(false);
             this.checkGameDirIsolate.setChecked(false);
             this.activity.privateGameSetting.gameDirSetting.type = 2;

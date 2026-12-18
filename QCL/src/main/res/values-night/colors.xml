@@ -53,6 +53,9 @@
     <!-- ★★ 对话框是在「另一个窗口」里绘制的，底下是我们半透明的页面；
          底绝不能也用半透明色，否则会透出后面的画面、字看不清 → 用实心深色。 -->
     <color name="qcl_dialog_night_bg">#FF1A1F26</color>
+    <!-- ★ Phase 1.5 批 5b：平台弹窗内 MD3 风格条目底色（md3_dialog_item_bg 用，夜间态：
+         比 qcl_dialog_night_bg 抬一档，对应 MD3 surfaceContainerHigh 的层次）。 -->
+    <color name="qcl_dialog_item_bg">#FF242B35</color>
 
     <!-- ================= 新排版左右栏底板（半透明，昼夜成对） ================= -->
     <!-- 日间 values/ = #B3EDEDED（浅灰板 + 深色图标/文字）→ 夜间翻成深色板。

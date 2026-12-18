@@ -35,18 +35,14 @@ public class FeedbackUI extends BaseUI implements View.OnClickListener {
     public void onStart() {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(this.feedbackUI, this.activity, this.context, false);
-        if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startFeedbackUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
-        }
+        // ★ 批 5b：旧「白底高亮当前 tab」删除——导航选中态归 SettingUI.selectTab。
     }
 
     @Override // com.seashore.launcher.launcher.uis.tools.BaseUI, com.seashore.launcher.launcher.uis.tools.UILifecycleCallbacks
     public void onStop() {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(this.feedbackUI, this.activity, this.context, false);
-        if (this.activity.isLoaded) {
-            this.activity.uiManager.settingUI.startFeedbackUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
-        }
+        // ★ 批 5b：旧 tab 背景复位删除（同上）。
     }
 
     @Override // android.view.View.OnClickListener

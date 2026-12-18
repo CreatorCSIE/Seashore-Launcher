@@ -167,6 +167,12 @@ public final class ThemeRefreshUtils {
         if (view == null) {
             return;
         }
+        // ★ Phase 1.5 批 5b：tag="md3" 的 View = 批 5b 新 MD3 页组件，
+        //   其底色/文字已走 MD3 ?attr（种子色链 recreate 时整体重解析），
+        //   命令式重染一律跳过——否则会拿半透明主题色再染一层（双染发浑）。
+        if ("md3".equals(view.getTag())) {
+            return;
+        }
         try {
             if ((view instanceof Button || view instanceof ImageButton)
                     && !(view instanceof android.widget.CompoundButton)) {
