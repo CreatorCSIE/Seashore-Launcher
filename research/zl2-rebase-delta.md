@@ -196,3 +196,19 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 - version.config jvmArgs 留空为用户自定义面；隔离/gameHome 切换由 token 天然正确。
 
 **悬案 2（获取端点）**：legacyfix-attic 构件 url = GitHub Releases（`<upstream>-attic.<n>`），sha1/size 随表内置；nightly 仅取证不进产品链。
+
+### 8.8 Mouse 事实钉死 · legacyfix mouse 矩阵适用边界（2026-12-19，minecraft-verification-analysis 双树对照）
+
+**MousePatch 适用边界（修正早前「治早期 classic」误记）**：门控是类形状非版本表——`findMouseHelperClass` 要求 Minecraft 有「类型构造器首参恰为 java.awt.Component」的字段（GameClasses L456-471）；`MouseHelper` 类首现 **indev 20100131**（`net.minecraft.client.MouseHelper`，ctor(Component)，public int a/b=deltaXY），alpha 代延续（`net.minecraft.src.MouseHelper`）。classic 两树逐字段核过（Robot/Cursor/Canvas 均不匹配）→ `PatchUnapplicableException("No MouseHelper found")`，Patcher L103-104 记 Unapplicable 干净跳过——**MousePatch 覆盖面 = 20100131 起 MouseHelper 代，默认开、无需我们接线；对 classic 全代不生效**。
+
+**双树鼠标路径钉死**（src-minecraft-0.0.13a_03 / 0.0.14a_08 可读树）：
+
+| 版本 | applet 分支（我们链的实际路径，AppletLauncher→appletMode=true） | 判定 |
+|---|---|---|
+| ≤0.0.13a_03 | `f2=Mouse.getX()-width/2` 绝对偏移当 delta + `setCursorPosition` 归心（Minecraft.java L560-576）；getDX 读后覆盖=死代码 | **故障面**：触屏坐标传送+归心不即时 → 偏移累积/饱和 ±w/2 × 0.15°/px → 灵敏度过高、视角跳变 |
+| 0.0.14a_08 | notch 重构：applet+parent → AWT `MouseInfo`+`robot.mouseMove` 归心（显式翻 Y）；非 applet → getDX/getDY（L564-584）；Entity.turn 增益仍 0.15——**修的是输入源不是常数** | 无问题（Pojav 完整 JDK 的 AWT 经 X 桥可用，与实感一致） |
+| indev 20100128 | look 在 EntityRenderer L146 纯 getDX/getDY 相对路径 | 无此病 |
+
+**新增残留（处置未定，用户拍板转探针）**：legacyfix 全矩阵对 ≤0.0.13a 的 applet 绝对偏移分支**零覆盖**——唯一绕开机制是 DeAwtPatch 的 `appletMode=false` 强置（DeAwtPatch L72-73），而 §8.1 已拍板 DeAWT 默认关。候选处置：(a) 仅 ≤0.0.13a 按代开 deawt（AgentMount appliesTo 数据化，吃 deawt 窗口面副作用）；(b) legacyfix-attic fork 自补 patch（照 transformMinecraft 形状把 applet 分支 getDX/getDY 化，几十行）；(c) 接受故障面，表里标 quirk 提示。
+
+**探针判据（转线一期，AVD/真机）**：默认链（classic-resize 开、DeAWT 关）下实测 ≤0.0.13a 系鼠标手感——确认 classic-resize 修正窗口形态后绝对偏移故障是否仍现（含 setCursorPosition 在 lwjglx 触屏注入下的归心有效性）；据此再裁 a/b/c。MousePatch 本身在此代恒 Unapplicable，探针对象是「鼠标处置方案」而非该补丁。
