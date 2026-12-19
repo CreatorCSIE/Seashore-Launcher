@@ -235,7 +235,8 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 
 - **拍板（用户）**：**不做版本门控统一注入**——死面边界维护成本 > 死 UI 暴露风险（活死窗口仅 7 版长尾，且死面需用户主动点 Save file 才触发）。
 - **ZL2 侧取证**：捆绑 `cacio-shared-1.10-SNAPSHOT.jar` 同病（javap 全类零 IFNULL、三连无条件调用）；其 ResConfHack.jar 是 DNS 注入器不含 peer 补丁；注入通道原生=Launcher.kt L581-586 `cacioClassPath`（Java8 线 `-Xbootclasspath/p` 挂 CACIO_8 目录全部 jar）——补丁 jar 入 `assets/components/caciocavallo/` 即搭车（jar 排序决定类解析优先级，施工期验）。
-- **工具留底**：`tools/legacy_filedialog_fix/`（PatchCacio.java 早期 ASM 件 + CacioFileDialogPeer.java 534 行 QCL 增强版 + CacioFileDialogPeer_v145.java 159 行无启动器依赖简版——rebase 移植以简版为底、去 QCL 耦合）；信箱脚手架（qcl/、game_src/）与 out 产物随 QCL 线删，qcl-base 分支留全史。
+- **工具留底**：`tools/indev_saveload_fix/`（PatchCacio.java 早期 ASM 件 + CacioFileDialogPeer.java 534 行 QCL 增强版 + CacioFileDialogPeer_v145.java 159 行无启动器依赖简版——rebase 移植以简版为底、去 QCL 耦合）；信箱脚手架（qcl/、game_src/）与 out 产物随 QCL 线删，qcl-base 分支留全史。
+- **命名终裁（2026-12-19 用户拍板）**：补丁定名 **Indev_saveload_fix**（替暂称「cacio 补丁 / legacy_filedialog_fix」；产物 jar 同名）。名指**价值面**（indev 活窗存读档），不改「统一注入不门控」拍板——不构成版本边界，inf-20100227+ 死面照注（另设死面豁免边界需额外维护，已议否）。类 FQCN `sun.awt.peer.cacio.CacioFileDialogPeer` **保留**：bootclasspath 同名覆盖通道要求类名与 cacio 原件一致，命名权在产物/目录层而非类名层。
 
 **汉化通道改道（legacy_cn 退役的接替面，用户拍板）**：
 
