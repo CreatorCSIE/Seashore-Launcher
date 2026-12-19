@@ -243,3 +243,35 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 - 账不变：LegacyChinesePack/legacy_cn 退役（§5 批 6 已钉，两条路线皆成立）。
 - 接替=姊妹仓 **LegacyMCLocalization**（`e:\4k\github-projects\LegacyMCLocalization`，v0.2.8 已发版）：独立 agent jar、独立 premain，注入面 Classic→Beta/RC，绘制期查表+字形层内嵌，零写版本 jar——与「合成 json 不改游戏件」纪律一致。
 - 通道=**进 libraries**：库坐标入合成 json `libraries`（url=GitHub Releases、sha1/size 随烘焙表内置，悬案 2 同款）→ 安装期回填 libraries 池 → `arguments.jvm` 加第二条 `-javaagent:${library_directory}/…`（多 javaagent 链式合法，悬案 3 token 接线复用）。版本门控在 agent 自身（行为指纹+era 表），烘焙表**不加** localization 字段。
+
+### 8.10 下载 UI + 老版本去重定案（2026-12-19，批 C 预研轮，用户四拍）
+
+**ZL2 下载页现状**（`ui/screens/content/download/game/SelectGameVersionScreen.kt`）：`VersionFilter` 四多选 chip（release 默认勾/snapshot/aprilFools/old）→ `isType` 过滤（Unknown 兜底归 old）；数据源=`MinecraftVersions`（piston-meta manifest_v2 日缓存+BMCL 镜像 → `mergeUnlistVersions` 合本地烘焙 `assets/game/unlist_versions.json`）；条目=图标+id+类型徽标（`LittleTextLabel`）+summary+releaseTime+wiki 链（`getVersionComponents` 按 `MinecraftVersion.Type` 映射）；点击=`onVersionSelect`→GameInstaller 官方管线。批 A 冒烟「远古 tab 需取消正式版勾选才见」根因=filter 初值 `release=true, old=false`。
+
+**betacraft v1 混合路线实证（用户指正方向，源码+数据双取证）**：
+
+- 清单=`files.betacraft.uk/launcher/assets/version_list.txt`（290 行，反引号分隔 `id\`otherName\`compileMs\`releaseMs\`[protocol]`，覆盖 preclassic4/classic28/indev23/infdev27/alpha48/beta47/1.0-1.5.2 及 rc/pre 变体~110；无 1.0+ 周快照，13w02a.info=404）。
+- **v1 根本不合 Mojang manifest**：`Release.java` `VersionRepository{BETACRAFT, CUSTOM}` 二值，`loadVersions` 清表只读 BC list——BC 清单即 1.5.2 前唯一权威源。撞名在 v1 内部不存在；「混合」在 `.info url:` 层：b1.7.3/a1.2.6/1.0.0/1.4.7/1.5.2 的 url 指 launcher.mojang.com 官方 jar，classic/indev 才指 files.betacraft.uk 自有 jar。
+- v1 对 b1.7.3/1.0.0 走 `launch-method:indev` 直主类（无 launchwrapper）；**官方 b1.7.3 json 反而带 launchwrapper:1.5**（mainClass=Launch，实测 piston-meta）——PoC 轮 b1.7.3 原生直启实为 launchwrapper 链。
+- v1 真去重=「本地 vs 在线」：`offlineVersionList()` 把与在线清单撞 id 的本地裸 jar/.info 剔除，在线优先。
+
+**撞名总账（manifest old 段 61 × BC 290，jar sha1 金标准全核）**：
+
+| 类 | 数 | 处置 |
+|---|---|---|
+| 同 id 撞名（b1.7.3/a1.2.6 等） | 45 | **BC 合成链遮蔽 manifest 条目**（用户拍板：v1 精神，old 段链形 100% 统一纯 legacyfix；jar url 照 .info 取官方件） |
+| 别名撞名（同构建双 id） | 14 映射 | 显式别名表吸收进 BC 条目，manifest id 进搜索面不自显 |
+| 真单边（BC 无此构建） | 2 | **不保留**（用户拍板：v1 不保留我们也不保留，290 条 .info 全扫零命中实证） |
+
+14 条别名表（全部 sha1 复核，烘焙表内置 `manifest_aliases` 数据行）：rd-132211→pc-132011 · rd-132328→pc-132128 · rd-160052→pc-152252 · rd-161348→pc-161148 · rd-20090515→pc-161148（一 BC 条目双 manifest 别名）· c0.30_01c→c0.30-c-1900-renew · c0.0.11a→c0.0.12a-dev · c0.0.13a→c0.0.13a-dev · b1.4→b1.4-1634 · b1.3b→b1.3-1750 · a1.2.1→a1.2.1_01 · a1.2.2a→a1.2.2-1624 · a1.2.2b→a1.2.2-1938 · a1.2.3_01→a1.2.3_01-0958。
+
+真单边 2 条定性：a1.1.0=官方**重编译构建**（与 BC a1.1.0-101847/-131933 三字节互异、自报串同为 `Alpha v1.1.0`）；a1.0.14=官方**checksum 更新版**（与 BC -1603/-1659 字节互异）。alias≠同名——别名表只收 sha1 同判者，「同名不同构建」严禁混入。
+
+**下载 UI 四拍（用户）**：
+
+1. **呈现**：不新增 chip，「远古版」chip 内做 era 分类（Attic 式），档位=**era 徽标**——`MinecraftVersion.Type` 扩 PreClassic/Classic/Indev/Infdev/RC 枚举 + `getVersionComponents` 徽标/图标映射，列表 releaseTime 倒序混排。
+2. **范围**：RC/变体（1.0.0-rc、1.x-pre、愚人节件等 ~110 条）**一期全进**。
+3. **默认态**：维持上游（只勾正式版，不动 `VersionFilter` 初值）。
+4. **双向让位**：old 段（id<1.0）BC 清单为准（遮蔽+吸收+单边剔除，manifest old 条目全不显示）；1.0+ 段官方优先，BC 同名条目合并时跳过。
+
+**施工接缝（并入批 C 工单）**：烘焙表=`assets/game/legacy_version_archive.json`（290 行重快照 + `manifest_aliases` 14 行 + category/note 字段，同 `unlist_versions.json` 结构位）；热更=直拉 version_list.txt（用户拍板不经 Seashore-Info 中转），合并点=`MinecraftVersions` 与 `mergeUnlistVersions` 同构第三注入；路由=`onVersionSelect` 按条目来源分流 LegacyArchiveInstallTask；验收点 b1.7.3 改验**合成遮蔽链**（非 PoC 官方 launchwrapper 路径）。
