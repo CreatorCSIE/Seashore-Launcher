@@ -69,3 +69,43 @@ PoC 期间 QCL 侧零损失（现状可构建可装机），LegacyChinesePack �
 2. **5d 未提交改动：先不处理**（保持工作区冻结原样，命运等 PoC 结果或用户新令再定）。
 3. 公告、合规提示的保留/砍除：随 rebase 定案时再议，本轮不拍。
 4. 批 5 排程状态：冻结在 5c（已提交 3fca9da），5d/5e 不再推进，直至路线终裁。
+
+## 7. PoC 执行记录（2026-12-19，用户另令开工）
+
+**工作位**：`reference/zl2-poc`（ZL2 2.8.2 裸 clone 拷贝，gitignore 覆盖，未提交）。
+
+### 7.1 落地改动（全部 <100 行，验证 A 层资产平移成本）
+
+| 改动 | 位置 | 说明 |
+|---|---|---|
+| 阿里云镜像注入 | settings.gradle.kts | dl.google TLS 断连的环境对策，非产品改动 |
+| SSGL4ESRenderer | game/renderer/renderers/SSGL4ESRenderer.kt | 照抄 NGGL4ES 参数（rendererId=opengles3、lib=libss_gl4es.so、LIBGL_GL=31 等），约 60 行 |
+| 渲染器注册 | Renderers.kt addRenderers 首位 | 1 行 + import |
+| libss_gl4es.so | ZalithLauncher/src/main/jniLibs/{x86_64,arm64-v8a}/ | 从 PojavLauncher/src/main/jniLibs 直接拷入 |
+
+**结论：QCL 侧 A 层核心资产（渲染器集成）在 ZL2 的插件位体系下重写量约 60 行，比 QCL 的 JREUtils 反编译 switch 补丁干净。**
+
+### 7.2 工具链门（通过）
+
+AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、cargo-ndk 4.1.2 + 4 个 Android rust target。产物 ZalithLauncher-Debug-2.8.2.apk（426MB）装机 AVD（com.movtery.zalithlauncher.v2.debug，与参照 .v2 共存）。
+
+### 7.3 验收结果
+
+**b1.7.3 —— 全通过（零移植代码）**：
+- 下载-游戏→远古版 tab 原生安装（755 文件），无任何老版本通道改动；
+- 版本配置选 Seashore Renderer + Internal-8（捆绑 jre-8 在 Java 下拉可见）；
+- 启动进主菜单：logo/泥土背景/按钮全正常，进世界地形/树/水面/天空全正常，阴影三角为 gl4es 已知瑕疵（与参照版一致）；
+- 证据链：logcat `Renderer loaded: Seashore Renderer (opengles3 - 3f0a2b71…)`；游戏进程 maps 含 `libss_gl4es.so`（APK jniLibs 路径）+ Internal-8 `libjvm.so` + lwjgl 3.3.3（lwjglx 桥）。
+
+**c0.0.14a_08 —— 启动/渲染通过（手工推文件，未写一行 ZL2 代码）**：
+- 用 QCL 的 legacy_launch_template.json 合成版本 json（launchwrapper 1.6 + AlphaVanillaTweaker + pre-1.6 资产索引，classic jar 取 betacraft），连同 launchwrapper-1.6.jar 手工 push 进设备 `.minecraft/versions|libraries`；
+- ZL2 VersionsManager 自动识别版本（日志 `Identified and added version: c0.0.14a_08`），选中即启动；
+- 游戏直入世界渲染正常（0.0.14a_08 硬编码分辨率致画面占左下象限——**预期现象，用户判定交 legacyfix-attic 后续处理，不阻塞验收**）；
+- 前置资产复用：pre-1.6 资产索引/对象由 b1.7.3 原生安装顺带下齐，无需移植 LegacyArchiveInstallTask 的资产下载面。
+
+### 7.4 PoC 判据结论
+
+1. **乙-2 原生重建路线成立**：b1.7.3 零改动全通；classic 证明 ZL2 启动管线（minecraftArguments + launchwrapper + lwjglx + 手工 json）能吃合成版本，缺的只是「安装通道」——即把 LegacyArchiveInstallTask 的 json 合成 + jar 下载 Kotlin 化（资产面已被原生覆盖，实际移植面远小于 13k 行粗估：核心是 legacy_version_archive.json 清单 + 模板合成 + jar 拉取，约数百行级）。
+2. ss_gl4es 渲染器在 ZL2 插件位体系 60 行落地，A 层资产平移无风险。
+3. classic 窗口分辨率 → legacyfix-attic（后续项，非路线障碍）。
+4. 未验证项（转线后一期补）：信箱存读档桥、公告/合规提示取舍、arm64 真机性能。
