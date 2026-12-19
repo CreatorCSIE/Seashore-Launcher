@@ -22,3 +22,26 @@ runtime-source/
 build_old*/
 build_alt/
 ZipFileSystem/build/
+
+# ===== ZL2 种子随带规则（2.8.2 迁入时并入） =====
+.kotlin
+.DS_Store
+.oauth_client_id.txt
+.store_password.txt
+.key_password.txt
+.curseforge_api.txt
+
+# AI agent
+.zcode/
+.agent/
+.claude/
+.cursor/
+.codex/
+.continue/
+.aider/
+.roo/
+.windsurf/
+.trae/
+.gemini/
+.ampersand/
+.vscode/
