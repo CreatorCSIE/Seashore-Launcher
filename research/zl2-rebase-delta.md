@@ -162,3 +162,21 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 1. **legacyfix 挂载信息没有 json 扩展块通道**——正确落点是安装期把决策**物化**进 `version.config` 的 jvmArgs（`-javaagent/-Dlf.*`）与 json 的 minecraftArguments（`--appletClass` 等 gameArgs），或 sidecar 到 `versions/<id>/ZalithLauncher/` 下自管。AgentMount「决策进数据」在 ZL2 侧的等价形态 = version.config 物化，而非 Attic 式运行时决策表。
 2. **数据源归属仍未定**（③ 核心悬案）：mainClass/参数的推导走 (a) 安装期拉 `.info` 解 launch-method（Attic 式，数据表键控，但需 .info 解析器+在线依赖）；(b) 内置快照清单 + id 前缀判定（QCL 式，离线可用，Attic 批评的「版本 id 判断」形态）；(c) 混合：内置清单（QCL legacy_version_archive.json 本就有 infoUrl/jarUrl/category）+ 安装期 .info 补字段。**待用户拍板。**
 3. **隔离模型差未评**：Attic 实例与版本解耦（versions 池共用）vs ZL2 版本级隔离（gameDir 可落 versions/<id>/）——影响 legacyfix jar 本体落位（启动器 dataDir 单份 vs 版本目录复制）、`-javaagent` 绝对路径在隔离开关切换下的稳定性、`-Dlf.assetsDir` 语义。
+
+### 8.6 拍板更新：legacyfix jar 走 libraries 池语义（2026-12-19，用户）
+
+**定调**：合成 json 的 libraries 条目语义与 ZL2 完全一致——legacyfix-attic 以普通库坐标（`uk.betacraft:legacyfix:<ver>`）入 json，**条目不删**；安装通道把它经标准库下载面**回填到 libraries/**。一举解决 §8.5 悬案 3 的 jar 落位问题。
+
+**ZL2 源码支撑（zl2-poc 实证）**：
+
+| 事实 | 证据 |
+|---|---|
+| libraries 池挂游戏根，隔离开关不影响 | GamePathHome.kt L33-36 `getLibrariesHome(gameHome)=<gameHome>/libraries`；隔离只切 gameDir（Version.kt L199-206），versions 共读一池——**恰是「版本共用一个 libraries」的 ZL2 原生形态**，与 Attic 实例解耦殊途同归 |
+| 库条目自动上 classpath | LaunchArgs.generateLibClasspath L322-335：`getLibrariesHome + artifactToPath` 拼接——**AppletLauncher 主类可加载，Attic 手工「classpath 双上」在 ZL2 即 libraries 原生语义** |
+| 启动缺库=静默跳过 | LaunchArgs L308-310 `Ignored non-exists file` → **不回填就哑崩，安装通道必须负责 legacyfix jar 下载落池**（正合拍板） |
+| `-javaagent` 路径稳定性 | 池路径 = `<gameHome>/libraries/uk/betacraft/legacyfix/…`，隔离切换不变；version.config jvmArgs 安装期写绝对路径即可（多游戏目录场景随 gameHome 归属，天然一致） |
+
+**残留待办**（③ 仍未全定论）：
+- 数据源归属（.info vs v1 指标 vs 混合）——悬案 2 原样保留，等 `.info` 字段覆盖度盘点；
+- legacyfix-attic 构件的获取端点固化：GitHub Releases（`<upstream>-attic.<n>` 命名）作 url 源，sha1/size 随清单快照内置；nightly（Actions artifacts）仅取证用不进产品链；
+- `-Dlf.*` 参数值（assetsDir/gameDir/version）在安装期物化 vs 启动期解析的选择——assetsDir 随 gameHome、gameDir 随隔离态，**建议 jvmArgs 用 ZL2 占位符或启动期拼装**，转线一期 PoC 定。
