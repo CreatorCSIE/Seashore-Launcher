@@ -218,3 +218,27 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 - **发现**：ClassicResizePatch 恰好命中 0.0.13a 系 applet 鼠标分支读的同一对字段——故障面静态面已被其顺带覆盖，非「零覆盖」。
 - **静态链五环**（0.0.13a_03 实证）：① 字段探测「boolean,int,int」三连正中 `fullscreen/width/height`（Minecraft.java L43-45）；② 适用门通过（MinecraftApplet 存在；getDesktopDisplayMode 排除线在 in-20100110，此代早于）；③ **关键环**：原挂点 `if(parent==null && Display.isCloseRequested())`（L229）在 applet 模式本短路，但 removeCanvasCloseRequestGuard（ClassicResizePatch L156-205）把 Canvas 字段读后的 IFNULL/IFNONNULL 改写成 POP+NOP+NOP——短路拆掉，调用点每帧无条件执行；④ 替换体 L85-86 `this.width=Display.getWidth(); this.height=Display.getHeight()` 位于 run() 循环、render() 之前，同帧生效；⑤ 鼠标分支 L565-571 的偏移与归心用的正是这两字段——硬编码分辨率的「中心错位」项被钉成实际 Display 尺寸后消失，delta 退化为上次归心以来的真实位移。
 - **降级结论**：a/b/c 三案降为探针失败备胎；探针工单收窄为唯一运行时假设——**lwjglx 触屏注入下 `setCursorPosition` 归心是否即时生效**（生效→手感正常；失效→偏移仍按触摸位移累积，correct center 也救不了）。
+
+### 8.9 FileDialog 修复面 + 汉化通道（2026-12-19，清 QCL 工作面轮追加）
+
+**FileDialog 病根改判（可读树 + QCL 工具头注实证）**：
+
+- 表症=QCL 档案记载的 `CacioFileDialogPeer` 三连 NPE（postInitSwingComponent 无条件 `new File(getFile())` 等）；**根症=「无窗」**——cacio AWT 窗口在安卓无实体（`CacioWidgetPeer.setZOrder: NOT YET IMPLEMENTED`），null 修好对话框也画不出来。产品终态非 ASM null 保护，而是 **peer 替换「替游戏作答」**：不显示窗口，直接设 file/directory 答案（读=目录内最新文件；存=自动起名 世界/世界2/…，重命名归启动器存档页），让游戏模态循环正常返回自行写盘。
+- **活死窗口（minecraft-verification-analysis 全代扫描）**：
+
+| 段 | FileDialog | mclevel 存/读 | 判定 |
+|---|---|---|---|
+| in-20100128 及更早 | 无（文件 GUI 未出现） | — | 无关 |
+| indev ~20100202 → in-20100223 | GuiLevelDialog/GuiLoadLevel/GuiSaveLevel | **活面**：`PlayerLoader.save(world, fos)` 真序列化（indev 20100202 L35-43） | 修复的价值全在此窗 |
+| infdev 20100227 → 20100325 | 同三件 | **死面**：存=`FileOutputStream` 开闭零写入+`PlayerLoader.load()` 只进全局档；读=流零消费+`setLevel(null)` 清世界（inf-20100227 L128-137） | 修好 UI=开放陷阱 |
+| inf-20100327+ / alpha / beta 全代 | 0 命中 | SessionStorage 目录制 | 无关 |
+
+- **拍板（用户）**：**不做版本门控统一注入**——死面边界维护成本 > 死 UI 暴露风险（活死窗口仅 7 版长尾，且死面需用户主动点 Save file 才触发）。
+- **ZL2 侧取证**：捆绑 `cacio-shared-1.10-SNAPSHOT.jar` 同病（javap 全类零 IFNULL、三连无条件调用）；其 ResConfHack.jar 是 DNS 注入器不含 peer 补丁；注入通道原生=Launcher.kt L581-586 `cacioClassPath`（Java8 线 `-Xbootclasspath/p` 挂 CACIO_8 目录全部 jar）——补丁 jar 入 `assets/components/caciocavallo/` 即搭车（jar 排序决定类解析优先级，施工期验）。
+- **工具留底**：`tools/legacy_filedialog_fix/`（PatchCacio.java 早期 ASM 件 + CacioFileDialogPeer.java 534 行 QCL 增强版 + CacioFileDialogPeer_v145.java 159 行无启动器依赖简版——rebase 移植以简版为底、去 QCL 耦合）；信箱脚手架（qcl/、game_src/）与 out 产物随 QCL 线删，qcl-base 分支留全史。
+
+**汉化通道改道（legacy_cn 退役的接替面，用户拍板）**：
+
+- 账不变：LegacyChinesePack/legacy_cn 退役（§5 批 6 已钉，两条路线皆成立）。
+- 接替=姊妹仓 **LegacyMCLocalization**（`e:\4k\github-projects\LegacyMCLocalization`，v0.2.8 已发版）：独立 agent jar、独立 premain，注入面 Classic→Beta/RC，绘制期查表+字形层内嵌，零写版本 jar——与「合成 json 不改游戏件」纪律一致。
+- 通道=**进 libraries**：库坐标入合成 json `libraries`（url=GitHub Releases、sha1/size 随烘焙表内置，悬案 2 同款）→ 安装期回填 libraries 池 → `arguments.jvm` 加第二条 `-javaagent:${library_directory}/…`（多 javaagent 链式合法，悬案 3 token 接线复用）。版本门控在 agent 自身（行为指纹+era 表），烘焙表**不加** localization 字段。
