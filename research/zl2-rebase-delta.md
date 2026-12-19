@@ -212,3 +212,9 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 **新增残留（处置未定，用户拍板转探针）**：legacyfix 全矩阵对 ≤0.0.13a 的 applet 绝对偏移分支**零覆盖**——唯一绕开机制是 DeAwtPatch 的 `appletMode=false` 强置（DeAwtPatch L72-73），而 §8.1 已拍板 DeAWT 默认关。候选处置：(a) 仅 ≤0.0.13a 按代开 deawt（AgentMount appliesTo 数据化，吃 deawt 窗口面副作用）；(b) legacyfix-attic fork 自补 patch（照 transformMinecraft 形状把 applet 分支 getDX/getDY 化，几十行）；(c) 接受故障面，表里标 quirk 提示。
 
 **探针判据（转线一期，AVD/真机）**：默认链（classic-resize 开、DeAWT 关）下实测 ≤0.0.13a 系鼠标手感——确认 classic-resize 修正窗口形态后绝对偏移故障是否仍现（含 setCursorPosition 在 lwjglx 触屏注入下的归心有效性）；据此再裁 a/b/c。MousePatch 本身在此代恒 Unapplicable，探针对象是「鼠标处置方案」而非该补丁。
+
+**§8.8 追加改判（2026-12-19，用户静态发现 + 复核成立）**：
+
+- **发现**：ClassicResizePatch 恰好命中 0.0.13a 系 applet 鼠标分支读的同一对字段——故障面静态面已被其顺带覆盖，非「零覆盖」。
+- **静态链五环**（0.0.13a_03 实证）：① 字段探测「boolean,int,int」三连正中 `fullscreen/width/height`（Minecraft.java L43-45）；② 适用门通过（MinecraftApplet 存在；getDesktopDisplayMode 排除线在 in-20100110，此代早于）；③ **关键环**：原挂点 `if(parent==null && Display.isCloseRequested())`（L229）在 applet 模式本短路，但 removeCanvasCloseRequestGuard（ClassicResizePatch L156-205）把 Canvas 字段读后的 IFNULL/IFNONNULL 改写成 POP+NOP+NOP——短路拆掉，调用点每帧无条件执行；④ 替换体 L85-86 `this.width=Display.getWidth(); this.height=Display.getHeight()` 位于 run() 循环、render() 之前，同帧生效；⑤ 鼠标分支 L565-571 的偏移与归心用的正是这两字段——硬编码分辨率的「中心错位」项被钉成实际 Display 尺寸后消失，delta 退化为上次归心以来的真实位移。
+- **降级结论**：a/b/c 三案降为探针失败备胎；探针工单收窄为唯一运行时假设——**lwjglx 触屏注入下 `setCursorPosition` 归心是否即时生效**（生效→手感正常；失效→偏移仍按触摸位移累积，correct center 也救不了）。
