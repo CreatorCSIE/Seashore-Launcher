@@ -275,3 +275,29 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 4. **双向让位**：old 段（id<1.0）BC 清单为准（遮蔽+吸收+单边剔除，manifest old 条目全不显示）；1.0+ 段官方优先，BC 同名条目合并时跳过。
 
 **施工接缝（并入批 C 工单）**：烘焙表=`assets/game/legacy_version_archive.json`（290 行重快照 + `manifest_aliases` 14 行 + category/note 字段，同 `unlist_versions.json` 结构位）；热更=直拉 version_list.txt（用户拍板不经 Seashore-Info 中转），合并点=`MinecraftVersions` 与 `mergeUnlistVersions` 同构第三注入；路由=`onVersionSelect` 按条目来源分流 LegacyArchiveInstallTask；验收点 b1.7.3 改验**合成遮蔽链**（非 PoC 官方 launchwrapper 路径）。
+
+### 8.11 批 C 施工设计（2026-12-19，预研二轮：QCL 参照修正 + ZL2 接点实证全录）
+
+**QCL 参照修正（LegacyArchiveInstallTask 505 行精读）**：QCL 通道=launchwrapper 变体——**无 legacyfix、无 `--appletClass`**（applet 子型探测在自带修复版 1.6 注入器 AlphaVanillaTweakInjector 内部：先 `net.minecraft.client.MinecraftApplet` 后 `com.mojang.minecraft.MinecraftApplet`，仅 1.6 有回退→lw 版本按代选 1.5/1.6）。移植只取**过程纪律**：`.info` 只解析 `url:` 单字段；jar 下载 3 次重试 + http/https 双候选轮转；`isUsableJar`（PK 魔数+≥1KB，Betacraft 空响应是真实场景）；依赖失败不回滚不报错（启动检查补）；取消删半截 jar 不算失败。字段面不照抄——纯 legacyfix 链是新设计。
+
+**ZL2 接点实证**：
+
+| 面 | 实证 | 文件 |
+|---|---|---|
+| 安装链 | DownloadGameScreen→GameInstaller.installGame（TaskFlowExecutor）→MinecraftDownloader.getDownloadTask→`commonScheduleDownloads(gameManifest,…)`——下载面全消费 GameManifest（Java 类 Gson 反序列化），**合成 json 可直接喂标准 jar/libraries/assets 下载管线** | GameInstaller.kt L88-150/L610-623、MinecraftDownloader.kt L134-223 |
+| 混合 json | `arguments.jvm` 独立读（L286）；game 面 `minecraftArguments` 优先、`arguments.game` 兜底（L382）——**老式 minecraftArguments + 新式 arguments.jvm 混用合法** | LaunchArgs.kt |
+| jvm token | varArgMap 有 `${library_directory}/${classpath}/${natives_directory}/${version_name}`，**无 `${game_directory}/${assets_root}`** → 需补 2 键（★注：否则 `-javaagent=…=${game_directory}` 只能安装期物化绝对路径，隔离/gameHome 切换即破）；game 面 token 全（L359-366） | LaunchArgs.kt L249-261 |
+| classpath | jvm 面无 `${classpath}` 时自动 `-cp` 追加；libraries 按 json 列 + clientJar 殿后——**legacyfix「agent+classpath 双上」ZL2 原生满足**（§8.6 复验）；缺库静默跳过（L308-310）→ 安装通道必须负责回填 | LaunchArgs.kt L250-335 |
+| sha1 容错 | DownloadTask `sha1.isNullOrBlank()` 即跳校验——**BC 自有 jar 烘焙期不必全量补 hash**（mojang objects url 的 sha1 免费内嵌） | DownloadTask.kt L75-81 |
+| 扫描 | 只认 `versions/<id>/<id>.json` 有效（§8.5 已钉）——合成 json 的扫描/启动零改动 | VersionsManager.kt L160-188 |
+| 镜像改写 | client/library url 均过 `mapBMCLMirrorUrls()`——非 Mojang 域（betacraft/GitHub）预期原样透传，**施工期抽验** | BaseMinecraftDownloader.kt L120/L184 |
+
+**构件面**：legacyfix=`CreatorCSIE/legacyfix-attic` Releases `26.12-attic.10`（坐标 `uk.betacraft:legacyfix:26.12-attic.10`，jar 1121525B，sha1 从本地 build/libs 计算入表）；addon 五件同 tag 已发——**一期只挂 agent 本体，addon 链挂后单**（★注）。
+
+**施工设计（五件套）**：
+
+1. **烘焙表** `assets/game/legacy_version_archive.json`（生成脚本 `tools/legacy_bake/bake.js`，node 一次性可重跑）：290 条 `{id, otherName, era, launchMethod, mainClass, jar{url,sha1?,size?}, infoUrl, compileDate, releaseDate, proxyArgs, protocol, appletClass?}` + `manifestAliases` 14 行（§8.10 表）+ legacyfix 构件常量块。**assetIndex 全表钉 pre-1.6**（★注偏离 §8.7 per-entry 设计：BC v2 索引 objects 不在 Mojang CDN、ZL2 对象下载面只认 piston-data；per-era 索引=体积优化非正确性，挂后单）。`appletClass` 构建期 jar 探测烘焙（§8.7 消探测纪律延续，MinecraftApplet 双 FQCN 试名）。
+2. **数据层** `game/versioninfo/LegacyArchive.kt`：烘焙表加载（进程内缓存）+ version_list 热更（运行时拉→diff 新 id→仅新 id 拉 `.info`→本地缓存文件扩展；未知 launch-method **显式报错**）；`MinecraftVersion.Type` 扩 `PreClassic/Classic/Indev/Infdev/RC`；`MinecraftVersion` 加 `isLegacy` 来源标（分派判据，替代 QCL `.info` 后缀判——ZL2 形态更干净）；`MinecraftVersions` 第三注入：manifest 的 old_alpha/old_beta **全剔** + BC 条目注入 + 1.0+ 同名 BC 条目跳过（双向让位）。
+3. **UI 层**：`getVersionComponents` 加 5 分支（新 strings key×5；图标暂复用 img_old_grass_block/img_old_cobblestone/img_command_block，自建图标批 G ★注）；搜索过滤面扩 otherName+manifestAliases（rd-132211 可搜到 pc-132011）。
+4. **安装通道** `game/download/game/LegacyInstall.kt`：模板 `assets/game/legacy_launch_template.json`（**纯 legacyfix 变体**重写：mainClass=AppletLauncher（classic/pre-classic）/Minecraft（indev+）；minecraftArguments=`${auth_player_name} ${auth_session} --gameDir ${game_directory} --assetsDir ${game_assets} --assetIndex ${game_assets}/indexes/pre-1.6.json`（+AppletLauncher 段 `--appletClass <表值>`）；arguments.jvm=`-javaagent:${library_directory}/uk/betacraft/legacyfix/<ver>/legacyfix-<ver>.jar=${game_directory}` + `-Dlf.assetsDir=${assets_root}` + `-Dlf.version=<id>` + `-Dlf.deawt.disable` + `-Dlf.iconnoop` + `-Dlf.gl4esquad` +（id<b1.6）`-Djava.util.Arrays.useLegacyMergeSort=true`；libraries=官方 b1.7.3 骨架去 launchwrapper/jopt/asm/twitch + legacyfix 条目）→ 合成写 tempClientDir → MinecraftDownloader 加 public `getDownloadTaskForManifest` 入口（小重构 ★注）→ GameInstaller 复制/隔离收尾。分派：GameDownloadInfo 带 isLegacy → getTaskPhase 分流。
+5. **验收**：0.0.14a_08 / in-20100223 / b1.7.3（合成遮蔽链）三点装机直启渲染正确 + 键盘输入通道顺带判读（挂账项）。
