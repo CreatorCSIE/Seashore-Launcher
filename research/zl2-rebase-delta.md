@@ -177,6 +177,22 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 | `-javaagent` 路径稳定性 | 池路径 = `<gameHome>/libraries/uk/betacraft/legacyfix/…`，隔离切换不变；version.config jvmArgs 安装期写绝对路径即可（多游戏目录场景随 gameHome 归属，天然一致） |
 
 **残留待办**（③ 仍未全定论）：
-- 数据源归属（.info vs v1 指标 vs 混合）——悬案 2 原样保留，等 `.info` 字段覆盖度盘点；
-- legacyfix-attic 构件的获取端点固化：GitHub Releases（`<upstream>-attic.<n>` 命名）作 url 源，sha1/size 随清单快照内置；nightly（Actions artifacts）仅取证用不进产品链；
-- `-Dlf.*` 参数值（assetsDir/gameDir/version）在安装期物化 vs 启动期解析的选择——assetsDir 随 gameHome、gameDir 随隔离态，**建议 jvmArgs 用 ZL2 占位符或启动期拼装**，转线一期 PoC 定。
+- 数据源归属（.info vs v1 指标 vs 混合）——悬案 2 原样保留，等 `.info` 字段覆盖度盘点；→ **已由 §8.7 定案**
+- legacyfix-attic 构件的获取端点固化：GitHub Releases（`<upstream>-attic.<n>` 命名）作 url 源，sha1/size 随清单快照内置；nightly（Actions artifacts）仅取证用不进产品链；→ **§8.7 采纳**
+- `-Dlf.*` 参数值（assetsDir/gameDir/version）在安装期物化 vs 启动期解析的选择——assetsDir 随 gameHome、gameDir 随隔离态，**建议 jvmArgs 用 ZL2 占位符或启动期拼装**，转线一期 PoC 定。→ **已由 §8.7 定案（token 显式接线）**
+
+### 8.7 悬案 1/3 终裁（2026-12-19，用户）
+
+**悬案 1 定案：(b) 构建期预解析 + version_list 驱动表热更。**
+
+- **主路径**：工具期一次性拉全 betacraft `.info`（QCL legacy_version_archive.json 258 条为键集），构建期解析并烘焙内置表：`id → {launch-method, mainClass, appletClass*, jar{url,sha1,size}, assetIndex{id,url,sha1}}`（*早期 indev/rd 代 jar 探测同样构建期完成，安装期零探测——§8.4 待验证项被方案消掉）。
+- **热更通道**（用户补充钉板）：betacraft `version_list` 视为可热更数据（不发新版启动器）——运行时 diff 清单发现新 id → **仅对新 id 拉 .info** → 经内置 launch-method 映射表扩展本地表缓存；未知 launch-method 值 → 显式报错不静默兜底（Attic 纪律保留）。**消费路径唯一（查表），供源两个（内置+热更缓存）**——(c) 的双路径税不付而收益全收。
+- **逃生舱**：自定义版本走 ZL2 原生语义「versions/<id>/<id>.json 有效即可启动」（VersionsManager.loadVersion L160-188 实证），长尾需求绕开安装通道。
+
+**悬案 3 定案：ZL2 token 显式接线，全进合成 json。**
+
+- `-javaagent:${library_directory}/uk/betacraft/legacyfix/<ver>/legacyfix-<ver>.jar` 进 `arguments.jvm`（ZL2 jvm 面原生替换 `${library_directory}`，LaunchArgs L258；agent 的 gameDir 参数面 premain 不消费，裸传即可——Agent.java L91 实证）；`-Dlf.*` 开关常量同入 jvm 面。
+- 资产面（用户质疑「assetsindex 是 legacyfix-attic 决定」的处理）：legacyfix 消费链三级回退 `-Dlf.assetIndex` → 游戏参数 `--assetIndex` → `resolveIndex(lf.version)`（GameArgs.java L136-143/L240-247）；**方案取显式二级**：minecraftArguments 追加 `--assetIndex ${game_assets}/indexes/<id>.json`（ZL2 gameArgs 面 token，L366），与 json.assetIndex 字段**同源表条目**——构造性保证「ZL2 下载声明」与「legacyfix 消费路径」永远同 index，resolveIndex 隐式回退被遮蔽。职责切分：ZL2 下载 index+主 objects；legacyfix 运行时仅自补 index `custom` 段（AssetUtils.downloadAssets L248-309）。
+- version.config jvmArgs 留空为用户自定义面；隔离/gameHome 切换由 token 天然正确。
+
+**悬案 2（获取端点）**：legacyfix-attic 构件 url = GitHub Releases（`<upstream>-attic.<n>`），sha1/size 随表内置；nightly 仅取证不进产品链。
