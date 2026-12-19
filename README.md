@@ -1,8 +1,10 @@
 # Seashore Launcher - 远古 Minecraft Android 启动器 (Legacy Minecraft Android Launcher)
 
-`Seashore Launcher` 是一个**面向 Minecraft 早期历史版本（Pre-Classic、Classic、Indev、Infdev、Alpha、Beta 直至 b1.8 / 1.5.2）的 Android 特化启动器**——在手机上跑官方启动器早已不再提供、桌面端由姊妹项目 Attic 覆盖的那段历史。执行栈继承 [Quanta-Craft-Launcher (QCL)](https://github.com/ALLEN201123/Quanta-Craft-Launcher)（Pojav 后端 + CaciCavallo AWT + 捆绑 OpenJDK 移植 + GL→GLES 转译），以**减法特化**砍掉现代版本支持。
+`Seashore Launcher` 是一个**面向 Minecraft 早期历史版本（Pre-Classic、Classic、Indev、Infdev、Alpha、Beta 直至 b1.8 / 1.5.2）的 Android 特化启动器**——在手机上跑官方启动器早已不再提供、桌面端由姊妹项目 Attic 覆盖的那段历史。
 
-**当前处于 Phase 1 收尾 → Phase 1.5 起步**：Phase 0 已收口（2026-10-31）；QCL 1.5.9 基座落库 + 品牌剥离（2026-11-01）、x86_64 调试包构建通过（2026-11-02，`com.seashore.launcher` 0.1.0）；**修复件挂载与设备验收已过**（2026-11-02，emulator-5554 实跑 b1.7.3 阴影三角消失 / 0.0.14a_08 天空无色块 / in-20100223 存读档正常），**全新 clone 一条命令复验已过**（2026-11-03，`.\build.ps1` 直接出包）。**Phase 1.5 UI 替代**（用 FCL 新 UI 组件层换 QCL 旧界面）首批已落库：FCL 1.3.4.4 `fcllibrary` 组件层 252 件 + 资源批移植，编译 + AVD 双验证零启动回归（2026-11-04，commit `edafc71`）。发布构件与品牌图标仍待后续。
+**基座 = [Zalith Launcher 2 (ZL2)](https://github.com/ZalithLauncher/ZalithLauncher2) 2.8.2**（GPL-3.0，原生 Compose Material 3），以 **rebase 方式**继承其全部现代能力（下载/账户/整合包/控制器/联机/渲染器插件位），在其上补齐 ZL2 缺失的**老版本通道**——这是立项唯一硬骨头，也是路线差集盘点的结论（[research/zl2-rebase-delta.md](./research/zl2-rebase-delta.md)）。
+
+**当前处于 Phase 1.5（rebase 建仓段）**：QCL 基座线已归档（`qcl-base` 分支留全史）；ZL2 2.8.2 种子迁入主仓根（commit `edfbb30`）；老版本通道 PoC 全通过（b1.7.3 零移植代码原生装机启动 + ss_gl4es 渲染正确；classic 合成版本 json 直启）——**转线判据成立**，进入施工段。
 
 名字取自"海岸"：远古版本是被主流潮水留在滩涂上的贝壳，这个项目负责把它们拾回来——与桌面端"阁楼（Attic）"同一收藏观。
 
@@ -11,32 +13,33 @@
 > **免责声明**：本项目是独立开发的第三方开源启动器，并非 Minecraft 官方产品，未获 Microsoft、Mojang Studios 或任何第三方平台的赞助、认可或背书。
 > *Independently developed third-party open-source launcher. Not an official Minecraft product; not approved or endorsed by Microsoft or Mojang Studios.*
 
-它的核心理念是**基座继承 + 减法特化 + 跨仓通道复用**：
+它的核心理念是**基座继承 + 老版本补全 + 跨仓通道复用**：
 
 ```text
-基座供给（QCL，GPL-3.0）                  通道复用（Attic 桌面仓，数据与语义）
-├── Pojav 执行栈 + SDL3 + CaciCavallo     ├── Betacraft 端点 / 版本表
-├── 捆绑 OpenJDK 移植（jre8）+ lwjglx     ├── legacyfix fork 补丁矩阵
-└── 远古 258 版安装链 + 全远古中文补丁     └── agentMount 决策 / 死链声音物化
+基座供给（ZL2，GPL-3.0）                    通道复用（Attic 桌面仓，数据与语义）
+├── Compose MD3 UI + 渲染器插件位            ├── Betacraft 端点 / version_list 版本表
+├── 捆绑 JRE 移植（8/17/21/25）+ lwjglx      ├── legacyfix-attic 补丁矩阵（纯 -javaagent 链）
+├── caciocavallo AWT + 下载器/版本管理器      ├── 活死窗口 / AgentMount 决策纪律
+└── 导出/控制器/联机/收藏/皮肤 原生现成        └── 汉化通道（LegacyMCLocalization 姊妹仓）
             ↓                                        ↓
-   Seashore 只做三件事：砍现代版本支持 · 品牌身份自建 · 渲染修复（fork Krypton 基座）
+   Seashore 补三件事：老版本安装通道 · Indev_saveload_fix · 渲染修复（Seashore-Renderer fork）
 ```
 
-> **戒律**：与 QCL 的关系 = **cherry-pick 非 rebase**——QCL 定位全能，纯远古减法提上游必被拒，分叉是产品定义使然，非违纪。GPL 血脉允许代码与 UI 布局继承，**不自动允许商标**：名字与图标等品牌资产自建。
+> **戒律**：与 ZL2 的关系 = **rebase 继承 + 上游可同步**（ZL2 活跃且老版本通道恰是其定位外，补全件提上游可谈）；与 QCL 线的关系已成历史（归档 `qcl-base`）。GPL 血脉允许代码继承，**不自动允许商标**：名字与图标等品牌资产自建。
 
-完整调研纪要见 [research/qcl-android-shell.md](./research/qcl-android-shell.md)，分阶段计划见 [plan.md](./plan.md)。
+完整决策案卷见 [research/zl2-rebase-delta.md](./research/zl2-rebase-delta.md)（差集盘点 / PoC 记录 / §8 启动链设计拍板全账），QCL 时代纪要归档于 [research/qcl-android-shell.md](./research/qcl-android-shell.md)，分阶段计划见 [plan.md](./plan.md)。
 
 ---
 
 ## 🌟 技术要点
 
-- **远古版本全谱系**：继承 QCL 的 258 枚考古归档版本下载与骨 JSON 模板安装链（`LegacyArchiveInstallTask`），数据端点与 Attic 桌面仓同源（Betacraft 档案快照）；全远古中文补丁（逐版混淆名表）随基座移植。
-- **渲染器线（2026-11-01 定调，§34/§35，已迁独立仓 Seashore-Renderer）**：不追自研——fork **Krypton（NG-GL4ES，MIT）**出"Seashore 渲染器"条目。远古特化后渲染需求只剩 GL 1.x/2.x 固定管线 → GLES，现成转译层够用；QCL 卡死的自研渲染器恰属被砍的现代层。
-- **渲染三案已取证定罪（§31-§35）**：天空/classic 色块 = gl4es `glInterleavedArrays(GL_C3F_V3F)` 步长上游 typo（`vert=4` 应 3），一行修复已 AVD 终验；阴影三角（0611~b1.7.3）= 游戏预三角化零法线重复顶点，属数据侧修复（映射表 / `-Dlf.gl4esquad`）；间歇崩溃 = listdraw EBO sizeof，Krypton 已修。**"第三方转译天花板"论不成立**。
-- **修复件挂载**：legacyfix fork（`-javaagent`）+ Seashore 映射表方案（表扩双家族）；启动语义与补丁语义解耦——直调主类 + javaagent 直连，不走 launchwrapper（§16）。
-- **UI 与品牌**：布局沿用 FCL 血脉（GPL-3.0 允许，可微调）；名字、图标、包名（`com.qcl.launcher` → Seashore 命名空间）自建。
-- **UI 替代线（Phase 1.5，2026-11-04 起步）**：QCL 现 UI 本就借旧版 FCL，"换新 UI"实质是上游重新同步——采**组件层渐进替换**（非 Compose，FCL 新 UI 仍是 viewBinding + XML + 自定义 View）。首批把 FCL 1.3.4.4 `fcllibrary` 组件层（ThemeEngine/控件/对话框/文件浏览器底座）钉版搬入 `QCL` 模块，包名保持 `com.tungsten.*`（内部标识，cherry-pick 零冲突），仅重写 `R`/`databinding` 两类 import；构建侧 QCL source/target 1.8→11（AGP 7.2.2 的 D8 上限），移植批的现代语法（record / switch 表达式 / `isBlank`）就地降级。页面层与批 2/3 待续。
-- **后端谱系备查（2026-11-05）**：Pojav 主仓归档后，[Amethyst-Android](https://github.com/AngelAuraMC/Amethyst-Android)（**LGPLv3**，FCL 后端）为活体继任谱系，已入 `reference/` 备查（不换基座、不并渲染线）。LWJGL2→LWJGL3 兼容层 `lwjglx` 与之对齐实锤：本项目 `lwjgl-lwjglx.jar` 已对齐 Amethyst 线，`org.lwjgl.input.Keyboard` 等完整在包内——**键盘通道缺口不在兼容层，在派发链**（native GLFW/SDL→EventQueue + Activity `onKeyDown`→GLFW），列 Phase 3 愿望单（详见 plan.md）。
+- **老版本通道（本项目核心增量，乙-2 原生重建路线）**：不嫁接 Pojav 模块，走 ZL2 自己的 Launcher.kt 启动管线；合成版本 json（mainClass=AppletLauncher/Minecraft、库池去 launchwrapper、legacyfix jar 走 ZL2 libraries 下载面）+ Betacraft 档案 jar 拉取；数据面采**烘焙表内置 + version_list 热更**（§8.7 终裁）。PoC 已证 ZL2 管线能吃合成版本（`c0.0.14a_08` 直启）。
+- **启动链拍板（§8.1/§8.2）**：**抛弃 launchwrapper，纯 legacyfix-attic agent 链**（`-javaagent` 直连，classpath 双上由 ZL2 libraries 面天然替代）；**DeAWT 默认关闭**（手机端无收益实证，且避开 QCL 实测的左下小窗根因）。
+- **渲染器线**：Seashore 自家 fork **libss_gl4es.so**（Seashore-Renderer 独立仓，NG-GL4ES/Krypton 血统）走 ZL2 渲染器插件位体系——`SSGL4ESRenderer` 约 60 行落地（比 QCL 侧反编译 switch 补丁干净一个量级），注册置首为默认推荐位。渲染三案根因（C3F 色块 typo / 阴影三角数据面 / listdraw sizeof）QCL 时代已定罪，修复随 fork 走。
+- **Indev_saveload_fix（§8.9 定名）**：indev 存读档 FileDialog 修复件——终态非弹对话框，而是 peer 替换**「替游戏作答」**（读=目录内最新文件；存=自动起名），走 ZL2 原生 `-Xbootclasspath/p` 通道（`assets/components/caciocavallo/` 搭车）；统一注入不门控。工具三件留底 `tools/indev_saveload_fix/`。
+- **汉化通道（§8.9）**：LegacyChinesePack 退役，接替 = 姊妹仓 **LegacyMCLocalization**（独立 agent jar、零写版本 jar）；通道 = 库坐标进合成 json `libraries` + 第二条 `-javaagent`，版本门控在 agent 自身。
+- **鼠标/窗口（§8.8）**：MousePatch 按 indev 20100131+ 类形状门控、classic 恒 Unapplicable；≤0.0.13a 故障面被 classic-resize 静态覆盖；探针单点 = `setCursorPosition` 归心有效性。
+- **ZL2 原生白捡面**：整合包多平台导出、InputMap/LayerController 控制器体系、多人联机（Terracotta）、下载收藏、皮肤衣柜、materialKolor 种子色链——QCL 换肤线花 5 万行追的形态，基座即答案。
 
 ---
 
@@ -44,51 +47,51 @@
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|
-| 调研期 | QCL 画像 / 数据层 / AWT 平台税 / 渲染器取证 | ✅ Phase 0 已收口（2026-10-31，纪要 §1-§16）；渲染三案定罪（§31-§35） |
-| 闸门一 | legacyfix `-javaagent` 上 Android 存活面 | ✅ 已闭环：存活面收敛为游戏侧补丁 + 网络代理，渲染层零触碰（§14/§16） |
-| 闸门二 | 减法可行性依赖图审计 | 🔄 转入 Phase 2 |
-| Phase 1 | 基座落库 + 品牌剥离 + x86_64 AVD 脚手架 | ✅ 收口（2026-11-03）：QCL 1.5.9 工程主体迁入（6 模块 + 资产），包名/applicationId/存储路径/名称串剥离至 Seashore，构建链就位（JDK17 + build-tools 34.0.0 + NDK r27c + wrapper 镜像）；`.\build.ps1` 一条命令出 `Seashore-debug-0.1.0-x86_64.apk`，**全新 clone 复验已过**；修复件挂载 + 三版本设备验收（b1.7.3 / 0.0.14a_08 / in-20100223）已过。余项：路径文档化待补 |
-| Phase 1.5 | UI 替代——FCL 新 UI 组件层渐进替换 | 🔄 起步（2026-11-04）：调研落笔（决策=组件层路径 a，钉版 FCL 1.3.4.4）；**首批 `fcllibrary` 组件层 252 件 + 资源批已落库**，编译 + AVD 双验证零启动回归（commit `edafc71`）；页面层 / 批 2（FCLActivity/Fragment）/ 批 3（文件浏览器）待续 |
-| Phase 2 | 减法特化（收敛 Pre-Classic → b1.8/1.5.2） | 📋 未开工 |
-| 渲染器 Fork 线 | fork Krypton → 直移 `vert=4→3` → 扩 ABI 内置 | ➡️ 已迁出独立仓 [CreatorCSIE/Seashore-Renderer](https://github.com/CreatorCSIE/Seashore-Renderer)（工单见其 plan.md）；主仓仅留 Phase 1 内置/注册接口 |
+| QCL 基座线（历史） | Phase 0 调研 / Phase 1 脚手架 / Phase 1.5 换肤批 1–5c | 🗄️ 已归档 `qcl-base` 分支（全史 + 可构建状态）；结论沉淀见两份案卷 |
+| 差集盘点 + PoC | QCL 换肤 vs rebase ZL2 路线决策；老版本通道嫁接可行性 | ✅ 收口（2026-12-19，案卷 §1–§7）：A 层资产 <250 行平移无风险；b1.7.3 零改动全通；classic 合成 json 直启 |
+| 设计拍板 | §8.1–§8.9 启动链/数据面/鼠标/FileDialog/汉化悬案 | ✅ 全部钉板入案卷 |
+| **Phase 1.5 · rebase 建仓** | ZL2 2.8.2 种子迁入 main 仓根 | ✅ 已过（`edfbb30`，1740 文件；PoC 四件随迁；上游 debug keystore 挡外） |
+| 三件套重写 | README / plan.md / THIRD_PARTY_NOTICES 转 ZL2 线叙述 | ✅ 本 commit |
+| 品牌剥离决策 | `com.movtery` 包名/名称串/图标去留 | 📋 待拍板（牵动全仓 import，案卷纪律：大动作前对账） |
+| 构建复验 | main 根直接 assembleDebug（验迁入完整性） | 📋 待开工 |
+| 老版本安装通道 | LegacyArchiveInstallTask 的 Kotlin 化（烘焙表 + json 合成 + jar 拉取，数百行级） | 📋 一期主线 |
+| Indev_saveload_fix 构建 | 简版为底去 QCL 耦合 → 补丁 jar → caciocavallo 通道实挂 | 📋 一期 |
+| §8.4 残留探针工单 | 早期 indev jar 探测 / classic 多人 proxy-args / 本地库 url 协议兼容 | 📋 一期验证面 |
 
 ---
 
 ## 💻 开发环境要求
 
-- **Android Studio + SDK + x86_64 system image**（≈ 15-20GB）；Windows 走 WHPX（Hyper-V 平台，HAXM 已弃用）；AVD 内存 4GB+。
-- **Gradle 构建需 JDK 17+**（壳构建侧；游戏侧捆绑 jre8 移植，两者无关）。
-- **主力开发台 = x86_64 AVD**（硬件虚拟化近原生 CPU，`-gpu host`）；真机（任意 arm64 旧手机/盒子）= 发版 sanity，**非前置门槛**（决策全量见纪要 §9）。
-- 渲染器 fork 线（独立仓 Seashore-Renderer）是唯一碰 NDK 的线（NDK ≥r26，CMake；r30）；壳侧维持 **fork 期零 NDK**（`abiFilters 'x86_64'`）。
+- **AGP 9.3 / Kotlin 2.4 工具链**（ZL2 上游钉版）：JDK 17+、Android SDK、**NDK 25.2.9519653**（`ANDROID_NDK_HOME`）、**cargo-ndk 4.1.2** + 4 个 Android Rust target（PetLib 等 Rust 子模块需要）——PoC 轮已实证此组合可出包。
+- **主力开发台 = x86_64 AVD**；真机（arm64）= 发版 sanity。
+- 网络面：`settings.gradle.kts` 已前置阿里云镜像（★注释标明=本机环境对策，非产品改动）。
+- 渲染器 fork 线在独立仓 [CreatorCSIE/Seashore-Renderer](https://github.com/CreatorCSIE/Seashore-Renderer)（NDK 侧工单以该仓 plan.md 为准）。
 
 ---
 
-## 🚀 仓库结构与参考件获取
-
-仓库结构（Phase 1 基座落库后）：
+## 🚀 仓库结构
 
 ```text
 Seashore-Launcher
-├── QCL/                         主应用模块（applicationId com.seashore.launcher，源 = QCL 1.5.9 e49f4b3）
-├── PojavLauncher/ FilePicker/ Terracotta/ ZipTools/ ZipFileSystem/   执行栈子模块（QCL 血脉）
-├── tools/ appletfix_src/ third_party_sources/   汉化资产 / cacio 补丁源码 / 第三方件
-├── gradle/ gradlew* settings.gradle build.gradle                    构建链（wrapper 7.3.3 走腾讯镜像）
-├── plan.md                      分阶段计划（Phase 0 收口 / Phase 1 脚手架 / Phase 2 减法 + 渲染器 Fork 线工单）
-├── research/qcl-android-shell.md 调研纪要卷宗（§1-§36：QCL 画像、数据层、启动链、渲染三案取证定罪、1.5.9 同步判读）
+├── ZalithLauncher/              主应用模块（ZL2 2.8.2 血脉，含 SSGL4ESRenderer + jniLibs/libss_gl4es.so）
+├── CardGrid/ ColorPicker/ Guide/ InputMap/ LayerController/ LWJGL/ PetLib/ Terracotta/   ZL2 子模块群
+├── gradle/ gradlew* settings.gradle.kts build.gradle.kts          构建链（AGP 9.3 / Kotlin 2.4）
+├── tools/indev_saveload_fix/    indev 存读档修复件三留底（PatchCacio / CacioFileDialogPeer ×2）
+├── plan.md                      施工计划（rebase 账本）
+├── research/zl2-rebase-delta.md    路线决策案卷（差集盘点 / PoC / §8 拍板全账——决策权威）
+├── research/qcl-android-shell.md   QCL 时代调研纪要（历史归档，渲染根因等结论仍在引用）
 ├── docs/                        banner 等品牌资产
-├── reference/                   上游源码稀疏检出（QCL / FCL / Pojav / Amethyst-Android / lwjglx / legacyfix / gl4es / NG-GL4ES，gitignore 不入库）
-└── build/                       取证判读脚本与构件（gitignore 不入库）
+├── reference/                   上游源码稀疏检出（QCL / ZL2 / FCL / Amethyst / legacyfix / gl4es 等，gitignore 不入库）
+└── build/                       取证脚本与构件（gitignore 不入库）
 ```
 
-x86_64 调试包构建（需 JDK 17 + Android SDK + NDK r27c，`local.properties` 指 `sdk.dir`）：
+构建（PoC 环境前置见上）：
 
 ```bash
-./gradlew :QCL:assembleDebug '-Darch=x86_64' '-DndkVer=27.2.12479018'
+./gradlew :ZalithLauncher:assembleDebug
 ```
 
-> 注：`ndkVersion` 上游钉 27.3.13750724，本仓加了 `-DndkVer` 覆盖口（默认值不变）；NDK r30 实测不兼容（xhook 用的 `PAGE_SIZE/PAGE_MASK` 已被新 Bionic 头移除）。PowerShell 5 下含点的 `-D` 参数**必须加引号**（裸参按点切分）。
-
-`reference/` 大仓不全拉资产，本地稀疏检出方式：
+`reference/` 大仓稀疏检出方式：
 
 ```bash
 git clone --depth 1 --filter=blob:none --no-checkout <url> reference/<name>
@@ -100,8 +103,7 @@ git -C reference/<name> checkout -f
 
 ## 🌐 Localization / 国际化
 
-界面继承 QCL/FCL 中文血脉，并规划随基座移植全远古版本汉化资产（逐版混淆名表 + 翻译表，纪要 §2）。
-*The UI follows the QCL/FCL Chinese lineage; per-version Chinese localization for legacy releases is planned alongside the base migration.*
+界面继承 ZL2 中文血脉（简中/繁中/英）。游戏侧远古版本汉化采**姊妹仓 LegacyMCLocalization 通道**（独立 agent、绘制期查表、零写版本 jar），替代已退役的 LegacyChinesePack 方案。
 
 ---
 
@@ -109,32 +111,36 @@ git -C reference/<name> checkout -f
 
 ### Q1：现在能装能用吗？
 
-本地可构建、已在 x86_64 AVD 装机验证。`.\build.ps1` 一条命令出 x86_64 debug 包（全新 clone 复验已过），修复件挂载 + 三版本实跑（b1.7.3 阴影三角消失 / 0.0.14a_08 天空无色块 / in-20100223 存读档正常）均通过。仍为 debug 构建、未发 release 签名包，品牌图标待自建——"能用"指开发台可跑，非正式发布。
+尚不能。种子迁入 + 三件套重写刚过，构建复验与品牌剥离未收口；老版本安装通道（一期主线）未开工。开发进度以 [plan.md](./plan.md) 与本节状态表为准。
 
-### Q2：和 QCL 什么关系？为什么不直接给 QCL 提 PR？
+### Q2：和 Zalith Launcher 2 什么关系？
 
-继承 + 减法：QCL 定位全能（现代版至 26.x + 远古特化），Seashore 只做纯远古——减法特化提上游必被拒，所以分叉独立新项，纪律 = cherry-pick 非 rebase。渲染根因已通过 QCL issue 通报上游启动器；gl4es 侧修复以我方 fork（Seashore-Renderer）落地，不向 gl4es 上游交 PR（2026-11-01 裁定）。
+rebase 继承：ZL2 2.8.2 种子整体入仓根，Seashore 补其定位外的老版本通道 + 自家渲染器 fork + indev 存读档修复。ZL2 上游活跃，同步策略 = 保留上游可 cherry-pick/rebase 的改动纪律（自家件全部 ★注释标偏离）。
 
-### Q3：和 Attic-Minecraft-Launcher 什么关系？
+### Q3：和 QCL（Quanta-Craft-Launcher）什么关系？
 
-姊妹仓。跨仓复用 = 数据与通道（Betacraft 端点、版本表、legacyfix 补丁矩阵、决策表），**不复用代码和 UI**；两仓共享同一非目标（1.6+ 不做）。
+历史基座。2026-10~12 曾以 QCL 1.5.9 为基座做换肤线，差集盘点证明「让 QCL 长得像 ZL2」需 5 万行而 rebase 直接「是 ZL2」，遂转线（案卷 §4/§5/§6）。QCL 全史 + 当时可构建状态归档在 `qcl-base` 分支；渲染三案根因等调研结论仍在案卷引用。
 
-### Q4：支持 1.6 及以上版本吗？
+### Q4：和 Attic-Minecraft-Launcher 什么关系？
 
-不做。目标谱系 Pre-Classic → b1.8/1.5.2，与桌面端 Attic 同一非目标——那段历史官方启动器已覆盖好。
+姊妹仓。跨仓复用 = 数据与通道（Betacraft 端点、版本表、legacyfix 补丁矩阵、AgentMount 决策纪律），**不复用代码和 UI**；两仓共享同一非目标（1.6+ 不做）。
 
-### Q5：远古版在手机上色块/天空三角/阴影三角，QCL README 说是"所有第三方转译的天花板"？
+### Q5：支持 1.6 及以上版本吗？
 
-两案均已根因定位且可修，**不是天花板**：色块/天空三角 = gl4es 上游一行步长 typo（`GL_C3F_V3F vert=4` 应 3，§32/§33，已修复终验）；阴影三角 = 游戏自身预三角化产生零法线重复顶点的数据 bug（§35，GL4ES-Fix 语义翻转即愈，与渲染器无关）。详见纪要 §31-§35。
+不做目标谱系承诺。基座 ZL2 本就支持现代版本，但 Seashore 的**特化价值面**收敛 Pre-Classic → b1.8/1.5.2，与桌面端 Attic 同一非目标；现代面随上游自然存在、不额外施工。
+
+### Q6：远古版在手机上色块/天空三角/阴影三角？
+
+两案均已根因定位且可修，**不是天花板**：色块/天空三角 = gl4es 上游一行步长 typo（`GL_C3F_V3F vert=4` 应 3，已修）；阴影三角 = 游戏预三角化零法线重复顶点的数据 bug（映射表 / `-Dlf.gl4esquad` 修复）。详见 [qcl-android-shell.md](./research/qcl-android-shell.md) §31–§35。
 
 ---
 
 ## 📄 许可证与版权声明 (License & Copyright)
 
 - 本项目仅供 Minecraft 历史版本研究、怀旧与技术交流使用。
-- 为了防止代码被恶意倒卖、闭源修改或注入恶意软件，本项目源码采用 **[GNU General Public License v3 (GPL v3) 许可证](LICENSE)** 进行强制开源。
+- 为了防止代码被恶意倒卖、闭源修改或注入恶意软件，本项目源码采用 **[GNU General Public License v3 (GPL v3) 许可证](LICENSE)** 进行强制开源（继承 ZL2 基座许可）。
   - **Copyright (c) 2026 CreatorCSIE. All rights reserved.**
-- **血脉致谢与合规**：规划继承 QCL / FCL / PojavLauncher / legacyfix / caciocavallo / LWJGL / GL4ES 等上游成果（均 GPL-3.0 或兼容许可），LICENSE 与 THIRD_PARTY_NOTICES 义务原样带走，立项后建立 `THIRD_PARTY_NOTICES.md` 完整列明。
+- **血脉致谢与合规**：基座继承 Zalith Launcher 2（Copyright © 2025-2026 MovTery，GPL-3.0），并规划继承其执行栈上游（Pojav 谱系 / caciocavallo / LWJGL / NG-GL4ES / Terracotta 等，均 GPL 系或兼容许可）；完整义务清单见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
 - **第三方资产与商标免责声明**：
   - `reference/` 下的上游源码仅作本地研究用途，不随本仓库分发。
   - Minecraft 游戏资产、商标与品牌版权（含 Mojang/Betacraft 构件）归 **Mojang Studios / Microsoft** 及相关权利方所有，本仓库零入库、零分发。
