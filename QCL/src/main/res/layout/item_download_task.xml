@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：下载任务进度行（★ 消费在平台弹窗，QCLDialogTheme=AppCompat 父，
+     Material ?attr 不可用，故全部走「配对色 / colorAccent」弹窗路线，不打 tag="md3"）。
+     替换要点：
+     · 任务名旧纯黑 → @color/qcl_task_text（values/-night 配对，随昼夜翻转）；
+     · ProgressBar：高 3dp→4dp，progressDrawable=@drawable/md3_task_progress
+       （圆角轨道 qcl_task_track + ?attr/colorAccent 填充，即存量弹窗跟色机制）；
+     · 删旧强调色染色死 tag 与旧 indeterminateDrawable（indeterminate 行为退化为
+       progressDrawable 裁剪，规格确认可接受；保留 setIndeterminate 调用兼容）；
+     · 根 padding 上下 4dp。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:paddingTop="3dp"
-    android:paddingBottom="3dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp"
     android:background="@color/colorTransparent"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
@@ -11,16 +20,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:singleLine="true"
-        android:textColor="@color/colorPureBlack"
+        android:textColor="@color/qcl_task_text"
         android:textSize="11sp"
         android:id="@+id/download_task_name"/>
 
     <ProgressBar
-        android:tag="tint_accent_color"
         android:layout_width="match_parent"
-        android:layout_height="3dp"
+        android:layout_height="4dp"
         android:max="100"
-        android:indeterminateDrawable="@drawable/progress_indeterminate"
+        android:progressDrawable="@drawable/md3_task_progress"
         style="@style/Widget.AppCompat.ProgressBar.Horizontal"
         android:id="@+id/download_task_progress"/>
 

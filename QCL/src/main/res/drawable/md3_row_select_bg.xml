@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：列表行「选中态」底（目录行 / 模组行 / 数据包行共用）。
+     替代旧皮 launcher_button_white_blue / launcher_button_white / launcher_view_selected
+     的「Java 命令式 setBackground + 主题色 HSV 提亮」双态染色。
+     规格：未选 = md3_entry_bg 同款 surfaceContainerHigh 16dp 圆角；
+           选中 = secondaryContainer 16dp 圆角（ZL2 FilterChip/ListItem 选中语言）。
+     状态源 = 行根 View 的 state_activated，由 ContentListAdapter / LocalModListAdapter /
+     DatapackListAdapter 的 setActivated 驱动。
+     ★ ?attr 引用只可用于 Material3 主题树（MainActivity 内容）。 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp"/>
+            <solid android:color="?attr/colorSecondaryContainer"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp"/>
+            <solid android:color="?attr/colorSurfaceContainerHigh"/>
+        </shape>
+    </item>
+</selector>

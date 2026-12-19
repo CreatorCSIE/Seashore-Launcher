@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：列表逐项入场动画单体（方案书 §3-5d，模拟 ZL2 SwapTimeline：
+     透明度 + 缩放 + 位移三合一，260ms，减速插值）。
+     错峰由 md3_list_layout.xml 的 layoutAnimation delay 控制。 -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="260"
+    android:interpolator="@android:interpolator/decelerate_quint">
+
+    <alpha
+        android:fromAlpha="0.0"
+        android:toAlpha="1.0"/>
+
+    <scale
+        android:fromXScale="0.94"
+        android:toXScale="1.0"
+        android:fromYScale="0.94"
+        android:toYScale="1.0"
+        android:pivotX="50%"
+        android:pivotY="50%"/>
+
+    <translate
+        android:fromYDelta="8%p"
+        android:toYDelta="0"/>
+
+</set>

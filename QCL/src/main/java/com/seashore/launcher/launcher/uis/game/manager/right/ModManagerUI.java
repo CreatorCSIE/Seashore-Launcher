@@ -35,6 +35,8 @@ import com.seashore.launcher.launcher.setting.game.PrivateGameSetting;
 import com.seashore.launcher.launcher.uis.game.manager.universal.PackMcManagerUI;
 import com.seashore.launcher.launcher.uis.tools.BaseUI;
 import com.seashore.launcher.utils.animation.CustomAnimationUtils;
+// ★ Phase 1.5 批 5d：列表级联入场动效
+import com.seashore.launcher.utils.animation.Md3ListAnimations;
 import com.seashore.launcher.utils.file.FileStringUtils;
 import com.seashore.launcher.utils.file.FileUtils;
 import com.seashore.launcher.utils.file.UriUtils;
@@ -119,24 +121,19 @@ public class ModManagerUI extends BaseUI implements View.OnClickListener {
         cancel.setOnClickListener(this);
     }
 
-    @SuppressLint("UseCompatLoadingForDrawables")
     @Override
     public void onStart() {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(modManagerUI,activity,context,false);
-        if (activity.isLoaded){
-            activity.uiManager.gameManagerUI.startModManager.setBackground(context.getResources().getDrawable(R.drawable.launcher_button_white));
-        }
+        // ★ Phase 1.5 批 5d：顶栏 tab 旧命令式 setBackground(launcher_button_white) 退役
+        //   （选中态=GameManagerUIManager.setActivated + md3_tab_bg）；
+        //   级联入场挪到 refresh() 的 setAdapter 之后（异步数据就绪点）。
     }
 
-    @SuppressLint("UseCompatLoadingForDrawables")
     @Override
     public void onStop() {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(modManagerUI,activity,context,false);
-        if (activity.isLoaded){
-            activity.uiManager.gameManagerUI.startModManager.setBackground(context.getResources().getDrawable(R.drawable.launcher_button_parent));
-        }
     }
 
     public void refresh(String versionName){
@@ -222,6 +219,8 @@ public class ModManagerUI extends BaseUI implements View.OnClickListener {
             localModListAdapter = new LocalModListAdapter(context,activity,allModList,this);
             activity.runOnUiThread(() -> {
                 modList.setAdapter(localModListAdapter);
+                // ★ Phase 1.5 批 5d：数据就绪后播级联入场
+                Md3ListAnimations.rowCascade(modList);
                 progressBar.setVisibility(View.GONE);
                 modList.setVisibility(View.VISIBLE);
             });

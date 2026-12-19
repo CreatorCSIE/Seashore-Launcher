@@ -16,6 +16,13 @@ public class GameManagerUIManager {
     public ModManagerUI modManagerUI;
     public VersionSettingUI versionSettingUI;
     public WorldManagerUI worldManagerUI;
+    /**
+     * ★ Phase 1.5 批 5d：顶栏前 4 个切页 tab（顺序与 gameManagerUIs 一一对应：
+     * 版本设置 / 模组管理 / 自动安装 / 存档管理）。由 GameManagerUI.onCreate
+     * 调 setTabs 注入；switchGameManagerUIs 切页时用 setActivated 点亮当前 tab，
+     * 选中态样式（md3_tab_bg secondaryContainer 胶囊）全部交给布局 selector。
+     */
+    private android.view.View[] tabs;
 
     public GameManagerUIManager(Context context, MainActivity mainActivity) {
         this.versionSettingUI = new VersionSettingUI(context, mainActivity);
@@ -31,6 +38,14 @@ public class GameManagerUIManager {
         switchGameManagerUIs(versionSettingUI);
     }
 
+    /**
+     * ★ Phase 1.5 批 5d：注册切页 tab 视图（可空安全——构造期第一次
+     * switchGameManagerUIs 早于注册，此时只跳过点亮）。
+     */
+    public void setTabs(android.view.View[] tabs) {
+        this.tabs = tabs;
+    }
+
     public void switchGameManagerUIs(BaseUI baseUI) {
         int i = 0;
         while (true) {
@@ -38,10 +53,16 @@ public class GameManagerUIManager {
             if (i >= baseUIArr.length) {
                 return;
             }
-            if (baseUIArr[i] == baseUI) {
+            boolean selected = baseUIArr[i] == baseUI;
+            if (selected) {
                 baseUIArr[i].onStart();
             } else {
                 baseUIArr[i].onStop();
+            }
+            // ★ Phase 1.5 批 5d：tab 选中态与页面切换同源（旧版靠各子页 onStart/onStop
+            //   命令式 setBackground(launcher_button_white/parent)，已随旧皮一并退役）
+            if (this.tabs != null && i < this.tabs.length && this.tabs[i] != null) {
+                this.tabs[i].setActivated(selected);
             }
             i++;
         }

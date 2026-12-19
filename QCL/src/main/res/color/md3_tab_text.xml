@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：tab 标签色（选中=onSecondaryContainer 压胶囊上，
+     未选=onSurfaceVariant）。使用范围限制同 md3_nav_item_text。 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true" android:color="?attr/colorOnSecondaryContainer"/>
+    <item android:color="?attr/colorOnSurfaceVariant"/>
+</selector>

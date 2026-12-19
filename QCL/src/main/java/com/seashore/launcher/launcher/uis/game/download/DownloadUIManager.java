@@ -23,6 +23,11 @@ public class DownloadUIManager {
     public DownloadShaderUI downloadShaderUI;
     public BaseUI[] downloadUIs;
     public DownloadWorldUI downloadWorldUI;
+    /**
+     * ★ Phase 1.5 批 5d：顶栏 7 个 tab 条目（顺序与 {@link #downloadUIs} 一一对应）。
+     * 由 DownloadUI.onCreate 调 {@link #setTabs} 传入；传之前可为 null（首次切页跳过）。
+     */
+    public android.view.View[] tabs;
 
     public DownloadUIManager(Context context, MainActivity mainActivity) {
         this.downloadMinecraftUI = new DownloadMinecraftUI(context, mainActivity);
@@ -44,6 +49,13 @@ public class DownloadUIManager {
         switchDownloadUI(downloadMinecraftUI);
     }
 
+    /**
+     * ★ Phase 1.5 批 5d：注入顶栏 tab 条目（顺序须与 downloadUIs 一致）。
+     */
+    public void setTabs(android.view.View[] tabs) {
+        this.tabs = tabs;
+    }
+
     public void switchDownloadUI(BaseUI baseUI) {
         int i = 0;
         while (true) {
@@ -55,6 +67,12 @@ public class DownloadUIManager {
                 baseUIArr[i].onStart();
             } else {
                 baseUIArr[i].onStop();
+            }
+            // ★ Phase 1.5 批 5d：同步顶栏 tab 选中态（md3_tab_bg 吃 state_activated）。
+            //   tabs 尚未注入（DownloadUI 构造末尾那次切页）时跳过，避免 NPE。
+            android.view.View[] tabArr = this.tabs;
+            if (tabArr != null && i < tabArr.length && tabArr[i] != null) {
+                tabArr[i].setActivated(baseUIArr[i] == baseUI);
             }
             i++;
         }

@@ -122,21 +122,11 @@ public class LocalModListAdapter extends BaseAdapter {
                 e.printStackTrace();
             }
         });
-        if (ui.selectedMods.contains(localModFile)) {
-            int themeColor = com.seashore.launcher.utils.ui.ThemeRefreshUtils.currentThemeColor(context);
-            float[] hsv = new float[3];
-            Color.colorToHSV(themeColor, hsv);
-            hsv[1] -= (1 - hsv[1]) * 0.3f;
-            hsv[2] += (1 - hsv[2]) * 0.3f;
-            hsv[1] -= (1 - hsv[1]) * 0.3f;
-            hsv[2] += (1 - hsv[2]) * 0.3f;
-            Drawable drawable = context.getDrawable(R.drawable.launcher_view_selected);
-            DrawableCompat.setTint(drawable, Color.HSVToColor(hsv));
-            viewHolder.item.setBackground(drawable);
-        }
-        else {
-            viewHolder.item.setBackground(context.getDrawable(R.drawable.launcher_button_white_blue));
-        }
+        // ★ Phase 1.5 批 5d：旧「launcher_view_selected + HSV 提亮染色 / launcher_button_white_blue」
+        //   命令式 setBackground 退役——item_local_mod 根已是 @drawable/md3_row_select_bg
+        //   （多选勾选 = secondaryContainer / 普通 = surfaceContainerHigh），
+        //   选中态只走 setActivated。
+        viewHolder.item.setActivated(ui.selectedMods.contains(localModFile));
         viewHolder.item.setOnClickListener(view1 -> {
             if (ui.mainBar.getVisibility() == View.VISIBLE && ui.subBar.getVisibility() == View.GONE) {
                 ui.mainBar.setVisibility(View.GONE);
@@ -145,16 +135,7 @@ public class LocalModListAdapter extends BaseAdapter {
             if (!ui.selectedMods.contains(localModFile)) {
                 ui.selectedMods.add(localModFile);
             }
-            int themeColor = com.seashore.launcher.utils.ui.ThemeRefreshUtils.currentThemeColor(context);
-            float[] hsv = new float[3];
-            Color.colorToHSV(themeColor, hsv);
-            hsv[1] -= (1 - hsv[1]) * 0.3f;
-            hsv[2] += (1 - hsv[2]) * 0.3f;
-            hsv[1] -= (1 - hsv[1]) * 0.3f;
-            hsv[2] += (1 - hsv[2]) * 0.3f;
-            Drawable drawable = context.getDrawable(R.drawable.launcher_view_selected);
-            DrawableCompat.setTint(drawable, Color.HSVToColor(hsv));
-            viewHolder.item.setBackground(drawable);
+            viewHolder.item.setActivated(true);
         });
         viewHolder.restore.setVisibility(localModFile.getMod().getOldFiles().isEmpty() ? View.GONE : View.VISIBLE);
         viewHolder.restore.setOnClickListener(view14 -> {

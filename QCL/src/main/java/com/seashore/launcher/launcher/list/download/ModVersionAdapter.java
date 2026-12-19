@@ -86,12 +86,22 @@ public class ModVersionAdapter extends BaseAdapter {
             view2 = view;
             viewHolder = (ViewHolder) view.getTag();
         }
+        // ★ Phase 1.5 批 5d：单色版本类型图标改走 src + tint ?attr/colorOnSurfaceVariant
+        //   （旧 setBackground 黑图标压在 md3 卡片上，夜间模式几乎不可见）。
+        int typeIconRes;
         if (this.list.get(i).getVersionType() == RemoteMod.VersionType.Alpha) {
-            viewHolder.icon.setBackground(this.context.getDrawable(R.drawable.ic_outline_alpha_black));
+            typeIconRes = R.drawable.ic_outline_alpha_black;
         } else if (this.list.get(i).getVersionType() == RemoteMod.VersionType.Beta) {
-            viewHolder.icon.setBackground(this.context.getDrawable(R.drawable.ic_outline_beta_black));
+            typeIconRes = R.drawable.ic_outline_beta_black;
         } else {
-            viewHolder.icon.setBackground(this.context.getDrawable(R.drawable.ic_outline_release_black));
+            typeIconRes = R.drawable.ic_outline_release_black;
+        }
+        viewHolder.icon.setImageDrawable(this.context.getDrawable(typeIconRes));
+        android.util.TypedValue tintTv = new android.util.TypedValue();
+        if (this.context.getTheme().resolveAttribute(
+                com.google.android.material.R.attr.colorOnSurfaceVariant, tintTv, true)) {
+            viewHolder.icon.setImageTintList(
+                    android.content.res.ColorStateList.valueOf(tintTv.data));
         }
         viewHolder.name.setText(this.list.get(i).getName());
         TextView textView = viewHolder.type;

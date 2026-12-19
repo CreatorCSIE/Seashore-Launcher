@@ -1,6 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：自动安装子页**整页 MD3 重做**。
+     · 根 ui_auto_install 加 tag="md3"（AutoInstallUI 按 LinearLayout 强转，类型不动）；
+     · 容器 launcher_view_white → @drawable/md3_card_bg（任务 2 择一说明：本页是
+       「设置式」加载器清单，行本身**不卡化**（保持透明 + foreground 水波纹 +
+       卡内 outlineVariant 分隔线），与 5b 设置页分组卡同一层次语言，
+       不像模组/存档页那样行卡化，避免 12 行小卡堆叠过碎）；
+     · install_from_local：launcher_button_item 假按压块 → 透明底 +
+       foreground=?attr/selectableItemBackground 水波纹；
+     · 加载器行旧皮 launcher_button_parent → 去背景（分隔线接管层次）；
+     · 单色图标：静态的（Minecraft 行 update 图标、各 update_* 静态箭头）
+       background → src + tint=?attr/colorOnSurfaceVariant；
+       ★ 动态箭头（update_forge / update_neoforge / update_lite_loader /
+       update_optifine / update_fabric / update_quilt / update_modloader /
+       update_babric）AutoInstallUI.refreshView 会 setBackground 换
+       update/arrow 图标 —— 沿用批 5c 左栏先例：**保留 background 槽位 +
+       backgroundTint selector**，Java 覆盖背景图后 tint 依旧生效，
+       布局与命令式两不冲突；
+     · 彩色加载器 logo（ic_grass/ic_forge/ic_neoforge/ic_chicken/ic_command/
+       ic_fabric/ic_quilt/ic_modloader/ic_babric）保持 src 不 tint（规范 6）；
+     · uninstall_* ImageButton：图标 background → src + tint +
+       ?attr/selectableItemBackgroundBorderless 按压底；
+     · 文字 colorPureBlack → ?attr/colorOnSurface；分隔线 colorGray →
+       ?attr/colorOutlineVariant；全部 id 原样保留。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ui_auto_install"
+    android:tag="md3"
     android:visibility="gone"
     android:orientation="vertical"
     android:padding="10dp"
@@ -12,14 +36,14 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:orientation="vertical"
-        android:background="@drawable/launcher_view_white">
+        android:background="@drawable/md3_card_bg">
 
         <LinearLayout
             android:clickable="true"
             android:focusable="true"
             android:id="@+id/install_from_local"
             android:padding="12dp"
-            android:background="@drawable/launcher_button_item"
+            android:foreground="?attr/selectableItemBackground"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
@@ -27,7 +51,8 @@
             <ImageView
                 android:layout_width="18dp"
                 android:layout_height="18dp"
-                android:background="@drawable/ic_baseline_add_black"
+                android:src="@drawable/ic_baseline_add_black"
+                android:tint="?attr/colorOnSurfaceVariant"
                 android:layout_gravity="center"/>
 
             <TextView
@@ -39,29 +64,31 @@
                 android:layout_height="wrap_content"
                 android:text="@string/version_install_ui_local"
                 android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/colorPureBlack"/>
+                android:textColor="?attr/colorOnSurface"/>
 
         </LinearLayout>
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1px"
-            android:background="@color/colorGray"/>
+            android:background="?attr/colorOutlineVariant"/>
 
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
+                <!-- Minecraft 行（无 id，静态 update 图标） -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -81,7 +108,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_minecraft"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurface"/>
 
                     <TextView
                         android:singleLine="true"
@@ -91,7 +118,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurfaceVariant"/>
 
                     <View
                         android:layout_width="0dp"
@@ -99,25 +126,26 @@
                         android:layout_weight="1"/>
 
                     <ImageView
-                        android:layout_marginStart="12dp"
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_update_black" />
+                        android:src="@drawable/ic_baseline_update_black"
+                        android:tint="?attr/colorOnSurfaceVariant" />
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="?attr/colorOutlineVariant"/>
 
+                <!-- Forge 行（update_forge 箭头由 AutoInstallUI.setBackground 动态换图） -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
                     android:id="@+id/update_forge_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -137,7 +165,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_forge"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurface"/>
 
                     <TextView
                         android:singleLine="true"
@@ -147,7 +175,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurfaceVariant"/>
 
                     <View
                         android:layout_width="0dp"
@@ -159,7 +187,9 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
+                        android:src="@drawable/ic_baseline_close_black"
+                        android:tint="?attr/colorOnSurfaceVariant"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:id="@+id/uninstall_forge"/>
 
                     <ImageView
@@ -168,22 +198,23 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                        android:background="@drawable/ic_baseline_arrow_forward_black"
+                        android:backgroundTint="?attr/colorOnSurfaceVariant" />
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="?attr/colorOutlineVariant"/>
 
                 <!-- ★ 1.5.2 新增：Cleanroom（Forge 1.12.2 的社区继任分支，仅支持 1.12.2） -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
                     android:id="@+id/update_cleanroom_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -203,7 +234,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_cleanroom"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurface"/>
 
                     <TextView
                         android:singleLine="true"
@@ -213,7 +244,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurfaceVariant"/>
 
                     <View
                         android:layout_width="0dp"
@@ -225,7 +256,9 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
+                        android:src="@drawable/ic_baseline_close_black"
+                        android:tint="?attr/colorOnSurfaceVariant"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:id="@+id/uninstall_cleanroom"/>
 
                     <ImageView
@@ -234,22 +267,23 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                        android:src="@drawable/ic_baseline_arrow_forward_black"
+                        android:tint="?attr/colorOnSurfaceVariant" />
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="?attr/colorOutlineVariant"/>
 
                 <!-- ★ 1.4.2：NeoForge 行（自动安装页，照 FCL InstallerItemGroup 紧跟在 Forge 之后） -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
                     android:id="@+id/update_neoforge_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -269,7 +303,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_neoforge"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurface"/>
 
                     <TextView
                         android:singleLine="true"
@@ -279,7 +313,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurfaceVariant"/>
 
                     <View
                         android:layout_width="0dp"
@@ -291,7 +325,9 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
+                        android:src="@drawable/ic_baseline_close_black"
+                        android:tint="?attr/colorOnSurfaceVariant"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:id="@+id/uninstall_neoforge"/>
 
                     <ImageView
@@ -300,21 +336,23 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                        android:background="@drawable/ic_baseline_arrow_forward_black"
+                        android:backgroundTint="?attr/colorOnSurfaceVariant" />
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="?attr/colorOutlineVariant"/>
 
+                <!-- LiteLoader 行 -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
                     android:id="@+id/update_liteloader_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -334,7 +372,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_liteloader"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurface"/>
 
                     <TextView
                         android:singleLine="true"
@@ -344,7 +382,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurfaceVariant"/>
 
                     <View
                         android:layout_width="0dp"
@@ -356,7 +394,9 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
+                        android:src="@drawable/ic_baseline_close_black"
+                        android:tint="?attr/colorOnSurfaceVariant"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:id="@+id/uninstall_liteloader"/>
 
                     <ImageView
@@ -365,21 +405,23 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                        android:background="@drawable/ic_baseline_arrow_forward_black"
+                        android:backgroundTint="?attr/colorOnSurfaceVariant" />
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="?attr/colorOutlineVariant"/>
 
+                <!-- OptiFine 行 -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
                     android:id="@+id/update_optifine_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -399,7 +441,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_optifine"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurface"/>
 
                     <TextView
                         android:singleLine="true"
@@ -409,7 +451,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurfaceVariant"/>
 
                     <View
                         android:layout_width="0dp"
@@ -421,7 +463,9 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
+                        android:src="@drawable/ic_baseline_close_black"
+                        android:tint="?attr/colorOnSurfaceVariant"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:id="@+id/uninstall_optifine"/>
 
                     <ImageView
@@ -430,21 +474,23 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                        android:background="@drawable/ic_baseline_arrow_forward_black"
+                        android:backgroundTint="?attr/colorOnSurfaceVariant" />
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="?attr/colorOutlineVariant"/>
 
+                <!-- Fabric 行 -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
                     android:id="@+id/update_fabric_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -464,7 +510,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_fabric"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurface"/>
 
                     <TextView
                         android:singleLine="true"
@@ -474,7 +520,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurfaceVariant"/>
 
                     <View
                         android:layout_width="0dp"
@@ -486,7 +532,9 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
+                        android:src="@drawable/ic_baseline_close_black"
+                        android:tint="?attr/colorOnSurfaceVariant"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:id="@+id/uninstall_fabric"/>
 
                     <ImageView
@@ -495,22 +543,23 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                        android:background="@drawable/ic_baseline_arrow_forward_black"
+                        android:backgroundTint="?attr/colorOnSurfaceVariant" />
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="?attr/colorOutlineVariant"/>
 
                 <!-- ★ 1.5.2 新增：Legacy Fabric（Fabric 为 MC 1.8.9~1.13.2 保留的旧分支） -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
                     android:id="@+id/update_legacy_fabric_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -530,7 +579,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_legacy_fabric"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurface"/>
 
                     <TextView
                         android:singleLine="true"
@@ -540,7 +589,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurfaceVariant"/>
 
                     <View
                         android:layout_width="0dp"
@@ -552,7 +601,9 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
+                        android:src="@drawable/ic_baseline_close_black"
+                        android:tint="?attr/colorOnSurfaceVariant"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:id="@+id/uninstall_legacy_fabric"/>
 
                     <ImageView
@@ -561,21 +612,23 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                        android:src="@drawable/ic_baseline_arrow_forward_black"
+                        android:tint="?attr/colorOnSurfaceVariant" />
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="?attr/colorOutlineVariant"/>
 
+                <!-- Fabric API 行 -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
                     android:id="@+id/update_fabric_api_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -595,7 +648,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_fabric_api"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurface"/>
 
                     <TextView
                         android:singleLine="true"
@@ -605,7 +658,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurfaceVariant"/>
 
                     <View
                         android:layout_width="0dp"
@@ -617,7 +670,9 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
+                        android:src="@drawable/ic_baseline_close_black"
+                        android:tint="?attr/colorOnSurfaceVariant"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:id="@+id/uninstall_fabric_api"/>
 
                     <ImageView
@@ -626,22 +681,23 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                        android:src="@drawable/ic_baseline_arrow_forward_black"
+                        android:tint="?attr/colorOnSurfaceVariant" />
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="?attr/colorOutlineVariant"/>
 
                 <!-- ★ 1.5.2 新增：Legacy Fabric API（Modrinth 项目 legacy-fabric-api） -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
                     android:id="@+id/update_legacy_fabric_api_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -661,7 +717,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_legacy_fabric_api"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurface"/>
 
                     <TextView
                         android:singleLine="true"
@@ -671,7 +727,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurfaceVariant"/>
 
                     <View
                         android:layout_width="0dp"
@@ -683,7 +739,9 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
+                        android:src="@drawable/ic_baseline_close_black"
+                        android:tint="?attr/colorOnSurfaceVariant"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:id="@+id/uninstall_legacy_fabric_api"/>
 
                     <ImageView
@@ -692,21 +750,23 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                        android:src="@drawable/ic_baseline_arrow_forward_black"
+                        android:tint="?attr/colorOnSurfaceVariant" />
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="?attr/colorOutlineVariant"/>
 
+                <!-- Quilt 行 -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
                     android:id="@+id/update_quilt_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -726,7 +786,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_quilt"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurface"/>
 
                     <TextView
                         android:singleLine="true"
@@ -736,7 +796,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurfaceVariant"/>
 
                     <View
                         android:layout_width="0dp"
@@ -748,7 +808,9 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
+                        android:src="@drawable/ic_baseline_close_black"
+                        android:tint="?attr/colorOnSurfaceVariant"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:id="@+id/uninstall_quilt"/>
 
                     <ImageView
@@ -757,21 +819,23 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                        android:background="@drawable/ic_baseline_arrow_forward_black"
+                        android:backgroundTint="?attr/colorOnSurfaceVariant" />
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="?attr/colorOutlineVariant"/>
 
+                <!-- Quilt API 行 -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
                     android:id="@+id/update_quilt_api_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -791,7 +855,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_quilt_api"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurface"/>
 
                     <TextView
                         android:singleLine="true"
@@ -801,7 +865,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurfaceVariant"/>
 
                     <View
                         android:layout_width="0dp"
@@ -813,7 +877,9 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
+                        android:src="@drawable/ic_baseline_close_black"
+                        android:tint="?attr/colorOnSurfaceVariant"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:id="@+id/uninstall_quilt_api"/>
 
                     <ImageView
@@ -822,18 +888,19 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                        android:src="@drawable/ic_baseline_arrow_forward_black"
+                        android:tint="?attr/colorOnSurfaceVariant" />
 
                 </LinearLayout>
 
                 <!-- ★ 1.2.5：Risugami's ModLoader（远古版本专用，往 minecraft.jar 里注入 class）。
-                     点一下 = 装；右边 × = 卸载。 -->
+                     点一下 = 装；右边 × = 卸载。箭头图标由 AutoInstallUI.setBackground 动态换图。 -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
                     android:id="@+id/update_modloader_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -853,7 +920,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_modloader"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurface"/>
 
                     <TextView
                         android:singleLine="true"
@@ -863,7 +930,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurfaceVariant"/>
 
                     <View
                         android:layout_width="0dp"
@@ -875,7 +942,9 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
+                        android:src="@drawable/ic_baseline_close_black"
+                        android:tint="?attr/colorOnSurfaceVariant"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:id="@+id/uninstall_modloader"/>
 
                     <ImageView
@@ -884,23 +953,24 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                        android:background="@drawable/ic_baseline_arrow_forward_black"
+                        android:backgroundTint="?attr/colorOnSurfaceVariant" />
 
                 </LinearLayout>
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:background="@color/colorGray"/>
+                    android:background="?attr/colorOutlineVariant"/>
 
                 <!-- ★ 1.2.5：Babric（b1.7.3 的 Fabric 分支）。点一下 = 装最新稳定版；
-                     右边 × = 卸（走版本 json 的 patch 移除）。 -->
+                     右边 × = 卸（走版本 json 的 patch 移除）。箭头图标由 AutoInstallUI.setBackground 动态换图。 -->
                 <LinearLayout
-                    android:background="@drawable/launcher_button_parent"
                     android:id="@+id/update_babric_version"
                     android:padding="12dp"
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
@@ -920,7 +990,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_babric"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurface"/>
 
                     <TextView
                         android:singleLine="true"
@@ -930,7 +1000,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/install_game_ui_none"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurfaceVariant"/>
 
                     <View
                         android:layout_width="0dp"
@@ -942,7 +1012,9 @@
                         android:layout_height="20dp"
                         android:layout_gravity="center"
                         android:visibility="gone"
-                        android:background="@drawable/ic_baseline_close_black"
+                        android:src="@drawable/ic_baseline_close_black"
+                        android:tint="?attr/colorOnSurfaceVariant"
+                        android:background="?attr/selectableItemBackgroundBorderless"
                         android:id="@+id/uninstall_babric"/>
 
                     <ImageView
@@ -951,7 +1023,8 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_arrow_forward_black" />
+                        android:background="@drawable/ic_baseline_arrow_forward_black"
+                        android:backgroundTint="?attr/colorOnSurfaceVariant" />
 
                 </LinearLayout>
 

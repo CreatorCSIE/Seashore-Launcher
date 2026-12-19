@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：下载任务进度条（item_download_task，MD3 linear progress 观感：
+     4dp 全圆角轨道 + 圆角进度）。
+     ★ 该布局消费在平台弹窗（QCLDialogTheme=AppCompat 父，Material ?attr 不可用），
+       轨道用 values(-night) 配对色，进度填充用 ?attr/colorAccent（存量弹窗跟色机制）。 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <corners android:radius="2dp"/>
+            <solid android:color="@color/qcl_task_track"/>
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape android:shape="rectangle">
+                <corners android:radius="2dp"/>
+                <solid android:color="?attr/colorAccent"/>
+            </shape>
+        </clip>
+    </item>
+</layer-list>

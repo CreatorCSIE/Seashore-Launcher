@@ -1,7 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：资源详情「游戏版本分组行」MD3 卡片化。
+     · 外层根（无 id，ModGameVersionAdapter 按 R.id.item/mod_list_layout/mod_list 找控件）：
+       layout_marginBottom=8dp（规格）+ paddingBottom=8dp —— ListView 忽略 item 根 margin，
+       padding 兑现分组间距（见汇报偏离说明）。
+     · 内层 @+id/item（分组头行卡，仍 LinearLayout）：旧浅灰行底 →
+       md3_entry_bg + foreground=?attr/selectableItemBackground。
+     · game_version 文字 → ?attr/colorOnSurface。
+     · 展开箭头 show_game_version：background→src + tint ?attr/colorOnSurfaceVariant
+       （HiddenAnimationUtils 只做 View 级 RotateAnimation，不依赖 background，安全）。
+     · 内嵌 mod_list ListView 宿主统一透明；其行卡 item_download_mod_version 根即卡片，
+       间距用 dividerHeight=8dp 兑现（ModGameVersionAdapter.getListViewHeight 本就计入
+       dividerHeight，展开高度计算不受影响）。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:paddingBottom="8dp"
     android:orientation="vertical">
 
     <LinearLayout
@@ -15,7 +29,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:background="@drawable/launcher_button_light_gray">
+        android:background="@drawable/md3_entry_bg"
+        android:foreground="?attr/selectableItemBackground">
 
         <TextView
             android:singleLine="true"
@@ -24,7 +39,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:textSize="12sp"
-            android:textColor="@color/colorPureBlack"
+            android:textColor="?attr/colorOnSurface"
             android:id="@+id/game_version"/>
 
         <ImageView
@@ -33,7 +48,8 @@
             android:layout_gravity="center"
             android:layout_width="18dp"
             android:layout_height="18dp"
-            android:background="@drawable/ic_baseline_keyboard_arrow_down_black" />
+            android:src="@drawable/ic_baseline_keyboard_arrow_down_black"
+            android:tint="?attr/colorOnSurfaceVariant" />
 
     </LinearLayout>
 
@@ -51,7 +67,11 @@
         <ListView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/mod_list"/>
+            android:id="@+id/mod_list"
+            android:divider="@android:color/transparent"
+            android:dividerHeight="8dp"
+            android:scrollbars="none"
+            android:background="@android:color/transparent"/>
 
     </LinearLayout>
 

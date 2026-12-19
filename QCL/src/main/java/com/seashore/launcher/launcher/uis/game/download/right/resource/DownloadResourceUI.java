@@ -419,6 +419,8 @@ public class DownloadResourceUI extends BaseDownloadUI implements View.OnClickLi
                     versionList.setVisibility(View.VISIBLE);
                     progressBar.setVisibility(View.GONE);
                     versionList.setAdapter(modGameVersionAdapter);
+                    // ★ Phase 1.5 批 5d：数据就绪后播级联入场
+                    com.seashore.launcher.utils.animation.Md3ListAnimations.rowCascade(versionList);
                     reSetListViewHeight(versionList,
                             getVersionListHeight(versionList) - versionList.getLayoutParams().height);
                 });

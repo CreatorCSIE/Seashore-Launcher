@@ -413,7 +413,8 @@ public class DownloadResourceAdapter extends BaseAdapter {
         }
     }
 
-    /** 逐行入场：与收藏夹完全同一套参数（alpha 0→1 + translationX 18dp→0，180ms，逐行延迟 18ms）。 */
+    /** 逐行入场（★ Phase 1.5 批 5d：升级为 MD3 规格——位移+缩放+透明度三合一，
+     *  260ms 减速插值，逐行错峰 30ms，封顶 20 行；与 res/anim/md3_item_enter 同参）。 */
     private void runRowAnimation(final android.widget.ListView listView) {
         final int count = listView.getChildCount();
         for (int i = 0; i < count; i++) {
@@ -423,20 +424,25 @@ public class DownloadResourceAdapter extends BaseAdapter {
             }
             final int index = i;
             row.setAlpha(0f);
-            row.setTranslationX(dp(18));
+            row.setTranslationY(dp(12));
+            row.setScaleX(0.94f);
+            row.setScaleY(0.94f);
             listView.postDelayed(new Runnable() {
                 @Override
                 public void run() {
                     try {
                         row.animate()
                                 .alpha(1f)
-                                .translationX(0f)
-                                .setDuration(180L)
+                                .translationY(0f)
+                                .scaleX(1f)
+                                .scaleY(1f)
+                                .setDuration(260L)
+                                .setInterpolator(new android.view.animation.DecelerateInterpolator(2f))
                                 .start();
                     } catch (Throwable ignored) {
                     }
                 }
-            }, Math.min(index, 20) * 18L);
+            }, Math.min(index, 20) * 30L);
         }
     }
 

@@ -229,16 +229,8 @@ public class DownloadModUI extends BaseUI implements View.OnClickListener, Adapt
         }
         if (this.toggleFilter != null) {
             this.toggleFilter.setOnClickListener((View.OnClickListener) this);
-            // ★ 1.5.2：筛选按钮同步主题色（用户反馈「筛选没同步主题颜色」）
-            try {
-                if (this.toggleFilter instanceof android.widget.TextView) {
-                    // ★ Phase 1.5 批 4：色源改 ThemeEngine（currentThemeColor 直接返回 int）
-                    int tc = com.seashore.launcher.utils.ui.ThemeRefreshUtils
-                            .currentThemeColor(this.activity);
-                    ((android.widget.TextView) this.toggleFilter).setTextColor(tc);
-                }
-            } catch (Throwable ignored) {
-            }
+            // ★ Phase 1.5 批 5d：筛选键已 MD3 化（XML 吃 md3_field_bg + ?attr/colorPrimary），
+            //   且该键 1.5.5 起常驻隐藏 ⇒ 删除旧的命令式主题色 setTextColor。
         }
         this.gameSpinner = (Spinner) this.activity.findViewById(R.id.download_mod_arg_game);
         this.downloadSourceSpinner = (Spinner) this.activity.findViewById(R.id.download_mod_arg_source);
@@ -335,7 +327,10 @@ public class DownloadModUI extends BaseUI implements View.OnClickListener, Adapt
     public void onStart() {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(this.downloadModUI, this.activity, this.context, false);
-        this.activity.uiManager.downloadUI.startDownloadModUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+        // ★ Phase 1.5 批 5d：旧皮 setBackground → md3_tab_bg 的 state_activated 路线
+        this.activity.uiManager.downloadUI.startDownloadModUI.setActivated(true);
+        // ★ Phase 1.5 批 5d：级联入场由 DownloadResourceAdapter.animateList（数据就绪点）
+        //   统一触发，MD3 参数版；onStart 不再挂（那时列表还是空的，动画空跑）。
         init();
     }
 
@@ -343,8 +338,9 @@ public class DownloadModUI extends BaseUI implements View.OnClickListener, Adapt
     public void onStop() {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(this.downloadModUI, this.activity, this.context, false);
+        // ★ Phase 1.5 批 5d：旧皮 setBackground → 取消 tab 激活态
         if (this.activity.isLoaded) {
-            this.activity.uiManager.downloadUI.startDownloadModUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.downloadUI.startDownloadModUI.setActivated(false);
         }
     }
 

@@ -55,6 +55,8 @@ public class BaseDownloadUI extends BaseUI {
         this.baseDownloadUI.setLayoutParams(layoutParams);
         this.activity.showBarTitle(this.bean.getTitle(), canGoBackToLast(), false);
         CustomAnimationUtils.showViewFromLeft(this.baseDownloadUI, this.activity, this.context, true);
+        // ★ Phase 1.5 批 5d：资源详情页版本列表的级联入场挪到 DownloadResourceUI
+        //   的 setAdapter 之后（异步数据就绪点），onStart 不再挂。
     }
 
     @Override // com.seashore.launcher.launcher.uis.tools.BaseUI, com.seashore.launcher.launcher.uis.tools.UILifecycleCallbacks

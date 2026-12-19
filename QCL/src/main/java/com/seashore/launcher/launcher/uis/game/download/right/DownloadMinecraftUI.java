@@ -19,6 +19,7 @@ import com.seashore.launcher.launcher.list.download.minecraft.DownloadGameListAd
 import com.seashore.launcher.launcher.uis.game.download.DownloadUrlSource;
 import com.seashore.launcher.launcher.uis.tools.BaseUI;
 import com.seashore.launcher.utils.animation.CustomAnimationUtils;
+import com.seashore.launcher.utils.animation.Md3ListAnimations;
 import com.seashore.launcher.utils.io.NetworkUtils;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -111,9 +112,11 @@ public class DownloadMinecraftUI extends BaseUI implements View.OnClickListener,
     public void onStart() {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(this.downloadMinecraftUI, this.activity, this.context, false);
+        // ★ Phase 1.5 批 5d：旧皮 setBackground → md3_tab_bg 的 state_activated 路线
         if (this.activity.isLoaded) {
-            this.activity.uiManager.downloadUI.startDownloadGameUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+            this.activity.uiManager.downloadUI.startDownloadGameUI.setActivated(true);
         }
+        // ★ Phase 1.5 批 5d：级联入场挪到 refresh() 的 setAdapter 之后（数据就绪点）。
         if (this.allList.isEmpty()) {
             init();
         } else {
@@ -125,8 +128,9 @@ public class DownloadMinecraftUI extends BaseUI implements View.OnClickListener,
     public void onStop() {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(this.downloadMinecraftUI, this.activity, this.context, false);
+        // ★ Phase 1.5 批 5d：旧皮 setBackground → 取消 tab 激活态
         if (this.activity.isLoaded) {
-            this.activity.uiManager.downloadUI.startDownloadGameUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.downloadUI.startDownloadGameUI.setActivated(false);
         }
     }
 
@@ -291,6 +295,8 @@ public class DownloadMinecraftUI extends BaseUI implements View.OnClickListener,
             }
         }
         this.mcList.setAdapter((ListAdapter) new DownloadGameListAdapter(this.context, this.activity, arrayList));
+        // ★ Phase 1.5 批 5d：数据就绪后播级联入场（播完自动摘除，不会"越滚越动"）
+        Md3ListAnimations.rowCascade(this.mcList);
     }
 
     @Override // android.view.View.OnClickListener
@@ -304,7 +310,8 @@ public class DownloadMinecraftUI extends BaseUI implements View.OnClickListener,
 
     @Override // com.seashore.launcher.launcher.uis.tools.BaseUI, com.seashore.launcher.launcher.uis.tools.UILifecycleCallbacks
     public void onLoaded() {
-        this.activity.uiManager.downloadUI.startDownloadGameUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+        // ★ Phase 1.5 批 5d：旧皮 setBackground → 激活首 tab（md3_tab_bg）
+        this.activity.uiManager.downloadUI.startDownloadGameUI.setActivated(true);
     }
 
     @Override // android.widget.CompoundButton.OnCheckedChangeListener

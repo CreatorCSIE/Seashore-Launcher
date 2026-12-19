@@ -71,11 +71,12 @@ extends BaseAdapter {
         }
         viewHolder.name.setText((CharSequence)this.list.get((int)position).name);
         viewHolder.path.setText((CharSequence)this.list.get((int)position).path);
-        if (this.list.get((int)position).selected) {
-            viewHolder.switchContent.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
-        } else {
-            viewHolder.switchContent.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
-        }
+        // ★ Phase 1.5 批 5d：旧「selected → launcher_button_white / 未选 →
+        //   launcher_button_parent」命令式 setBackground 退役——
+        //   item_content_list 根已是 @drawable/md3_row_select_bg
+        //   （state_activated→secondaryContainer / 普通 surfaceContainerHigh），
+        //   当前目录只点亮 activated 态。
+        viewHolder.switchContent.setActivated(this.list.get((int)position).selected);
         viewHolder.switchContent.setOnClickListener(new View.OnClickListener(){
 
             public void onClick(View v) {

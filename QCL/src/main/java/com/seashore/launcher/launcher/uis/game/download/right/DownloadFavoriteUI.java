@@ -23,6 +23,7 @@ import com.seashore.launcher.launcher.mod.modrinth.ModrinthRemoteModRepository;
 import com.seashore.launcher.launcher.uis.game.download.right.resource.DownloadResourceUI;
 import com.seashore.launcher.launcher.uis.tools.BaseUI;
 import com.seashore.launcher.utils.animation.CustomAnimationUtils;
+import com.seashore.launcher.utils.animation.Md3ListAnimations;
 import com.seashore.launcher.utils.string.ModTranslations;
 
 import java.util.ArrayList;
@@ -112,6 +113,8 @@ public class DownloadFavoriteUI extends BaseUI {
                 this.favoriteUI.setVisibility(View.VISIBLE);
             }
             rebuild();
+            // ★ Phase 1.5 批 5d：列表级联入场（rebuild 逐行入场之上再挂统一 layoutAnimation，播完自摘）。
+            Md3ListAnimations.enter(this.listBox);
         } catch (Throwable ignored) {
         }
     }
@@ -166,17 +169,12 @@ public class DownloadFavoriteUI extends BaseUI {
     }
 
     private void styleChip(TextView chip, boolean selected) {
-        int accent = this.context.getResources().getColor(R.color.colorAccent);
-        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
-        bg.setCornerRadius(dp(14));
-        if (selected) {
-            bg.setColor(accent);
-            chip.setTextColor(0xFFFFFFFF);
-        } else {
-            bg.setColor(0x22000000);
-            chip.setTextColor(accent);
-        }
-        chip.setBackground(bg);
+        // ★ Phase 1.5 批 5d：分类小 tab 与顶栏 tab 同一套规范——
+        //   md3_tab_bg（state_activated 胶囊）+ md3_tab_text selector，
+        //   选中态直接 setActivated 驱动（替换旧 GradientDrawable + 强调色/白字硬编码）。
+        chip.setBackgroundResource(R.drawable.md3_tab_bg);
+        chip.setTextColor(this.context.getColorStateList(R.color.md3_tab_text));
+        chip.setActivated(selected);
     }
 
     /** 资源名 → 文案（拿不到就退回资源名本身，不崩）。 */
@@ -343,12 +341,20 @@ public class DownloadFavoriteUI extends BaseUI {
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(12), dp(10), dp(12), dp(10));
         try {
-            row.setBackground(this.context.getDrawable(R.drawable.launcher_button_gray_blue));
+            // ★ Phase 1.5 批 5d：旧皮行底 → md3_entry_bg 卡片
+            //   + ?attr/selectableItemBackground 前景水波纹（收藏页列表是代码拼的 LinearLayout，
+            //   margin 在这里真实生效，8dp 间距照规范）。
+            row.setBackground(this.context.getDrawable(R.drawable.md3_entry_bg));
+            android.util.TypedValue fgv = new android.util.TypedValue();
+            if (this.context.getTheme().resolveAttribute(
+                    android.R.attr.selectableItemBackground, fgv, true)) {
+                row.setForeground(this.context.getDrawable(fgv.resourceId));
+            }
         } catch (Throwable ignored) {
         }
         LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        rowLp.bottomMargin = dp(6);
+        rowLp.bottomMargin = dp(8);
         row.setLayoutParams(rowLp);
 
         // ★ 图标（用户要求：收藏的模组旁边要有它自己的图标）
@@ -372,13 +378,14 @@ public class DownloadFavoriteUI extends BaseUI {
         placeholder.setGravity(Gravity.CENTER);
         placeholder.setTextSize(13f);
         try {
-            // ★ 只用**默认色**（colorAccent / colorPureBlack 随系统主题），
-            //   不引入半透明昼夜色 —— 保持和整合包列表一致的默认观感。
+            // ★ 只用**默认观感**（随系统主题），不引入半透明昼夜色
+            //   —— 保持和整合包列表一致（批 5d：占位字色改走 ?attr/colorOnSurface）。
             android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
             bg.setCornerRadius(dp(6));
             bg.setColor(0x00000000);
             placeholder.setBackground(bg);
-            placeholder.setTextColor(this.context.getResources().getColor(R.color.colorPureBlack));
+            // ★ Phase 1.5 批 5d：旧纯黑 → ?attr/colorOnSurface（随 MD3 主题/昼夜）
+            placeholder.setTextColor(themeColor(com.google.android.material.R.attr.colorOnSurface));
         } catch (Throwable ignored) {
         }
         String t0 = displayTitle(f);
@@ -417,7 +424,8 @@ public class DownloadFavoriteUI extends BaseUI {
         meta.setSingleLine(true);
         meta.setEllipsize(android.text.TextUtils.TruncateAt.END);
         try {
-            meta.setTextColor(this.context.getResources().getColor(R.color.colorAccent));
+            // ★ Phase 1.5 批 5d：来源·类型是次要信息 → ?attr/colorOnSurfaceVariant
+            meta.setTextColor(themeColor(com.google.android.material.R.attr.colorOnSurfaceVariant));
         } catch (Throwable ignored) {
         }
         col.addView(meta);
@@ -427,7 +435,8 @@ public class DownloadFavoriteUI extends BaseUI {
         open.setText(R.string.download_ui_favorite_open);
         open.setTextSize(13f);
         open.setPadding(dp(10), dp(6), dp(10), dp(6));
-        open.setTextColor(this.context.getResources().getColor(R.color.colorAccent));
+        // ★ Phase 1.5 批 5d：「打开」是行内动作链接 → ?attr/colorPrimary
+        open.setTextColor(themeColor(com.google.android.material.R.attr.colorPrimary));
         open.setOnClickListener(v -> openFavorite(f));
         row.addView(open);
 
@@ -653,5 +662,22 @@ public class DownloadFavoriteUI extends BaseUI {
 
     private int dp(int v) {
         return Math.round(v * this.context.getResources().getDisplayMetrics().density);
+    }
+
+    /**
+     * ★ Phase 1.5 批 5d：从当前主题解析 Material3 ?attr 颜色（代码拼控件用）。
+     * 解析失败回退到近黑（旧日间正文观感），绝不抛。
+     */
+    private int themeColor(int attr) {
+        try {
+            android.util.TypedValue tv = new android.util.TypedValue();
+            if (this.context.getTheme().resolveAttribute(attr, tv, true)
+                    && tv.type >= android.util.TypedValue.TYPE_FIRST_COLOR_INT
+                    && tv.type <= android.util.TypedValue.TYPE_LAST_COLOR_INT) {
+                return tv.data;
+            }
+        } catch (Throwable ignored) {
+        }
+        return 0xDE000000;
     }
 }

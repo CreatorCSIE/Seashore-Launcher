@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：存档管理子页**整页 MD3 重做**。
+     · 根 ui_world_manager 加 tag="md3"（WorldManagerUI 按 LinearLayout 强转，类型不动）；
+     · 旧皮容器 launcher_view_white 白底块 → **去背景（透明）**：与模组页同一决策——
+       存档行已卡化（item_save = md3_entry_bg 圆角卡），容器再套白卡是双层卡；
+     · 3 个操作钮（刷新/添加/下载）：launcher_button_white_blue → md3_button_tonal_bg
+       胶囊 + 图标 src/tint onSecondaryContainer + 文字 onSecondaryContainer；
+     · CheckBox「显示全部」colorPureBlack → ?attr/colorOnSurface（吃 M3 主题控件色）；
+     · 分隔线 colorGray → ?attr/colorOutlineVariant；
+     · ListView world_list 按规范 7 处理宿主属性，行距交给 item_save marginBottom；
+     · load_world_progress / local_world_list_layout（WorldManagerUI 命令式 setVisibility）
+       等全部 id 原样保留。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ui_world_manager"
+    android:tag="md3"
     android:visibility="gone"
     android:padding="10dp"
     android:orientation="vertical"
@@ -22,8 +34,7 @@
             android:id="@+id/local_world_list_layout"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:background="@drawable/launcher_view_white">
+            android:orientation="vertical">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -38,19 +49,21 @@
                     android:layout_gravity="center"
                     android:text="@string/world_manager_ui_show_all"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:textStyle="bold"
                     android:id="@+id/show_all_world"/>
 
                 <LinearLayout
                     android:paddingTop="8dp"
                     android:paddingBottom="8dp"
-                    android:paddingStart="5dp"
-                    android:paddingEnd="5dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
                     android:layout_marginStart="5dp"
+                    android:layout_marginEnd="6dp"
                     android:clickable="true"
                     android:focusable="true"
-                    android:background="@drawable/launcher_button_white_blue"
+                    android:background="@drawable/md3_button_tonal_bg"
+                    android:foreground="?attr/selectableItemBackground"
                     android:id="@+id/refresh_local_world"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -61,7 +74,8 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_refresh_black"/>
+                        android:src="@drawable/ic_baseline_refresh_black"
+                        android:tint="?attr/colorOnSecondaryContainer"/>
 
                     <TextView
                         android:singleLine="true"
@@ -69,7 +83,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="?attr/colorOnSecondaryContainer"
                         android:text="@string/world_manager_ui_refresh"
                         android:layout_gravity="center"/>
 
@@ -78,11 +92,13 @@
                 <LinearLayout
                     android:paddingTop="8dp"
                     android:paddingBottom="8dp"
-                    android:paddingStart="5dp"
-                    android:paddingEnd="5dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:layout_marginEnd="6dp"
                     android:clickable="true"
                     android:focusable="true"
-                    android:background="@drawable/launcher_button_white_blue"
+                    android:background="@drawable/md3_button_tonal_bg"
+                    android:foreground="?attr/selectableItemBackground"
                     android:id="@+id/add_new_world"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -93,7 +109,8 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_add_black"/>
+                        android:src="@drawable/ic_baseline_add_black"
+                        android:tint="?attr/colorOnSecondaryContainer"/>
 
                     <TextView
                         android:singleLine="true"
@@ -101,7 +118,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="?attr/colorOnSecondaryContainer"
                         android:text="@string/world_manager_ui_add"
                         android:layout_gravity="center"/>
 
@@ -110,11 +127,13 @@
                 <LinearLayout
                     android:paddingTop="8dp"
                     android:paddingBottom="8dp"
-                    android:paddingStart="5dp"
-                    android:paddingEnd="5dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:layout_marginEnd="6dp"
                     android:clickable="true"
                     android:focusable="true"
-                    android:background="@drawable/launcher_button_white_blue"
+                    android:background="@drawable/md3_button_tonal_bg"
+                    android:foreground="?attr/selectableItemBackground"
                     android:id="@+id/download_new_world"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -125,7 +144,8 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_add_black"/>
+                        android:src="@drawable/ic_outline_download_black"
+                        android:tint="?attr/colorOnSecondaryContainer"/>
 
                     <TextView
                         android:singleLine="true"
@@ -133,7 +153,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="?attr/colorOnSecondaryContainer"
                         android:text="@string/world_manager_ui_download"
                         android:layout_gravity="center"/>
 
@@ -144,11 +164,17 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/colorGray"/>
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="4dp"
+                android:background="?attr/colorOutlineVariant"/>
 
             <ListView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="0dp"
+                android:scrollbars="none"
+                android:background="@android:color/transparent"
                 android:id="@+id/world_list"/>
 
         </LinearLayout>

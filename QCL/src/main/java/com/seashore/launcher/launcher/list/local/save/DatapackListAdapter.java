@@ -75,20 +75,16 @@ public class DatapackListAdapter extends BaseAdapter {
             viewHolder = (ViewHolder) view.getTag();
         }
         Datapack.Pack pack = list.get(i);
+        // ★ Phase 1.5 批 5d：item_datapack 根已是 md3_row_select_bg，
+        //   绑定时按当前勾选集合还原 activated 态（复用行不再残留上一行选中皮）。
+        viewHolder.item.setActivated(ui.packs.contains(pack));
         viewHolder.item.setOnClickListener(view1 -> {
             if (!ui.packs.contains(pack)) {
                 ui.packs.add(pack);
             }
-            int themeColor = com.seashore.launcher.utils.ui.ThemeRefreshUtils.currentThemeColor(context);
-            float[] hsv = new float[3];
-            Color.colorToHSV(themeColor, hsv);
-            hsv[1] -= (1 - hsv[1]) * 0.3f;
-            hsv[2] += (1 - hsv[2]) * 0.3f;
-            hsv[1] -= (1 - hsv[1]) * 0.3f;
-            hsv[2] += (1 - hsv[2]) * 0.3f;
-            Drawable drawable = context.getDrawable(R.drawable.launcher_view_selected);
-            DrawableCompat.setTint(drawable, Color.HSVToColor(hsv));
-            viewHolder.item.setBackground(drawable);
+            // ★ 旧「launcher_view_selected + HSV 提亮染色」命令式 setBackground 退役，
+            //   选中态只走 setActivated（md3_row_select_bg 的 secondaryContainer 态）。
+            viewHolder.item.setActivated(true);
         });
         viewHolder.checkBox.setOnCheckedChangeListener(null);
         viewHolder.checkBox.setChecked(pack.isActive());

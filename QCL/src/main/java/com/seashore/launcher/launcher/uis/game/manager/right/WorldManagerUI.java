@@ -30,6 +30,8 @@ import com.seashore.launcher.launcher.list.local.save.WorldListAdapter;
 import com.seashore.launcher.launcher.setting.game.PrivateGameSetting;
 import com.seashore.launcher.launcher.uis.tools.BaseUI;
 import com.seashore.launcher.utils.animation.CustomAnimationUtils;
+// ★ Phase 1.5 批 5d：列表级联入场动效
+import com.seashore.launcher.utils.animation.Md3ListAnimations;
 import com.seashore.launcher.utils.file.FileStringUtils;
 import com.seashore.launcher.utils.file.UriUtils;
 import com.seashore.launcher.utils.gson.GsonUtils;
@@ -90,24 +92,19 @@ public class WorldManagerUI extends BaseUI implements CompoundButton.OnCheckedCh
         worldList = activity.findViewById(R.id.world_list);
     }
 
-    @SuppressLint("UseCompatLoadingForDrawables")
     @Override
     public void onStart() {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(worldManagerUI,activity,context,false);
-        if (activity.isLoaded){
-            activity.uiManager.gameManagerUI.startWorldManager.setBackground(context.getResources().getDrawable(R.drawable.launcher_button_white));
-        }
+        // ★ Phase 1.5 批 5d：顶栏 tab 旧命令式 setBackground(launcher_button_white) 退役
+        //   （选中态=GameManagerUIManager.setActivated + md3_tab_bg）；
+        //   级联入场挪到 refresh() 的 setAdapter 之后（数据就绪点）。
     }
 
-    @SuppressLint("UseCompatLoadingForDrawables")
     @Override
     public void onStop() {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(worldManagerUI,activity,context,false);
-        if (activity.isLoaded){
-            activity.uiManager.gameManagerUI.startWorldManager.setBackground(context.getResources().getDrawable(R.drawable.launcher_button_parent));
-        }
     }
 
     @Override
@@ -225,6 +222,8 @@ public class WorldManagerUI extends BaseUI implements CompoundButton.OnCheckedCh
         }
         WorldListAdapter adapter = new WorldListAdapter(context,activity,versionWorldList);
         worldList.setAdapter(adapter);
+        // ★ Phase 1.5 批 5d：数据就绪后播级联入场
+        Md3ListAnimations.rowCascade(worldList);
     }
 
     @Override

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：列表级联入场（layoutAnimation）。
+     delay=12% × 260ms ≈ 31ms/项 错峰，对齐方案书「~30ms/项」规格。
+     消费方：Md3ListAnimations.enter()，播完自动摘除（防滚动重播）。 -->
+<layoutAnimation xmlns:android="http://schemas.android.com/apk/res/android"
+    android:animation="@anim/md3_item_enter"
+    android:animationOrder="normal"
+    android:delay="12%"/>

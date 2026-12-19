@@ -1,7 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：版本列表行**卡化**（GameListAdapter 按 LinearLayout 强转
+     local_version_item，类型/全部 id 不动）：
+     · launcher_button_light_gray 灰块 → @drawable/md3_entry_bg 圆角卡 +
+       marginBottom=8dp（行距，ListView 宿主已去分隔线）+ foreground 水波纹；
+     · RadioButton 去 tag=tint_accent_color，吃 M3 主题控件色；
+     · version_name → ?attr/colorOnSurface；version_id 旧 colorLightWhite
+       （白底上不可见的老毛病）→ ?attr/colorOnSurfaceVariant；
+     · 彩色版本图标 version_icon：GameListAdapter 运行时 setBackground 覆盖位图
+       （自定义图标/加载器 logo），保持 background 不 src 不 tint（规范 6）；
+     · 三个 ImageButton（wiki/启动/更多）：图标 background → src + tint
+       ?attr/colorOnSurfaceVariant + ?attr/selectableItemBackgroundBorderless 按压底。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="horizontal"
-    android:background="@drawable/launcher_button_light_gray"
+    android:background="@drawable/md3_entry_bg"
+    android:foreground="?attr/selectableItemBackground"
+    android:layout_marginBottom="8dp"
     android:padding="10dp"
     android:id="@+id/local_version_item"
     android:clickable="true"
@@ -10,7 +23,6 @@
     android:layout_height="wrap_content">
 
     <RadioButton
-        android:tag="tint_accent_color"
         android:layout_gravity="center"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -34,7 +46,7 @@
 
         <TextView
             android:singleLine="true"
-            android:textColor="@color/colorPureBlack"
+            android:textColor="?attr/colorOnSurface"
             android:id="@+id/version_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -42,7 +54,7 @@
 
         <TextView
             android:singleLine="true"
-            android:textColor="@color/colorLightWhite"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:id="@+id/version_id"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -57,7 +69,9 @@
         android:layout_marginStart="10dp"
         android:layout_width="20dp"
         android:layout_height="20dp"
-        android:background="@drawable/ic_baseline_earth_black"
+        android:src="@drawable/ic_baseline_earth_black"
+        android:tint="?attr/colorOnSurfaceVariant"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:layout_gravity="center"
         android:contentDescription="@string/wiki_jump_desc"
         android:id="@+id/version_wiki"/>
@@ -66,7 +80,9 @@
         android:layout_marginStart="10dp"
         android:layout_width="20dp"
         android:layout_height="20dp"
-        android:background="@drawable/ic_baseline_launch_black"
+        android:src="@drawable/ic_baseline_launch_black"
+        android:tint="?attr/colorOnSurfaceVariant"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:layout_gravity="center"
         android:id="@+id/test_game"/>
 
@@ -74,7 +90,9 @@
         android:layout_marginStart="10dp"
         android:layout_width="20dp"
         android:layout_height="20dp"
-        android:background="@drawable/ic_baseline_more_vert_black"
+        android:src="@drawable/ic_baseline_more_vert_black"
+        android:tint="?attr/colorOnSurfaceVariant"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:layout_gravity="center"
         android:id="@+id/more_vert"/>
 

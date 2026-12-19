@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：下载页顶栏整页 MD3 重做。
+     替换要点：
+     · 根加 android:tag="md3"（ThemeRefreshUtils 整子树跳过命令式重染）；id/visibility 保留；
+     · 7 个 tab 条目根保持 LinearLayout+id+clickable+weight 结构（DownloadUI 强转 LinearLayout 不变），
+       background→@drawable/md3_tab_bg（state_activated 胶囊），foreground→?attr/selectableItemBackground；
+     · tab 图标 ImageView：background→src + android:tint="@color/md3_tab_icon" + duplicateParentState；
+     · tab 文字 TextView：textColor→@color/md3_tab_text + duplicateParentState；
+     · 零旧皮（旧按压底色全部换成 md3_tab_bg）、零硬编码色（旧纯黑文字→tab selector 色）。
+     · 选中态由 DownloadUIManager.setTabs + switchDownloadUI 里 setActivated 驱动。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:visibility="gone"
+    android:tag="md3"
     android:id="@+id/ui_download"
     android:background="@color/launcher_ui_background"
     android:orientation="vertical"
@@ -26,7 +36,8 @@
                 android:layout_height="56dp"
                 android:gravity="center"
                 android:padding="2dp"
-                android:background="@drawable/launcher_button_parent"
+                android:background="@drawable/md3_tab_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/start_download_game_ui"
@@ -38,7 +49,9 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="16dp"
                     android:layout_height="16dp"
-                    android:background="@drawable/ic_baseline_game_pad_black"/>
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_baseline_game_pad_black"
+                    android:tint="@color/md3_tab_icon"/>
 
                 <TextView
                     android:layout_marginTop="2dp"
@@ -47,9 +60,10 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
                     android:text="@string/download_ui_game"
                     android:textSize="11sp"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textColor="@color/md3_tab_text"/>
 
             </LinearLayout>
 
@@ -58,7 +72,8 @@
                 android:layout_marginStart="8dp"
                 android:gravity="center"
                 android:padding="6dp"
-                android:background="@drawable/launcher_button_parent"
+                android:background="@drawable/md3_tab_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/start_download_package_ui"
@@ -70,7 +85,9 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="16dp"
                     android:layout_height="16dp"
-                    android:background="@drawable/ic_baseline_pack_black"/>
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_baseline_pack_black"
+                    android:tint="@color/md3_tab_icon"/>
 
                 <TextView
                     android:layout_marginTop="2dp"
@@ -79,9 +96,10 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
                     android:text="@string/download_ui_package"
                     android:textSize="11sp"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textColor="@color/md3_tab_text"/>
 
             </LinearLayout>
 
@@ -90,7 +108,8 @@
                 android:layout_marginStart="8dp"
                 android:gravity="center"
                 android:padding="6dp"
-                android:background="@drawable/launcher_button_parent"
+                android:background="@drawable/md3_tab_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/start_download_mod_ui"
@@ -102,7 +121,9 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="16dp"
                     android:layout_height="16dp"
-                    android:background="@drawable/ic_outline_extension_black"/>
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_outline_extension_black"
+                    android:tint="@color/md3_tab_icon"/>
 
                 <TextView
                     android:layout_marginTop="2dp"
@@ -111,9 +132,10 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
                     android:text="@string/download_ui_mod"
                     android:textSize="11sp"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textColor="@color/md3_tab_text"/>
 
             </LinearLayout>
 
@@ -122,7 +144,8 @@
                 android:layout_marginStart="8dp"
                 android:gravity="center"
                 android:padding="6dp"
-                android:background="@drawable/launcher_button_parent"
+                android:background="@drawable/md3_tab_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/start_download_resource_pack_ui"
@@ -134,7 +157,9 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_texture_black"/>
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_baseline_texture_black"
+                    android:tint="@color/md3_tab_icon"/>
 
                 <TextView
                     android:layout_marginTop="2dp"
@@ -143,9 +168,10 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
                     android:text="@string/download_ui_resource_pack"
                     android:textSize="11sp"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textColor="@color/md3_tab_text"/>
 
             </LinearLayout>
 
@@ -154,7 +180,8 @@
                 android:layout_marginStart="8dp"
                 android:gravity="center"
                 android:padding="6dp"
-                android:background="@drawable/launcher_button_parent"
+                android:background="@drawable/md3_tab_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/start_download_shader_ui"
@@ -166,7 +193,9 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_shader_black"/>
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_baseline_shader_black"
+                    android:tint="@color/md3_tab_icon"/>
 
                 <TextView
                     android:layout_marginTop="2dp"
@@ -175,9 +204,10 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
                     android:text="@string/download_ui_shader"
                     android:textSize="11sp"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textColor="@color/md3_tab_text"/>
 
             </LinearLayout>
 
@@ -187,7 +217,8 @@
                 android:layout_marginStart="8dp"
                 android:gravity="center"
                 android:padding="6dp"
-                android:background="@drawable/launcher_button_parent"
+                android:background="@drawable/md3_tab_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/start_download_favorite_ui"
@@ -199,7 +230,9 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_star_black"/>
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_baseline_star_black"
+                    android:tint="@color/md3_tab_icon"/>
 
                 <TextView
                     android:layout_marginTop="2dp"
@@ -208,9 +241,10 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
                     android:text="@string/download_ui_favorite"
                     android:textSize="11sp"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textColor="@color/md3_tab_text"/>
 
             </LinearLayout>
 
@@ -219,7 +253,8 @@
                 android:layout_marginStart="8dp"
                 android:gravity="center"
                 android:padding="6dp"
-                android:background="@drawable/launcher_button_parent"
+                android:background="@drawable/md3_tab_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/start_download_world_ui"
@@ -228,10 +263,12 @@
                 android:orientation="vertical">
 
                 <ImageView
-                    android:background="@drawable/ic_baseline_earth_black"
                     android:layout_gravity="center_horizontal"
                     android:layout_width="16dp"
-                    android:layout_height="16dp" />
+                    android:layout_height="16dp"
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_baseline_earth_black"
+                    android:tint="@color/md3_tab_icon"/>
 
                 <TextView
                     android:layout_marginTop="2dp"
@@ -240,9 +277,10 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
                     android:text="@string/download_ui_world"
                     android:textSize="11sp"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textColor="@color/md3_tab_text"/>
 
             </LinearLayout>
 

@@ -377,29 +377,19 @@ SeekBar.OnSeekBarChangeListener {
     }
 
     @Override
-    @SuppressLint(value={"UseCompatLoadingForDrawables"})
     public void onStart() {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft((View)this.versionSettingUI, this.activity, this.context, false);
-        if (this.activity.isLoaded) {
-            this.activity.uiManager.gameManagerUI.startGameSetting.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
-        }
+        // ★ Phase 1.5 批 5d：旧「startGameSetting.setBackground(launcher_button_white)」
+        //   顶栏 tab 命令式染色退役——选中态改由 GameManagerUIManager.switchGameManagerUIs
+        //   的 setActivated + md3_tab_bg selector 驱动。本页是 ScrollView 设置页，
+        //   无列表控件，不挂 Md3ListAnimations.enter。
     }
 
     @Override
-    @SuppressLint(value={"UseCompatLoadingForDrawables"})
     public void onStop() {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft((View)this.versionSettingUI, this.activity, this.context, false);
-        if (this.activity.isLoaded) {
-            this.activity.uiManager.gameManagerUI.startGameSetting.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
-        }
-    }
-
-    @Override
-    @SuppressLint(value={"UseCompatLoadingForDrawables"})
-    public void onLoaded() {
-        this.activity.uiManager.gameManagerUI.startGameSetting.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
     }
 
     @Override

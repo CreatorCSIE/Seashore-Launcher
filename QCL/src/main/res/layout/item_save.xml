@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：存档行**卡化**（WorldListAdapter 消费，无强转 id，结构不动）：
+     · launcher_button_white 白底块 → @drawable/md3_entry_bg 圆角卡 +
+       marginBottom=8dp 行距 + foreground 水波纹；
+     · 根 height match_parent → wrap_content（ListView 行按内容收高）；
+     · save_name → ?attr/colorOnSurface；save_info 旧 colorLightWhite →
+       ?attr/colorOnSurfaceVariant；
+     · more_vert ImageButton：图标 background → src + tint
+       ?attr/colorOnSurfaceVariant + borderless 按压底。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="horizontal"
     android:paddingStart="15dp"
@@ -7,9 +15,11 @@
     android:paddingBottom="12dp"
     android:clickable="true"
     android:focusable="true"
-    android:background="@drawable/launcher_button_white"
+    android:background="@drawable/md3_entry_bg"
+    android:foreground="?attr/selectableItemBackground"
+    android:layout_marginBottom="8dp"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="wrap_content">
 
     <LinearLayout
         android:layout_width="0dp"
@@ -23,14 +33,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/save_name"
-            android:textColor="@color/colorPureBlack"
+            android:textColor="?attr/colorOnSurface"
             android:textSize="@dimen/text_size_middle"/>
 
         <TextView
             android:singleLine="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/colorLightWhite"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:id="@+id/save_info"
             android:textSize="12sp"/>
 
@@ -40,7 +50,9 @@
         android:layout_marginStart="15dp"
         android:layout_width="24dp"
         android:layout_height="24dp"
-        android:background="@drawable/ic_baseline_more_vert_black"
+        android:src="@drawable/ic_baseline_more_vert_black"
+        android:tint="?attr/colorOnSurfaceVariant"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:layout_gravity="center"
         android:id="@+id/more_vert"/>
 

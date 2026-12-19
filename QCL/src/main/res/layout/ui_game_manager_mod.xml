@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：模组管理子页**整页 MD3 重做**。
+     · 根 ui_mod_manager 加 tag="md3"（ModManagerUI 按 LinearLayout 强转，类型不动）；
+     · 旧皮容器 launcher_view_white 白底块 → **去背景（透明）**：列表行已卡化
+       （item_local_mod = md3_row_select_bg 圆角卡），外层再套白卡是双层卡，
+       ZL2 模组页就是「动作胶囊排 + 透明底卡列表」的形态（任务 2 择一说明）；
+     · 10 个操作钮（主排 5 + 副排 5）：launcher_button_white_blue 灰蓝假按钮 →
+       md3_button_tonal_bg 胶囊 + 图标 src/tint onSecondaryContainer + 文字
+       onSecondaryContainer + foreground 水波纹；
+     · 分隔线 colorGray → ?attr/colorOutlineVariant；
+     · ListView local_mod_list 按规范 7：透明底 / 无分隔 / 无滚动条，
+       行间距由 item_local_mod 根 marginBottom=8dp 承担；
+     · 全部 id 原样保留（ModManagerUI.onCreate findViewById 清单）。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ui_mod_manager"
+    android:tag="md3"
     android:visibility="gone"
     android:padding="10dp"
     android:orientation="vertical"
@@ -11,8 +24,7 @@
         android:id="@+id/local_mod_list_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:background="@drawable/launcher_view_white">
+        android:orientation="vertical">
 
         <LinearLayout
             android:id="@+id/mod_manager_main_bar"
@@ -23,11 +35,13 @@
             <LinearLayout
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
-                android:paddingStart="5dp"
-                android:paddingEnd="5dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:layout_marginEnd="6dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/md3_button_tonal_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:id="@+id/refresh_local_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -38,7 +52,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/ic_baseline_refresh_black"/>
+                    android:src="@drawable/ic_baseline_refresh_black"
+                    android:tint="?attr/colorOnSecondaryContainer"/>
 
                 <TextView
                     android:singleLine="true"
@@ -46,7 +61,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSecondaryContainer"
                     android:text="@string/mod_manager_ui_refresh"
                     android:layout_gravity="center"/>
 
@@ -55,11 +70,13 @@
             <LinearLayout
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
-                android:paddingStart="5dp"
-                android:paddingEnd="5dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:layout_marginEnd="6dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/md3_button_tonal_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:id="@+id/add_new_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -70,7 +87,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/ic_baseline_add_black"/>
+                    android:src="@drawable/ic_baseline_add_black"
+                    android:tint="?attr/colorOnSecondaryContainer"/>
 
                 <TextView
                     android:singleLine="true"
@@ -78,7 +96,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSecondaryContainer"
                     android:text="@string/mod_manager_ui_add"
                     android:layout_gravity="center"/>
 
@@ -87,11 +105,13 @@
             <LinearLayout
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
-                android:paddingStart="5dp"
-                android:paddingEnd="5dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:layout_marginEnd="6dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/md3_button_tonal_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:id="@+id/open_mod_folder"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -102,7 +122,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/ic_baseline_folder_black"/>
+                    android:src="@drawable/ic_baseline_folder_black"
+                    android:tint="?attr/colorOnSecondaryContainer"/>
 
                 <TextView
                     android:singleLine="true"
@@ -110,7 +131,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSecondaryContainer"
                     android:text="@string/mod_manager_ui_open_folder"
                     android:layout_gravity="center"/>
 
@@ -119,11 +140,13 @@
             <LinearLayout
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
-                android:paddingStart="5dp"
-                android:paddingEnd="5dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:layout_marginEnd="6dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/md3_button_tonal_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:id="@+id/check_mod_update"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -134,7 +157,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/ic_baseline_update_black"/>
+                    android:src="@drawable/ic_baseline_update_black"
+                    android:tint="?attr/colorOnSecondaryContainer"/>
 
                 <TextView
                     android:singleLine="true"
@@ -142,7 +166,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSecondaryContainer"
                     android:text="@string/mod_manager_ui_check_update"
                     android:layout_gravity="center"/>
 
@@ -151,11 +175,13 @@
             <LinearLayout
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
-                android:paddingStart="5dp"
-                android:paddingEnd="5dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:layout_marginEnd="6dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/md3_button_tonal_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:id="@+id/download_new_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -166,7 +192,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/ic_outline_download_black"/>
+                    android:src="@drawable/ic_outline_download_black"
+                    android:tint="?attr/colorOnSecondaryContainer"/>
 
                 <TextView
                     android:singleLine="true"
@@ -174,7 +201,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSecondaryContainer"
                     android:text="@string/mod_manager_ui_download"
                     android:layout_gravity="center"/>
 
@@ -187,16 +214,19 @@
             android:id="@+id/mod_manager_sub_bar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
             android:orientation="horizontal">
 
             <LinearLayout
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
-                android:paddingStart="5dp"
-                android:paddingEnd="5dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:layout_marginEnd="6dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/md3_button_tonal_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:id="@+id/delete_local_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -207,7 +237,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/ic_baseline_delete_black"/>
+                    android:src="@drawable/ic_baseline_delete_black"
+                    android:tint="?attr/colorOnSecondaryContainer"/>
 
                 <TextView
                     android:singleLine="true"
@@ -215,7 +246,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSecondaryContainer"
                     android:text="@string/mod_manager_ui_delete"
                     android:layout_gravity="center"/>
 
@@ -224,11 +255,13 @@
             <LinearLayout
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
-                android:paddingStart="5dp"
-                android:paddingEnd="5dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:layout_marginEnd="6dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/md3_button_tonal_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:id="@+id/enable_local_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -239,7 +272,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/ic_baseline_done_black"/>
+                    android:src="@drawable/ic_baseline_done_black"
+                    android:tint="?attr/colorOnSecondaryContainer"/>
 
                 <TextView
                     android:singleLine="true"
@@ -247,7 +281,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSecondaryContainer"
                     android:text="@string/mod_manager_ui_enable"
                     android:layout_gravity="center"/>
 
@@ -256,11 +290,13 @@
             <LinearLayout
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
-                android:paddingStart="5dp"
-                android:paddingEnd="5dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:layout_marginEnd="6dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/md3_button_tonal_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:id="@+id/disable_local_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -271,7 +307,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/ic_baseline_close_black"/>
+                    android:src="@drawable/ic_baseline_close_black"
+                    android:tint="?attr/colorOnSecondaryContainer"/>
 
                 <TextView
                     android:singleLine="true"
@@ -279,7 +316,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSecondaryContainer"
                     android:text="@string/mod_manager_ui_disable"
                     android:layout_gravity="center"/>
 
@@ -288,11 +325,13 @@
             <LinearLayout
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
-                android:paddingStart="5dp"
-                android:paddingEnd="5dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:layout_marginEnd="6dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/md3_button_tonal_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:id="@+id/select_all_local_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -303,7 +342,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/ic_baseline_select_all_black"/>
+                    android:src="@drawable/ic_baseline_select_all_black"
+                    android:tint="?attr/colorOnSecondaryContainer"/>
 
                 <TextView
                     android:singleLine="true"
@@ -311,7 +351,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSecondaryContainer"
                     android:text="@string/mod_manager_ui_select_all"
                     android:layout_gravity="center"/>
 
@@ -320,11 +360,13 @@
             <LinearLayout
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
-                android:paddingStart="5dp"
-                android:paddingEnd="5dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:layout_marginEnd="6dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:background="@drawable/launcher_button_white_blue"
+                android:background="@drawable/md3_button_tonal_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:id="@+id/cancel_manage_local_mod"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -335,7 +377,8 @@
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/ic_baseline_cancel_black"/>
+                    android:src="@drawable/ic_baseline_cancel_black"
+                    android:tint="?attr/colorOnSecondaryContainer"/>
 
                 <TextView
                     android:singleLine="true"
@@ -343,7 +386,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSecondaryContainer"
                     android:text="@string/mod_manager_ui_negative"
                     android:layout_gravity="center"/>
 
@@ -354,7 +397,9 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/colorGray"/>
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="4dp"
+            android:background="?attr/colorOutlineVariant"/>
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -370,6 +415,10 @@
             <ListView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="0dp"
+                android:scrollbars="none"
+                android:background="@android:color/transparent"
                 android:id="@+id/local_mod_list"/>
 
         </RelativeLayout>

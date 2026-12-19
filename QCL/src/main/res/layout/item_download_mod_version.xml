@@ -1,11 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：资源详情「版本行」MD3 卡片化。
+     · 根（@+id/item，仍 LinearLayout，ModVersionAdapter 强转不变）：
+       旧浅灰行底 → md3_entry_bg + layout_marginBottom=8dp
+       + foreground=?attr/selectableItemBackground（间距由宿主 mod_list 透明
+       dividerHeight=8dp 兑现，见汇报偏离说明）。
+     · mod_name → ?attr/colorOnSurface；mod_date → ?attr/colorOnSurfaceVariant；
+       mod_type（Release/Beta 版本徽标）→ md3_chip_bg + ?attr/colorOnSecondaryContainer，
+       去旧死 tag（文字主色命令式染色）。
+     · mod_type_icon：单色类型图标由 ModVersionAdapter 改走 setImageDrawable + tint
+       （原 setBackground 黑图标在夜间模式不可见）；本布局保持无 src（运行时灌入）。
+     · save_path ImageButton：background 图标 → src + tint ?attr/colorOnSurfaceVariant
+       + ?attr/selectableItemBackgroundBorderless 底（ImageButton 强转不变）。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="horizontal"
-    android:padding="10dp"
+    android:padding="12dp"
     android:id="@+id/item"
     android:focusable="true"
     android:clickable="true"
-    android:background="@drawable/launcher_button_light_gray"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/md3_entry_bg"
+    android:foreground="?attr/selectableItemBackground"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
@@ -13,6 +27,7 @@
         android:layout_gravity="center"
         android:layout_width="24dp"
         android:layout_height="24dp"
+        android:scaleType="centerInside"
         android:id="@+id/mod_type_icon"/>
 
     <LinearLayout
@@ -33,18 +48,23 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="@dimen/text_size_middle"
-                android:textColor="@color/colorPureBlack"
+                android:textColor="?attr/colorOnSurface"
                 android:id="@+id/mod_name"/>
 
             <TextView
-                android:tag="text_primary_color"
                 android:layout_marginStart="10dp"
                 android:layout_gravity="center"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
+                android:gravity="center"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:background="@drawable/md3_chip_bg"
                 android:textSize="@dimen/text_size_small"
-                android:textColor="@color/colorAccent"
+                android:textColor="?attr/colorOnSecondaryContainer"
                 android:id="@+id/mod_type"/>
 
         </LinearLayout>
@@ -53,14 +73,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:singleLine="true"
-            android:textColor="@color/colorLightWhite"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="12sp"
             android:id="@+id/mod_date"/>
 
     </LinearLayout>
 
     <ImageButton
-        android:background="@drawable/ic_outline_save_black"
+        android:src="@drawable/ic_outline_save_black"
+        android:tint="?attr/colorOnSurfaceVariant"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:layout_gravity="center"
         android:layout_width="24dp"
         android:layout_height="24dp"

@@ -29,10 +29,29 @@
        loading_local_version_progress / start_download_mc_ui /
        refresh_local_version_list / start_add_game_directory_ui /
        start_ui_download_minecraft / start_install_package_ui / start_ui_global_setting
-     ★ 根节点保持 LinearLayout（VersionListUI 里 `public LinearLayout versionListUI` 会强转）。 -->
+     ★ 根节点保持 LinearLayout（VersionListUI 里 `public LinearLayout versionListUI` 会强转）。
+
+     ★ Phase 1.5 批 5d：**整页 MD3 重做**（VersionListUI.java 按 TextView 强转
+       start_download_mc_ui 与 5 个分类 tab，按 ListView/LinearLayout 强转其余，全部不动）：
+     · 根加 tag="md3"，ThemeRefreshUtils 整子树跳过命令式重染；
+     · 左栏「刷新 / 添加游戏目录」：qcl_button_gray+白字 → **tonal 胶囊**
+       （md3_button_tonal_bg + 图标 src/tint onSecondaryContainer + 文字
+       onSecondaryContainer + foreground 水波纹）；
+     · 右栏顶排三钮：外层 qcl_gray_translucent_bar 灰条 → **去背景**；
+       「下载新版本」= 主操作 → **filled 胶囊**（md3_button_filled_bg + onPrimary），
+       「安装整合包 / 全局设置」= 次操作 → **tonal 胶囊**；图标 white PNG 改
+       src + tint 吃按钮前景色；
+     · 分类 tab 5 个：qcl_launch_block_bg 实色块 → **@drawable/md3_tab_bg**
+       （state_activated→secondaryContainer 胶囊）+ textColor=@color/md3_tab_text，
+       选中态由 VersionListUI.applyCategoryFilter → setActivated 驱动；
+     · ListView local_version_list：qcl_dialog_gray → 透明 + 规范 7（无分隔/无滚动条，
+       行距交给 item_local_version marginBottom=8dp）；
+     · 空态大字 start_download_mc_ui：colorLinkBlue → ?attr/colorPrimary；
+     · 左栏目录容器保持透明（行卡化交给 item_content_list = md3_row_select_bg）。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:visibility="invisible"
     android:id="@+id/ui_version_list"
+    android:tag="md3"
     android:background="@color/launcher_ui_background"
     android:orientation="vertical"
     android:layout_width="match_parent"
@@ -52,7 +71,8 @@
             android:layout_height="match_parent"
             android:layout_weight="3">
 
-            <!-- 目录列表（可滚动；game_dir_row 改为**垂直**排列，每项目占满栏宽） -->
+            <!-- 目录列表（可滚动；game_dir_row 改为**垂直**排列，每项目占满栏宽。
+                 容器透明——目录条目由 item_content_list 自带 md3_row_select_bg 卡底） -->
             <ScrollView
                 android:scrollbars="none"
                 android:layout_width="match_parent"
@@ -75,9 +95,10 @@
 
             </ScrollView>
 
-            <!-- 刷新（照 FCL @id/refresh：目录列表正下方） -->
+            <!-- 刷新（照 FCL @id/refresh：目录列表正下方）→ tonal 胶囊 -->
             <LinearLayout
-                android:background="@drawable/qcl_button_gray"
+                android:background="@drawable/md3_button_tonal_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/refresh_local_version_list"
@@ -93,7 +114,8 @@
                     android:layout_gravity="center"
                     android:layout_width="@dimen/qcl_topbtn_icon"
                     android:layout_height="@dimen/qcl_topbtn_icon"
-                    android:background="@drawable/ic_baseline_refresh_white"/>
+                    android:src="@drawable/ic_baseline_refresh_black"
+                    android:tint="?attr/colorOnSecondaryContainer"/>
 
                 <TextView
                     android:singleLine="true"
@@ -106,13 +128,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/version_list_ui_refresh"
-                    android:textColor="@color/colorPureWhite"/>
+                    android:textColor="?attr/colorOnSecondaryContainer"/>
 
             </LinearLayout>
 
-            <!-- 添加游戏目录（照 FCL @id/new_profile：左栏最底部） -->
+            <!-- 添加游戏目录（照 FCL @id/new_profile：左栏最底部）→ tonal 胶囊 -->
             <LinearLayout
-                android:background="@drawable/qcl_button_gray"
+                android:background="@drawable/md3_button_tonal_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/start_add_game_directory_ui"
@@ -128,7 +151,8 @@
                     android:layout_gravity="center"
                     android:layout_width="@dimen/qcl_topbtn_icon"
                     android:layout_height="@dimen/qcl_topbtn_icon"
-                    android:background="@drawable/ic_baseline_add_white"/>
+                    android:src="@drawable/ic_baseline_add_black"
+                    android:tint="?attr/colorOnSecondaryContainer"/>
 
                 <TextView
                     android:singleLine="true"
@@ -141,7 +165,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/version_list_ui_add_dir"
-                    android:textColor="@color/colorPureWhite"/>
+                    android:textColor="?attr/colorOnSecondaryContainer"/>
 
             </LinearLayout>
 
@@ -157,8 +181,9 @@
 
             <!-- ★★★ 1.5.0：**顶部分类**（照 FCL page_version_list.xml 的 @id/category TabLayout：
                  全部 / Fabric / Forge / NeoForge / 其他）。
-                 FCL 用 FCLTabLayout，QCL 没有 material 依赖 ⇒ 用一排**均分按钮**等价实现，
-                 选中态由 VersionListUI.applyCategoryFilter() 切背景。
+                 ★ Phase 1.5 批 5d：qcl_launch_block_bg 实色块 → md3_tab_bg 胶囊
+                   （state_activated→secondaryContainer），文字走 md3_tab_text selector，
+                   选中态由 VersionListUI.applyCategoryFilter 的 setActivated 驱动。
                  ★ Fabric / Forge / NeoForge 是专名，不翻译；「全部 / 其他」复用已有的多语言字符串。 -->
             <LinearLayout
                 android:orientation="horizontal"
@@ -172,7 +197,8 @@
                     android:id="@+id/version_category_all"
                     android:clickable="true"
                     android:focusable="true"
-                    android:background="@drawable/qcl_launch_block_bg"
+                    android:background="@drawable/md3_tab_bg"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -182,7 +208,7 @@
                     android:paddingBottom="@dimen/qcl_topbtn_pad_v"
                     android:text="@string/modrinth_category_all"
                     android:textSize="@dimen/qcl_topbtn_text"
-                    android:textColor="@color/qcl_nav_text_primary"/>
+                    android:textColor="@color/md3_tab_text"/>
 
                 <TextView
                     android:singleLine="true"
@@ -190,7 +216,8 @@
                     android:id="@+id/version_category_fabric"
                     android:clickable="true"
                     android:focusable="true"
-                    android:background="@drawable/qcl_launch_block_bg"
+                    android:background="@drawable/md3_tab_bg"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -200,7 +227,7 @@
                     android:paddingBottom="@dimen/qcl_topbtn_pad_v"
                     android:text="Fabric"
                     android:textSize="@dimen/qcl_topbtn_text"
-                    android:textColor="@color/qcl_nav_text_primary"/>
+                    android:textColor="@color/md3_tab_text"/>
 
                 <TextView
                     android:singleLine="true"
@@ -208,7 +235,8 @@
                     android:id="@+id/version_category_forge"
                     android:clickable="true"
                     android:focusable="true"
-                    android:background="@drawable/qcl_launch_block_bg"
+                    android:background="@drawable/md3_tab_bg"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -218,7 +246,7 @@
                     android:paddingBottom="@dimen/qcl_topbtn_pad_v"
                     android:text="Forge"
                     android:textSize="@dimen/qcl_topbtn_text"
-                    android:textColor="@color/qcl_nav_text_primary"/>
+                    android:textColor="@color/md3_tab_text"/>
 
                 <TextView
                     android:singleLine="true"
@@ -226,7 +254,8 @@
                     android:id="@+id/version_category_neoforge"
                     android:clickable="true"
                     android:focusable="true"
-                    android:background="@drawable/qcl_launch_block_bg"
+                    android:background="@drawable/md3_tab_bg"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -236,7 +265,7 @@
                     android:paddingBottom="@dimen/qcl_topbtn_pad_v"
                     android:text="NeoForge"
                     android:textSize="@dimen/qcl_topbtn_text"
-                    android:textColor="@color/qcl_nav_text_primary"/>
+                    android:textColor="@color/md3_tab_text"/>
 
                 <TextView
                     android:singleLine="true"
@@ -244,7 +273,8 @@
                     android:id="@+id/version_category_other"
                     android:clickable="true"
                     android:focusable="true"
-                    android:background="@drawable/qcl_launch_block_bg"
+                    android:background="@drawable/md3_tab_bg"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -253,20 +283,21 @@
                     android:paddingBottom="@dimen/qcl_topbtn_pad_v"
                     android:text="@string/modrinth_category_misc"
                     android:textSize="@dimen/qcl_topbtn_text"
-                    android:textColor="@color/qcl_nav_text_primary"/>
+                    android:textColor="@color/md3_tab_text"/>
 
             </LinearLayout>
 
-            <!-- 顶排操作按钮（照 FCL 右栏顶部的 category 位置；均分自适应，永远在屏幕内） -->
+            <!-- 顶排操作按钮（照 FCL 右栏顶部的 category 位置；均分自适应，永远在屏幕内。
+                 ★ 批 5d：外层 qcl_gray_translucent_bar 灰条 → 去背景） -->
             <LinearLayout
-                android:background="@color/qcl_gray_translucent_bar"
                 android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
-                <!-- 下载新版本 -->
+                <!-- 下载新版本（主操作 → filled 胶囊） -->
                 <LinearLayout
-                    android:background="@drawable/qcl_button_gray"
+                    android:background="@drawable/md3_button_filled_bg"
+                    android:foreground="?attr/selectableItemBackground"
                     android:focusable="true"
                     android:clickable="true"
                     android:id="@+id/start_ui_download_minecraft"
@@ -283,7 +314,8 @@
                         android:layout_gravity="center"
                         android:layout_width="@dimen/qcl_topbtn_icon"
                         android:layout_height="@dimen/qcl_topbtn_icon"
-                        android:background="@drawable/ic_baseline_add_white"/>
+                        android:src="@drawable/ic_baseline_add_black"
+                        android:tint="?attr/colorOnPrimary"/>
 
                     <TextView
                         android:singleLine="true"
@@ -296,13 +328,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/version_list_ui_download_new_version"
-                        android:textColor="@color/colorPureWhite"/>
+                        android:textColor="?attr/colorOnPrimary"/>
 
                 </LinearLayout>
 
-                <!-- 安装整合包 -->
+                <!-- 安装整合包（次操作 → tonal 胶囊） -->
                 <LinearLayout
-                    android:background="@drawable/qcl_button_gray"
+                    android:background="@drawable/md3_button_tonal_bg"
+                    android:foreground="?attr/selectableItemBackground"
                     android:focusable="true"
                     android:clickable="true"
                     android:id="@+id/start_install_package_ui"
@@ -319,7 +352,8 @@
                         android:layout_gravity="center"
                         android:layout_width="@dimen/qcl_topbtn_icon"
                         android:layout_height="@dimen/qcl_topbtn_icon"
-                        android:background="@drawable/ic_baseline_pack_white"/>
+                        android:src="@drawable/ic_baseline_pack_white"
+                        android:tint="?attr/colorOnSecondaryContainer"/>
 
                     <TextView
                         android:singleLine="true"
@@ -332,13 +366,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/version_list_ui_install_package"
-                        android:textColor="@color/colorPureWhite"/>
+                        android:textColor="?attr/colorOnSecondaryContainer"/>
 
                 </LinearLayout>
 
-                <!-- 全局设置 -->
+                <!-- 全局设置（次操作 → tonal 胶囊） -->
                 <LinearLayout
-                    android:background="@drawable/qcl_button_gray"
+                    android:background="@drawable/md3_button_tonal_bg"
+                    android:foreground="?attr/selectableItemBackground"
                     android:focusable="true"
                     android:clickable="true"
                     android:id="@+id/start_ui_global_setting"
@@ -354,7 +389,8 @@
                         android:layout_gravity="center"
                         android:layout_width="@dimen/qcl_topbtn_icon"
                         android:layout_height="@dimen/qcl_topbtn_icon"
-                        android:background="@drawable/ic_baseline_settings_white"/>
+                        android:src="@drawable/ic_baseline_settings_white"
+                        android:tint="?attr/colorOnSecondaryContainer"/>
 
                     <TextView
                         android:singleLine="true"
@@ -367,7 +403,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/version_list_ui_global_setting"
-                        android:textColor="@color/colorPureWhite"/>
+                        android:textColor="?attr/colorOnSecondaryContainer"/>
 
                 </LinearLayout>
 
@@ -387,23 +423,30 @@
                     android:layout_centerInParent="true"
                     android:id="@+id/loading_local_version_progress"/>
 
-                <!-- 「还没有任何版本，点这里去下载」—— 列表为空时铺满整个区域可点 -->
+                <!-- 「还没有任何版本，点这里去下载」—— 列表为空时铺满整个区域可点。
+                     ★ 批 5d：colorLinkBlue → ?attr/colorPrimary（MD3 强调语义） -->
                 <TextView
                     android:clickable="true"
                     android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:textColor="@color/colorLinkBlue"
+                    android:textColor="?attr/colorPrimary"
                     android:textSize="23sp"
                     android:text="@string/version_list_ui_none"
                     android:id="@+id/start_download_mc_ui"/>
 
+                <!-- ★ 批 5d：qcl_dialog_gray 灰面板 → 透明（规范 7），
+                     行距交给 item_local_version 根 marginBottom=8dp -->
                 <ListView
                     android:visibility="gone"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/qcl_dialog_gray"
+                    android:divider="@android:color/transparent"
+                    android:dividerHeight="0dp"
+                    android:scrollbars="none"
+                    android:background="@android:color/transparent"
                     android:id="@+id/local_version_list"/>
 
             </RelativeLayout>

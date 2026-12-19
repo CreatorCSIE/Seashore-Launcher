@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：tab 图标色（选中=onSecondaryContainer，未选=onSurfaceVariant）。
+     用法：ImageView src + android:tint="@color/md3_tab_icon" + duplicateParentState。
+     使用范围限制同 md3_nav_item_icon。 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true" android:color="?attr/colorOnSecondaryContainer"/>
+    <item android:color="?attr/colorOnSurfaceVariant"/>
+</selector>

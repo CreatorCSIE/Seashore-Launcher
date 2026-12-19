@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：顶栏分类 tab 条目底（游戏管理/下载/版本列表分类共用）。
+     选中态 = secondaryContainer 胶囊（ZL2 NavigationRailItem/FilterChip 同语言，
+     状态源 = 条目自身 state_activated，Java 切页时 setActivated 驱动）；
+     未选 = 透明（水波纹由 foreground 承担）。
+     ★ ?attr 引用只可用于 Material3 主题树（MainActivity 内容）。 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp"/>
+            <solid android:color="?attr/colorSecondaryContainer"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp"/>
+            <solid android:color="@android:color/transparent"/>
+        </shape>
+    </item>
+</selector>

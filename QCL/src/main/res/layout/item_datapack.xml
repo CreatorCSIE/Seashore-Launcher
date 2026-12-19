@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：数据包行**卡化 + 选中态**（DatapackListAdapter 消费，
+     list/local/save/ 旧皮命中的同法处理，item 根 id 不动）：
+     · 内层 item 根 launcher_button_white_blue → @drawable/md3_row_select_bg
+       （多选勾选 = secondaryContainer / 普通 = surfaceContainerHigh），
+       DatapackListAdapter 的 launcher_view_selected HSV 染色 → setActivated；
+     · CheckBox 去 tag=tint_accent_color，吃 M3 主题控件色；
+     · name → ?attr/colorOnSurface；info 旧 colorLightWhite → ?attr/colorOnSurfaceVariant；
+     · foreground=?attr/selectableItemBackground 水波纹。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -17,12 +25,12 @@
         android:clickable="true"
         android:focusable="true"
         android:id="@+id/item"
-        android:background="@drawable/launcher_button_white_blue"
+        android:background="@drawable/md3_row_select_bg"
+        android:foreground="?attr/selectableItemBackground"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
         <CheckBox
-            android:tag="tint_accent_color"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
@@ -41,14 +49,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/name"
-                android:textColor="@color/colorPureBlack"
+                android:textColor="?attr/colorOnSurface"
                 android:textSize="@dimen/text_size_middle"/>
 
             <TextView
                 android:singleLine="true"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/colorLightWhite"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:id="@+id/info"
                 android:textSize="@dimen/text_size_small"/>
 

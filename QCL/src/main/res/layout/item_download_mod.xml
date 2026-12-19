@@ -1,18 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：下载资源列表行（模组/整合包/资源包/光影/世界共用）MD3 卡片化。
+     · 外层根（无 id，DownloadResourceAdapter 只按 R.id.item 找控件并强转 LinearLayout）：
+       layout_marginBottom=8dp（规格）+ paddingBottom=8dp —— ListView 实测忽略 item 根 margin，
+       padding 才是行卡间距的兑现手段（见汇报偏离说明）。
+     · 内层 @+id/item（行卡，仍 LinearLayout）：旧灰蓝行底 → md3_entry_bg
+       + foreground=?attr/selectableItemBackground；padding 3dp→10dp（卡片留白）。
+     · 标题 mod_name → ?attr/colorOnSurface；分类/简介 → ?attr/colorOnSurfaceVariant；
+       mod_source 来源徽标 → md3_chip_bg + ?attr/colorOnSecondaryContainer；
+       mod_favorite 星标旧强调色 → ?attr/colorPrimary；去旧死 tag（文字主色命令式染色）。
+     · mod_icon 是模组彩色图标（占位图 + 网络图），保持不动、不 tint。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:paddingTop="0dp"
-    android:paddingBottom="0dp"
+    android:layout_marginBottom="8dp"
+    android:paddingBottom="8dp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
     <LinearLayout
         android:id="@+id/item"
         android:clickable="true"
-        android:padding="3dp"
+        android:padding="10dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/launcher_button_gray_blue"
+        android:background="@drawable/md3_entry_bg"
+        android:foreground="?attr/selectableItemBackground"
         android:orientation="horizontal"
         android:focusable="true">
 
@@ -45,11 +56,10 @@
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:textSize="13sp"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:id="@+id/mod_name"/>
 
                 <TextView
-                    android:tag="text_primary_color"
                     android:layout_marginStart="10dp"
                     android:layout_gravity="center"
                     android:layout_width="wrap_content"
@@ -57,10 +67,11 @@
                     android:singleLine="true"
                     android:ellipsize="end"
                     android:textSize="@dimen/text_size_small"
-                    android:textColor="@color/colorAccent"
+                    android:textColor="?attr/colorOnSurfaceVariant"
                     android:id="@+id/mod_categories"/>
                   <!-- ★★★ 2026-10-25（1.5.5）：来源徽标（CurseForge / Modrinth）。
-                       照 FCL 的列表：聚合搜索时两站的结果并排显示，必须一眼看出这条来自哪站。 -->
+                       照 FCL 的列表：聚合搜索时两站的结果并排显示，必须一眼看出这条来自哪站。
+                       ★ 批 5d：升级成 md3_chip_bg 徽标形态。 -->
                     <TextView
                         android:layout_marginStart="6dp"
                         android:layout_gravity="center"
@@ -68,24 +79,26 @@
                         android:layout_height="wrap_content"
                         android:singleLine="true"
                         android:ellipsize="end"
+                        android:gravity="center"
+                        android:paddingLeft="6dp"
+                        android:paddingRight="6dp"
+                        android:paddingTop="2dp"
+                        android:paddingBottom="2dp"
+                        android:background="@drawable/md3_chip_bg"
                         android:textSize="10sp"
-                        android:textColor="@color/colorLightWhite"
+                        android:textColor="?attr/colorOnSecondaryContainer"
                         android:id="@+id/mod_source"/>
 
             </LinearLayout>
 
             <!-- ★★★★★ 2026-10-11 修（用户实测「模组的描述文字是黑色的，没有统一到主题色，
-                 而且不随昼夜变化」）：
-                 这里**漏写了 android:textColor** ⇒ 用系统默认深色（黑）⇒
-                 深色背景下几乎看不见、夜间更看不见。
-                 与上面 mod_name 保持同一口径：用 colorPureBlack
-                 （该色在 values-night 里是 #FFFFFFFF ⇒ 自动随昼夜翻转）。 -->
+                 而且不随昼夜变化」）：这里补上 MD3 次要文字色（随主题日夜翻转）。 -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
                 android:textSize="10sp"
-                android:textColor="@color/colorLightWhite"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:id="@+id/mod_introduction"/>
 
         </LinearLayout>
@@ -101,8 +114,9 @@
             android:paddingEnd="4dp"
             android:paddingTop="2dp"
             android:paddingBottom="2dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:textSize="15sp"
-            android:textColor="@color/colorAccent"
+            android:textColor="?attr/colorPrimary"
             android:text="☆"/>
 
     </LinearLayout>

@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：版本设置子页**整页 MD3 重做**。
+     · 根 ui_version_setting 加 tag="md3"（VersionSettingUI 按 LinearLayout 强转，类型不动）；
+     · 旧皮白底块 launcher_view_light_gray → @drawable/md3_card_bg（任务 2 择一说明：
+       本页是「设置式」分组页，沿用 5b 设置页的分组卡语言——容器卡保留，
+       卡内行透明 + outlineVariant 分隔线，不逐行卡化）；
+     · 卡内可点行 launcher_button_light_gray → 去背景 + foreground 水波纹；
+     · 主操作钮 start_global_game_setting_from_private：launcher_button_blue+白字+
+       tag=tint_accent_color → filled 胶囊（md3_button_filled_bg + onPrimary）；
+       次操作钮 manage_control_layout_isolate：launcher_setting_button+colorAccent →
+       tonal 胶囊（md3_button_tonal_bg + onSecondaryContainer）；
+     · 输入域 colorLightGray 平底色 → @drawable/md3_field_bg（圆角 + onSurface 字）；
+     · 调试警示卡 launcher_view_yellow+colorBrown → md3_field_bg 底 +
+       backgroundTint=?attr/colorErrorContainer，文字/图标 → onErrorContainer/colorError；
+     · 文字层级：标题/正文 ?attr/colorOnSurface，值/摘要 ?attr/colorOnSurfaceVariant
+       （旧 colorLightWhite 在白底不可见的毛病一并治好）；分隔线 → ?attr/colorOutlineVariant；
+     · SwitchCompat 的 tag=tint_accent_color 全删（吃 M3 主题轨道色）；
+     · 图标：单色（create/close/folder/arrow_down/arrow_forward/alert）→ src + tint；
+       彩色版本图标 version_icon_view 保持 background 不 tint
+       （VersionSettingUI.onRefresh/IconPicker 运行时 setBackground 覆盖位图）；
+     · 全部 id 原样保留（VersionSettingUI.onCreate findViewById 清单 +
+       isolate_alert_* GONE 占位按原注释保留）。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ui_version_setting"
+    android:tag="md3"
     android:visibility="invisible"
     android:orientation="vertical"
     android:layout_width="match_parent"
@@ -8,7 +30,8 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -34,9 +57,10 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text=""
-                    android:textColor="@color/colorPureBlack" />
+                    android:textColor="?attr/colorOnSurface" />
             </LinearLayout>
 
+            <!-- 版本图标行（分组卡） -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -45,7 +69,7 @@
                 android:paddingBottom="12dp"
                 android:paddingLeft="15dp"
                 android:paddingRight="15dp"
-                android:background="@drawable/launcher_view_light_gray">
+                android:background="@drawable/md3_card_bg">
 
                 <TextView
                     android:singleLine="true"
@@ -54,13 +78,14 @@
                     android:layout_gravity="center"
                     android:text="@string/version_setting_ui_icon"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textColor="?attr/colorOnSurface"/>
 
                 <View
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     android:layout_weight="1"/>
 
+                <!-- ★ 彩色版本图标：VersionSettingUI 运行时 setBackground 覆盖位图，保持不动不 tint -->
                 <ImageView
                     android:layout_width="32dp"
                     android:layout_height="32dp"
@@ -72,7 +97,9 @@
                     android:layout_marginStart="15dp"
                     android:layout_width="18dp"
                     android:layout_height="18dp"
-                    android:background="@drawable/ic_baseline_create_black"
+                    android:src="@drawable/ic_baseline_create_black"
+                    android:tint="?attr/colorOnSurfaceVariant"
+                    android:background="?attr/selectableItemBackgroundBorderless"
                     android:layout_gravity="center"
                     android:id="@+id/edit_version_icon"/>
 
@@ -80,7 +107,9 @@
                     android:layout_marginStart="15dp"
                     android:layout_width="18dp"
                     android:layout_height="18dp"
-                    android:background="@drawable/ic_baseline_close_black"
+                    android:src="@drawable/ic_baseline_close_black"
+                    android:tint="?attr/colorOnSurfaceVariant"
+                    android:background="?attr/selectableItemBackgroundBorderless"
                     android:layout_gravity="center"
                     android:id="@+id/reset_version_icon"/>
 
@@ -99,7 +128,7 @@
                     android:layout_gravity="center"
                     android:text="@string/version_setting_ui_check"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:textStyle="bold"
                     android:id="@+id/check_isolated_setting"/>
 
@@ -108,18 +137,19 @@
                     android:layout_height="0dp"
                     android:layout_weight="1"/>
 
+                <!-- 主操作：跳全局游戏设置 → filled 胶囊 -->
                 <Button
                     android:minWidth="0dp"
-                    android:paddingStart="10dp"
-                    android:paddingEnd="10dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
                     android:singleLine="true"
                     android:textAllCaps="false"
-                    android:tag="tint_accent_color"
-                    android:background="@drawable/launcher_button_blue"
+                    android:background="@drawable/md3_button_filled_bg"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_width="wrap_content"
                     android:layout_height="36dp"
                     android:text="@string/version_setting_ui_global"
-                    android:textColor="@color/colorPureWhite"
+                    android:textColor="?attr/colorOnPrimary"
                     android:textSize="14sp"
                     android:id="@+id/start_global_game_setting_from_private"/>
 
@@ -131,12 +161,13 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
+                <!-- Java 路径 + 版本隔离 + 内存 + 分辨率 + 日志 + 服务器（一张大分组卡） -->
                 <LinearLayout
                     android:layout_marginTop="12dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:background="@drawable/launcher_view_light_gray">
+                    android:background="@drawable/md3_card_bg">
 
                     <LinearLayout
                         android:id="@+id/show_java_selector_isolate"
@@ -146,10 +177,10 @@
                         android:paddingRight="15dp"
                         android:clickable="true"
                         android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:background="@drawable/launcher_button_light_gray">
+                        android:orientation="horizontal">
 
                         <LinearLayout
                             android:layout_gravity="center"
@@ -164,14 +195,14 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textSize="@dimen/text_size_middle"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurface"
                                 android:text="@string/game_setting_ui_java_path" />
 
                             <TextView
                                 android:singleLine="true"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/colorLightWhite"
+                                android:textColor="?attr/colorOnSurfaceVariant"
                                 android:textSize="@dimen/text_size_middle"
                                 android:id="@+id/java_path_text_isolate" />
 
@@ -182,7 +213,8 @@
                             android:layout_gravity="center"
                             android:layout_width="18dp"
                             android:layout_height="18dp"
-                            android:background="@drawable/ic_baseline_keyboard_arrow_down_black" />
+                            android:src="@drawable/ic_baseline_keyboard_arrow_down_black"
+                            android:tint="?attr/colorOnSurfaceVariant" />
 
                     </LinearLayout>
 
@@ -210,7 +242,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/game_setting_ui_java_path_auto"
                                 android:textSize="@dimen/text_size_middle"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurface"
                                 android:id="@+id/check_java_path_auto_isolate"/>
 
                         </LinearLayout>
@@ -229,7 +261,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/game_setting_ui_java_path_8"
                                 android:textSize="@dimen/text_size_middle"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurface"
                                 android:id="@+id/check_java_path_8_isolate"/>
 
                             <View
@@ -243,7 +275,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:singleLine="true"
-                                android:textColor="@color/colorLightWhite"
+                                android:textColor="?attr/colorOnSurfaceVariant"
                                 android:textSize="@dimen/text_size_small"
                                 android:id="@+id/java_8_path_isolate"/>
 
@@ -263,7 +295,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/game_setting_ui_java_path_17"
                                 android:textSize="@dimen/text_size_middle"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurface"
                                 android:id="@+id/check_java_path_17_isolate"/>
 
                             <View
@@ -277,7 +309,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:singleLine="true"
-                                android:textColor="@color/colorLightWhite"
+                                android:textColor="?attr/colorOnSurfaceVariant"
                                 android:textSize="@dimen/text_size_small"
                                 android:id="@+id/java_17_path_isolate"/>
 
@@ -297,7 +329,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/game_setting_ui_java_path_21"
                                 android:textSize="@dimen/text_size_middle"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurface"
                                 android:id="@+id/check_java_path_21_isolate"/>
 
                             <View
@@ -311,7 +343,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:singleLine="true"
-                                android:textColor="@color/colorLightWhite"
+                                android:textColor="?attr/colorOnSurfaceVariant"
                                 android:textSize="@dimen/text_size_small"
                                 android:id="@+id/java_21_path_isolate"/>
 
@@ -331,7 +363,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/game_setting_ui_java_path_25"
                                 android:textSize="@dimen/text_size_middle"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurface"
                                 android:id="@+id/check_java_path_25_isolate"/>
 
                             <View
@@ -345,7 +377,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
                                 android:singleLine="true"
-                                android:textColor="@color/colorLightWhite"
+                                android:textColor="?attr/colorOnSurfaceVariant"
                                 android:textSize="@dimen/text_size_small"
                                 android:id="@+id/java_25_path_isolate"/>
 
@@ -356,7 +388,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1px"
-                        android:background="@color/colorDarkGray"/>
+                        android:background="?attr/colorOutlineVariant"/>
 
                     <LinearLayout
                         android:id="@+id/show_game_directory_selector_isolate"
@@ -366,10 +398,10 @@
                         android:paddingRight="15dp"
                         android:clickable="true"
                         android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:background="@drawable/launcher_button_light_gray">
+                        android:orientation="horizontal">
 
                         <LinearLayout
                             android:layout_gravity="center"
@@ -384,14 +416,14 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textSize="@dimen/text_size_middle"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurface"
                                 android:text="@string/game_setting_ui_version_isolation" />
 
                             <TextView
                                 android:singleLine="true"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/colorLightWhite"
+                                android:textColor="?attr/colorOnSurfaceVariant"
                                 android:textSize="@dimen/text_size_middle"
                                 android:id="@+id/game_directory_text_isolate" />
 
@@ -402,7 +434,8 @@
                             android:layout_gravity="center"
                             android:layout_width="18dp"
                             android:layout_height="18dp"
-                            android:background="@drawable/ic_baseline_keyboard_arrow_down_black" />
+                            android:src="@drawable/ic_baseline_keyboard_arrow_down_black"
+                            android:tint="?attr/colorOnSurfaceVariant" />
 
                     </LinearLayout>
 
@@ -430,7 +463,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/game_setting_ui_version_isolation_default"
                                 android:textSize="@dimen/text_size_middle"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurface"
                                 android:id="@+id/check_default_game_dir_isolate"/>
 
                         </LinearLayout>
@@ -449,7 +482,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/game_setting_ui_version_isolation_isolate"
                                 android:textSize="@dimen/text_size_middle"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurface"
                                 android:id="@+id/check_isolate_game_dir_isolate"/>
 
                         </LinearLayout>
@@ -468,7 +501,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/universal_setting_ui_cache_custom"
                                 android:textSize="@dimen/text_size_middle"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurface"
                                 android:id="@+id/check_custom_game_dir_isolate"/>
 
                             <View
@@ -479,11 +512,12 @@
                             <EditText
                                 android:singleLine="true"
                                 android:textSize="@dimen/text_size_middle"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurface"
+                                android:textColorHint="?attr/colorOnSurfaceVariant"
                                 android:layout_gravity="center"
                                 android:layout_width="200dp"
                                 android:layout_height="32dp"
-                                android:background="@color/colorLightGray"
+                                android:background="@drawable/md3_field_bg"
                                 android:paddingLeft="8dp"
                                 android:paddingRight="8dp"
                                 android:id="@+id/edit_game_dir_path_isolate"
@@ -492,10 +526,12 @@
                             <ImageButton
                                 android:id="@+id/select_game_dir_path_isolate"
                                 android:layout_marginEnd="5dp"
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
                                 android:layout_gravity="center"
-                                android:background="@drawable/ic_baseline_folder_black"
+                                android:src="@drawable/ic_baseline_folder_black"
+                                android:tint="?attr/colorOnSurfaceVariant"
+                                android:background="?attr/selectableItemBackgroundBorderless"
                                 android:layout_marginStart="15dp"/>
 
                         </LinearLayout>
@@ -505,7 +541,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1px"
-                        android:background="@color/colorDarkGray"/>
+                        android:background="?attr/colorOutlineVariant"/>
 
                     <TextView
                         android:singleLine="true"
@@ -513,7 +549,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/game_setting_ui_game_ram"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="?attr/colorOnSurface"
                         android:layout_marginTop="12dp"
                         android:layout_marginStart="15dp"/>
 
@@ -527,7 +563,7 @@
                         android:text="@string/game_setting_ui_auto_ram"
                         android:textSize="@dimen/text_size_middle"
                         android:textStyle="bold"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textColor="?attr/colorOnSurface"/>
 
                     <LinearLayout
                         android:layout_marginTop="5dp"
@@ -544,7 +580,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/game_setting_ui_min_ram"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"/>
+                            android:textColor="?attr/colorOnSurface"/>
 
                         <SeekBar
                             android:layout_gravity="center"
@@ -561,8 +597,9 @@
                             android:layout_marginStart="10dp"
                             android:layout_width="64dp"
                             android:layout_height="32dp"
-                            android:background="@color/colorLightGray"
+                            android:background="@drawable/md3_field_bg"
                             android:singleLine="true"
+                            android:textColor="?attr/colorOnSurface"
                             android:textSize="@dimen/text_size_middle"
                             android:id="@+id/edit_ram_isolate"/>
 
@@ -574,7 +611,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/game_setting_ui_ram"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"/>
+                            android:textColor="?attr/colorOnSurface"/>
 
                     </LinearLayout>
 
@@ -601,7 +638,7 @@
                             android:layout_height="wrap_content"
                             android:id="@+id/used_ram_text_isolate"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"/>
+                            android:textColor="?attr/colorOnSurfaceVariant"/>
 
                         <View
                             android:layout_width="0dp"
@@ -614,14 +651,14 @@
                             android:layout_height="wrap_content"
                             android:id="@+id/actual_ram_text_isolate"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"/>
+                            android:textColor="?attr/colorOnSurfaceVariant"/>
 
                     </LinearLayout>
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1px"
-                        android:background="@color/colorDarkGray"
+                        android:background="?attr/colorOutlineVariant"
                         android:layout_marginTop="10dp"/>
 
                     <LinearLayout
@@ -640,7 +677,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/game_setting_ui_resolution"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"/>
+                            android:textColor="?attr/colorOnSurface"/>
 
                         <SeekBar
                             android:layout_weight="1"
@@ -654,10 +691,11 @@
                             android:layout_gravity="center"
                             android:layout_width="64dp"
                             android:layout_height="32dp"
-                            android:background="@color/colorLightGray"
+                            android:background="@drawable/md3_field_bg"
                             android:paddingLeft="8dp"
                             android:paddingRight="8dp"
                             android:singleLine="true"
+                            android:textColor="?attr/colorOnSurface"
                             android:textSize="@dimen/text_size_middle"
                             android:id="@+id/edit_scale_factor_text_isolate"/>
 
@@ -668,7 +706,7 @@
                             android:layout_height="wrap_content"
                             android:text="%"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"
+                            android:textColor="?attr/colorOnSurface"
                             android:layout_gravity="center"/>
 
                     </LinearLayout>
@@ -676,7 +714,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1px"
-                        android:background="@color/colorGray"/>
+                        android:background="?attr/colorOutlineVariant"/>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -694,7 +732,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/game_setting_ui_log"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"/>
+                            android:textColor="?attr/colorOnSurface"/>
 
                         <View
                             android:layout_width="0dp"
@@ -712,7 +750,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1px"
-                        android:background="@color/colorDarkGray"/>
+                        android:background="?attr/colorOutlineVariant"/>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -730,7 +768,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/game_setting_ui_server"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"/>
+                            android:textColor="?attr/colorOnSurface"/>
 
                         <EditText
                             android:singleLine="true"
@@ -739,8 +777,10 @@
                             android:layout_width="0dp"
                             android:layout_height="32dp"
                             android:textSize="@dimen/text_size_middle"
+                            android:textColor="?attr/colorOnSurface"
                             android:hint="@string/game_setting_ui_server_hint"
-                            android:background="@color/colorLightGray"
+                            android:textColorHint="?attr/colorOnSurfaceVariant"
+                            android:background="@drawable/md3_field_bg"
                             android:paddingStart="8dp"
                             android:paddingEnd="8dp"
                             android:id="@+id/edit_mc_server_isolate"/>
@@ -756,7 +796,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:text="@string/game_setting_ui_advance_setting"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="@dimen/text_size_middle"/>
 
                 <TextView
@@ -765,14 +805,15 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/game_setting_ui_control_setting"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="@dimen/text_size_middle"/>
 
+                <!-- 控制设置分组卡 -->
                 <LinearLayout
                     android:layout_marginTop="10dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/launcher_view_light_gray"
+                    android:background="@drawable/md3_card_bg"
                     android:orientation="vertical">
 
                     <LinearLayout
@@ -782,10 +823,10 @@
                         android:paddingRight="15dp"
                         android:clickable="true"
                         android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:background="@drawable/launcher_button_light_gray">
+                        android:orientation="horizontal">
 
                         <LinearLayout
                             android:layout_gravity="center"
@@ -800,23 +841,24 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textSize="@dimen/text_size_middle"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurface"
                                 android:text="@string/game_setting_ui_control_layout" />
 
                             <TextView
                                 android:singleLine="true"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textColor="@color/colorLightWhite"
+                                android:textColor="?attr/colorOnSurfaceVariant"
                                 android:textSize="@dimen/text_size_middle"
                                 android:id="@+id/control_layout_isolate" />
 
                         </LinearLayout>
 
+                        <!-- 次操作：管理按键布局 → tonal 胶囊 -->
                         <Button
                             android:minWidth="0dp"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="14dp"
                             android:singleLine="true"
                             android:textAllCaps="false"
                             android:layout_width="wrap_content"
@@ -825,16 +867,17 @@
                             android:gravity="center"
                             android:text="@string/game_setting_ui_control_layout_manage"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorAccent"
-                            android:id="@+id/manage_control_layout_isolate"
-                            android:background="@drawable/launcher_setting_button"/>
+                            android:textColor="?attr/colorOnSecondaryContainer"
+                            android:background="@drawable/md3_button_tonal_bg"
+                            android:foreground="?attr/selectableItemBackground"
+                            android:id="@+id/manage_control_layout_isolate"/>
 
                     </LinearLayout>
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1px"
-                        android:background="@color/colorDarkGray"/>
+                        android:background="?attr/colorOutlineVariant"/>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -852,7 +895,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/game_setting_ui_touch_injector"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"/>
+                            android:textColor="?attr/colorOnSurface"/>
 
                         <View
                             android:layout_width="0dp"
@@ -860,7 +903,6 @@
                             android:layout_weight="1"/>
 
                         <androidx.appcompat.widget.SwitchCompat
-                            android:tag="tint_accent_color"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
@@ -875,14 +917,15 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/game_setting_ui_launch_setting"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="@dimen/text_size_middle"/>
 
+                <!-- 启动设置分组卡 -->
                 <LinearLayout
                     android:layout_marginTop="10dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/launcher_view_light_gray"
+                    android:background="@drawable/md3_card_bg"
                     android:orientation="vertical">
 
                     <LinearLayout
@@ -893,10 +936,10 @@
                         android:paddingRight="15dp"
                         android:clickable="true"
                         android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:background="@drawable/launcher_button_light_gray">
+                        android:orientation="horizontal">
 
                         <LinearLayout
                             android:layout_gravity="center"
@@ -911,7 +954,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textSize="@dimen/text_size_middle"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurface"
                                 android:text="@string/game_setting_ui_game_launcher" />
 
                             <TextView
@@ -919,7 +962,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/game_setting_ui_game_launcher_pojav"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurfaceVariant"
                                 android:textSize="@dimen/text_size_middle"
                                 android:id="@+id/current_launcher_isolate" />
 
@@ -930,7 +973,8 @@
                             android:layout_gravity="center"
                             android:layout_width="18dp"
                             android:layout_height="18dp"
-                            android:background="@drawable/ic_baseline_keyboard_arrow_down_black" />
+                            android:src="@drawable/ic_baseline_keyboard_arrow_down_black"
+                            android:tint="?attr/colorOnSurfaceVariant" />
 
                     </LinearLayout>
 
@@ -951,7 +995,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/game_setting_ui_game_launcher_pojav"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"
+                            android:textColor="?attr/colorOnSurface"
                             android:id="@+id/launch_by_pojav_isolate"/>
 
 
@@ -962,7 +1006,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1px"
-                        android:background="@color/colorDarkGray"/>
+                        android:background="?attr/colorOutlineVariant"/>
 
                     <LinearLayout
                         android:id="@+id/show_pojav_render_selector_isolate"
@@ -972,10 +1016,10 @@
                         android:paddingRight="15dp"
                         android:clickable="true"
                         android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:background="@drawable/launcher_button_light_gray">
+                        android:orientation="horizontal">
 
                         <LinearLayout
                             android:layout_gravity="center"
@@ -990,7 +1034,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textSize="@dimen/text_size_middle"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurface"
                                 android:text="@string/game_setting_ui_pojav_renderer" />
 
                             <TextView
@@ -998,7 +1042,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/game_setting_ui_pojav_renderer_gl4es_114"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurfaceVariant"
                                 android:textSize="@dimen/text_size_middle"
                                 android:id="@+id/current_pojav_renderer_isolate" />
 
@@ -1009,7 +1053,8 @@
                             android:layout_gravity="center"
                             android:layout_width="18dp"
                             android:layout_height="18dp"
-                            android:background="@drawable/ic_baseline_keyboard_arrow_down_black" />
+                            android:src="@drawable/ic_baseline_keyboard_arrow_down_black"
+                            android:tint="?attr/colorOnSurfaceVariant" />
 
                     </LinearLayout>
 
@@ -1024,6 +1069,7 @@
                         android:id="@+id/vulkan_driver_system_row_isolate"
                         android:focusable="true"
                         android:clickable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:paddingTop="12dp"
@@ -1045,20 +1091,19 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textSize="@dimen/text_size_middle"
-                                android:textColor="@color/colorPureBlack"
+                                android:textColor="?attr/colorOnSurface"
                                 android:text="@string/game_setting_ui_vulkan_driver_system" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:textSize="@dimen/text_size_small"
-                                android:textColor="@color/colorLightWhite"
+                                android:textColor="?attr/colorOnSurfaceVariant"
                                 android:text="@string/game_setting_ui_vulkan_driver_system_desc" />
 
                         </LinearLayout>
 
                         <androidx.appcompat.widget.SwitchCompat
-                            android:tag="tint_accent_color"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
@@ -1075,14 +1120,15 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/game_setting_ui_jvm_setting"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="@dimen/text_size_middle"/>
 
+                <!-- JVM 参数分组卡 -->
                 <LinearLayout
                     android:layout_marginTop="10dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/launcher_view_light_gray"
+                    android:background="@drawable/md3_card_bg"
                     android:orientation="vertical">
 
                     <LinearLayout
@@ -1101,7 +1147,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/game_setting_ui_jvm_setting_arg"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"/>
+                            android:textColor="?attr/colorOnSurface"/>
 
                         <EditText
                             android:singleLine="true"
@@ -1110,8 +1156,10 @@
                             android:layout_width="0dp"
                             android:layout_height="32dp"
                             android:textSize="@dimen/text_size_middle"
+                            android:textColor="?attr/colorOnSurface"
                             android:hint="@string/game_setting_ui_jvm_setting_arg_hint"
-                            android:background="@color/colorLightGray"
+                            android:textColorHint="?attr/colorOnSurfaceVariant"
+                            android:background="@drawable/md3_field_bg"
                             android:paddingStart="8dp"
                             android:paddingEnd="8dp"
                             android:id="@+id/edit_jvm_arg_isolate"/>
@@ -1126,13 +1174,17 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/game_setting_ui_debug_setting"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="@dimen/text_size_middle"/>
 
+                <!-- 调试警示卡：旧 launcher_view_yellow + colorBrown →
+                     md3_field_bg 圆角底 + colorErrorContainer 染色，文字/图标走
+                     onErrorContainer / colorError（MD3 错误容器语义） -->
                 <LinearLayout
                     android:layout_marginTop="10dp"
                     android:padding="10dp"
-                    android:background="@drawable/launcher_view_yellow"
+                    android:background="@drawable/md3_field_bg"
+                    android:backgroundTint="?attr/colorErrorContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
@@ -1146,7 +1198,8 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_gravity="center"
-                            android:background="@drawable/ic_outline_alert_black"/>
+                            android:src="@drawable/ic_outline_alert_black"
+                            android:tint="?attr/colorError"/>
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -1155,7 +1208,7 @@
                             android:layout_marginStart="5dp"
                             android:text="@string/game_setting_ui_debug_setting_alert"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorBrown"/>
+                            android:textColor="?attr/colorOnErrorContainer"/>
 
                     </LinearLayout>
 
@@ -1165,15 +1218,16 @@
                         android:layout_height="wrap_content"
                         android:text="@string/game_setting_ui_debug_setting_alert_text"
                         android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorBrown"/>
+                        android:textColor="?attr/colorOnErrorContainer"/>
 
                 </LinearLayout>
 
+                <!-- 文件校验分组卡 -->
                 <LinearLayout
                     android:layout_marginTop="10dp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/launcher_view_light_gray"
+                    android:background="@drawable/md3_card_bg"
                     android:orientation="vertical">
 
                     <LinearLayout
@@ -1192,7 +1246,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/game_setting_ui_check_game"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"/>
+                            android:textColor="?attr/colorOnSurface"/>
 
                         <View
                             android:layout_width="0dp"
@@ -1210,7 +1264,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1px"
-                        android:background="@color/colorDarkGray"/>
+                        android:background="?attr/colorOutlineVariant"/>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -1228,7 +1282,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/game_setting_ui_check_forge"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"/>
+                            android:textColor="?attr/colorOnSurface"/>
 
                         <View
                             android:layout_width="0dp"
@@ -1246,7 +1300,7 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1px"
-                        android:background="@color/colorDarkGray"/>
+                        android:background="?attr/colorOutlineVariant"/>
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -1264,7 +1318,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/game_setting_ui_check_java"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"/>
+                            android:textColor="?attr/colorOnSurface"/>
 
                         <View
                             android:layout_width="0dp"
@@ -1289,6 +1343,7 @@
                         android:orientation="horizontal"
                         android:clickable="true"
                         android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         android:id="@+id/class_viewer_row">
 
                         <TextView
@@ -1298,7 +1353,7 @@
                             android:layout_height="wrap_content"
                             android:text="Class 查看器（查看/删除注入的 class）"
                             android:textSize="@dimen/text_size_middle"
-                            android:textColor="@color/colorPureBlack"/>
+                            android:textColor="?attr/colorOnSurface"/>
 
                         <View
                             android:layout_width="0dp"
@@ -1309,7 +1364,8 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:layout_gravity="center"
-                            android:background="@drawable/ic_baseline_arrow_forward_black"/>
+                            android:src="@drawable/ic_baseline_arrow_forward_black"
+                            android:tint="?attr/colorOnSurfaceVariant"/>
 
                     </LinearLayout>
 

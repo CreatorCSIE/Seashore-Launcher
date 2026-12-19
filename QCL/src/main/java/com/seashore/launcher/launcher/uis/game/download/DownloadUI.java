@@ -47,6 +47,24 @@ public class DownloadUI extends BaseUI implements View.OnClickListener {
             this.startDownloadFavoriteUI.setOnClickListener(this);
         }
         this.downloadUIManager = new DownloadUIManager(this.context, this.activity);
+        // ★ Phase 1.5 批 5d：把 7 个 tab 按 DownloadUIManager.downloadUIs 数组顺序交给管理器，
+        //   之后 switchDownloadUI 里用 setActivated 驱动 md3_tab_bg 选中态（不再 setBackground 旧皮）。
+        //   数组顺序 = minecraft, mod, package, resourcePack, world, shader, favorite
+        //   （**注意与 XML 排布顺序不同**，以 Java 数组为准）。
+        this.downloadUIManager.setTabs(new View[]{
+                this.startDownloadGameUI,        // minecraft
+                this.startDownloadModUI,         // mod
+                this.startDownloadPackageUI,     // package
+                this.startDownloadResourcePackUI,// resourcePack
+                this.startDownloadWorldUI,       // world
+                this.startDownloadShaderUI,      // shader
+                this.startDownloadFavoriteUI     // favorite
+        });
+        // 构造末尾那次 switchDownloadUI 时 tabs 还没传进来（上面才传），
+        // 故这里手动点亮首个 tab（游戏）。
+        if (this.startDownloadGameUI != null) {
+            this.startDownloadGameUI.setActivated(true);
+        }
     }
 
     @Override // com.seashore.launcher.launcher.uis.tools.BaseUI, com.seashore.launcher.launcher.uis.tools.UILifecycleCallbacks

@@ -1,11 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：依赖列表行 MD3 卡片化。
+     · 根（@+id/item，仍 LinearLayout，ModDependencyAdapter 强转不变）：
+       旧浅灰行底 → md3_entry_bg + layout_marginBottom=8dp
+       + foreground=?attr/selectableItemBackground。
+     · mod_name 标题 → ?attr/colorOnSurface；mod_categories/mod_introduction
+       → ?attr/colorOnSurfaceVariant；去旧死 tag（文字主色命令式染色）。
+     · mod_icon 是模组彩色图标（占位 + 网络图），保持不动、不 tint。
+     · 行间距由宿主 dependency_list 的透明 dividerHeight=8dp 兑现（见汇报偏离说明）。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/item"
     android:clickable="true"
-    android:padding="10dp"
+    android:padding="12dp"
+    android:layout_marginBottom="8dp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/launcher_button_light_gray"
+    android:background="@drawable/md3_entry_bg"
+    android:foreground="?attr/selectableItemBackground"
     android:orientation="horizontal"
     android:focusable="true">
 
@@ -35,18 +45,17 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="14sp"
-                android:textColor="@color/colorPureBlack"
+                android:textColor="?attr/colorOnSurface"
                 android:id="@+id/mod_name"/>
 
             <TextView
-                android:tag="text_primary_color"
                 android:layout_marginStart="10dp"
                 android:layout_gravity="center"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
                 android:textSize="@dimen/text_size_small"
-                android:textColor="@color/colorAccent"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:id="@+id/mod_categories"/>
 
         </LinearLayout>
@@ -55,7 +64,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:singleLine="true"
-            android:textColor="@color/colorLightWhite"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="12sp"
             android:id="@+id/mod_introduction"/>
 

@@ -18,6 +18,8 @@ import com.seashore.launcher.launcher.setting.InitializeSetting;
 import com.seashore.launcher.launcher.setting.SettingUtils;
 import com.seashore.launcher.launcher.uis.tools.BaseUI;
 import com.seashore.launcher.utils.animation.CustomAnimationUtils;
+// ★ Phase 1.5 批 5d：列表级联入场动效
+import com.seashore.launcher.utils.animation.Md3ListAnimations;
 import com.seashore.launcher.utils.convert.ConvertUtils;
 
 import java.util.ArrayList;
@@ -108,6 +110,10 @@ public class VersionListUI extends BaseUI implements View.OnClickListener {
         activity.showBarTitle(context.getResources().getString(R.string.version_list_ui_title),canGoBackToLast(),true);
         CustomAnimationUtils.showViewFromLeft(versionListUI,activity,context,true);
         init();
+        // ★ Phase 1.5 批 5d：ZL2 逐项入场级联（方案书 §3-5d）。目录行是同步构建，
+        //   在 onStart 播一次；版本列表挪到 applyCategoryFilter 的 setAdapter 之后
+        //   （异步数据就绪点，且切分类也重播一次入场，与 ZL2 语义一致）。
+        Md3ListAnimations.enter(gameDirRow);
     }
 
     @Override
@@ -210,15 +216,15 @@ public class VersionListUI extends BaseUI implements View.OnClickListener {
     private void applyCategoryFilter(int cat) {
         this.categoryFilter = cat;
 
-        // ---- 选中态：选中的用实心底 + 全不透明；未选中的用透明底 + 半透明 ----
+        // ---- ★ Phase 1.5 批 5d：选中态改「声明式」——布局底 md3_tab_bg 是
+        //   state_activated→secondaryContainer 胶囊 selector，这里只需点亮当前分类；
+        //   旧的 setBackground(qcl_launch_block_bg/qcl_button_gray) + setAlpha 循环退役 ----
         TextView[] tabs = {categoryAll, categoryFabric, categoryForge, categoryNeoForge, categoryOther};
         for (int i = 0; i < tabs.length; i++) {
             if (tabs[i] == null) {
                 continue;
             }
-            tabs[i].setBackground(context.getDrawable(
-                    i == cat ? R.drawable.qcl_launch_block_bg : R.drawable.qcl_button_gray));
-            tabs[i].setAlpha(i == cat ? 1.0f : 0.55f);
+            tabs[i].setActivated(i == cat);
         }
 
         if (versionList == null) {
@@ -239,6 +245,8 @@ public class VersionListUI extends BaseUI implements View.OnClickListener {
         gameListAdapter = new GameListAdapter(context, activity, filtered);
         gameListAdapter.refreshCurrentVersion(activity.publicGameSetting.currentVersion);
         versionList.setAdapter(gameListAdapter);
+        // ★ Phase 1.5 批 5d：数据就绪后播级联入场
+        Md3ListAnimations.rowCascade(versionList);
 
         boolean empty = filtered.isEmpty();
         startDownloadMcUIText.setVisibility(empty ? View.VISIBLE : View.GONE);

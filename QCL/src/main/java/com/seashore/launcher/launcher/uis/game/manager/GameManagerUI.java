@@ -82,6 +82,14 @@ implements View.OnClickListener {
         this.browse.setOnClickListener((View.OnClickListener)this);
         this.manage.setOnClickListener((View.OnClickListener)this);
         this.gameManagerUIManager = new GameManagerUIManager(this.context, this.activity);
+        // ★ Phase 1.5 批 5d：注册顶栏前 4 个切页 tab（顺序=gameManagerUIs：
+        //   版本设置/模组管理/自动安装/存档管理）。此后 switchGameManagerUIs
+        //   自动点亮当前 tab（md3_tab_bg state_activated 胶囊）。
+        //   构造期那次默认切页发生在注册前，这里补点亮首 tab（versionSettingUI ↔ game_setting）。
+        this.gameManagerUIManager.setTabs(new View[]{
+                this.startGameSetting, this.startModManager,
+                this.startAutoInstall, this.startWorldManager});
+        this.startGameSetting.setActivated(true);
     }
 
     @Override

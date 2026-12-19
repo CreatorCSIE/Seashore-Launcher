@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：游戏管理顶栏**整页 MD3 重做**（方案书 §3-5d）。
+     · 7 个条目根结构（LinearLayout + 原 id + clickable/focusable）全部保留，
+       GameManagerUI 按 LinearLayout 强转 findViewById，不能换类型；
+     · 旧皮 launcher_button_parent（灰块按压）→ @drawable/md3_tab_bg：
+       选中态 = secondaryContainer 20dp 胶囊（前 4 个切页 tab，由
+       GameManagerUIManager.switchGameManagerUIs → setActivated 驱动）；
+       后 3 个动作钮（测试/浏览/管理）无选中态，样式同款；
+     · 按压反馈统一 foreground=?attr/selectableItemBackground 水波纹；
+     · 图标：background → src + android:tint="@color/md3_tab_icon"（selector：
+       activated→onSecondaryContainer / onSurfaceVariant）+ duplicateParentState
+       吃父级 activated 态；文字同理走 @color/md3_tab_text selector；
+     · 零硬编码色（旧 colorPureBlack 全部退场）；根 tag="md3" 让
+       ThemeRefreshUtils.retintButtons 整子树跳过命令式重染；
+     · 下方 include 区（4 个子页）原样不动。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:visibility="invisible"
     android:id="@+id/ui_game_manager"
+    android:tag="md3"
     android:background="@color/launcher_ui_background"
     android:orientation="vertical"
     android:layout_width="match_parent"
@@ -21,13 +36,15 @@
             android:paddingBottom="8dp"
             android:orientation="horizontal">
 
+            <!-- ★ 切页 tab 1/4：版本设置（选中态由 GameManagerUIManager 驱动） -->
             <LinearLayout
                 android:layout_height="72dp"
                 android:minWidth="84dp"
                 android:layout_marginStart="12dp"
                 android:gravity="center"
                 android:padding="10dp"
-                android:background="@drawable/launcher_button_parent"
+                android:background="@drawable/md3_tab_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/game_manager_game_setting"
@@ -38,7 +55,9 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:background="@drawable/ic_outline_settings_black"/>
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_outline_settings_black"
+                    android:tint="@color/md3_tab_icon"/>
 
                 <TextView
                     android:layout_marginTop="6dp"
@@ -47,19 +66,22 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
                     android:text="@string/game_manager_ui_game_setting"
                     android:textSize="14sp"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textColor="@color/md3_tab_text"/>
 
             </LinearLayout>
 
+            <!-- ★ 切页 tab 2/4：模组管理 -->
             <LinearLayout
                 android:layout_height="72dp"
                 android:minWidth="84dp"
                 android:layout_marginStart="8dp"
                 android:gravity="center"
                 android:padding="10dp"
-                android:background="@drawable/launcher_button_parent"
+                android:background="@drawable/md3_tab_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/game_manager_manage_mod"
@@ -70,7 +92,9 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:background="@drawable/ic_outline_extension_black"/>
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_outline_extension_black"
+                    android:tint="@color/md3_tab_icon"/>
 
                 <TextView
                     android:layout_marginTop="6dp"
@@ -79,19 +103,22 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
                     android:text="@string/game_manager_ui_mod_manage"
                     android:textSize="14sp"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textColor="@color/md3_tab_text"/>
 
             </LinearLayout>
 
+            <!-- ★ 切页 tab 3/4：自动安装 -->
             <LinearLayout
                 android:layout_height="72dp"
                 android:minWidth="84dp"
                 android:layout_marginStart="8dp"
                 android:gravity="center"
                 android:padding="10dp"
-                android:background="@drawable/launcher_button_parent"
+                android:background="@drawable/md3_tab_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/game_manager_auto_install"
@@ -102,7 +129,9 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_cube_black"/>
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_baseline_cube_black"
+                    android:tint="@color/md3_tab_icon"/>
 
                 <TextView
                     android:layout_marginTop="6dp"
@@ -111,19 +140,22 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
                     android:text="@string/game_manager_ui_auto_install"
                     android:textSize="14sp"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textColor="@color/md3_tab_text"/>
 
             </LinearLayout>
 
+            <!-- ★ 切页 tab 4/4：存档管理 -->
             <LinearLayout
                 android:layout_height="72dp"
                 android:minWidth="84dp"
                 android:layout_marginStart="8dp"
                 android:gravity="center"
                 android:padding="10dp"
-                android:background="@drawable/launcher_button_parent"
+                android:background="@drawable/md3_tab_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/game_manager_world"
@@ -134,7 +166,9 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_earth_black"/>
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_baseline_earth_black"
+                    android:tint="@color/md3_tab_icon"/>
 
                 <TextView
                     android:layout_marginTop="6dp"
@@ -143,19 +177,22 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
                     android:text="@string/game_manager_ui_world"
                     android:textSize="14sp"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textColor="@color/md3_tab_text"/>
 
             </LinearLayout>
 
+            <!-- ★ 动作钮 1/3：测试启动（无选中态，样式同款） -->
             <LinearLayout
                 android:layout_height="72dp"
                 android:minWidth="84dp"
                 android:layout_marginStart="8dp"
                 android:gravity="center"
                 android:padding="10dp"
-                android:background="@drawable/launcher_button_parent"
+                android:background="@drawable/md3_tab_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/game_manager_test_game"
@@ -166,7 +203,9 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:background="@drawable/ic_baseline_launch_black"/>
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_baseline_launch_black"
+                    android:tint="@color/md3_tab_icon"/>
 
                 <TextView
                     android:layout_marginTop="6dp"
@@ -175,19 +214,22 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
                     android:text="@string/game_manager_ui_test_game"
                     android:textSize="14sp"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textColor="@color/md3_tab_text"/>
 
             </LinearLayout>
 
+            <!-- ★ 动作钮 2/3：浏览目录（PopupMenu 锚点） -->
             <LinearLayout
                 android:layout_height="72dp"
                 android:minWidth="84dp"
                 android:layout_marginStart="8dp"
                 android:gravity="center"
                 android:padding="10dp"
-                android:background="@drawable/launcher_button_parent"
+                android:background="@drawable/md3_tab_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/game_manager_browse"
@@ -198,7 +240,9 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:background="@drawable/ic_outline_folder_open_black"/>
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_outline_folder_open_black"
+                    android:tint="@color/md3_tab_icon"/>
 
                 <TextView
                     android:layout_marginTop="6dp"
@@ -207,19 +251,22 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
                     android:text="@string/game_manager_ui_browse"
                     android:textSize="14sp"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textColor="@color/md3_tab_text"/>
 
             </LinearLayout>
 
+            <!-- ★ 动作钮 3/3：更多管理（PopupMenu 锚点） -->
             <LinearLayout
                 android:layout_height="72dp"
                 android:minWidth="84dp"
                 android:layout_marginStart="8dp"
                 android:gravity="center"
                 android:padding="10dp"
-                android:background="@drawable/launcher_button_parent"
+                android:background="@drawable/md3_tab_bg"
+                android:foreground="?attr/selectableItemBackground"
                 android:focusable="true"
                 android:clickable="true"
                 android:id="@+id/game_manager_manage"
@@ -230,7 +277,9 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:background="@drawable/ic_outline_build_black"/>
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_outline_build_black"
+                    android:tint="@color/md3_tab_icon"/>
 
                 <TextView
                     android:layout_marginTop="6dp"
@@ -239,9 +288,10 @@
                     android:layout_gravity="center_horizontal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
                     android:text="@string/game_manager_ui_manage"
                     android:textSize="14sp"
-                    android:textColor="@color/colorPureBlack"/>
+                    android:textColor="@color/md3_tab_text"/>
 
             </LinearLayout>
 

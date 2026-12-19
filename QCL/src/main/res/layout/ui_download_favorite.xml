@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ★ 2026-10-09 用户要求：下载页「收藏」页（照 FCL 的 page_download_favorite）。
-     列表行在代码里拼（不新增 item 布局），避免列表项样式与主题色/夜间模式脱节。 -->
+     列表行在代码里拼（不新增 item 布局），避免列表项样式与主题色/夜间模式脱节。
+     ★ Phase 1.5 批 5d：整页 MD3 重做——
+     · 根加 android:tag="md3"；全部 id 保留（favorite_refresh/favorite_filter/favorite_empty/favorite_list）。
+     · 标题旧纯黑→?attr/colorOnSurface；「刷新」文字键旧强调色→?attr/colorPrimary；
+       空态提示旧纯黑→?attr/colorOnSurfaceVariant。
+     · 分类小 tab 与列表行卡由 DownloadFavoriteUI 代码侧按 md3_tab_bg/md3_entry_bg 规范拼装。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ui_download_favorite"
+    android:tag="md3"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -25,16 +31,19 @@
             android:text="@string/download_ui_favorite"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="@color/colorPureBlack"/>
+            android:textColor="?attr/colorOnSurface"/>
 
         <TextView
             android:id="@+id/favorite_refresh"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="8dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:text="@string/download_ui_favorite_refresh"
             android:textSize="13sp"
-            android:textColor="@color/colorAccent"/>
+            android:textColor="?attr/colorPrimary"/>
     </LinearLayout>
 
     <LinearLayout
@@ -53,7 +62,7 @@
         android:text="@string/download_ui_favorite_empty"
         android:textSize="14sp"
         android:visibility="gone"
-        android:textColor="@color/colorPureBlack"/>
+        android:textColor="?attr/colorOnSurfaceVariant"/>
 
     <ScrollView
         android:layout_width="match_parent"

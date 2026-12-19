@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：下载-模组子页整页 MD3 重做。
+     替换要点：
+     · 根加 android:tag="md3"；结构/全部 id 保留（toggle/page 控件保持 TextView 强转，
+       搜索三键保持 Button 强转，filter_panel 保持 LinearLayout）。
+     · 「筛选/上一页/下一页」文字按钮 → md3_field_bg 底 + ?attr/colorPrimary 字（SettingChipButton 形态）；
+       页码信息 → ?attr/colorOnSurfaceVariant 纯文字。
+     · 左栏筛选容器旧浅灰底 → md3_card_bg（大容器）；
+       输入域 EditText / Spinner 壳旧白底 → md3_field_bg + onSurface/onSurfaceVariant。
+     · 搜索/翻译/刷新 Button 旧主题色填充底 → md3_button_filled_bg + colorOnPrimary；
+       去旧强调色染色死 tag。
+     · 正文旧纯黑 → ?attr/colorOnSurface。
+     · ListView 宿主统一：透明 divider / 0dp / 无滚动条 / 透明底（行卡间距由
+       item_download_mod 外层根 paddingBottom=8dp 兑现）。
+     · ProgressBar 去 tag，indeterminateTint=?attr/colorPrimary。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ui_download_mod"
+    android:tag="md3"
     android:visibility="gone"
     android:padding="10dp"
     android:orientation="vertical"
@@ -15,7 +30,6 @@
 
         <TextView
             android:id="@+id/toggle_mod_filter"
-            android:tag="tint_accent_color"
             android:layout_width="wrap_content"
             android:layout_height="28dp"
             android:paddingLeft="12dp"
@@ -23,9 +37,9 @@
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:background="@drawable/launcher_button_gray"
+            android:background="@drawable/md3_field_bg"
             android:text="@string/download_mod_ui_filter"
-            android:textColor="@color/colorPureBlack"
+            android:textColor="?attr/colorPrimary"
             android:textSize="@dimen/text_size_small"/>
 
         <View
@@ -48,9 +62,9 @@
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:background="@drawable/launcher_button_gray"
+            android:background="@drawable/md3_field_bg"
             android:text="@string/download_page_prev"
-            android:textColor="@color/colorPureBlack"
+            android:textColor="?attr/colorPrimary"
             android:textSize="@dimen/text_size_small"/>
 
         <TextView
@@ -62,7 +76,7 @@
             android:paddingRight="8dp"
             android:gravity="center"
             android:text="@string/download_page_first"
-            android:textColor="@color/colorPureBlack"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="@dimen/text_size_small"/>
 
         <TextView
@@ -75,9 +89,9 @@
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:background="@drawable/launcher_button_gray"
+            android:background="@drawable/md3_field_bg"
             android:text="@string/download_page_next"
-            android:textColor="@color/colorPureBlack"
+            android:textColor="?attr/colorPrimary"
             android:textSize="@dimen/text_size_small"/>
 
 
@@ -92,11 +106,11 @@
 
         <LinearLayout
             android:id="@+id/download_mod_filter_panel"
-            android:background="@drawable/launcher_view_light_gray"
+            android:background="@drawable/md3_card_bg"
             android:layout_width="0dp"
             android:layout_weight="4"
             android:layout_height="match_parent"
-            android:padding="10dp"
+            android:padding="14dp"
             android:orientation="vertical">
             <ScrollView
                 android:layout_width="match_parent"
@@ -110,204 +124,207 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-        
+
                 <TextView
                     android:singleLine="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:text="@string/download_mod_ui_name"/>
-        
+
                 <EditText
                     android:singleLine="true"
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
                     android:layout_marginTop="4dp"
-                    android:paddingStart="6dp"
-                    android:paddingEnd="6dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
                     android:textSize="@dimen/text_size_middle"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textColorHint="?attr/colorOnSurfaceVariant"
                     android:hint="@string/download_mod_ui_name_hint"
                     android:id="@+id/download_mod_arg_name"
-                    android:background="@drawable/launcher_view_white"/>
-        
+                    android:background="@drawable/md3_field_bg"/>
+
                 <TextView
                     android:singleLine="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:text="@string/download_mod_ui_source"/>
-        
+
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="36dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/launcher_view_white">
-        
+                    android:background="@drawable/md3_field_bg">
+
                     <Spinner
                         android:layout_width="match_parent"
                         android:minWidth="80dp"
                         android:layout_height="match_parent"
                         android:id="@+id/download_mod_arg_source"/>
-        
+
                 </RelativeLayout>
-        
+
                 <TextView
                     android:singleLine="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:text="@string/download_mod_ui_game"/>
-        
+
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="36dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/launcher_view_white">
-        
+                    android:background="@drawable/md3_field_bg">
+
                     <Spinner
                         android:layout_width="match_parent"
                         android:minWidth="80dp"
                         android:layout_height="match_parent"
                         android:id="@+id/download_mod_arg_game"/>
-        
+
                 </RelativeLayout>
-        
+
                 <TextView
                     android:singleLine="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:text="@string/download_mod_ui_type"/>
-        
+
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="36dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/launcher_view_white">
-        
+                    android:background="@drawable/md3_field_bg">
+
                     <Spinner
                         android:layout_width="match_parent"
                         android:minWidth="80dp"
                         android:layout_height="match_parent"
                         android:id="@+id/download_mod_arg_type"/>
-        
+
                 </RelativeLayout>
-        
+
                 <TextView
                     android:singleLine="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:text="@string/download_mod_ui_version"/>
-        
+
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="36dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/launcher_view_white">
-        
+                    android:background="@drawable/md3_field_bg">
+
                     <Spinner
                         android:layout_width="match_parent"
                         android:minWidth="80dp"
                         android:layout_height="match_parent"
                         android:id="@+id/download_mod_arg_version"/>
-        
+
                 </RelativeLayout>
-        
+
                 <EditText
                     android:singleLine="true"
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
                     android:layout_marginTop="4dp"
-                    android:paddingStart="6dp"
-                    android:paddingEnd="6dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
                     android:textSize="@dimen/text_size_middle"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textColorHint="?attr/colorOnSurfaceVariant"
                     android:hint="@string/download_mod_ui_version"
                     android:id="@+id/edit_download_mod_arg_version"
-                    android:background="@drawable/launcher_view_white"/>
-        
+                    android:background="@drawable/md3_field_bg"/>
+
                 <TextView
                     android:singleLine="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:text="@string/download_mod_ui_sort"/>
-        
+
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="36dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/launcher_view_white">
-        
+                    android:background="@drawable/md3_field_bg">
+
                     <Spinner
                         android:layout_width="match_parent"
                         android:minWidth="80dp"
                         android:layout_height="match_parent"
                         android:id="@+id/download_mod_arg_sort"/>
-        
+
                 </RelativeLayout>
-        
-            
-        
+
+
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
                     android:orientation="horizontal">
-            
+
                     <Button
                         android:singleLine="true"
                         android:textAllCaps="false"
-                        android:tag="tint_accent_color"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_height="30dp"
-                        android:background="@drawable/launcher_button_transparent"
+                        android:layout_height="32dp"
+                        android:background="@drawable/md3_button_filled_bg"
                         android:text="@string/download_mod_ui_search"
-                        android:textColor="@color/colorPureWhite"
+                        android:textColor="?attr/colorOnPrimary"
                         android:textSize="15sp"
                         android:gravity="center"
                         android:id="@+id/search_mod"/>
-            
+
                     <Button
                         android:singleLine="true"
                         android:textAllCaps="false"
-                        android:tag="tint_accent_color"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_height="30dp"
-                        android:background="@drawable/launcher_button_transparent"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/md3_button_filled_bg"
                         android:text="@string/download_mod_ui_translation"
-                        android:textColor="@color/colorPureWhite"
+                        android:textColor="?attr/colorOnPrimary"
                         android:textSize="15sp"
                         android:gravity="center"
                         android:id="@+id/translation_mod_search"/>
-            
+
                     <Button
                         android:singleLine="true"
                         android:textAllCaps="false"
-                        android:tag="tint_accent_color"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_height="30dp"
-                        android:background="@drawable/launcher_button_transparent"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/md3_button_filled_bg"
                         android:text="@string/download_mod_ui_refresh"
-                        android:textColor="@color/colorPureWhite"
+                        android:textColor="?attr/colorOnPrimary"
                         android:textSize="15sp"
                         android:gravity="center"
                         android:id="@+id/refresh_mod_search"/>
-            
+
                 </LinearLayout>
                 </LinearLayout>
 
@@ -321,19 +338,21 @@
         android:layout_weight="7">
 
         <ListView
-            android:divider="@color/colorTransparent"
+            android:divider="@android:color/transparent"
             android:dividerHeight="0dp"
+            android:scrollbars="none"
+            android:background="@android:color/transparent"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:id="@+id/download_mod_list"/>
 
         <ProgressBar
-            android:tag="tint_accent_color"
             android:visibility="gone"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:indeterminate="true"
+            android:indeterminateTint="?attr/colorPrimary"
             android:id="@+id/loading_download_mod_list_progress"/>
 
 

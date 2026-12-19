@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：下载-世界子页整页 MD3 重做。
+     替换要点（与模组/整合包/资源包/光影页同一套）：
+     · 根加 android:tag="md3"；结构/全部 id 保留。
+     · 顺带修复旧文件遗留的两处**悬空属性**坏 XML（download_world_arg_name /
+       edit_download_world_arg_version 的 background 写在闭合符之后）。
+     · 文字按钮 → md3_field_bg + colorPrimary；页码信息 → colorOnSurfaceVariant；
+       筛选容器 → md3_card_bg；输入域/Spinner 壳 → md3_field_bg；
+       动作 Button → md3_button_filled_bg + colorOnPrimary；去旧强调色染色死 tag。
+     · ListView 宿主统一透明；ProgressBar indeterminateTint=?attr/colorPrimary。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ui_download_world"
+    android:tag="md3"
     android:visibility="gone"
     android:padding="10dp"
     android:orientation="vertical"
@@ -22,9 +32,9 @@
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:background="@drawable/launcher_button_gray"
+            android:background="@drawable/md3_field_bg"
             android:text="@string/download_mod_ui_filter"
-            android:textColor="@color/colorPureBlack"
+            android:textColor="?attr/colorPrimary"
             android:textSize="@dimen/text_size_small"/>
 
         <View
@@ -42,9 +52,9 @@
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:background="@drawable/launcher_button_gray"
+            android:background="@drawable/md3_field_bg"
             android:text="@string/download_page_prev"
-            android:textColor="@color/colorPureBlack"
+            android:textColor="?attr/colorPrimary"
             android:textSize="@dimen/text_size_small"/>
 
         <TextView
@@ -56,7 +66,7 @@
             android:paddingRight="8dp"
             android:gravity="center"
             android:text="@string/download_page_first"
-            android:textColor="@color/colorPureBlack"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="@dimen/text_size_small"/>
 
         <TextView
@@ -69,9 +79,9 @@
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:background="@drawable/launcher_button_gray"
+            android:background="@drawable/md3_field_bg"
             android:text="@string/download_page_next"
-            android:textColor="@color/colorPureBlack"
+            android:textColor="?attr/colorPrimary"
             android:textSize="@dimen/text_size_small"/>
 
 
@@ -86,11 +96,11 @@
 
         <LinearLayout
             android:id="@+id/download_world_filter_panel"
-            android:background="@drawable/launcher_view_light_gray"
+            android:background="@drawable/md3_card_bg"
             android:layout_width="0dp"
             android:layout_weight="4"
             android:layout_height="match_parent"
-            android:padding="10dp"
+            android:padding="14dp"
             android:orientation="vertical">
             <ScrollView
                 android:layout_width="match_parent"
@@ -104,167 +114,170 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-        
+
                 <TextView
                     android:singleLine="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:text="@string/download_world_ui_name"/>
-        
+
                 <EditText
                     android:singleLine="true"
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
                     android:layout_marginTop="4dp"
-                    android:paddingStart="6dp"
-                    android:paddingEnd="6dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
                     android:textSize="@dimen/text_size_middle"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textColorHint="?attr/colorOnSurfaceVariant"
                     android:hint="@string/download_world_ui_name"
-                    android:id="@+id/download_world_arg_name"/>
-                    android:background="@drawable/launcher_view_white"/>
-        
+                    android:id="@+id/download_world_arg_name"
+                    android:background="@drawable/md3_field_bg"/>
+
                 <TextView
                     android:singleLine="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:text="@string/download_world_ui_type"/>
-        
+
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="36dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/launcher_view_white">
-        
+                    android:background="@drawable/md3_field_bg">
+
                     <Spinner
                         android:layout_width="match_parent"
                         android:minWidth="80dp"
                         android:layout_height="match_parent"
                         android:id="@+id/download_world_arg_type"/>
-        
+
                 </RelativeLayout>
-        
+
                 <TextView
                     android:singleLine="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:text="@string/download_world_ui_version"/>
-        
+
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="36dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/launcher_view_white">
-        
+                    android:background="@drawable/md3_field_bg">
+
                     <Spinner
                         android:layout_width="match_parent"
                         android:minWidth="80dp"
                         android:layout_height="match_parent"
                         android:id="@+id/download_world_arg_version"/>
-        
+
                 </RelativeLayout>
-        
+
                 <EditText
                     android:singleLine="true"
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
                     android:layout_marginTop="4dp"
-                    android:paddingStart="6dp"
-                    android:paddingEnd="6dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
                     android:textSize="@dimen/text_size_middle"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textColorHint="?attr/colorOnSurfaceVariant"
                     android:hint="@string/download_world_ui_version"
-                    android:id="@+id/edit_download_world_arg_version"/>
-                    android:background="@drawable/launcher_view_white"/>
-        
+                    android:id="@+id/edit_download_world_arg_version"
+                    android:background="@drawable/md3_field_bg"/>
+
                 <TextView
                     android:singleLine="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:text="@string/download_world_ui_sort"/>
-        
+
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="36dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/launcher_view_white">
-        
+                    android:background="@drawable/md3_field_bg">
+
                     <Spinner
                         android:layout_width="match_parent"
                         android:minWidth="80dp"
                         android:layout_height="match_parent"
                         android:id="@+id/download_world_arg_sort"/>
-        
+
                 </RelativeLayout>
-        
+
                 <TextView
                     android:singleLine="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:textSize="@dimen/text_size_middle"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:text="@string/download_mod_ui_source"/>
-        
+
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="36dp"
                     android:layout_marginTop="4dp"
-                    android:background="@drawable/launcher_view_white">
-        
+                    android:background="@drawable/md3_field_bg">
+
                     <Spinner
                         android:layout_width="match_parent"
                         android:minWidth="80dp"
                         android:layout_height="match_parent"
                         android:id="@+id/download_world_arg_source"/>
-        
+
                 </RelativeLayout>
-        
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
                     android:orientation="horizontal">
-        
+
                     <Button
                         android:singleLine="true"
                         android:textAllCaps="false"
-                        android:tag="tint_accent_color"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_height="30dp"
-                        android:background="@drawable/launcher_button_transparent"
+                        android:layout_height="32dp"
+                        android:background="@drawable/md3_button_filled_bg"
                         android:text="@string/download_world_ui_search"
-                        android:textColor="@color/colorPureWhite"
+                        android:textColor="?attr/colorOnPrimary"
                         android:textSize="15sp"
                         android:gravity="center"
                         android:id="@+id/search_world_list"/>
-        
+
                     <Button
                         android:singleLine="true"
                         android:textAllCaps="false"
-                        android:tag="tint_accent_color"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_height="30dp"
-                        android:background="@drawable/launcher_button_transparent"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/md3_button_filled_bg"
                         android:text="@string/download_mod_ui_refresh"
-                        android:textColor="@color/colorPureWhite"
+                        android:textColor="?attr/colorOnPrimary"
                         android:textSize="15sp"
                         android:gravity="center"
                         android:id="@+id/refresh_world_search"/>
-        
+
                 </LinearLayout>
-        
+
                 </LinearLayout>
 
             </ScrollView>
@@ -277,19 +290,21 @@
         android:layout_weight="7">
 
         <ListView
-            android:divider="@color/colorTransparent"
+            android:divider="@android:color/transparent"
             android:dividerHeight="0dp"
+            android:scrollbars="none"
+            android:background="@android:color/transparent"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:id="@+id/download_world_list"/>
 
         <ProgressBar
-            android:tag="tint_accent_color"
             android:visibility="gone"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:indeterminate="true"
+            android:indeterminateTint="?attr/colorPrimary"
             android:id="@+id/loading_download_world_list_progress"/>
 
 

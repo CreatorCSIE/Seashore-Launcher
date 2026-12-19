@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：下载-资源详情子页整页 MD3 重做。
+     替换要点：
+     · 根加 android:tag="md3"；结构/全部 id 保留（resource_icon/resource_name/resource_type/
+       resource_description/resource_translate/四个 link 容器/dependency_layout/dependency_list/
+       mod_version_list/mod_info_progress）。
+     · 顶部信息条旧浅灰实块 → md3_card_bg 卡片（大容器）。
+     · 正文旧纯黑→?attr/colorOnSurface；次要旧浅灰白→?attr/colorOnSurfaceVariant；
+       分类旧强调色→?attr/colorOnSurfaceVariant；链接旧链接蓝→?attr/colorPrimary。
+     · 「一键翻译」Button 旧皮 → md3_field_bg + colorPrimary（SettingChipButton 形态）。
+     · 跳转小图标：background→src + android:tint="?attr/colorOnSurfaceVariant"（单色图标规范）。
+     · 两个 ListView 宿主统一透明（旧浅灰容器底去掉）；
+       dependency_list 行卡间距用 dividerHeight=8dp（item 根即卡片，见汇报偏离说明）。
+     · ProgressBar 颜色吃主题 indeterminateTint=?attr/colorPrimary。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:visibility="gone"
+    android:tag="md3"
     android:padding="10dp"
     android:background="@color/launcher_ui_background"
     android:orientation="vertical"
@@ -9,8 +23,8 @@
 
     <LinearLayout
         android:orientation="horizontal"
-        android:background="@drawable/launcher_button_light_gray"
-        android:padding="10dp"
+        android:background="@drawable/md3_card_bg"
+        android:padding="14dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
@@ -40,18 +54,17 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textSize="14sp"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorOnSurface"
                     android:id="@+id/resource_name"/>
 
                 <TextView
-                    android:tag="text_primary_color"
                     android:layout_marginStart="10dp"
                     android:layout_gravity="center"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:singleLine="true"
                     android:textSize="@dimen/text_size_small"
-                    android:textColor="@color/colorAccent"
+                    android:textColor="?attr/colorOnSurfaceVariant"
                     android:id="@+id/resource_type"/>
 
             </LinearLayout>
@@ -60,7 +73,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
-                android:textColor="@color/colorLightWhite"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="12sp"
                 android:id="@+id/resource_description"/>
 
@@ -78,8 +91,8 @@
                 android:gravity="center"
                 android:text="@string/translate_button_one_click"
                 android:textSize="@dimen/text_size_small"
-                android:textColor="@color/colorLinkBlue"
-                android:background="@drawable/launcher_button_parent"/>
+                android:textColor="?attr/colorPrimary"
+                android:background="@drawable/md3_field_bg"/>
 
         </LinearLayout>
 
@@ -88,6 +101,7 @@
             android:id="@+id/mcmod_link"
             android:focusable="true"
             android:clickable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -98,14 +112,15 @@
                 android:layout_width="14dp"
                 android:layout_height="14dp"
                 android:layout_gravity="center"
-                android:background="@drawable/ic_baseline_jump_black"/>
+                android:src="@drawable/ic_baseline_jump_black"
+                android:tint="?attr/colorOnSurfaceVariant"/>
 
             <TextView
                 android:singleLine="true"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:textColor="@color/colorLinkBlue"
+                android:textColor="?attr/colorPrimary"
                 android:text="@string/download_resource_mcmod"
                 android:layout_marginStart="7dp"
                 android:textSize="@dimen/text_size_middle"/>
@@ -117,6 +132,7 @@
             android:id="@+id/mcmod_search_link"
             android:focusable="true"
             android:clickable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -127,14 +143,15 @@
                 android:layout_width="14dp"
                 android:layout_height="14dp"
                 android:layout_gravity="center"
-                android:background="@drawable/ic_baseline_jump_black"/>
+                android:src="@drawable/ic_baseline_jump_black"
+                android:tint="?attr/colorOnSurfaceVariant"/>
 
             <TextView
                 android:singleLine="true"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:textColor="@color/colorLinkBlue"
+                android:textColor="?attr/colorPrimary"
                 android:text="@string/download_resource_mcmod"
                 android:layout_marginStart="7dp"
                 android:textSize="@dimen/text_size_middle"/>
@@ -146,6 +163,7 @@
             android:id="@+id/curse_forge_link"
             android:focusable="true"
             android:clickable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -156,14 +174,15 @@
                 android:layout_width="14dp"
                 android:layout_height="14dp"
                 android:layout_gravity="center"
-                android:background="@drawable/ic_baseline_jump_black"/>
+                android:src="@drawable/ic_baseline_jump_black"
+                android:tint="?attr/colorOnSurfaceVariant"/>
 
             <TextView
                 android:singleLine="true"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:textColor="@color/colorLinkBlue"
+                android:textColor="?attr/colorPrimary"
                 android:text="@string/download_resource_curse_forge"
                 android:layout_marginStart="7dp"
                 android:textSize="@dimen/text_size_middle"/>
@@ -175,6 +194,7 @@
             android:id="@+id/modrinth_link"
             android:focusable="true"
             android:clickable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
@@ -185,14 +205,15 @@
                 android:layout_width="14dp"
                 android:layout_height="14dp"
                 android:layout_gravity="center"
-                android:background="@drawable/ic_baseline_jump_black"/>
+                android:src="@drawable/ic_baseline_jump_black"
+                android:tint="?attr/colorOnSurfaceVariant"/>
 
             <TextView
                 android:singleLine="true"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:textColor="@color/colorLinkBlue"
+                android:textColor="?attr/colorPrimary"
                 android:text="@string/download_resource_modrinth"
                 android:layout_marginStart="7dp"
                 android:textSize="@dimen/text_size_middle"/>
@@ -210,6 +231,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/mod_info_progress"
+            android:indeterminateTint="?attr/colorPrimary"
             android:layout_centerInParent="true"/>
 
         <ScrollView
@@ -234,7 +256,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/download_resource_mod_dependency"
-                        android:textColor="@color/colorPureBlack"
+                        android:textColor="?attr/colorOnSurface"
                         android:textSize="@dimen/text_size_middle" />
 
                     <ListView
@@ -242,7 +264,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:background="@drawable/launcher_view_light_gray" />
+                        android:divider="@android:color/transparent"
+                        android:dividerHeight="8dp"
+                        android:scrollbars="none"
+                        android:background="@android:color/transparent" />
 
                 </LinearLayout>
 
@@ -251,7 +276,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/launcher_view_light_gray"
+                    android:divider="@android:color/transparent"
+                    android:dividerHeight="0dp"
+                    android:scrollbars="none"
+                    android:background="@android:color/transparent"
                     android:visibility="gone" />
 
             </LinearLayout>

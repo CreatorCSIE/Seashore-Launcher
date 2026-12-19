@@ -169,15 +169,8 @@ public class DownloadWorldUI extends BaseUI implements View.OnClickListener, Ada
         }
         if (this.toggleFilter != null) {
             this.toggleFilter.setOnClickListener((View.OnClickListener) this);
-            try {
-                if (this.toggleFilter instanceof android.widget.TextView) {
-                    // ★ Phase 1.5 批 4：色源改 ThemeEngine
-                    int tc = com.seashore.launcher.utils.ui.ThemeRefreshUtils
-                            .currentThemeColor(this.activity);
-                    ((android.widget.TextView) this.toggleFilter).setTextColor(tc);
-                }
-            } catch (Throwable ignored) {
-            }
+            // ★ Phase 1.5 批 5d：筛选键已 MD3 化（XML 吃 md3_field_bg + ?attr/colorPrimary），
+            //   且该键 1.5.5 起常驻隐藏 ⇒ 删除旧的命令式主题色 setTextColor。
         }
         this.downloadWorldUI = (LinearLayout) this.activity.findViewById(R.id.ui_download_world);
         this.editName = (EditText) this.activity.findViewById(R.id.download_world_arg_name);
@@ -262,7 +255,9 @@ public class DownloadWorldUI extends BaseUI implements View.OnClickListener, Ada
     public void onStart() {
         super.onStart();
         CustomAnimationUtils.showViewFromLeft(this.downloadWorldUI, this.activity, this.context, false);
-        this.activity.uiManager.downloadUI.startDownloadWorldUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_white));
+        // ★ Phase 1.5 批 5d：旧皮 setBackground → md3_tab_bg 的 state_activated 路线
+        this.activity.uiManager.downloadUI.startDownloadWorldUI.setActivated(true);
+        // ★ Phase 1.5 批 5d：级联入场由 DownloadResourceAdapter.animateList（数据就绪点）统一触发
         init();
     }
 
@@ -270,8 +265,9 @@ public class DownloadWorldUI extends BaseUI implements View.OnClickListener, Ada
     public void onStop() {
         super.onStop();
         CustomAnimationUtils.hideViewToLeft(this.downloadWorldUI, this.activity, this.context, false);
+        // ★ Phase 1.5 批 5d：旧皮 setBackground → 取消 tab 激活态
         if (this.activity.isLoaded) {
-            this.activity.uiManager.downloadUI.startDownloadWorldUI.setBackground(this.context.getResources().getDrawable(R.drawable.launcher_button_parent));
+            this.activity.uiManager.downloadUI.startDownloadWorldUI.setActivated(false);
         }
     }
 

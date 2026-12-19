@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- ★ Phase 1.5 批 5d：下载-游戏版本子页整页 MD3 重做。
+     替换要点：
+     · 根加 android:tag="md3"；结构/全部 id 保留（game_list_layout 仍 LinearLayout，
+       refresh_game_list 仍 LinearLayout，clear_version_search 仍 TextView，checkbox_* 全保留）。
+     · game_list_layout 旧白底实块 → 透明，让壁纸透出、行自成一卡。
+     · 搜索 EditText → md3_field_bg + colorOnSurface / colorOnSurfaceVariant，内 padding 12dp。
+     · 「重置」文字按钮 → md3_field_bg 底 + colorPrimary 字（SettingChipButton 形态）。
+     · 「刷新」LinearLayout → md3_button_tonal_bg + 图标/文字 colorOnSecondaryContainer。
+     · CheckBox 去旧强调色染色死 tag，文字 ?attr/colorOnSurface。
+     · 分隔线旧灰值 → ?attr/colorOutlineVariant。
+     · ProgressBar 去 tag，indeterminateTint=?attr/colorPrimary。
+     · ListView 宿主统一透明无边；行间距：item 根 layout_marginBottom=8dp +
+       宿主 dividerHeight=8dp（★ 偏离规格：ListView 实测忽略 item 根 margin，
+       用透明 divider 兑现 8dp 间距，见汇报）。 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ui_download_minecraft"
+    android:tag="md3"
     android:visibility="gone"
     android:padding="10dp"
     android:orientation="vertical"
@@ -24,11 +39,11 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
-            android:background="@drawable/launcher_view_white">
+            android:background="@android:color/transparent">
 
 
             <LinearLayout
-                android:paddingStart="15dp"
+                android:paddingStart="4dp"
                 android:paddingEnd="0dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -36,7 +51,7 @@
 
                 <CheckBox
                     android:singleLine="true"
-                    android:tag="tint_accent_color"
+                    android:textColor="?attr/colorOnSurface"
                     android:layout_gravity="center"
                     android:layout_marginTop="5dp"
                     android:layout_marginBottom="5dp"
@@ -47,7 +62,7 @@
 
                 <CheckBox
                     android:singleLine="true"
-                    android:tag="tint_accent_color"
+                    android:textColor="?attr/colorOnSurface"
                     android:layout_gravity="center"
                     android:layout_marginTop="5dp"
                     android:layout_marginBottom="5dp"
@@ -58,7 +73,7 @@
 
                 <CheckBox
                     android:singleLine="true"
-                    android:tag="tint_accent_color"
+                    android:textColor="?attr/colorOnSurface"
                     android:layout_gravity="center"
                     android:layout_marginTop="5dp"
                     android:layout_marginBottom="5dp"
@@ -69,7 +84,7 @@
 
                 <CheckBox
                     android:singleLine="true"
-                    android:tag="tint_accent_color"
+                    android:textColor="?attr/colorOnSurface"
                     android:layout_gravity="center"
                     android:layout_marginTop="5dp"
                     android:layout_marginBottom="5dp"
@@ -85,61 +100,64 @@
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:minWidth="130dp"
-                    android:layout_height="30dp"
+                    android:layout_height="32dp"
                     android:layout_gravity="center_vertical"
                     android:layout_marginStart="8dp"
                     android:singleLine="true"
                     android:inputType="text"
                     android:imeOptions="actionSearch"
                     android:hint="@string/download_minecraft_ui_search_hint"
-                    android:background="@color/colorLightGray"
-                    android:paddingStart="6dp"
-                    android:paddingEnd="6dp"
+                    android:background="@drawable/md3_field_bg"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textColorHint="?attr/colorOnSurfaceVariant"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
                     android:textSize="@dimen/text_size_small"/>
 
                 <TextView
                     android:id="@+id/clear_version_search"
                     android:layout_width="wrap_content"
-                    android:layout_height="30dp"
+                    android:layout_height="32dp"
                     android:layout_gravity="center_vertical"
                     android:layout_marginStart="4dp"
-                    android:paddingLeft="8dp"
-                    android:paddingRight="8dp"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
                     android:gravity="center"
                     android:clickable="true"
                     android:focusable="true"
-                    android:background="@drawable/launcher_button_gray"
+                    android:background="@drawable/md3_field_bg"
                     android:text="@string/exterior_setting_ui_reset"
-                    android:textColor="@color/colorPureBlack"
+                    android:textColor="?attr/colorPrimary"
                     android:textSize="@dimen/text_size_small"/>
 
                 <LinearLayout
                     android:id="@+id/refresh_game_list"
                     android:clickable="true"
                     android:focusable="true"
-                    android:paddingLeft="10dp"
-                    android:paddingRight="10dp"
-                    android:background="@drawable/launcher_button_white_blue"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:background="@drawable/md3_button_tonal_bg"
                     android:layout_gravity="center"
                     android:layout_width="wrap_content"
                     android:layout_height="32dp"
                     android:orientation="horizontal">
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
                         android:layout_gravity="center"
-                        android:background="@drawable/ic_baseline_refresh_black"/>
+                        android:src="@drawable/ic_baseline_refresh_black"
+                        android:tint="?attr/colorOnSecondaryContainer"/>
 
                     <TextView
                         android:singleLine="true"
-                        android:layout_marginStart="2dp"
+                        android:layout_marginStart="4dp"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
                         android:gravity="center"
                         android:text="@string/download_minecraft_ui_refresh"
-                        android:textSize="@dimen/text_size_middle"
-                        android:textColor="@color/colorPureBlack"/>
+                        android:textSize="@dimen/text_size_small"
+                        android:textColor="?attr/colorOnSecondaryContainer"/>
 
                 </LinearLayout>
 
@@ -148,22 +166,27 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/colorGray"/>
+                android:layout_marginTop="4dp"
+                android:background="?attr/colorOutlineVariant"/>
 
             <ListView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:id="@+id/download_minecraft_version_list"/>
+                android:id="@+id/download_minecraft_version_list"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="8dp"
+                android:scrollbars="none"
+                android:background="@android:color/transparent"/>
 
         </LinearLayout>
 
         <ProgressBar
-            android:tag="tint_accent_color"
             android:visibility="gone"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:indeterminate="true"
+            android:indeterminateTint="?attr/colorPrimary"
             android:id="@+id/loading_minecraft_list_progress"/>
 
     </RelativeLayout>
