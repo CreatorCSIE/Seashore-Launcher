@@ -28,7 +28,7 @@
 
 ### 施工序（后续批次，开工各待用户令）
 
-**批 A · 构建复验**：main 仓根直接 `assembleDebug` 出包 + AVD 装机冒烟（验迁入完整性，PoC 环境结论复用）。验收=出包+启动+老版本 tab 可见。
+**批 A · 构建复验 ✅（2026-12-19 已过）**：main 仓根 `assembleDebug` BUILD SUCCESSFUL（增量 2m16s；首轮守护进程中途死机重跑即过）→ `ZalithLauncher-Debug-2.8.2.apk` 426MB（与 PoC 轮等体积），包名 `com.movtery.zalithlauncher.v2.debug`、四 ABI 齐，包内 `libss_gl4es.so`（arm64 6.52MB/x86_64 6.97MB）+ caciocavallo 全套实证。AVD 冒烟五项全过：装机 Success → 启动判活（MainActivity 置顶、crash 缓冲净）→ 首页完整（警告卡/离线账号/`c0.0.14a_08` 版本卡）→ 下载页**远古版 tab 可点可用**（筛出 1.0.0-rc 系；判读：tab 为多选筛选 chip，需取消正式版勾选才见远古列表）→ 版本配置页「当前选择项：**Seashore Renderer**」+SFPEW 开关在位。装机教训一笔：426MB 大包 install 与 gradle 构建并发抢 CPU 曾致 qemu freeze（重启即愈），**装机与构建串行跑**。
 
 **批 B · 品牌剥离（待拍板）**：`com.movtery.*` 包名迁移与否——牵动全仓 import/Manifest/applicationId/`zalithPackageName` 构建变量；候选面：
 - 全量迁 `com.seashore.*`（一次大 diff，上游同步变 cherry-pick 手工活）；

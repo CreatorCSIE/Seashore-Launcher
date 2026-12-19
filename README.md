@@ -53,7 +53,7 @@
 | **Phase 1.5 · rebase 建仓** | ZL2 2.8.2 种子迁入 main 仓根 | ✅ 已过（`edfbb30`，1740 文件；PoC 四件随迁；上游 debug keystore 挡外） |
 | 三件套重写 | README / plan.md / THIRD_PARTY_NOTICES 转 ZL2 线叙述 | ✅ 本 commit |
 | 品牌剥离决策 | `com.movtery` 包名/名称串/图标去留 | 📋 待拍板（牵动全仓 import，案卷纪律：大动作前对账） |
-| 构建复验 | main 根直接 assembleDebug（验迁入完整性） | 📋 待开工 |
+| 构建复验 | main 根直接 assembleDebug（验迁入完整性） | ✅ 已过（2026-12-19）：426MB 出包 + AVD 冒烟五项全过（启动零崩、远古版 tab 可用、版本配置页「当前选择项：Seashore Renderer」实证） |
 | 老版本安装通道 | LegacyArchiveInstallTask 的 Kotlin 化（烘焙表 + json 合成 + jar 拉取，数百行级） | 📋 一期主线 |
 | Indev_saveload_fix 构建 | 简版为底去 QCL 耦合 → 补丁 jar → caciocavallo 通道实挂 | 📋 一期 |
 | §8.4 残留探针工单 | 早期 indev jar 探测 / classic 多人 proxy-args / 本地库 url 协议兼容 | 📋 一期验证面 |
@@ -111,7 +111,7 @@ git -C reference/<name> checkout -f
 
 ### Q1：现在能装能用吗？
 
-尚不能。种子迁入 + 三件套重写刚过，构建复验与品牌剥离未收口；老版本安装通道（一期主线）未开工。开发进度以 [plan.md](./plan.md) 与本节状态表为准。
+开发台可装可跑（构建复验已过：main 根出包 + AVD 冒烟零崩、远古版 tab 与 Seashore Renderer 条目实证），但老版本安装通道（一期主线）未开工、品牌剥离未收口——非正式发布。
 
 ### Q2：和 Zalith Launcher 2 什么关系？
 
