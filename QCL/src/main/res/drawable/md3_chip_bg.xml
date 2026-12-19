@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- ★ Phase 1.5 批 5b：MD3 值胶囊（ZL2 下拉行当前值的 tonal chip，如「跟随系统」）。
-     仅用于 Material 主题树（?attr 引用）。 -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <corners android:radius="14dp"/>
-    <solid android:color="?attr/colorSecondaryContainer"/>
-</shape>

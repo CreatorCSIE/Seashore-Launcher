@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- ★ Phase 1.5 批 5c：二级页面悬浮返回栏底（替代旧皮 qcl_back_bar_bg 的
-     硬编码深灰 #B3545454）。MD3：surfaceContainerHigh 圆角托底，
-     图标统一 tint onSurfaceVariant。仅用于 Material3 主题树。 -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <corners android:radius="16dp"/>
-    <solid android:color="?attr/colorSurfaceContainerHigh"/>
-</shape>
