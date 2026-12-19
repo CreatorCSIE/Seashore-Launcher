@@ -58,7 +58,7 @@
 
 ## 挂账（继承自 QCL 时代，仍有效）
 
-- **MS 登录 client-id**：`77b8ff69-e48f-4a72-ae7d-f6fb8490b477`（Seashore 自建 Azure 应用注册，公共客户端流，不配 secret）。
+- **账号线·MS 登录 client-id**：`77b8ff69-e48f-4a72-ae7d-f6fb8490b477`（Seashore 自建 Azure 应用注册，公共客户端流，不配 secret）。**批 B 已启用并验证**：gradle 品牌中枢内置 → 生成物 BuildKeys 解码实证=备案 id；MicrosoftAuthenticator 三处消费单点收敛无硬编码漏网；流形态 device_code+/consumers 与注册吻合。待办：Azure 门户确认 public client 开关；AVD 实号登录闭环。
 - **键盘输入通道**：缺口在派发链非 lwjglx 兼容层（QCL 时代 lwjglx diff 实锤）；ZL2 侧 InputMap 体系是否已解，批 C 装机验证时顺带判读。
 - **渲染器 Fork 线**：独立仓 `CreatorCSIE/Seashore-Renderer`（工单以其 plan.md 为准）；主仓接口面 = jniLibs 内置 + 插件位注册（已随种子落地）。
 - **legacyfix-attic 发版轮**：测试脚手架出清、s3 文件级 handler、a1.1.1 版本门、`lf.qcl` 预设退役；`lf.gl4esquad` 内化（§35 阴影三角，Android 专属）。
