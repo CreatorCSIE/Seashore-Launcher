@@ -1,3 +1,3 @@
--keepclasseswithmembernames class com.movtery.petlib.** {
+-keepclasseswithmembernames class com.seashore.petlib.** {
     native <methods>;
 }

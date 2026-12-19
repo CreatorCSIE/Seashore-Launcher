@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.movtery.petlib"
+    namespace = "com.seashore.petlib"
     compileSdk = 37
 
     defaultConfig {

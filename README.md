@@ -52,7 +52,7 @@
 | 设计拍板 | §8.1–§8.9 启动链/数据面/鼠标/FileDialog/汉化悬案 | ✅ 全部钉板入案卷 |
 | **Phase 1.5 · rebase 建仓** | ZL2 2.8.2 种子迁入 main 仓根 | ✅ 已过（`edfbb30`，1740 文件；PoC 四件随迁；上游 debug keystore 挡外） |
 | 三件套重写 | README / plan.md / THIRD_PARTY_NOTICES 转 ZL2 线叙述 | ✅ 本 commit |
-| 品牌剥离决策 | `com.movtery` 包名/名称串/图标去留 | 📋 待拍板（牵动全仓 import，案卷纪律：大动作前对账） |
+| 品牌剥离 | `com.movtery` → `com.seashore.*` 全量迁移 | ✅ 已过（2026-12-19）：包名/applicationId/gradle 品牌中枢/legal 资产/JNI 符号全迁，新包 `com.seashore.launcher` 版本线 0.1.0，上游致谢面按 GPL 保留 |
 | 构建复验 | main 根直接 assembleDebug（验迁入完整性） | ✅ 已过（2026-12-19）：426MB 出包 + AVD 冒烟五项全过（启动零崩、远古版 tab 可用、版本配置页「当前选择项：Seashore Renderer」实证） |
 | 老版本安装通道 | LegacyArchiveInstallTask 的 Kotlin 化（烘焙表 + json 合成 + jar 拉取，数百行级） | 📋 一期主线 |
 | Indev_saveload_fix 构建 | 简版为底去 QCL 耦合 → 补丁 jar → caciocavallo 通道实挂 | 📋 一期 |

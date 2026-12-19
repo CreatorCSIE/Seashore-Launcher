@@ -25,6 +25,7 @@ ZipFileSystem/build/
 
 # ===== ZL2 种子随带规则（2.8.2 迁入时并入） =====
 .kotlin
+PetLib/rust/target/
 .DS_Store
 .oauth_client_id.txt
 .store_password.txt

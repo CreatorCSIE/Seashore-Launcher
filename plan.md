@@ -30,10 +30,21 @@
 
 **批 A · 构建复验 ✅（2026-12-19 已过）**：main 仓根 `assembleDebug` BUILD SUCCESSFUL（增量 2m16s；首轮守护进程中途死机重跑即过）→ `ZalithLauncher-Debug-2.8.2.apk` 426MB（与 PoC 轮等体积），包名 `com.movtery.zalithlauncher.v2.debug`、四 ABI 齐，包内 `libss_gl4es.so`（arm64 6.52MB/x86_64 6.97MB）+ caciocavallo 全套实证。AVD 冒烟五项全过：装机 Success → 启动判活（MainActivity 置顶、crash 缓冲净）→ 首页完整（警告卡/离线账号/`c0.0.14a_08` 版本卡）→ 下载页**远古版 tab 可点可用**（筛出 1.0.0-rc 系；判读：tab 为多选筛选 chip，需取消正式版勾选才见远古列表）→ 版本配置页「当前选择项：**Seashore Renderer**」+SFPEW 开关在位。装机教训一笔：426MB 大包 install 与 gradle 构建并发抢 CPU 曾致 qemu freeze（重启即愈），**装机与构建串行跑**。
 
-**批 B · 品牌剥离（待拍板）**：`com.movtery.*` 包名迁移与否——牵动全仓 import/Manifest/applicationId/`zalithPackageName` 构建变量；候选面：
-- 全量迁 `com.seashore.*`（一次大 diff，上游同步变 cherry-pick 手工活）；
-- 只剥用户可见面（applicationId/名称串/图标/存储路径），包名留 `com.movtery` 当内部标识（同 QCL 时代 `qcl.cfg` 纪律，上游同步零冲突）——**倾向此案**，拍板权在用户。
-- 附随：图标/启动页自建、`assets/legal` 与关于页指向、UpdateChecker/反馈面指向 Seashore 仓。
+**批 B · 品牌剥离 ✅（2026-12-19 用户拍板「全量迁 com.seashore.*」，本轮施工）**映射表：
+
+| 面 | 从 → 到 |
+|---|---|
+| 主包/namespace | `com.movtery.zalithlauncher` → `com.seashore.launcher`（含 LWJGL/patches 两件） |
+| 子模块包 | `com.movtery.{cardgrid,colorpicker,guide,inputmap,layer_controller,petlib}` → `com.seashore.{…}` |
+| applicationId | `com.movtery.zalithlauncher.v2(.debug)` → `com.seashore.launcher(.debug)`（`.v2` 后缀摘除，debug 保 `.debug`） |
+| gradle 品牌面 | `launcher_name=SeashoreLauncher` / `launcher_app_name=Seashore Launcher` / `short=Seashore` / `url_home=CreatorCSIE/Seashore-Launcher` / `oauth_client_id=77b8ff69-…`（备案案启用）/ 版本线 `0.1.0`/`1` |
+| UrlManager | 项目/社区/更新 feed → Seashore 仓（**更新 feed 暂 404 良性**，Seashore-Info 通道随发版轮建，★注）；weblate/native 插件 releases=上游生态面保留（★注） |
+| JNI | `Java_com_movtery_*` 符号 + RegisterNatives 类名串 + PetLib/rust/jni.rs 同步替换 |
+| **保留面** | Terracotta=`net.burningtnt.terracotta`（vendored 上游）；关于页 MovTery 署名 + 版权头（GPL 致谢不可剥）；模块目录名 `ZalithLauncher/`、类名 `ZalithLauncher.kt`、`AppTheme.ZalithLauncher`=内部标识（同 qcl.cfg 纪律，减 diff 噪音）；mipmap 图标（自建归批 G）；`default_*_password`（签名件已挡仓外，发版轮换） |
+
+施工法：目录 `git mv` + 六模式精确替换（`com.movtery.zalithlauncher`/`com/movtery/zalithlauncher`/`com_movtery_zalithlauncher` 特例先行，`com.movtery.`/`com/movtery/`/`com_movtery_` 通例殿后；已排 `github.com/movtery` 误伤面=零）。验收=assembleDebug + 新包名首装冒烟（首页标题/警告卡出 Seashore Launcher、设置渲染器条目在位）。
+
+**施工结果（2026-12-19）**：1016 源文件+测试源集三处（test/java、test/resources、CardGrid/Guide test）全迁；`SeashoreLauncher-Debug-0.1.0.apk` 出包（全量 10m50s），badging 验 `package=com.seashore.launcher.debug / versionName=0.1.0-debug / label=Seashore Launcher`。AVD 冒烟全过：装机→启动零崩→引导页全品牌（含《Seashore Launcher 用户/隐私协议》标题）→组件解包安装（caciocavallo 通道活）→设置-渲染设置「当前选择项：**Seashore Renderer**」。施工中另修四处：① **foojay-resolver 0.8.0→1.0.0**（上游钉版引用 Gradle 9.5 已移除的 `JvmVendorSpec.IBM_SEMERU`，toolchain 供给一触即炸——潜伏雷，批 A 未触发因走本地 JDK）；② **legal 资产改宗**：`assets/legal/` 四份 md+data.json 的 ZalithLauncher2/ZalithTeam/作者邮箱 → Seashore Launcher/CreatorCSIE/GitHub issues（法律文档主体声明不能替别人署名；**发版前需人工终审**，挂批 G）；③ **LWJGL merged jar 重打**（`:LWJGL:lwjgl-3.3.3/3.4.1:jar` 回写 assets，GLFW 类引用刷为 com/seashore，否则运行时 cursor 钩子断链）；④ 外部 jitpack 插件 ID `com.movtery.buildkeys` 回滚（非本仓包面）。残留 movtery=致谢面（关于页作者卡/头像/爱发电/上游赞助 feed），按拍板保留。
 
 **批 C · 老版本安装通道（一期主线）**：LegacyArchiveInstallTask 的 Kotlin 化——核心 = 烘焙表（legacy_version_archive 清单内置，version_list 热更）+ 合成 json 模板（纯 legacyfix 变体：mainClass=AppletLauncher/Minecraft、库池去 launchwrapper 加 legacyfix 库条目、`--appletClass` 合成期一次性判定）+ Betacraft jar 拉取进 ZL2 安装面（`versions/<id>/{json,jar}` + VersionsManager 扫描 + pre-1.6 资产原生复用）。JVM 参数面按案卷 §8.4 清单挂 VersionConfig。验收 = 0.0.14a_08 / in-20100223 / b1.7.3 三点装机直启、渲染正确。
 

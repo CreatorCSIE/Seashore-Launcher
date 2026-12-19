@@ -1,7 +1,7 @@
 package org.lwjgl.glfw;
 
-import static com.movtery.zalithlauncher.bridge.ZLBridgeStatesKt.CURSOR_DISABLED;
-import static com.movtery.zalithlauncher.bridge.ZLBridgeStatesKt.CURSOR_ENABLED;
+import static com.seashore.launcher.bridge.ZLBridgeStatesKt.CURSOR_DISABLED;
+import static com.seashore.launcher.bridge.ZLBridgeStatesKt.CURSOR_ENABLED;
 
 import android.content.ClipData;
 import android.content.ClipDescription;
@@ -16,17 +16,17 @@ import android.view.MotionEvent;
 import androidx.annotation.Keep;
 import androidx.annotation.Nullable;
 
-import com.movtery.inputmap.keycodes.LwjglGlfwKeycode;
-import com.movtery.zalithlauncher.BuildKeys;
-import com.movtery.zalithlauncher.bridge.CursorShape;
-import com.movtery.zalithlauncher.bridge.LoggerBridge;
-import com.movtery.zalithlauncher.bridge.NativeLibraryLoader;
-import com.movtery.zalithlauncher.bridge.ZLBridgeStates;
-import com.movtery.zalithlauncher.bridge.ZLNativeInvoker;
-import com.movtery.zalithlauncher.context.ContextsKt;
-import com.movtery.zalithlauncher.game.input.EfficientAndroidLWJGLKeycode;
-import com.movtery.zalithlauncher.game.sdl.DirectGamepadEnableHandler;
-import com.movtery.zalithlauncher.game.sdl.SdlBridge;
+import com.seashore.inputmap.keycodes.LwjglGlfwKeycode;
+import com.seashore.launcher.BuildKeys;
+import com.seashore.launcher.bridge.CursorShape;
+import com.seashore.launcher.bridge.LoggerBridge;
+import com.seashore.launcher.bridge.NativeLibraryLoader;
+import com.seashore.launcher.bridge.ZLBridgeStates;
+import com.seashore.launcher.bridge.ZLNativeInvoker;
+import com.seashore.launcher.context.ContextsKt;
+import com.seashore.launcher.game.input.EfficientAndroidLWJGLKeycode;
+import com.seashore.launcher.game.sdl.DirectGamepadEnableHandler;
+import com.seashore.launcher.game.sdl.SdlBridge;
 
 import org.libsdl.app.SDLActivity;
 import org.libsdl.app.SDLSurface;

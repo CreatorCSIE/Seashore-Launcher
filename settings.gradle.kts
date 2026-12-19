@@ -17,7 +17,9 @@ pluginManagement {
 }
 
 plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version("0.8.0")
+    // ★ 批 B 修正：上游钉 0.8.0 与 Gradle 9.5 不兼容（其 DistributionsKt 引用已被移除的
+    //   JvmVendorSpec.IBM_SEMERU，toolchain 供给路径一触即炸）；升 1.0.0（Gradle 9 适配版）
+    id("org.gradle.toolchains.foojay-resolver-convention") version("1.0.0")
 }
 
 dependencyResolutionManagement {
