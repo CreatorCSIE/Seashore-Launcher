@@ -137,8 +137,28 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 
 **可借鉴纪律**（结构对齐 ZL2 的前提下）：launch-method 键控主类表、AgentMount 数据化挂载决策、缺什么补什么 + 数据缺口显式报错。
 
+> **⚠️ ③ 修正（2026-12-19 用户指正，未定论）**：上表只是 Attic 侧形状描述。「ZL2 格式 json 的数据源归属（.info 还是 betacraft v1 指标）」与「Attic 实例/版本解耦 vs ZL2 版本级隔离的模型差」两点未评完，不能下「可借鉴」结论。ZL2 版本层实证见 §8.5。
+
 ### 8.4 转线后一期施工要点（ZL2 对齐形态）
 
 - 合成版本 json：mainClass=AppletLauncher/Minecraft；库池 = 官方 b1.7.3 骨架**去 launchwrapper**，加 legacyfix jar 库条目（本地/直链 url，ZL2 libraries 下载面天然把 jar 送上 classpath，替代 Attic 手工双上）；minecraftArguments = `${auth_player_name} ${auth_session} --gameDir ${game_directory} --assetsDir ${game_assets}`（+合成期一次性判定的 `--appletClass`）。
 - JVM 参数面（ZL2 javaArguments 配置，转线一期验证）：`-javaagent:<lf.jar>=<gameDir>`、`-Dlf.assetsDir`、`-Dlf.version`、`-Dlf.deawt.disable`（默认）、`-Dlf.iconnoop`、`-Dlf.gl4esquad`、<b1.6 加 `-Djava.util.Arrays.useLegacyMergeSort=true`；addon 面 `-Dlf.addons=`（gamemodeswitch/quitgame/fullscreen 按形态选挂）。
 - 待验证：早期 indev 无 main 的 jar 探测（probeIndevEntry 等价物，放合成期）、classic 多人 proxy-args（betacraft.uk:11702）在 Android 网络面、ZL2 对本地库 url/文件协议的下载器兼容性。
+
+### 8.5 ZL2 版本层实证（③ 复验，2026-12-19，zl2-poc 源码取证）
+
+**已钉死的形状**：
+
+| 面 | 实证 | 文件 |
+|---|---|---|
+| json 落点 | 只认 `versions/<id>/<id>.json`（存在且可解析才算有效版本）；安装/复制同路径；支持 `inheritsFrom` 父版本合并（库/参数去重规范化） | VersionsManager.kt L160-188/L303-340、VersionInfoParser.kt L54-145 |
+| 未知字段命运 | 双解析入口都只取声明字段（VersionInfoUtils 抽识别字段；GameManifest 全量反序列化）→ **json 里塞自定义扩展块 = 运行时无效**；磁盘文件除安装/复制外不被重写（扩展块会留盘但没人读） | VersionInfoUtils.kt L70-99/L151-195 |
+| 版本配置面 | `versions/<id>/ZalithLauncher/version.config`（GSON 序列化 VersionConfig：isolationType/jvmArgs/gameArgs/javaRuntime…），整合包可预置该文件 | VersionConfig.kt L200-231/L317-357 |
+| 隔离语义 | 隔离开 = gameDir 即 `versions/<id>/` 本身；关 = 共享 `.minecraft` 根。saves/resources 随 gameDir 走 | Version.kt L199-206 |
+| 参数拼接 | LaunchArgs：全局 jvmArgs + 版本 jvmArgs + 版本 gameArgs 顺序追加；minecraftArguments 占位符替换含 `${game_directory}/${game_assets}` | LaunchArgs.kt L68-124 |
+
+**推论（对老版本安装通道设计）**：
+
+1. **legacyfix 挂载信息没有 json 扩展块通道**——正确落点是安装期把决策**物化**进 `version.config` 的 jvmArgs（`-javaagent/-Dlf.*`）与 json 的 minecraftArguments（`--appletClass` 等 gameArgs），或 sidecar 到 `versions/<id>/ZalithLauncher/` 下自管。AgentMount「决策进数据」在 ZL2 侧的等价形态 = version.config 物化，而非 Attic 式运行时决策表。
+2. **数据源归属仍未定**（③ 核心悬案）：mainClass/参数的推导走 (a) 安装期拉 `.info` 解 launch-method（Attic 式，数据表键控，但需 .info 解析器+在线依赖）；(b) 内置快照清单 + id 前缀判定（QCL 式，离线可用，Attic 批评的「版本 id 判断」形态）；(c) 混合：内置清单（QCL legacy_version_archive.json 本就有 infoUrl/jarUrl/category）+ 安装期 .info 补字段。**待用户拍板。**
+3. **隔离模型差未评**：Attic 实例与版本解耦（versions 池共用）vs ZL2 版本级隔离（gameDir 可落 versions/<id>/）——影响 legacyfix jar 本体落位（启动器 dataDir 单份 vs 版本目录复制）、`-javaagent` 绝对路径在隔离开关切换下的稳定性、`-Dlf.assetsDir` 语义。
