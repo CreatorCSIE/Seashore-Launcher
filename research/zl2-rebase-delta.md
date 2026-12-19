@@ -109,3 +109,36 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 2. ss_gl4es 渲染器在 ZL2 插件位体系 60 行落地，A 层资产平移无风险。
 3. classic 窗口分辨率 → legacyfix-attic（后续项，非路线障碍）。
 4. 未验证项（转线后一期补）：信箱存读档桥、公告/合规提示取舍、arm64 真机性能。
+
+## 8. 启动链设计拍板 + Attic versions/info 调研（2026-12-19，PoC 后追加）
+
+### 8.1 三条拍板（用户）
+
+1. **实例+版本安装面结构对齐 ZL2**：versions/<id>/{json,jar} + libraries + VersionsManager 扫描 + pre-1.6 资产原生——不照搬 Attic 桌面自有安装面（其 dataDir 平铺 jar + bin 池 classpath 弃用）。
+2. **老版本启动链抛弃 launchwrapper，纯 legacyfix-attic agent 链**；**DeAWT 默认关闭**（已实证 DeAWT 对手机端无收益）。
+3. Attic 的 versions/info 安排需具体调研 → 本节 8.3。
+
+### 8.2 纯 legacyfix 链可行性取证（成立）
+
+- **agent 本体不依赖 launchwrapper**：legacyfix-attic README——LaunchWrapper 注入按 `sun.java.command` 门控（仅游戏真走 Launch 主类时生效），classpath 上存在 launchwrapper jar 不再短路直接补丁矩阵；MultiMC/Prism 文档即纯 `-javaagent` 用法（无 launchwrapper）。
+- **Attic 桌面实测链形状**（packages/runtime/src/launch.ts）：classic/preclassic/4k 主类 = `uk.betacraft.legacyfix.applet.AppletLauncher`，indev+ = `net.minecraft.client.Minecraft`；**legacyfix jar 双上**（L336 `-javaagent:<jar>=<gameDir>` + L345-350 同 jar 进 classpath，否则主类不可加载）；Applet 子类型由 `--appletClass` 宿主注入（4k→M、rd 代按 jar 探测）。
+- **DeAWT 手机端无收益实证**：README fullscreen addon 复核结论——DeAWT 下 agent 侧任何窗口操作到不了游戏窗（bounce-back/blank-frame/no-op 三连），全屏归启动器侧管；Android/lwjglx 本来就是启动器 surface，deawt 关掉零损失，还避开 QCL 实测的「deawt 致左下小窗」根因（qcl-android-shell.md §14/E3）。
+- 附：PoC 的手工 json 是 launchwrapper 变体（证明 ZL2 管线能吃合成版本），**生产合成模板改纯 legacyfix 变体**——mainClass/库池/参数三处字段替换，安装通道结论不变。
+
+### 8.3 Attic versions/info 安排调研结果
+
+| 面 | 形状 | 文件 |
+|---|---|---|
+| 清单 | `parseVersionList()` 解 Betacraft `version_list.txt` → VersionRef{id, displayName, compileDate, releaseDate, era, installed, protocol}；ERA_TABLE 分 pre-classic/classic/indev/infdev/alpha/beta | packages/runtime/src/betacraft.ts L35-123 |
+| `.info` | Java properties（v1 ReleaseJson 字段集）：url/sha1、release-date、compile-date、proxy-args、launch-method、protocolVersion、base-version、custom、file-ver → `infoToVersionJson()` 出 Mojang 兼容 VersionJson + betacraft 扩展块 | packages/runtime/src/info.ts L47-81 |
+| 主类推导 | `LAUNCH_METHOD_MAIN_CLASS` 数据表按 **launch-method 键控**（非版本 id 判断）；未映射值显式报错不静默兜底 | info.ts L14-39 |
+| agent 挂载 | `AgentMount{form: javaagent\|coremod\|mod, path, appliesFrom/appliesTo, quirk, args}`——**挂载决策进数据不进代码**，quirk 名对齐 legacyfix 补丁 id（classic-resize/intel/…） | packages/core-spec/src/version.ts L74-117 |
+| 资产 | `VERSION_ASSET_ROWS`（id 正则→资产索引）+ `ASSET_INDEXES`（files.betacraft.uk 索引 URL） | packages/runtime/src/legacyAssets.ts L16-108 |
+
+**可借鉴纪律**（结构对齐 ZL2 的前提下）：launch-method 键控主类表、AgentMount 数据化挂载决策、缺什么补什么 + 数据缺口显式报错。
+
+### 8.4 转线后一期施工要点（ZL2 对齐形态）
+
+- 合成版本 json：mainClass=AppletLauncher/Minecraft；库池 = 官方 b1.7.3 骨架**去 launchwrapper**，加 legacyfix jar 库条目（本地/直链 url，ZL2 libraries 下载面天然把 jar 送上 classpath，替代 Attic 手工双上）；minecraftArguments = `${auth_player_name} ${auth_session} --gameDir ${game_directory} --assetsDir ${game_assets}`（+合成期一次性判定的 `--appletClass`）。
+- JVM 参数面（ZL2 javaArguments 配置，转线一期验证）：`-javaagent:<lf.jar>=<gameDir>`、`-Dlf.assetsDir`、`-Dlf.version`、`-Dlf.deawt.disable`（默认）、`-Dlf.iconnoop`、`-Dlf.gl4esquad`、<b1.6 加 `-Djava.util.Arrays.useLegacyMergeSort=true`；addon 面 `-Dlf.addons=`（gamemodeswitch/quitgame/fullscreen 按形态选挂）。
+- 待验证：早期 indev 无 main 的 jar 探测（probeIndevEntry 等价物，放合成期）、classic 多人 proxy-args（betacraft.uk:11702）在 Android 网络面、ZL2 对本地库 url/文件协议的下载器兼容性。
