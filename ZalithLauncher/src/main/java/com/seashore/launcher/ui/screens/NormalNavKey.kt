@@ -167,7 +167,9 @@ sealed interface NormalNavKey : TitledNavKey {
         /** 选择附加内容屏幕 */
         @Serializable data class Addons(
             val gameVersion: String,
-            val type: MinecraftVersion.Type
+            val type: MinecraftVersion.Type,
+            // ★Seashore 批 C：归档条目导航标（隐藏 ModLoader 面，安装走 LegacyInstall）
+            val isLegacy: Boolean = false
         ) : Versions
     }
 

@@ -25,12 +25,16 @@ import com.seashore.launcher.game.versioninfo.models.VersionManifest
  * @param version The version string.
  * @param type The type of the version.
  * @param summary The summary of the version.
+ * @param isLegacy ★来源标：Betacraft 归档烘焙条目，安装任务按此分流 LegacyInstall 通道
+ * @param searchTerms ★搜索面附加词（归档 otherName / manifest 别名），列表条目本身不自显
  */
 class MinecraftVersion(
     val version: VersionManifest.Version,
     val type: Type,
     val summary: Int?,
-    val urlSuffix: String? = null
+    val urlSuffix: String? = null,
+    val isLegacy: Boolean = false,
+    val searchTerms: List<String> = emptyList()
 ): Comparable<MinecraftVersion> {
     override fun compareTo(other: MinecraftVersion): Int {
         return version.releaseTime.compareTo(other.version.releaseTime)
@@ -61,6 +65,31 @@ class MinecraftVersion(
          * 愚人节版
          */
         AprilFools,
+
+        /**
+         * 前古典版（rd/pre-classic 代，★Seashore 批 C 扩枚举）
+         */
+        PreClassic,
+
+        /**
+         * 古典版（classic 代，含 4k 变体，★Seashore 批 C 扩枚举）
+         */
+        Classic,
+
+        /**
+         * Indev 代（★Seashore 批 C 扩枚举）
+         */
+        Indev,
+
+        /**
+         * Infdev 代（★Seashore 批 C 扩枚举）
+         */
+        Infdev,
+
+        /**
+         * 1.0–1.5.2 变体（rc/pre/周快照长尾等，manifest 未收录段，★Seashore 批 C 扩枚举）
+         */
+        RC,
 
         Unknown
     }

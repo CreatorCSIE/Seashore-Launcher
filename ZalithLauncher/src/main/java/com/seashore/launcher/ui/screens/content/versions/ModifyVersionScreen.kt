@@ -163,8 +163,11 @@ fun ModifyVersionScreen(
                     ),
                     eventViewModel = eventViewModel
                 ) { selected ->
-                    selectedGameVersion = selected.version.id
-                    onBack(backStack)
+                    // ★Seashore 批 C：归档合成链版本不参与「修改版本」（官方管线合并语义不适用），忽略选择
+                    if (!selected.isLegacy) {
+                        selectedGameVersion = selected.version.id
+                        onBack(backStack)
+                    }
                 }
             }
         }

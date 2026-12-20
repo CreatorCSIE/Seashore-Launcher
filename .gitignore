@@ -46,3 +46,6 @@ PetLib/rust/target/
 .gemini/
 .ampersand/
 .vscode/
+
+# 批 C 烘焙脚本中间缓存（version_list/.info/jar 抓取件，可重跑再生）
+tools/legacy_bake/cache/

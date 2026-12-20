@@ -258,6 +258,11 @@ class LaunchArgs(
         varArgMap["library_directory"] = getLibrariesHome(version.getGameHome())
         varArgMap["version_name"] = gameManifest.id
         varArgMap["natives_directory"] = runtimeLibraryPath
+        // ★Seashore 批 C：jvm 面补 game_directory/assets_root 两键（案卷 §8.11 接点实证）——
+        // 老版本合成 json 的 -javaagent=…=${game_directory} / -Dlf.assetsDir=${assets_root}
+        // 靠 token 在安装/隔离切换下恒正确，避免安装期物化绝对路径
+        varArgMap["game_directory"] = gameDirPath.absolutePath
+        varArgMap["assets_root"] = getAssetsHome(version.getGameHome())
         setLauncherInfo(varArgMap)
 
         fun Any.processJvmArg(): String? = (this as? String)?.let { argument ->

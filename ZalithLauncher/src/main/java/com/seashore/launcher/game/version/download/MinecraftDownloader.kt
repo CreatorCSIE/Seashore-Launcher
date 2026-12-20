@@ -129,6 +129,88 @@ class MinecraftDownloader(
     }
 
     /**
+     * ★Seashore 批 C：预合成 GameManifest 的直接下载入口（老版本安装通道，案卷 §8.11-4 小重构注）。
+     * 与 [getDownloadTask] 共享批量下载面，但跳过 manifest 查询/json 落盘——
+     * json 由调用方在清理临时目录之后（即 provider 执行时）合成写入，manifest 经 provider 传入。
+     */
+    fun getDownloadTaskForManifest(
+        gameManifestProvider: suspend () -> GameManifest,
+        clientName: String,
+        clientVersionsDir: File
+    ): Task {
+        return Task.runTask(
+            id = DOWNLOADER_TAG,
+            dispatcher = Dispatchers.Default,
+            task = { task ->
+                task.updateProgress(-1f)
+                task.updateMessage(androidText(R.string.minecraft_download_stat_download_task))
+                progressDownloadTasks(gameManifestProvider(), clientName, clientVersionsDir)
+                appendJarSchemeCandidates(clientName, clientVersionsDir)
+
+                if (allDownloadTasks.isNotEmpty()) {
+                    task.runBatchDownloads(
+                        tasks = allDownloadTasks,
+                        maxConnections = maxDownloadThreads,
+                        retryRounds = 1,
+                        onSnapshot = { snapshot ->
+                            task.updateSpeed(snapshot.speedBytesPerSec)
+                            task.updateMessage(androidText(
+                                R.string.minecraft_download_downloading_game_files,
+                                snapshot.downloadedFiles, snapshot.totalFiles,
+                                formatFileSize(snapshot.downloadedBytes), formatFileSize(snapshot.totalBytes)
+                            ))
+                        }
+                    )
+                }
+                task.updateProgress(1f)
+                task.updateMessage(null)
+
+                onCompletion(task)
+            },
+            onError = { e ->
+                Logger.error(TAG, "Failed to download legacy Minecraft!", e)
+                if (onThrowable != null) {
+                    onThrowable(e)
+                } else {
+                    val message = when (e) {
+                        is CancellationException -> return@runTask
+                        is FileNotFoundException -> context.getString(R.string.minecraft_download_failed_notfound)
+                        else -> e.getMessageOrToString()
+                    }
+                    onError(message)
+                }
+            }
+        )
+    }
+
+    /**
+     * ★QCL 过程纪律移植（案卷 §8.11）：Betacraft 自有 jar 常为 http 直链且海外站点可达性不稳，
+     * 给客户端 jar 下载任务补 http/https 双候选源轮转（ZL2 批量引擎按候选序自动换源）。
+     */
+    private fun appendJarSchemeCandidates(clientName: String, clientVersionsDir: File) {
+        val jarPath = downloader.getVersionJarPath(clientName, clientVersionsDir).absolutePath
+        val index = allDownloadTasks.indexOfFirst { it.targetFile.absolutePath == jarPath }
+        if (index < 0) return
+
+        val task = allDownloadTasks[index]
+        val extra = task.urls.flatMap { url ->
+            when {
+                url.startsWith("https://") -> listOf(url.replaceFirst("https://", "http://"))
+                url.startsWith("http://") -> listOf(url.replaceFirst("http://", "https://"))
+                else -> emptyList()
+            }
+        }
+        allDownloadTasks[index] = DownloadTask(
+            urls = (task.urls + extra).distinct(),
+            verifyIntegrity = true,
+            targetFile = task.targetFile,
+            sha1 = task.sha1,
+            size = task.size,
+            isDownloadable = task.isDownloadable
+        )
+    }
+
+    /**
      * 仅将 Jar、Json 文件安装到自定义版本目录中
      */
     private suspend fun progressNewDownloadTasks(

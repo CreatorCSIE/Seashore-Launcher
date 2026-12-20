@@ -58,7 +58,10 @@ object MinecraftVersions {
         } else {
             manifest ?: getVersionManifest(force = false)
         }
-        val versions = vm.versions.mapVersion()
+        // ★Seashore 批 C：version_list 热更（best-effort，失败降级内置表）+ 归档注入
+        // （old 段 BC 遮蔽 + 1.0+ 官方让位，案卷 §8.10 双向让位）
+        LegacyArchive.hotUpdate()
+        val versions = LegacyArchive.mergeInto(vm.versions.mapVersion())
         _allVersions.update { versions }
     }
 

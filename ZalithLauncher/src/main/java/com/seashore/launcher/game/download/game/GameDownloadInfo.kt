@@ -40,4 +40,6 @@ data class GameDownloadInfo(
     val legacyFabricAPI: ModVersion? = null,
     val quilt: QuiltVersion? = null,
     val quiltAPI: ModVersion? = null,
+    /** ★Seashore 批 C：Betacraft 归档条目（案卷 §8.10 来源分流），安装走 LegacyInstall 合成链 */
+    val isLegacy: Boolean = false,
 )

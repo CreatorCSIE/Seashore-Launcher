@@ -301,3 +301,17 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 3. **UI 层**：`getVersionComponents` 加 5 分支（新 strings key×5；图标暂复用 img_old_grass_block/img_old_cobblestone/img_command_block，自建图标批 G ★注）；搜索过滤面扩 otherName+manifestAliases（rd-132211 可搜到 pc-132011）。
 4. **安装通道** `game/download/game/LegacyInstall.kt`：模板 `assets/game/legacy_launch_template.json`（**纯 legacyfix 变体**重写：mainClass=AppletLauncher（classic/pre-classic）/Minecraft（indev+）；minecraftArguments=`${auth_player_name} ${auth_session} --gameDir ${game_directory} --assetsDir ${game_assets} --assetIndex ${game_assets}/indexes/pre-1.6.json`（+AppletLauncher 段 `--appletClass <表值>`）；arguments.jvm=`-javaagent:${library_directory}/uk/betacraft/legacyfix/<ver>/legacyfix-<ver>.jar=${game_directory}` + `-Dlf.assetsDir=${assets_root}` + `-Dlf.version=<id>` + `-Dlf.deawt.disable` + `-Dlf.iconnoop` + `-Dlf.gl4esquad` +（id<b1.6）`-Djava.util.Arrays.useLegacyMergeSort=true`；libraries=官方 b1.7.3 骨架去 launchwrapper/jopt/asm/twitch + legacyfix 条目）→ 合成写 tempClientDir → MinecraftDownloader 加 public `getDownloadTaskForManifest` 入口（小重构 ★注）→ GameInstaller 复制/隔离收尾。分派：GameDownloadInfo 带 isLegacy → getTaskPhase 分流。
 5. **验收**：0.0.14a_08 / in-20100223 / b1.7.3（合成遮蔽链）三点装机直启渲染正确 + 键盘输入通道顺带判读（挂账项）。
+
+### 8.12 装机实证三修正 + 黑屏悬案结案（2026-12-20，批 C 验收轮）
+
+终版合成链（模板+烘焙表+attic.11）三点验收全绿后钉板。证据图 `e:/4k/scratch/seashore-c/final_{c0014,in223,b173}.png`。
+
+**修正一：DeAWT 条件挂载（推翻 §8.1「一刀切默认关」）**。判据=主类形态：`AppletLauncher` 形态**禁挂** `-Dlf.deawt.disable`——disable 下 AWT 落 Cacio 离屏，游戏画面永不到达 Android surface（黑屏）；`Minecraft` 主类形态维持关（§8.1 实证无收益）。LegacyInstall 合成期按 mainClass 前缀分流（`__DEAWT__` 占位）。副产物：classic 硬分辨率左下象限问题随终链**消失**（deawt 桥 + classic-resize 补丁全屏渲染）——§7.3 挂 legacyfix-attic 的「classic 分辨率」悬案视为已闭。
+
+**修正二：资产面交 legacyfix 原生，模板去资产字段**。`--assetIndex` 路径式/名称式 legacyfix 均不识别 Mojang pre-1.6 索引；GameArgs 按 `-Dlf.version` 自解 BC 日期索引拉 betacraft。故模板**不带** assets/assetIndex 字段与 `--assetIndex` 参数，ZL2 侧零资产下载（推翻 §8.11-4 的 assetIndex 设计行）。
+
+**修正三：iconnoop × lwjglx VerifyError → agent 必须 ≥26.12-attic.11**。attic.10 release 的 IconNoopPatch 用 insertBefore 塞裸 return，而 lwjglx `Display.setIcon` 返回 int → `VerifyError: Method expects a return value` 杀游戏线程（模板挂 `-Dlf.iconnoop` 起即触发）。attic 仓已修（setBody 分返回类型），产物 `26.12-attic.11`（sha1 `810168bb7aba89d4442867c9636d034a7113ff87`，1121698B）。烘焙表 LEGACYFIX 常量块已刷 attic.11 重烘（287 条不变）。**发版硬依赖**：GitHub Release `26.12-attic.11` 未发前 url 404，装机链 legacyfix 下载断——本轮验收以设备端预置 jar 完成。
+
+**黑屏悬案结案（非 agent 回归）**：c0.0.14a_08×终版链黑屏根因=`AppletLauncher.main → LevelProxyConfig.promptIfNeeded`——无 `-Dlf.proxy.levelServer` 且无 `<gameDir>/legacyfix/level-server.txt` 时弹 Local/Online 首次询问 JOptionPane；Android 弹窗到不了屏=主线程永久阻塞（线程 dump 实锤：main WAITING 于 AWTTreeLock@WaitDispatchSupport.enter，EDT 空转；EGL 60fps 空转 swap=黑屏指纹）。仅 AppletLauncher 形态中招（indev+/beta 主类不走此路，故三点中只 classic 崩）。修复=模板 jvm 面钉 `-Dlf.proxy.levelServer=local`（数据化、零文件残留；要在线存档删参数或写 level-server.txt 皆可）。二分过程曾误疑新 agent 回归：旧 release jar 回推后崩 VerifyError（修正三），真凶才浮出。
+
+**验收补记**：b1.7.3 合成遮蔽链 json 形状审计全对（mainClass=Minecraft/零 launchwrapper/deawt.disable 挂/client=官方 jar+objects 内嵌 sha1）；in-20100223 触控菜单跳转活；键盘通道判读仍挂账（indev 深层触控映射一并挂）。

@@ -182,6 +182,11 @@
     <string name="download_game_type_old">遠古版</string>
     <string name="download_game_type_old_alpha">Alpha 版</string>
     <string name="download_game_type_old_beta">Beta 版</string>
+    <string name="download_game_type_pre_classic">前古典版</string>
+    <string name="download_game_type_classic">古典版</string>
+    <string name="download_game_type_indev">開發版</string>
+    <string name="download_game_type_infdev">無限開發版</string>
+    <string name="download_game_type_rc">RC/變體</string>
     <string name="download_game_version_name">版本名稱</string>
     <string name="download_game_addon_list_load_error">列表載入錯誤：%s</string>
     <string name="download_game_addon_available">可選擇</string>

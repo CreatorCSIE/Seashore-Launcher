@@ -253,6 +253,9 @@ class GameInstaller(
         createIsolation: Boolean = true,
         onInstalled: suspend (targetClientDir: File) -> Unit = {},
     ): List<TaskFlowExecutor.TaskPhase> = withContext(Dispatchers.IO) {
+        // ★Seashore 批 C：归档条目分流（案卷 §8.11-4）——合成 json + 标准下载面 + 原版复制收尾
+        if (info.isLegacy) return@withContext listOf(getLegacyTaskPhase(onInstalled))
+
         val pathConfig = createPathConfig()
 
         listOf(
@@ -338,6 +341,60 @@ class GameInstaller(
                 )
             }
         )
+    }
+
+    /**
+     * ★Seashore 批 C：归档（Betacraft）条目的安装任务流（案卷 §8.11-4）：
+     * 清临时目录 → 合成 json（纯 legacyfix 变体，值源=烘焙表）+ jar/libraries(legacyfix 回填池)/assets
+     * 标准下载面 → 原版 json/jar 复制收尾。不提供 ModLoader 附加面（一期拍板）。
+     */
+    private suspend fun getLegacyTaskPhase(
+        onInstalled: suspend (targetClientDir: File) -> Unit
+    ): TaskFlowExecutor.TaskPhase = withContext(Dispatchers.IO) {
+        val pathConfig = createPathConfig()
+
+        buildPhase {
+            addTask(
+                id = "Download.Game.ClearTemp",
+                title = androidText(R.string.download_install_clear_temp),
+                icon = R.drawable.ic_auto_delete_outlined,
+            ) {
+                clearTempGameDir()
+                pathConfig.tempClientDir.createDirAndLog()
+            }
+
+            addTask(
+                title = androidText(R.string.download_game_install_vanilla, info.gameVersion),
+                task = MinecraftDownloader(
+                    context = context,
+                    version = info.gameVersion,
+                    customName = info.customVersionName,
+                    downloader = downloader,
+                    onThrowable = { throw it }
+                ).getDownloadTaskForManifest(
+                    gameManifestProvider = {
+                        LegacyInstall.composeVersionJson(
+                            entryId = info.gameVersion,
+                            targetJsonFile = File(pathConfig.tempClientDir, "${info.gameVersion}.json")
+                        )
+                    },
+                    clientName = info.gameVersion,
+                    clientVersionsDir = pathConfig.tempGameVersionsDir
+                )
+            )
+
+            addTask(
+                title = androidText(R.string.download_game_install_game_files_progress),
+                icon = R.drawable.ic_build_outlined,
+                task = createVanillaFilesCopyTask(
+                    tempMinecraftDir = pathConfig.tempMinecraftDir,
+                    onComplete = {
+                        onInstalled(pathConfig.targetClientDir)
+                        targetClientDir = null
+                    }
+                )
+            )
+        }
     }
 
     /**

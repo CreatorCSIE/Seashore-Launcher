@@ -91,5 +91,11 @@ fun MinecraftVersion.isType(
     MinecraftVersion.Type.OldBeta -> old
     MinecraftVersion.Type.OldAlpha -> old
     MinecraftVersion.Type.AprilFools -> aprilFools
+    // ★Seashore 批 C：归档纪元徽标全部归「远古版」筛选档（案卷 §8.10）
+    MinecraftVersion.Type.PreClassic -> old
+    MinecraftVersion.Type.Classic -> old
+    MinecraftVersion.Type.Indev -> old
+    MinecraftVersion.Type.Infdev -> old
+    MinecraftVersion.Type.RC -> old
     MinecraftVersion.Type.Unknown -> old //未知版本，默认归类到远古版
 }

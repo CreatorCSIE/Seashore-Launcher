@@ -1,0 +1,123 @@
+/*
+ * Seashore Launcher
+ * Copyright (C) 2026 CreatorCSIE and contributors
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/gpl-3.0.txt>.
+ */
+
+package com.seashore.launcher.game.download.game
+
+import com.seashore.launcher.game.version.download.parseTo
+import com.seashore.launcher.game.versioninfo.LegacyArchive
+import com.seashore.launcher.game.versioninfo.models.GameManifest
+import com.seashore.launcher.utils.logging.Logger
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
+private const val TAG = "LegacyInstall"
+
+/** b1.6 编译时刻：更早构建需钉 `-Djava.util.Arrays.useLegacyMergeSort=true`（案卷 §8.4） */
+private const val B16_COMPILE_MS = 1306400258000L
+
+/**
+ * ★Seashore 批 C：老版本安装通道合成器（案卷 §8.11-4）。
+ * 模板 `assets/game/legacy_launch_template.json`（纯 legacyfix 变体）+ 烘焙表条目 →
+ * 合成 `versions/<id>/<id>.json`，随后交给 [com.seashore.launcher.game.version.download.MinecraftDownloader]
+ * 的标准下载管线（jar/libraries/assets 全消费 GameManifest，§8.11 接点实证）。
+ */
+object LegacyInstall {
+
+    /**
+     * 合成版本 json 并落盘
+     * @param entryId 归档条目 id（烘焙表键）
+     * @param targetJsonFile 目标 json 文件（tempClientDir/<id>.json）
+     * @return 解析后的 [GameManifest]，直接喂 getDownloadTaskForManifest
+     */
+    suspend fun composeVersionJson(
+        entryId: String,
+        targetJsonFile: File
+    ): GameManifest = withContext(Dispatchers.IO) {
+        val entry = LegacyArchive.findEntry(entryId)
+            ?: throw IllegalStateException("Legacy archive entry not found: $entryId")
+        val legacyfix = LegacyArchive.legacyFixArtifact()
+            ?: throw IllegalStateException("Legacyfix artifact unavailable (baked table missing)")
+
+        val template = (LegacyInstall::class.java
+            .getResourceAsStream("/assets/game/legacy_launch_template.json")
+            ?.use { it.bufferedReader().readText() }
+            ?: throw IllegalStateException("Missing legacy_launch_template.json asset"))
+            // ★先剥 _comment 行再做占位替换：注释若含占位符字面量，替换注入的引号会击穿 JSON
+            .replace(Regex("(?m)^\\s*\"_comment\":.*,\\n"), "")
+
+        val timeIso = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'+00:00'", Locale.US)
+            .apply { timeZone = TimeZone.getTimeZone("UTC") }
+            .format(Date())
+
+        val applet = entry.appletClass?.let { " --appletClass $it" } ?: ""
+        // ★装机实证（案卷 §8.12）：AppletLauncher 形态必须走 DeAWT——
+        // deawt.disable 下 AWT 落 Cacio 离屏，游戏画面永不到达 Android surface（黑屏）；
+        // Minecraft 主类形态无 AWT 依赖，维持 §8.1 拍板默认关。
+        val deawtDisable = if (entry.mainClass.startsWith("uk.betacraft.legacyfix.applet.")) {
+            ""
+        } else {
+            ",\n      \"-Dlf.deawt.disable\""
+        }
+        val mergeSort = if (needsLegacyMergeSort(entry)) {
+            ",\n      \"-Djava.util.Arrays.useLegacyMergeSort=true\""
+        } else {
+            ""
+        }
+        val manifestType = when (entry.era) {
+            "beta", "release" -> "old_beta"
+            else -> "old_alpha"
+        }
+        val lfPath = "uk/betacraft/legacyfix/${legacyfix.version}/legacyfix-${legacyfix.version}.jar"
+
+        val json = template
+            .replace("__ID__", entry.id)
+            .replace("__TIME__", timeIso)
+            .replace("__TYPE__", manifestType)
+            .replace("__MAIN_CLASS__", entry.mainClass)
+            .replace("__APPLET__", applet)
+            .replace("__DEAWT__", deawtDisable)
+            .replace("__MERGESORT__", mergeSort)
+            .replace("__CLIENT_SHA1__", entry.jar.sha1.orEmpty())
+            .replace("__CLIENT_SIZE__", (entry.jar.size ?: -1L).toString())
+            .replace("__CLIENT_URL__", entry.jar.url)
+            // ★§8.12：资产面交 legacyfix 原生（按 lf.version 解 BC 索引），不再替换 __ASSET_*__
+            .replace("__LF_VERSION__", legacyfix.version)
+            .replace("__LF_PATH__", lfPath)
+            .replace("__LF_SHA1__", legacyfix.sha1.orEmpty())
+            .replace("__LF_SIZE__", (legacyfix.size ?: 0L).toString())
+            .replace("__LF_URL__", legacyfix.url)
+
+        targetJsonFile.parentFile?.mkdirs()
+        targetJsonFile.writeText(json)
+        Logger.info(TAG, "Composed legacy version json: ${entry.id} (main=${entry.mainClass}, applet=${entry.appletClass})")
+
+        json.parseTo(GameManifest::class.java)
+    }
+
+    /** <b1.6 判据：编译日期优先（数据驱动），缺日期按 era 兜底 */
+    private fun needsLegacyMergeSort(entry: LegacyArchive.LegacyEntry): Boolean {
+        val date = entry.compileDate ?: entry.releaseDate
+        if (date != null) return date < B16_COMPILE_MS
+        return entry.era !in setOf("beta", "release")
+    }
+}

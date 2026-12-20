@@ -240,6 +240,7 @@ fun DownloadGameScreen(
                             NormalNavKey.DownloadGame.Addons(
                                 gameVersion = version.version.id,
                                 type = version.type,
+                                isLegacy = version.isLegacy,
                             )
                         )
                     }

@@ -344,8 +344,11 @@ private fun List<MinecraftVersion>.filterVersions(
     )
 }.filter { version ->
     //Fix：单独过滤版本名称
+    //★Seashore 批 C：归档条目搜索面扩 otherName/manifest 别名（rd-132211 可搜到 pc-132011，§8.11-3）
     val versionId = versionFilter.id
-    versionId.isEmptyOrBlank() || version.version.id.contains(versionId)
+    versionId.isEmptyOrBlank() ||
+            version.version.id.contains(versionId) ||
+            version.searchTerms.any { it.contains(versionId, ignoreCase = true) }
 }
 
 @Composable
@@ -634,6 +637,47 @@ private fun getVersionComponents(
             Quadruple(
                 painterResource(R.drawable.img_old_grass_block),
                 stringResource(R.string.download_game_type_old_alpha),
+                null,
+                summary
+            )
+        }
+        // ★Seashore 批 C：era 徽标五分支（案卷 §8.11-3；图标暂复用旧版素材，自建归批 G）
+        MinecraftVersion.Type.PreClassic -> {
+            Quadruple(
+                painterResource(R.drawable.img_command_block),
+                stringResource(R.string.download_game_type_pre_classic),
+                null,
+                summary
+            )
+        }
+        MinecraftVersion.Type.Classic -> {
+            Quadruple(
+                painterResource(R.drawable.img_old_grass_block),
+                stringResource(R.string.download_game_type_classic),
+                null,
+                summary
+            )
+        }
+        MinecraftVersion.Type.Indev -> {
+            Quadruple(
+                painterResource(R.drawable.img_old_cobblestone),
+                stringResource(R.string.download_game_type_indev),
+                null,
+                summary
+            )
+        }
+        MinecraftVersion.Type.Infdev -> {
+            Quadruple(
+                painterResource(R.drawable.img_old_cobblestone),
+                stringResource(R.string.download_game_type_infdev),
+                null,
+                summary
+            )
+        }
+        MinecraftVersion.Type.RC -> {
+            Quadruple(
+                painterResource(R.drawable.img_minecraft),
+                stringResource(R.string.download_game_type_rc),
                 null,
                 summary
             )

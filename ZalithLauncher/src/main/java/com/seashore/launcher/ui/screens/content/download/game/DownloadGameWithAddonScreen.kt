@@ -260,6 +260,7 @@ fun DownloadGameWithAddonScreen(
                         GameDownloadInfo(
                             gameVersion = key.gameVersion,
                             customVersionName = customVersionName,
+                            isLegacy = key.isLegacy,
                             optifine = viewModel.currentAddon.optifineVersion.value,
                             forge = viewModel.currentAddon.forgeVersion.value,
                             neoforge = viewModel.currentAddon.neoforgeVersion.value
@@ -289,6 +290,8 @@ fun DownloadGameWithAddonScreen(
             ) {
                 Spacer(Modifier)
 
+                // ★Seashore 批 C：归档条目（纯 legacyfix 合成链）一期不提供 ModLoader 附加面
+                if (!key.isLegacy) {
                 AnimatedItem { ctx ->
                     OptiFineList(
                         modifier = Modifier.animated(ctx),
@@ -475,6 +478,7 @@ fun DownloadGameWithAddonScreen(
                             addonList = viewModel.addonList
                         ) { viewModel.reloadQuiltAPI() }
                     }
+                }
                 }
 
                 Spacer(Modifier)
