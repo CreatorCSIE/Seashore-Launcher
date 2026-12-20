@@ -89,16 +89,17 @@ const MANIFEST_ALIASES = [
   { manifestId: 'a1.2.3_01', bcId: 'a1.2.3_01-0958' },
 ];
 
-/** §8.11 构件面：Releases 端点为产品事实源（本地 build/libs 件 zip 时间戳不同，勿混用）。
+/** §8.11 构件面：Releases 端点为产品事实源（本地 build/libs 件 zip 时间戳不同，勿混用——
+ *  ★2026-12-20 发版后已对账：本块 sha1/size=GitHub Release 附件实测值，非本地产物）。
  *  ★§8.12 装机实证：attic.10 的 iconnoop 补丁把 lwjglx Display.setIcon（返回 int）改成
  *  无返回值 → VerifyError 崩游戏线程；模板挂 -Dlf.iconnoop 起必须 ≥26.12-attic.11
- *  （setBody 分返回类型修复）。**发布 26.12-attic.11 Release 前此 url 404，装机链断**——发版轮硬依赖。 */
+ *  （setBody 分返回类型修复，桌面影响面=零，用户已发版 0ca46e6）。 */
 const LEGACYFIX = {
   name: 'uk.betacraft:legacyfix:26.12-attic.11',
   version: '26.12-attic.11',
   url: 'https://github.com/CreatorCSIE/legacyfix-attic/releases/download/26.12-attic.11/legacyfix-26.12-attic.11.jar',
-  sha1: '810168bb7aba89d4442867c9636d034a7113ff87',
-  size: 1121698,
+  sha1: '6b5ee12da7aefe9b35a87adb42fff15fb546d943',
+  size: 1121676,
 };
 
 /** 全表钉 pre-1.6（QCL legacy_launch_template.json 同值，Mojang 官方件）。 */

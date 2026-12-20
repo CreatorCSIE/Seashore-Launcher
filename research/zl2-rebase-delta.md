@@ -270,7 +270,7 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 **下载 UI 四拍（用户）**：
 
 1. **呈现**：不新增 chip，「远古版」chip 内做 era 分类（Attic 式），档位=**era 徽标**——`MinecraftVersion.Type` 扩 PreClassic/Classic/Indev/Infdev/RC 枚举 + `getVersionComponents` 徽标/图标映射，列表 releaseTime 倒序混排。
-2. **范围**：RC/变体（1.0.0-rc、1.x-pre、愚人节件等 ~110 条）**一期全进**。
+2. **范围**：RC/变体（1.0.0-rc、1.x-pre、愚人节件等 ~110 条）**一期全进**。（★§8.10 补注·2026-12-20：愚人节数据事实——BC 清单愚人节恰=2.0-preview/red/blue/purple 四条（version_list L287-290，protocol release_90-92 即 1.5 代，legacyfix ≤1.5.2 存活面内；2.0-preview BC 行 compileMs=0、jar 指 vault），烘焙后 era=release/indev 直主类；manifest_v2 **零**愚人节条目（cache 实证 type 分布仅 release/snapshot/old_beta/old_alpha），四条无同名撞让、以 BC 条目进远古段；Red-34/Blue-33 等后续愚人节件走 ZL2 `unlist_versions.json` 独立通道与本段无涉。快照同理：BC 无周快照（13w02a.info=404），1.5.2 前快照唯一源=官方 manifest，保留 release/snapshot/愚人节面即「1.0+ 官方优先」让位规则的另一侧——legacyfix 通道顶到 1.5.2，其上版本本就走 ZL2 官方链。）
 3. **默认态**：维持上游（只勾正式版，不动 `VersionFilter` 初值）。
 4. **双向让位**：old 段（id<1.0）BC 清单为准（遮蔽+吸收+单边剔除，manifest old 条目全不显示）；1.0+ 段官方优先，BC 同名条目合并时跳过。
 
@@ -310,8 +310,8 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 
 **修正二：资产面交 legacyfix 原生，模板去资产字段**。`--assetIndex` 路径式/名称式 legacyfix 均不识别 Mojang pre-1.6 索引；GameArgs 按 `-Dlf.version` 自解 BC 日期索引拉 betacraft。故模板**不带** assets/assetIndex 字段与 `--assetIndex` 参数，ZL2 侧零资产下载（推翻 §8.11-4 的 assetIndex 设计行）。
 
-**修正三：iconnoop × lwjglx VerifyError → agent 必须 ≥26.12-attic.11**。attic.10 release 的 IconNoopPatch 用 insertBefore 塞裸 return，而 lwjglx `Display.setIcon` 返回 int → `VerifyError: Method expects a return value` 杀游戏线程（模板挂 `-Dlf.iconnoop` 起即触发）。attic 仓已修（setBody 分返回类型），产物 `26.12-attic.11`（sha1 `810168bb7aba89d4442867c9636d034a7113ff87`，1121698B）。烘焙表 LEGACYFIX 常量块已刷 attic.11 重烘（287 条不变）。**发版硬依赖**：GitHub Release `26.12-attic.11` 未发前 url 404，装机链 legacyfix 下载断——本轮验收以设备端预置 jar 完成。
+**修正三：iconnoop × lwjglx VerifyError → agent 必须 ≥26.12-attic.11**。attic.10 release 的 IconNoopPatch 用 insertBefore 塞裸 return，而 lwjglx `Display.setIcon` 返回 int → `VerifyError: Method expects a return value` 杀游戏线程（模板挂 `-Dlf.iconnoop` 起即触发）。attic 仓已修（setBody 分返回类型），产物 `26.12-attic.11`（sha1 `810168bb7aba89d4442867c9636d034a7113ff87`，1121698B）。烘焙表 LEGACYFIX 常量块已刷 attic.11 重烘（287 条不变）。**发版硬依赖**：~~GitHub Release `26.12-attic.11` 未发前 url 404~~ **2026-12-20 已发版销账**——release 附件实测 sha1 `6b5ee12d`/1121676B（**≠本地构建件**，attic.10 前科复验成立），常量改钉 release 值重烘后走真实下载链端到端验收：清场→UI 装机→GitHub 拉取 sha1 校验过→c0.0.14a_08 全屏渲染。IconNoopPatch 修复已入 attic 仓（`0ca46e6`），桌面影响面论证=零（不挂参数补丁不加载；挂参数 no-op 语义不变，仅 int 变体从必崩修正为正常返回桩）。
 
-**黑屏悬案结案（非 agent 回归）**：c0.0.14a_08×终版链黑屏根因=`AppletLauncher.main → LevelProxyConfig.promptIfNeeded`——无 `-Dlf.proxy.levelServer` 且无 `<gameDir>/legacyfix/level-server.txt` 时弹 Local/Online 首次询问 JOptionPane；Android 弹窗到不了屏=主线程永久阻塞（线程 dump 实锤：main WAITING 于 AWTTreeLock@WaitDispatchSupport.enter，EDT 空转；EGL 60fps 空转 swap=黑屏指纹）。仅 AppletLauncher 形态中招（indev+/beta 主类不走此路，故三点中只 classic 崩）。修复=模板 jvm 面钉 `-Dlf.proxy.levelServer=local`（数据化、零文件残留；要在线存档删参数或写 level-server.txt 皆可）。二分过程曾误疑新 agent 回归：旧 release jar 回推后崩 VerifyError（修正三），真凶才浮出。
+**黑屏悬案结案（非 agent 回归）**：c0.0.14a_08×终版链黑屏根因=`AppletLauncher.main → LevelProxyConfig.promptIfNeeded`——无 `-Dlf.proxy.levelServer` 且无 `<gameDir>/legacyfix/level-server.txt` 时弹 Local/Online 首次询问 JOptionPane；Android 弹窗到不了屏=主线程永久阻塞（线程 dump 实锤：main WAITING 于 AWTTreeLock@WaitDispatchSupport.enter，EDT 空转；EGL 60fps 空转 swap=黑屏指纹）。仅 AppletLauncher 形态中招（indev+/beta 主类不走此路，故三点中只 classic 崩）。修复=模板 jvm 面钉 `-Dlf.proxy.levelServer=local`（数据化、零文件残留；要在线存档删参数或写 level-server.txt 皆可）。★后续设置页调整轮补一个 levelServer 设置项（用户拍板：默认 local 不争——小白遇弹窗黑屏不知所措；设置项是给知道自己在要什么的人的出口）。二分过程曾误疑新 agent 回归：旧 release jar 回推后崩 VerifyError（修正三），真凶才浮出。
 
 **验收补记**：b1.7.3 合成遮蔽链 json 形状审计全对（mainClass=Minecraft/零 launchwrapper/deawt.disable 挂/client=官方 jar+objects 内嵌 sha1）；in-20100223 触控菜单跳转活；键盘通道判读仍挂账（indev 深层触控映射一并挂）。
