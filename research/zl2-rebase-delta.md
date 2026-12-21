@@ -315,3 +315,117 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 **黑屏悬案结案（非 agent 回归）**：c0.0.14a_08×终版链黑屏根因=`AppletLauncher.main → LevelProxyConfig.promptIfNeeded`——无 `-Dlf.proxy.levelServer` 且无 `<gameDir>/legacyfix/level-server.txt` 时弹 Local/Online 首次询问 JOptionPane；Android 弹窗到不了屏=主线程永久阻塞（线程 dump 实锤：main WAITING 于 AWTTreeLock@WaitDispatchSupport.enter，EDT 空转；EGL 60fps 空转 swap=黑屏指纹）。仅 AppletLauncher 形态中招（indev+/beta 主类不走此路，故三点中只 classic 崩）。修复=模板 jvm 面钉 `-Dlf.proxy.levelServer=local`（数据化、零文件残留；要在线存档删参数或写 level-server.txt 皆可）。★后续设置页调整轮补一个 levelServer 设置项（用户拍板：默认 local 不争——小白遇弹窗黑屏不知所措；设置项是给知道自己在要什么的人的出口）。二分过程曾误疑新 agent 回归：旧 release jar 回推后崩 VerifyError（修正三），真凶才浮出。
 
 **验收补记**：b1.7.3 合成遮蔽链 json 形状审计全对（mainClass=Minecraft/零 launchwrapper/deawt.disable 挂/client=官方 jar+objects 内嵌 sha1）；in-20100223 触控菜单跳转活；键盘通道判读仍挂账（indev 深层触控映射一并挂）。
+
+### 8.13 classic 象限竞态根因 + A/B/C 修复链（2026-12-20，插桩取证→stub 修复→lwjglx 入补丁面）
+
+**§8.12「classic 分辨率悬案已闭」判早，复开并已修**。装机插桩实证（e:/4k/scratch/seashore-c/，instr_r1-6）钉死三事实：① native 第一枪 `changeMonitorSize` 恒先于 createWindow，窗口出生=屏真尺寸（2400×1080），「出生 0」假设出局；② 象限尺寸=游戏请求值 640×480——lwjglx `Display.createWindow` 里 `displayWidth = mode.getWidth()` 覆写权威值，native 第二枪永不到达时无纠偏（左下象限渲染+拉伸）；③ 全屏轮=第二枪到达触发派发（竞态非确定性）。根因=**事件先于订阅 + 请求值覆写权威值**双叠加。
+
+**修复 A+B（GLFW.java stub，3.3.3/3.4.1 双落，★注记）**：A=`glfwSetWindowSizeCallback`/`glfwSetFramebufferSizeCallback` 注册即重放（判据 `cbfun!=null && mGLFWWindowWidth!=0 && mGLFWWindowMap.containsKey(window)`，晚订阅者补发已达事件）；B=`glfwPollEvents` 开头电平对账（遍历 `mGLFWWindowMap`，lastDispatched 与权威值不符即 `internalWindowSizeChanged`，边沿丢事件兜底）。验证=插桩形态 4 有效轮全屏（fix_r3/V1/V3/V5，V5 实证 B 先投+迟到枪被 SkipDedup 吞）；**干净无桩版复验两轮全绿**（clean_r1/r2）。
+
+**修复 C（lwjglx 入补丁面，B 形态=最小覆写）**：分仓（Amethyst→FCL→ZL2 fork 链）是「重构建+追上游+共享产物」三事逼出，我们三不占；仓内已有 GLFW.java 源码覆写先例。施工=`Display.java` 双版本入仓（`LWJGL/<ver>/src/main/java/org/lwjgl/opengl/`，**按分支切源**：3.3.3 钉 `wip/rebase_3.3.3 @ 5a85b23b`、3.4.1 取 `wip/rebase_3.4.1`，两分支补丁位同构、仅 getPixelScaleFactor 差异，装机 jar 与分支对版实证=该符号 3.3.3 有/3.4.1 无）+ ★两处：① `windowSizeCallback.invoke` 直写 `displayWidth/Height`（旧路只存 latest* 等 processMessages 消费，create→首帧 update 留 640 空窗）；② `Window.setCallbacks()` 换序到 `displayWidth = mode.getWidth()` **之后**（让 A 的注册重放成为最后写者）。构建=`lwjglxPatched` Jar 任务：原 lwjgl-lwjglx.jar 剔 `Display*.class` + 注入编译覆写版回写 assets（Display 与 LWJGL2 同类同 jar，不进 merged jar，classpath 拓扑零变化）；lwjgl-lwjglx.jar 仍留 excludedModules 名单（merge 排除面不变，doLast 原样拷贝改由任务接管）。留底=reference/lwjgl3 浅克隆（blob:none+sparse，gitignore 外仓不入 git）。
+
+**C 版验证**：c0.0.14a_08 两轮（fixC_r1/r2）全屏、日志 640 命中=0（修复前恒 1）、`No window pointer found: 0` 栈=既有上游现象（游戏线程建窗前调 setDisplayMode，旧日志同在，非回归）；in-20100223 indev 主菜单全屏 111fps；b1.7.3 用户目测启动态零过渡中（装机自动化轮两次未达启动按钮，转人工）。AVD 事故一笔：连跑多轮叠加残留进程 qemu freeze，纪律=**每轮验完即 force-stop 清场**。
+
+**b1.7_03 目测两现象确诊（2026-12-20 晚，修复 D/D2 装机轮）**：
+
+*现象1 splash 段 854×480 两态——Display 层治不了，判游戏侧*。b1.7_03 是 Applet 模式（`Display.setParent(Canvas)`，主循环按 Canvas 尺寸对账 resize）。游戏内部视口字段初值=applet 请求 854×480，**splash（Mojang logo）在主循环之前**用该初值渲染视口→小窗；主循环第一轮才 resize 全屏。修复 D（Display 初值播种）+D2（canvas 播种）只覆盖主循环段，splash 段残留已实测确认。消除需游戏侧 patch 构造尺寸（legacyfix patch 面）。~~**用户拍板（2026-12-20 晚）：接受现状不修**——splash 段几秒小窗可接受，游戏侧 patch 有 splash 拉伸风险且收益小。本现象销案。~~（同晚改判「放弃接受现状」→ 立项 ViewportSeedPatch，见下「执行记录」）
+
+*classic 640×480 初态核查（2026-12-20，用户实测「还在」→ 探针连拍定案）——**§8.8 覆盖判定收窄***。探针实证（burst 连拍 + LF/FINE 日志）：`classic-resize - Applied`、guard 摘除、`GLFW: Set size 2400×1080` 全链路正常，**进世界后全屏**；但 **"Generating level" 加载屏阶段仍左下 640×480 小窗（~3-6s）**。机制=b1.7.3 splash 同构：classic `MinecraftApplet.init()` 构造实参硬编码 `new Minecraft(this, 640, 480)`，加载屏渲染在主循环 `while(!isCloseRequested)` **之前**，而 ClassicResizePatch 对账点就在该调用处——**主循环段覆盖成立，pre-loop 加载屏段不覆盖**（§8.8「同帧生效」判定仅对主循环内成立，收窄）。消除需 patch MinecraftApplet.init 构造实参（legacyfix 侧，与 b1.7.3 splash patch 同权重）——按用户对现象1 的「接受现状」判例，同型 transient 建议一并接受，待拍板。附带发现：classic 游戏线程首跑恒 `IllegalStateException: Display must be created`（Keyboard.create，lwjglx 时序）后二跑成功恢复——独立挂账观察项。`--width/--height` 注入方案二次作废（AppletFrame preferredSize 只影响 canvas，加载屏读的是构造实参）。
+
+**pre-loop 视口初值修复立项（2026-12-20 晚，用户改判「放弃接受现状」→ legacyfix-attic 新补丁）**：
+
+**设计：`ViewportSeedPatch`（id=`viewport-seed`，一补丁两作用面）**
+- **语义**：类加载期把游戏侧 pre-loop 视口字段初值播种为屏真尺寸。与 `classic-resize` 正交共存——seed=构造期初值（治 splash/加载屏段），resize=主循环逐帧对账（治运行期漂移），互不干扰、无顺序耦合、不改 classic-resize 门。
+- **平台门（Android 启用、桌面零影响）**：`shouldApply` = Android 指纹（`System.getenv("AWTSTUB_WIDTH")!=null` 或 `os.version` 以 `Android-` 开头——ZL2/Pojav 系注入实证）&& `-Dglfwstub.windowWidth/Height`>0（启动器恒下发）。桌面 Betacraft 两条件皆不满足恒 Unapplicable。
+- **作用面 A · classic 加载屏**：ExprEditor `edit(NewExpr)` 拦截 MinecraftApplet.init() 内 `new Minecraft(applet, 640, 480)`，宽高实参换 seed。形状容错匹配（(Applet,int,int) 且后两实参为常量推送），不硬编码混淆名。
+- **作用面 B · b1.7.3 splash**：`net.minecraft.client.Minecraft` 构造器 `insertAfter` 覆写 gameWidth/gameHeight（复用 classic-resize「boolean,int,int」三连字段探测法）为 seed。门=字段形状命中，避免与面 A 双打。
+- **开关纪律**：`def=true`，自动带 `-Dlf.viewport-seed.disable` 出口（Patch 基类语义）。
+- **发版链**：attic commit → 发 `26.12-attic.12` → 烘焙表钉新 release 附件实测 sha1/size（纪律禁本地值）→ 三点回归（c0.0.14a_08 加载屏直全屏 / b1.7.3 splash 直全屏 / in-20100223 无回归）+ 桌面影响面=零论证。
+- **风险预登记**：① classic 各小代构造形状差异（容错匹配兜）；② beta insertAfter 被后续赋值覆盖需实测（splash 在构造后主循环前，理论安全）；③ classic 首跑 `Keyboard.create` IllegalStateException 独立挂账不在本面。
+
+**ViewportSeedPatch 执行记录（2026-12-20 深夜，attic 侧施工发版 + 本侧改钉）**：
+
+- **设计修正（jar 实证，交接单「需实证点」①出局）**：面 A（NewExpr 常量推送拦截）**证伪**——c0.0.13a→b1.7.3 全部 applet `init()` 构造实参均为 `getWidth()/getHeight()` 调用结果，无常量推送。收敛为**单面**：boolean,int,int 三连字段探测（同 ClassicResizePatch 法）+ 对「确有 PUTFIELD 宽度字段」的构造器（`assignsIntField` 字节码门，防误打不赋视口的构造器）`insertAfter` 尾部覆写为 seed。平台门（AWTSTUB_WIDTH/os.version=Android-* && `-Dglfwstub.windowWidth/Height`>0）、`def=true` 带 `-Dlf.viewport-seed.disable` 出口、与 classic-resize 正交、桌面影响面=零——均按原设计。
+- **落地**：attic commit `b2c9066`（ViewportSeedPatch.java 166 行 + Patcher 注册 1 行）；静态验证五 jar javap（c0.0.13a / c0.0.14a_08 / c0.0.20a_02 / in-20100223 / b1.7.3）构造尾 SIPUSH seed→PUTFIELD 到位。
+- **发版**：`26.12-attic.12` 主 jar Release 附件实测 **sha1 `b38227d21f89637e010b3008f6d96717139370ca` / 1125679B**（下载件 sha256 与 GitHub digest `416294d6…` 对账一致）；烘焙表 `legacy_version_archive.json` + 源头 `tools/legacy_bake/bake.js` LEGACYFIX 块已改钉 .12。
+- **装机三点回归（2026-12-20 深夜，d-3）**：**b1.7.3 ✅**（viewport-seed Applied、classic-resize 正确 Unapplicable、Mojang splash 直全屏 `reg2_b173_10.png`、主菜单全屏，现象1 销案）；**in-20100223 ✅**（Applied、无 VerifyError、indev 主菜单全屏 30fps `reg2_in223_12.png`，无回归）；**c0.0.14a_08 ❌ 硬回归**——`VerifyError: com/mojang/minecraft/c.<init>(Ljava/awt/Canvas;IIZ)V "Incompatible type for getting or setting field"`，游戏线程 init 即死（`reg3_game.log`）。
+- **classic 崩因实证（`-Dlf.dumpClasses` 取补丁后字节码，`patched_c.txt`）**：该构造器原码尾部有 `258: astore_0`（catch AWTException 的 handler **把异常对象写进 slot0 覆写 `this`**）后接独立 `return`；javassist `insertAfter` 把 aftercode 合并到共享尾，验证器在汇合点把 local0 并集为 Object → `putfield a:I` 被拒。注入指令本身形状正确（`aload_0; sipush 2400; putfield a:I` 成对，字段探测 a/b 无误）——b1.7.3/indev 构造器无此 handler 形态故无恙；**静态 javap 验形抓不到这类数据流问题，需过一遍 JVM 验证器**（如 `-Xverify:all` 加载或装配期验证）。
+- **修复方向建议（交 attic 侧定夺）**：弃 insertAfter，改 CodeIterator 在**原码首个 `putfield <width>:I` 之后**插桩（主路径中段，local0 恒为 this，无汇合污染）；或复活 NewExpr 面（applet init 的构造点实参虽非常量，`$_ = new MC($1, seedW, seedH, ...)` 替换本就不要求常量推送）。
+- **钉版决定（待用户拍板）**：classic 装机链被 .12 打崩——建议烘焙表+bake.js **暂回 .11** 保 classic 可启动，待 `26.12-attic.13` 修复再改钉。
+
+**26.12-attic.13 修复轮（2026-12-20 深夜，用户转单即修即发，三点复验全绿销案）**：
+
+- 修复 commit `35308f1`「mid-body code insertion」= 交接单方向 1：弃 insertAfter，改在构造器主路径首个原码 `putfield <width>:I` 之后 CodeIterator 插入 seed 赋值（local0 无汇合污染）。
+- Release 附件实测 **sha1 `81f6217ad36ed552cb9136cbc27ddd9e559198b3` / 1126309B**（sha256 与 GitHub digest 对账一致）；烘焙表+bake.js 已改钉 .13（.12 钉版作废，未走「暂回 .11」备选）。
+- 装机三点复验（清版本重装走新链，证据 `e:/4k/scratch/lf12/r13_*.png`）：**c0.0.14a_08** `Generating level` 加载屏直全屏（`r13_c0014_10.png`，640 小窗根除）+ 世界渲染 33fps（`r13_c0014_16.png`）+ 无 VerifyError，**现象2/classic 640 悬案销案**；**b1.7.3** 主菜单直全屏 56fps 无角落小窗（`r13_b173_11.png`，现象1 维持销案）；**in-20100223** 主菜单全屏 35fps 无回归（`r13_in223_12.png`）。
+- 装机插曲一笔：AVD 重装后曾入 freeform 小窗态干扰点按，`user_rotation=1`+关自动旋转恢复；**纪律补：装机轮前验 `screencap` 尺寸=2400×1080 且应用全屏**。
+- 挂账不变：classic 首跑 `Keyboard.create` IllegalStateException 观察项；Quit freeze 修复路线待拍板（真机复判优先）。
+
+*现象2 Quit Game 冻结——线程转储实证，根因=paulscode CommandThread 用户态自旋*。证据链（quitdump_v3/，75 轮 1s 间隔全线程表）：
+- 日志序列：`Stopping!` → `SoundSystem shutting down...` → `Error in class 'SoundSystem' / Command thread did not die! / Ignoring errors... continuing clean-up.`（SoundSystem 发 QUIT 命令后等 CommandThread 死亡超时放弃）。
+- 线程表时间线：点击后某轮起，无名 Java 线程 `Thread-3`（TID 5051）转 **R 态并持续自旋 3.5+ 分钟不退出**；同期游戏主线程回 `do_epoll_wait`（main 已返回）、其余线程全睡；线程数 63→60（3 个游戏线程正常退出，唯独它不走）。
+- CPU 采样：utime 4 秒 +433 ticks ≈ **单核 100% 忙等**（syscall=running，非内核阻塞）——与 CommandThread 卡在 native OpenAL 调用轮询（AVD OpenSL ES 堵，早期日志 `pthread_mutex_lock_timeout_np returned 110`）一致。
+- `debuggerd -b` 两轮均 tombstoned 超时无法附加（进程对 dump 请求无响应，佐证 native 忙等持锁形态）。
+- 非 daemon 的 CommandThread 不走 → JVM 不退 → 画面定格最后一帧，直到启动器退出链 killProgress 才收尸（实测 12~75s）。
+- 副产物：assets 缺 ogg `2fe092579d9637e2d160319820ee08e60a237bb7`（标题音乐），CodecJOrbis 报错非致命，但 shutdown 栈显示 CommandThread 死亡前还在处理该 newSource 命令，或为自旋诱因之一。
+- **判**：疑 AVD 特异（OpenSL ES 堵），真机复判前不动手术。修复候选：(a) 真机验证；(b) 启动器退出看门狗（游戏 main 返回后 N 秒未退强制 jvmExit）；(c) patch paulscode CommandThread 为 daemon（游戏侧，重）。
+- **拍板（26.12-21）**：路线 (a) 真机复判先行，暂不动手术。判据：真机 b1.7.3 进世界→Quit Game，正常 1~3s 内进程收尸退场＝AVD 特异确诊，(b) 降级为可选兜底挂账；真机同样定格（>8s 或需手动杀）＝复现成立，转 (b) 看门狗施工（接线点已勘明：`Launcher.launchJavaVM` 阻塞在 `VMLauncher.launchJVM`，监控线程以日志 `Stopping!` 武装、N 秒未返回强制 `ZLNativeInvoker.jvmExit(0,false)`；注意本案卷 L372 教训——触发器别依赖日志实时性，复判取证以秒表+进程存活为准）。复判取证包：收工时间实测 + `versions/b1.7.3/SeashoreLauncher/latest_game.log`（看有无 `Command thread did not die!`）。
+- 取证方法论一笔：`latest_game.log` 写入有缓冲，**日志 grep 触发器不可靠**（检出 Stopping! 时进程可能已死）；正确姿势=点击后立即无条件高频抓 /proc 线程表。kill -3 会打挂 AVD，用 /proc wchan+state+utime 采样即可定位自旋线程。
+
+*现象2 真机复判执行 + 根因翻案（26.12-21，免 Root 真机 zircon/23090RA98C/Mali/Android 16，`com.seashore.launcher.debug` 手装）*：
+- **复现成立，非 AVD 特异**：b1.7.3 主菜单 Quit Game（00:37:52 日志 `Stopping!`→`Command thread did not die!`）→ 00:40:22 复查进程仍活（**定格 150+s**），两轮 screencap 字节级一致（`e:/4k/scratch/quitreal/r1_now.png`/`r2_now.png`）。免 Root 取证姿势：`pidof`+`top -H -b -p`+`run-as cat` 三件套够用。
+- **形态差异**：真机 61 线程全睡无自旋（AVD 是 CommandThread R 态单核 100%）——同判据不同死法，都卡「JVM 等一个不死线程」。
+- **根因翻案（用户指方向「LW 链路正常」引发取证，链回归确诊）**：
+  - LW 上游对照：launchwrapper 1.5/1.6（libraries.minecraft.net jar 反汇编）`Launch.main = new Launch().launch(args); return`，**无 System.exit**（1.6 异常路径连 exit(1) 都没有）；LegacyLauncher（1.12 版）同样无；`mio.Wrapper`（ZL2 捆绑，我方链实际入口，日志栈 `Minecraft.main←mio.Wrapper.main:21`）正常路径也无 exit——**wrapper 尾巴不是差集**。
+  - b1.7.3 本体（minecraft-verification-analysis 可读树 `src-minecraft-beta-1.7.3/net/minecraft/client/Minecraft.java` L1467-1518）：`main→startMainThread` 起非 daemon「Minecraft main thread」即返回，唯一合法退出=`GameWindowListener.windowClosing`（shutdown→join→`System.exit(0)`）。
+  - **真差集=DeAwtPatch 的退出三件套**（legacyfix-attic `patch/impl/lwjgl/DeAwtPatch.java` L37-42/L207-217：run 后 `System.exit(0)`、run 异常 catch `exit(1)`、update SHUTDOWN_HOOK=AL.destroy+Display.destroy+exit(0)）。`Patch.getSetting()` 门控=`lf.deawt.disable`（`patch/api/Patch.java` L54-68），我方 `LegacyInstall.kt` L76-80 对 Minecraft 主类形态传 `-Dlf.deawt.disable`（§8.1 拍板关 DeAWT）→ **DeAwtPatch 整体不 apply，退出补丁被连坐**。QCL/LW 时代 DeAWT 开着，退出修复搭便车所以正常——**关 DeAWT 时把退出语义一起丢了，属我方链回归**。
+  - 旁证预测（可装机验）：classic 形态 DeAWT 强制开（AppletLauncher 黑屏案 §8.12），其 Quit 退场应不受此病。
+- **修复路线改判**：根治=attic 侧把退出三件套从 DeAwtPatch 拆成独立补丁（不受 deawt 门控，deawt 开时去重），交接单已拟转用户；(b) 看门狗降级为兜底缓做；(c) patch paulscode CommandThread 为 daemon（legacyfix-attic 游戏侧，重，且真机若无此病则白打）。QuitGameAddon 不用（用户判：纯 applet 链 quitgame 按钮专用）。
+
+*现象2 `.14` AVD 复验轮（26.12-21 凌晨，`exitAfterRun` 验证+第二层根因）*：
+- **装机陷阱一笔**：烘焙表改钉只作用**新装版本**——AVD 存量 b1.7.3 的合成 json 仍指 .13 库（日志 `Loading agent (26.12-attic.13)` 露馅）。免重装修复=推 .14 jar 进 `libraries/uk/betacraft/legacyfix/26.12-attic.14/` + sed 版本 json 改钉（4 处）。
+- **架构更正**：ZL2 游戏跑在**独立进程 `:game`**（非 UI 进程），取证必须 `ps -A | grep ':game'` 取 pid；且该 JVM 不给 Java 线程设 comm 名（CommandThread 显示为 Thread-N），「Minecraft main thread 消失」是命名假象，认线程要靠 utime 累积画像。
+- **补丁验证全绿但不充分**：`-Dlf.debug` 实证 `exit hooks installed (hookUpdate=false, exitAfterRun=true)`；`-Dlf.dumpClasses` 拉最终字节码 javap 确认 run() 每条返回路径前挂 `System.exit(0)`、addCatch exit(1) 在位。
+- **第二层根因=资产缺口引的 cleanup 死锁**：`newsound/random/click.ogg`（objects 段登记、三索引皆有）未进对象池 → CodecJOrbis 装载失败 → CommandThread 在 CommandQueue 无限重试自旋（R 态，utime 5081/4s+463 实证）→ 游戏线程 cleanup 后段 `AL.destroy()` 卡 alsoft 锁（futex_wait）→ **run() 永不返回 → exitAfterRun 鞭长莫及**。补推该 ogg（sha1 对账+7046B）后 Quit Game **正常秒退**——`.14` 退出链本身无罪。
+- **legacyfix 资产面疑点**（待 attic 评估）：`AssetUtils.downloadAssets` 只遍历 `custom` 段（L267），主 `objects` 段靠代理按需拉取——拉取失败（AVD 网络史）无重试兜底？且 CommandQueue 对缺文件应设失败上限而非自旋（健壮性）。
+- **看门狗 (b) 复活论据**：「Stopping!」位于 `shutdownMinecraftApplet`（可读树 Minecraft.java L462），**存盘在前声音清理在后**→ 以 Stopping! 为武装点、N 秒未退强杀 `:game` 数据零损失，可兜一切 cleanup 死锁变体（含真机 OpenAL 怪病）。是否上线待拍板。
+
+**第三层根因=资产布局错位（26.12-21，用户拍板「启动器层先保」：attic 第二单不发、看门狗暂搁）**
+
+- **真因**：官方 pre-1.6 索引声明 `map_to_resources:true`（`launchermeta…/pre-1.6.json`，sha1 `3d8e5548…`/74091B），而 `BaseMinecraftDownloader.loadAssetsDownload` 对该标志走**键路径布局**写 assets 根；游戏与 legacyfix 只认 **hash 布局** `assets/objects/xx/hash`。装机实证：assets 根有键布局文件（music/lang/icons…），objects 池仅 251 目录/1234 文件（legacyfix 代理按需拉），`click.ogg`(`2f/2fe09257…`) 缺 → 即上文 CommandThread 自旋的缺件来源。**布局错位=缺件的机制根因**，非 legacyfix 拉取失败。
+- **施工（本侧，三处）**：① `legacy_launch_template.json` 加 `assets`/`assetIndex` 字段（`__ASSET_*__` 占位符）；② `LegacyInstall.composeVersionJson` 用 `LegacyArchive.assetIndexBlock()`（烘焙表顶层块，单一数据源）填占位；③ `loadAssetsDownload` 对 `isMapToResources` 强制 hash 布局落 `objects/`，★注记只影响老版本链（现代索引无此标志），`isVirtual` 键路径分支不动。
+- **静态验证全绿**：本地重放占位替换 → 合成 json 合法，`assets=pre-1.6`、`assetIndex` 四字段对账烘焙表；`assembleDebug` 通过；APK 内 `assets/game/legacy_launch_template.json` 含新字段、烘焙表 `assetIndex` 块在位。
+- **装机验收未过（挂账，取证卡点三条）**：AVD 重装 b1.7.3/c0.0.14a_08 后，下载任务总大小恒 **12.97MB**（不含 ~2600 objects 的体量），且 `assets/indexes/` 只有 legacyfix 自拉的 `20100212.json`、无 `pre-1.6.json`，`assets/objects/` 为 0，`cache/temp_game/.minecraft/versions/` 空 → **合成链疑似未生效**。取证障碍：① 该轮 `files.betacraft.uk` DNS 解析失败（DoH 亦不通，日志 `version_list hot-update failed (offline?)`），老资产索引源不可达；② 免 root 下 `strace -f` 附加后 10s 内零文件 syscall，无法定位写入路径；③ UI 自动化在远古老版本详情页不稳定（返回键易退出到桌面，误触「启动游戏」拉起 `:game`，已 force-stop 清场）。
+- **下一步判据（复跑前须先满足）**：网络可达 `launchermeta.mojang.com`/`files.betacraft.uk`；装机后先看任务总大小是否跳到 objects 全量体量、`assets/indexes/pre-1.6.json` 是否落盘、`assets/objects/xx/2fe09257…` 是否存在；再手点 Quit 验 1~3s 收尸 + classic/indev 三点回归。
+- **预取源覆盖对账（26.12-21，用户提出「官方 assets 可能不给 b1.7.3 注册 resources」→ legacyfix-attic 语义+双索引 diff 钉死）**：
+  - **legacyfix 消费语义**（`common/…/proxy/assets/AssetUtils.java`）：运行期索引=`GameArgs.getAssetIndexPath()`（**BC 日期索引**，非官方 pre-1.6）；`initAssets` L188 按该索引 hash 拼 `objects/xx/hash`（hash 布局实锤）；`downloadAssets` L267 **只主动拉 `custom` 段**（url 缺省才回落 mojang，BC 全带 resources.betacraft.uk 直链）；`GameDirPatch` 仅路径重定向**无按需拉取兜底**——objects 段缺件=结构性缺（click.ogg 事故的机制本体）。
+  - **b1.7.3 双索引 diff 实测**（官方 pre16.json × 设备端 legacyfix 自拉的 20100212.json）：BC objects 70 键中 **69 键与官方同 hash**（含 click.ogg `2fe09257…`）；唯一键级缺口 `newsound/random/explode.ogg`(`9e22b5ae…`/12808B) **=官方 `newsound/random/old_explode.ogg` 同 hash 同尺寸**——objects 池按 hash 寻址、键名无关 → **官方 pre-1.6 全量预取对 BC objects 段覆盖=100%**，custom 段 4 文件（calm1-3/bow）legacyfix 自理。**施工设计不改**。
+  - **验收轮待办**：其余 era（classic/indev/alpha）的 BC 日期索引 hash 覆盖率批量对账（bake.js 拉各索引 diff pre-1.6 objects，预期同 b1.7.3 结论；若有真缺口条目，预取列表需并入）。
+- **二轮复跑定性（26.12-21 晚，「再跑一遍」轮）**：AVD 网络半死（qemu DNS 代理死，`-dns-server` 重启无效；app 侧 ResilientDns DoH 时通时断，mojang/xsts/minecraftservices 域全不可达）→ 装机链**两轮均卡死在准备段（认证/manifest 刷新），从未进入下载计划阶段**。定罪证据：两轮面板数字**逐字节相同**（11.11MB/12.97MB 86%）且 strace 零 openat/零 connect——**12.97MB 是准备段占位显示，与任务真实内容无关**，前轮「12.97=资产没进计划」的疑点作废。**离线全链路仿真（宿主网，复刻新 loadAssetsDownload 逻辑跑 live pre-1.6.json）**：sha1 `3d8e5548…` 对账烘焙表 ✓；objects=**749 键/47.2MB**（判据修正：装机任务真实总量应 ~60MB 级，非前记 44MB/2600 文件）；`map_to_resources:true` → 全部落 `assets/objects/xx/hash` ✓；click.ogg(`2f/2fe09257…`)、BC explode 同物 `old_explode`(`9e/9e22b5ae…`) 覆盖 ✓。**代码链静态面全部钉死，端到端验收唯一阻塞=网络环境**（换网好时段或真机复跑；判据=任务总量 ~60MB 级 + `indexes/pre-1.6.json` 落盘 + `objects/2f/2fe09257…` 存在）。
+- **真机端到端实测（26.12-22 凌晨，O7QCBIZLBMQOUSLB，新 APK 23:59 装）**：**预取链全绿**——清场重装后面板实数 `752/753 文件, 48.82/49.89MB`（与离线仿真口径吻合：749 资产键去重 468 件 + jar/json/libs），`assets/indexes/pre-1.6.json`（74091B）落盘、`objects/2f/2fe09257…`（click.ogg）与 `objects/9e/9e22b5ae…`（explode 同物）双双命中、468/468 无缺件——**AVD 两轮没跑到的段，真机一次跑穿**。
+- **★生产面新险（真机实锤）**：最后 1 件卡死=**legacyfix jar 单候选源**——烘焙表 url=`github.com/CreatorCSIE/legacyfix-attic/releases/download/...`，`mapBMCLMirrorUrls` 不映射 GitHub Release 域 → 国内网络到不了 GitHub 下载链的用户**装机必挂在这件**（日志 `All 1 candidate source(s) failed`，任务报 `Failed to download the game!`）。验收绕行=宿主拉原件（sha1 `76c48460…` 对账 ✓）push 进 `libraries/…/26.12-attic.14/` 重跑秒过校验。**根治待拍板**：jar url 加镜像候选（ghproxy 系）或随 APK 内置兜底件。
+- **AVD 污染件一笔**：AVD 端 `.14` jar 实测 sha1 `8b5c2f37…`/1134614B ≠ 钉值（前轮推送环节被污染），**AVD 复跑前须重推宿主原件**；真机侧无此问题。
+- **真机 Quit 验收（26.12-22 00:2x，销案）**：进世界（沙地/水面/玩家正常，FPS 179，**阴影三角干净**——`-Dlf.gl4esquad` 随合成 json 生效实证，截图 `research/evidence/b173-realdevice-002111.png`）→ 手点 Quit → `:game` 收尸、`latest_game.log` 尾部 `Stopping!`→`SoundSystem shutting down...` 正常退出序列（非 freeze 非强杀）。**§8.13 三层根因全部真机闭环：①退出链（ExitAfterRunPatch）✓ ②资产缺口（预取链）✓ ③布局错位（hash 布局落盘）✓**。收尸精确秒数因设备中途掉线监视数据污染未取（体感秒退，无 freeze 复现）。classic/indev 真机抽验可选（AVD 三点回归 .13 全绿 + .14 分支实证已覆盖风险面；真机 versions 现仅 b1.7.3）。
+
+## 9. 实体键盘/鼠标直通接口设计（桌面等效操控，2026-12-20 拍板）
+
+**现状盘点（代码实证，修正「就差鼠标」误判）**：实体鼠标链路并非缺失，ZL2 原生已配齐端到端；本节做的是契约成文 + 三个真缺口立项。
+
+- 键盘直通：`VMActivity.dispatchKeyEvent`（状态机：textInputMode 文本态/直通态/IME 呼出键绑定；Tab 焦点拦截；鼠标右键→KEYCODE_BACK 系统行为补偿 L777-786 转 sendMouseRight）→ `EfficientAndroidLWJGLKeycode`+`LWJGLCharSender` → `CallbackBridge.sendKeycode/sendChar` → native → GLFW key/char 回调。「接入大半」成立。
+- 鼠标直通：事件入口 `TouchInput.kt`——SOURCE_MOUSE 判源（L897）、抓取态相对位移 AXIS_RELATIVE_X/Y + historical 累积（L647-669）、滚轮 AXIS_VSCROLL、按钮态机 `CapturedMouseButtons`（L719，触控板双指手势亦覆盖）→ 注入面 `CallbackBridge.sendCursorPos/sendCursorDelta/sendMouseButton/sendScroll`。
+- **抓取闭环的驱动权在游戏侧**（非启动器自锁）：游戏 `glfwSetInputMode(GLFW_CURSOR_DISABLED)` → GLFW.java stub（3.3.3 L1353）→ `nativeSetGrabbing(true)` → native → `CallbackBridge` L61 `ZLBridgeStates.changeCursorMode(CURSOR_DISABLED)` → `SwitchableMouseLayout.isCaptured` → `SimpleMouseCapture` = `view.requestPointerCapture()` + `OnCapturedPointerListener`（API 26+ 系统 view 级捕获，失焦自动释放）→ 相对位移 × mouseCaptureSensitivity → sendCursorDelta。
+- 上游同线维护佐证：lwjgl3 fork 链 HEAD（`5a85b23b`）即 GLFW 侧键 4/5 越界丢失修复——实体鼠标直通正是 Amethyst→FCL→ZL2 链路的活跃维护面。
+
+**接口契约（三层，后续施工纪律）**：
+
+1. **L1 事件源层**：入口唯二——VMActivity dispatchKeyEvent + SwitchableMouseLayout/TouchInput 指针流。SOURCE_KEYBOARD / SOURCE_MOUSE / SOURCE_MOUSE_RELATIVE / SOURCE_TOUCHPAD 全数收敛，不开新入口。
+2. **L2 模式状态机**：CURSOR_ENABLED（自由/绝对）↔ CURSOR_DISABLED（抓取/相对）。驱动权 = 游戏 glfwSetInputMode（单一真值源）；启动器仅联动释放（文本输入激活 `!textInputActive` 互锁、窗口失焦、弹窗）。PhysicalMouseChecker 只影响指针可见性与默认形态，不改驱动权。
+3. **L3 注入面**：CallbackBridge 为唯一写入点——sendCursorPos（绝对，必经 mapToGame）/ sendCursorDelta（相对×灵敏度）/ sendMouseButton / sendScroll / sendKeycode / sendChar。禁止绕过 L3 直捅 native。
+
+**三个真缺口（本批施工/挂账面）**：
+
+1. **零实证 → AVD 抓取失效已实锤（2026-12-20 用户实测）**：AVD 上游戏抓取态下「移动鼠标不转视角、按住滑动才转」。机制=抓取请求后常规 hover 链路被关（TouchInput L484 `mouseEventModifier(disabled=requestPointerCapture)`），而 captured listener 收不到事件，只剩触摸路。**根因精化（用户判据，2026-12-20）**：QEMU 机器模型本身支持鼠标锁定/相对指针设备（拿它装桌面系统即靠此），Android 模拟器是 QEMU fork + 自研 Qt 前端，缺的是「宿主光标 grab + 宿主鼠标→guest REL 设备」这条宿主侧映射（疑为官方有意回避不稳定面）；guest 侧 REL 通路其实在（console `send event EV_REL` 可注入）。**设计补案=位移三级降级链**：① 相对轴 AXIS_RELATIVE_X/Y（capture 生效）→ ② **hover 差分兜底**：capture 请求了但 `view.hasPointerCapture()==false` 时，不关常规路，对连续 ACTION_HOVER_MOVE 坐标做差分→sendCursorDelta（AVD/不支持 capture 的外设由此获得「直接移动鼠标=转视角」的桌面等效；屏边钳制致转停为已知可接受代价）→ ③ 触摸按住滑动（现状路）。附带修雷：L662 把 `event.x` 直接当位移，仅对 SOURCE_MOUSE_RELATIVE 合法（x/y 即位移），绝对鼠标无相对轴误入则视角跳飞——该分支需加判源 `isFromSource(SOURCE_MOUSE_RELATIVE)`。自动化测试钩子：emulator console `send event EV_REL`（官方文档：模拟外部鼠标移动与滚轮）注入相对事件验 ①/②路。右键→KEYCODE_BACK 补偿路 AVD 已可用。
+2. **mapToGame 与窗口尺寸权威性**：绝对坐标变换依赖 `currentGameDisplayLayout`（游戏权威尺寸）——与 classic 左下象限竞态同根，640×480 形态下鼠标必漂。**C 路线（lwjglx displayWidth 直写补丁）是 classic 桌面等效体验的前置**，本批验收随 C 后联测。批 C 挂账的「键盘通道判读、indev 深层触控映射」并入本批一并清。
+3. **逃生门**：「锁定鼠标在 Android 侧不合理」的顾虑对现状不成立（view 级 capture、系统托管、失焦自动释放、游戏请求驱动——非桌面式全局锁），但仍设用户出口：设置页轮补「禁用抓取」开关（强制 CURSOR_ENABLED，相对位移转绝对发送），随批 G 设置页轮挂账。
+
+**验收判据（真机+OTG 键鼠）**：c0.0.14a_08（C 后）/ in-20100223 / b1.7.3 三点——绝对模式准星跟手不漂；游戏抓取后视角连续不甩飞；滚轮切物品栏；侧键 4/5 映射；WASD+聊天 IME 往返（直通态↔文本态切换不漏键、不回弹）。

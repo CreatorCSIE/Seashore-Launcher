@@ -1,0 +1,46 @@
+#round 2 09:14:42.166240700 mainstate=S
+cher.debug:game|S|futex_wait
+Signal Catcher|S|do_sigtimedwait
+perfetto_hprof_|S|pipe_read
+ADB-JDWP Connec|S|do_sys_poll
+Jit thread pool|S|futex_wait
+HeapTaskDaemon|S|futex_wait
+ReferenceQueueD|S|futex_wait
+FinalizerDaemon|S|futex_wait
+FinalizerWatchd|S|futex_wait
+binder:4484_1|S|binder_ioctl_write_read
+binder:4484_2|S|binder_ioctl_write_read
+binder:4484_3|S|binder_ioctl_write_read
+binder:4484_4|S|binder_ioctl_write_read
+Profile Saver|S|futex_wait
+DefaultDispatch|S|futex_wait
+DefaultDispatch|S|futex_wait
+DefaultDispatch|S|futex_wait
+queued-work-loo|S|do_epoll_wait
+RenderThread|S|0
+DefaultDispatch|S|futex_wait
+DefaultDispatch|S|futex_wait
+arch_disk_io_1|S|futex_wait
+arch_disk_io_0|S|futex_wait
+arch_disk_io_2|S|futex_wait
+DefaultDispatch|S|futex_wait
+Thread-12|S|pipe_read
+DefaultExecutor|S|futex_wait
+SurfaceSyncGrou|S|do_epoll_wait
+hwuiTask0|S|futex_wait
+hwuiTask1|S|futex_wait
+FileObserver|S|wait_woken
+binder:4484_4|S|futex_wait
+process reaper|S|futex_wait
+DefaultDispatch|S|pipe_read
+DefaultDispatch|R|0
+GC task thread#|S|futex_wait
+GC task thread#|S|futex_wait
+GC task thread#|S|futex_wait
+GC task thread#|S|futex_wait
+VM Thread|S|futex_wait
+Reference Handl|S|futex_wait
+Finalizer|S|futex_wait
+Signal Dispatch|S|futex_wait
+InteractionJank|S|do_epoll_wait
+GrallocUploadTh|S|do_epoll_wait
