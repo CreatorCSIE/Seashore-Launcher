@@ -57,6 +57,9 @@ object LegacyInstall {
             ?: throw IllegalStateException("Legacy archive entry not found: $entryId")
         val legacyfix = LegacyArchive.legacyFixArtifact()
             ?: throw IllegalStateException("Legacyfix artifact unavailable (baked table missing)")
+        // ★§8.13：装机期资产预取（单一数据源=烘焙表顶层 assetIndex 块，全表钉 pre-1.6）
+        val assetIndex = LegacyArchive.assetIndexBlock()
+            ?: throw IllegalStateException("Baked asset index unavailable (baked table missing)")
 
         val template = (LegacyInstall::class.java
             .getResourceAsStream("/assets/game/legacy_launch_template.json")
@@ -100,7 +103,11 @@ object LegacyInstall {
             .replace("__CLIENT_SHA1__", entry.jar.sha1.orEmpty())
             .replace("__CLIENT_SIZE__", (entry.jar.size ?: -1L).toString())
             .replace("__CLIENT_URL__", entry.jar.url)
-            // ★§8.12：资产面交 legacyfix 原生（按 lf.version 解 BC 索引），不再替换 __ASSET_*__
+            // ★§8.13 翻案：资产面回到启动器（装机期 hash 布局预取，见 BaseMinecraftDownloader.loadAssetsDownload）
+            .replace("__ASSET_ID__", assetIndex.id)
+            .replace("__ASSET_SHA1__", assetIndex.sha1.orEmpty())
+            .replace("__ASSET_SIZE__", (assetIndex.size ?: 0L).toString())
+            .replace("__ASSET_URL__", assetIndex.url)
             .replace("__LF_VERSION__", legacyfix.version)
             .replace("__LF_PATH__", lfPath)
             .replace("__LF_SHA1__", legacyfix.sha1.orEmpty())

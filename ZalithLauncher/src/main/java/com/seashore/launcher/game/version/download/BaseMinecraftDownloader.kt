@@ -22,7 +22,6 @@ import com.seashore.launcher.game.addons.mirror.mapBMCLMirrorUrls
 import com.seashore.launcher.game.path.getAssetsHome
 import com.seashore.launcher.game.path.getGameHome
 import com.seashore.launcher.game.path.getLibrariesHome
-import com.seashore.launcher.game.path.getResourcesHome
 import com.seashore.launcher.game.path.getVersionsHome
 import com.seashore.launcher.game.versioninfo.MinecraftVersions
 import com.seashore.launcher.game.versioninfo.models.AssetIndexJson
@@ -47,7 +46,6 @@ class BaseMinecraftDownloader(
 ) {
     //Dir
     val assetsTarget = File(getAssetsHome(gameHome)).ensureDirectory()
-    val resourcesTarget = File(getResourcesHome(gameHome)).ensureDirectory()
     val versionsTarget = File(getVersionsHome(gameHome)).ensureDirectory()
     val librariesTarget = File(getLibrariesHome(gameHome)).ensureDirectory()
     val assetIndexTarget = File(assetsTarget, "indexes").ensureDirectory()
@@ -127,7 +125,6 @@ class BaseMinecraftDownloader(
     /** 计划assets资产下载 */
     suspend fun loadAssetsDownload(
         assetIndex: AssetIndexJson?,
-        resourcesTargetDir: File = resourcesTarget,
         assetsTargetDir: File = assetsTarget,
         scheduleDownload: (urls: List<String>, hash: String?, targetFile: File, size: Long) -> Unit
     ) {
@@ -135,11 +132,14 @@ class BaseMinecraftDownloader(
             currentCoroutineContext().ensureActive()
 
             val hashedPath = "${objectInfo.hash.substring(0, 2)}/${objectInfo.hash}"
-            val targetPath = if (assetIndex.isMapToResources) resourcesTargetDir else assetsTargetDir
-            val targetFile: File = if (assetIndex.isVirtual || assetIndex.isMapToResources) {
-                File(targetPath, path)
+            // ★Seashore §8.13：map_to_resources（老索引，如 pre-1.6）改钉 objects hash 布局——
+            // 本机游戏/legacyfix 只消费 assets/objects/xx/hash，桌面时代的 resources 键路径布局
+            // 写了也没人读（装机实证：objects 池缺件 → CommandThread 自旋 → Quit 冻结诱因）。
+            // 现代索引无 map_to_resources 标志，本分支只影响老版本链；isVirtual 键路径分支不动。
+            val targetFile: File = if (assetIndex.isVirtual && !assetIndex.isMapToResources) {
+                File(assetsTargetDir, path)
             } else {
-                File(targetPath, "objects/${hashedPath}".replace("/", File.separator))
+                File(assetsTargetDir, "objects/${hashedPath}".replace("/", File.separator))
             }
             scheduleDownload("$MINECRAFT_RES$hashedPath".mapBMCLMirrorUrls(), objectInfo.hash, targetFile, objectInfo.size)
         }
