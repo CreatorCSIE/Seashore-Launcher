@@ -3,11 +3,11 @@
  "note": "Seashore 老版本安装通道烘焙表（案卷 §8.10/§8.11）。old 段（id<1.0）本表遮蔽 Mojang manifest；1.0+ 段官方优先，消费端按 manifest 现量让位。assetIndex 全表钉 pre-1.6（★§8.11）。",
  "count": 287,
  "legacyfix": {
-  "name": "uk.betacraft:legacyfix:26.12-attic.11",
-  "version": "26.12-attic.11",
-  "url": "https://github.com/CreatorCSIE/legacyfix-attic/releases/download/26.12-attic.11/legacyfix-26.12-attic.11.jar",
-  "sha1": "6b5ee12da7aefe9b35a87adb42fff15fb546d943",
-  "size": 1121676
+  "name": "uk.betacraft:legacyfix:26.12-attic.14",
+  "version": "26.12-attic.14",
+  "url": "https://github.com/CreatorCSIE/legacyfix-attic/releases/download/26.12-attic.14/legacyfix-26.12-attic.14.jar",
+  "sha1": "76c484604d0fca3bb069aa31520993dab3fecd01",
+  "size": 1128970
  },
  "assetIndex": {
   "id": "pre-1.6",

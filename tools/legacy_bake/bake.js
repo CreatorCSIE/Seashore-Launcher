@@ -93,13 +93,19 @@ const MANIFEST_ALIASES = [
  *  ★2026-12-20 发版后已对账：本块 sha1/size=GitHub Release 附件实测值，非本地产物）。
  *  ★§8.12 装机实证：attic.10 的 iconnoop 补丁把 lwjglx Display.setIcon（返回 int）改成
  *  无返回值 → VerifyError 崩游戏线程；模板挂 -Dlf.iconnoop 起必须 ≥26.12-attic.11
- *  （setBody 分返回类型修复，桌面影响面=零，用户已发版 0ca46e6）。 */
+ *  （setBody 分返回类型修复，桌面影响面=零，用户已发版 0ca46e6）。
+ *  ★§8.13 ViewportSeedPatch（viewport-seed，pre-loop 视口初值播种，Android 平台门）
+ *  .12 装机回归 classic 崩（insertAfter×astore_0 handler 验证器拒收），35308f1 改中段插桩修，
+ *  随 `26.12-attic.13` 发版；本块 sha1/size=该 Release 附件实测值（sha256 与 GitHub digest 对账一致）。
+ *  ★§8.13 真机复判翻案：Quit 冻结根因=退出三件套被 lf.deawt.disable 连坐（链回归），
+ *  ExitAfterRunPatch 拆分修复随 `26.12-attic.14` 发版；本块改钉 .14 附件实测值
+ *  （sha1 `76c48460…`/1128970B，sha256 与 GitHub digest 对账一致，jar 内含 ExitAfterRunPatch.class）。 */
 const LEGACYFIX = {
-  name: 'uk.betacraft:legacyfix:26.12-attic.11',
-  version: '26.12-attic.11',
-  url: 'https://github.com/CreatorCSIE/legacyfix-attic/releases/download/26.12-attic.11/legacyfix-26.12-attic.11.jar',
-  sha1: '6b5ee12da7aefe9b35a87adb42fff15fb546d943',
-  size: 1121676,
+  name: 'uk.betacraft:legacyfix:26.12-attic.14',
+  version: '26.12-attic.14',
+  url: 'https://github.com/CreatorCSIE/legacyfix-attic/releases/download/26.12-attic.14/legacyfix-26.12-attic.14.jar',
+  sha1: '76c484604d0fca3bb069aa31520993dab3fecd01',
+  size: 1128970,
 };
 
 /** 全表钉 pre-1.6（QCL legacy_launch_template.json 同值，Mojang 官方件）。 */
