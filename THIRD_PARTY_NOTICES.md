@@ -30,6 +30,7 @@ Seashore Launcher 是基于 **Zalith Launcher 2**（GPL-3.0）rebase 的衍生�
 | Caciocavallo（`cacio-shared` / `cacio-androidnw` 1.10-SNAPSHOT） | OpenJDK 项目 / Pojav 谱系 fork | GPL-2.0 with Classpath Exception | headless AWT 实现（游戏侧 Swing/AWT 面） |
 | ResConfHack.jar | ZL2 自有件 | GPL-3.0（随基座） | DNS 注入器 |
 | LWJGL 2/3（`LWJGL/` 模块 + natives aar 3.3.3/3.4.1） | LWJGL 团队 | BSD-3-Clause | OpenGL / 输入 / 音频绑定 |
+| lwjglx 源码级覆写（`Display.java`+`GLFW.java` stub，`LWJGL/<ver>/src/main/java/org/lwjgl/`） | ZalithLauncher/lwjgl3 fork 链（ZL2←FCL←Amethyst←Pojav 谱系），钉 `wip/rebase_3.3.3 @ 5a85b23b` 与 `wip/rebase_3.4.1` 分支切源 | BSD-3-Clause（LWJGL 基底） | ★竞态修复A/B：GLFW stub 注册即重放 + `glfwPollEvents` 电平对账；★修复C：windowSizeCallback 权威尺寸直写 + setCallbacks 换序；★修复D/D2：create() 初值按 `glfwstub.windowWidth/Height` 播种 + Applet 形态 parent.setSize 补全（b1.7.3 首帧全屏）。编译后注入重打的 lwjgl-lwjglx.jar（构建任务 `lwjglxPatched`） |
 | NG-GL4ES（`NG-GL4ES-release.aar`） | NG-GL4ES 项目（gl4es fork） | MIT（内嵌 glslang 为 Apache-2.0） | GL→GLES 转译层之一 |
 | gl4es | ptitSeb 等 | MIT | 转译层上游（Seashore-Renderer fork 的根） |
 | **Seashore-Renderer（`libss_gl4es.so`）** | CreatorCSIE（fork NG-GL4ES/Krypton，独立仓） | GPL-3.0（MIT→GPL 方向衍生） | 本项目默认推荐渲染器 |
