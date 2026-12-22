@@ -246,10 +246,19 @@ public class Display {
     }
 
     private static boolean isCreated = false;
+    // ★Seashore 竞态修复E（双线程 create 定罪）：Cacio 下游戏 b.addNotify 的 if(b==null) 守卫非原子，
+    // 两条线程同时跑 c.run() 并都进 create()；旧守卫同样是 check-then-set 双双放行，
+    // 输者的 glfwDestroyWindow 会拆掉赢家刚建的窗口、Window.handle 被覆写、回调链错位（准星 dx=0 嫌疑同源）。
+    // 现原子登记 owner 线程：owner 可重入（run() 里 LWJGLException 后重试 create 的路径），
+    // 非 owner 线程立即抛异常退出，保证全程只有一个游戏循环。
+    private static Thread createOwner = null;
     public static void create() throws LWJGLException {
-        if (isCreated) return;
-        else isCreated = true;
-
+        synchronized (Display.class) {
+            if (isCreated && Thread.currentThread() != createOwner)
+                throw new IllegalStateException("Display.create() already owned by thread " + (createOwner != null ? createOwner.getName() : "unknown"));
+            isCreated = true;
+            createOwner = Thread.currentThread();
+        }
         if (Window.handle != MemoryUtil.NULL)
             glfwDestroyWindow(Window.handle);
 

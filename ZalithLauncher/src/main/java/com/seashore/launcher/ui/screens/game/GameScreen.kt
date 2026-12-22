@@ -1011,12 +1011,20 @@ private fun MouseControlLayout(
         val capturedSpeedFactor = AllSettings.mouseCaptureSensitivity.state / 100f
         val capturedTapMouseAction = AllSettings.gestureTapMouseAction.state.toAction()
         val capturedLongPressMouseAction = AllSettings.gestureLongPressMouseAction.state.toAction()
+        // ★Seashore Bug2 修复：普通触摸拖拽改增量语义（sendCursorDelta 走 native 累加通道，
+        // 与早期 classic「getX-center + setCursorPosition recenter」模型兼容——绝对传送语义下
+        // 光标=手指位置，游戏每帧拉回中心又被覆盖，视角/拾取错乱，c0.0.13a 十字准星偏移即此）。
+        // 新手势按下时清空基准，首帧以绝对值定位（DX/DY 模型游戏行为等价：delta=手指位移量）。
+        var lastDragGamePos by remember { mutableStateOf<Offset?>(null) }
 
         SwitchableMouseLayout(
             modifier = Modifier.fillMaxSize(),
             screenSize = screenSize,
             cursorMode = cursorMode,
-            onTouch = onTouch,
+            onTouch = {
+                lastDragGamePos = null
+                onTouch()
+            },
             onMouse = onMouseMoved,
             gamepadViewModel = gamepadViewModel,
             onTap = { position ->
@@ -1045,7 +1053,7 @@ private fun MouseControlLayout(
                 }
             },
             onPointerMove = { pos ->
-                pos.sendPosition(screenSize)
+                pos.sendDragPosition(screenSize, lastDragGamePos) { lastDragGamePos = it }
             },
             onCapturedMove = { delta ->
                 CallbackBridge.sendCursorDelta(
@@ -1074,4 +1082,19 @@ private fun MouseControlLayout(
 private fun Offset.sendPosition(screenSize: IntSize) {
     val gamePosition = currentGameDisplayLayout(screenSize).mapToGame(this)
     CallbackBridge.sendCursorPos(gamePosition.x, gamePosition.y)
+}
+
+// ★Seashore Bug2：拖拽增量语义——有基准发 delta，无基准（新手势首帧）发绝对值定位
+private fun Offset.sendDragPosition(
+    screenSize: IntSize,
+    last: Offset?,
+    updateLast: (Offset) -> Unit
+) {
+    val gamePosition = currentGameDisplayLayout(screenSize).mapToGame(this)
+    if (last == null) {
+        CallbackBridge.sendCursorPos(gamePosition.x, gamePosition.y)
+    } else {
+        CallbackBridge.sendCursorDelta(gamePosition.x - last.x, gamePosition.y - last.y)
+    }
+    updateLast(gamePosition)
 }

@@ -407,6 +407,14 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 - **AVD 污染件一笔**：AVD 端 `.14` jar 实测 sha1 `8b5c2f37…`/1134614B ≠ 钉值（前轮推送环节被污染），**AVD 复跑前须重推宿主原件**；真机侧无此问题。
 - **真机 Quit 验收（26.12-22 00:2x，销案）**：进世界（沙地/水面/玩家正常，FPS 179，**阴影三角干净**——`-Dlf.gl4esquad` 随合成 json 生效实证，截图 `research/evidence/b173-realdevice-002111.png`）→ 手点 Quit → `:game` 收尸、`latest_game.log` 尾部 `Stopping!`→`SoundSystem shutting down...` 正常退出序列（非 freeze 非强杀）。**§8.13 三层根因全部真机闭环：①退出链（ExitAfterRunPatch）✓ ②资产缺口（预取链）✓ ③布局错位（hash 布局落盘）✓**。收尸精确秒数因设备中途掉线监视数据污染未取（体感秒退，无 freeze 复现）。classic/indev 真机抽验可选（AVD 三点回归 .13 全绿 + .14 分支实证已覆盖风险面；真机 versions 现仅 b1.7.3）。
 
+## 8.14 早期 classic（c0.30）两 bug：lwjglx 输入 create 硬检查 + Robot 光标 no-op（2026-12-22）
+
+**真机现场**（用户报「0.30 启动不了」+「早期 Classic 十字准星对准方块偏移」，后者指认典型 LWJGL3 坑，参照桌面侧 `M:\LWJGLC` 对话导出件 `N:\LWJGL3 兼容层任务交接.md`）。
+
+**Bug1 定罪（真机日志实锤）**：`java.lang.IllegalStateException: Display must be created.` @ `org.lwjgl.input.Keyboard.create(Keyboard.java:326)` @ `com.mojang.minecraft.l.run()`——lwjglx 上游 `Keyboard.create()`/`Mouse.create()` 均为 `if (!Display.isCreated()) throw` 硬检查，而 legacyfix Applet 形态游戏不调 `Display.create()`（displayCreated 恒 false）→ 主线程直接炸。**修复=启动器层 lwjglx 覆写面扩两文件**（钉 `wip/rebase_3.3.3 @ 5a85b23b`/`wip/rebase_3.4.1` 分支切源，纪律同 Display.java：仓内只放覆写源+★注记）：放宽为 `if (!Display.isCreated() && Display.getWindow() == 0L) throw`——宿主 GLFW stub 窗口在即放行（键盘焦点挂宿主窗，GLFW 回调不依赖 displayCreated 标志）。`lwjglxPatched` 注入面扩 Display/Keyboard/Mouse 三类×双版本；jar 字节码已验双条件在位。附带真机日志第二例 `FileNotFoundException: level.dat`（c0.30 单人档不存在，游戏侧 catch，非阻塞）。
+
+**Bug2 定罪（字节码+源码对账，修复层待拍板）**：c0.30 主循环 recenter 走 **`java.awt.Robot.mouseMove`**（`l.class` 字节码 L1785 `getfield v:Ljava/awt/Robot`+`invokevirtual mouseMove`；`new Robot()` L231 有 catch），而拾取用 `Mouse.getX()/getY()` 绝对坐标（L1924）——headless Caciocavallo 下 Robot.mouseMove **no-op** → 虚拟光标（`input_bridge_v3.c` cursorX/Y，`glfwSetCursorPos` 直更，通道本身健康）停在最后触点 → 拾取射线打偏 → **高亮方块偏移至准星下方**。与桌面侧 `M:\LWJGLC` 同构（那边 Robot 不搬真光标，同因同症状；桌面修复=真 Robot+MouseInfo 同步读，触屏无 OS 光标不可照搬）。**启动器侧无干净修复面**（改不了游戏字节码；Caciocavallo Robot 预编译 jar 覆写走 `-Xbootclasspath/p` 属高危面）——**天然解=attic 侧 MousePatch 扩 Robot.mouseMove→Mouse.setCursorPosition 重定向（第二张交接单，待拍板）**。注：MousePatch 在 c0.30 上 `Unapplicable: No MouseHelper found`（早期 classic 无独立 MouseHelper 类，recenter 内联在 Minecraft 主类）——交接单需同时覆盖「无 MouseHelper 形态的 Minecraft 类 Robot 重定向」。
+
 ## 9. 实体键盘/鼠标直通接口设计（桌面等效操控，2026-12-20 拍板）
 
 **现状盘点（代码实证，修正「就差鼠标」误判）**：实体鼠标链路并非缺失，ZL2 原生已配齐端到端；本节做的是契约成文 + 三个真缺口立项。

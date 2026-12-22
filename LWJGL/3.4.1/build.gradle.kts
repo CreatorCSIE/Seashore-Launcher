@@ -87,8 +87,11 @@ tasks.jar {
     }
     outputs.files(excludedModules.map { path -> File(destinationDirectory.get().asFile, path) })
     exclude("net/java/openjdk/cacio/ctc/**")
-    // ★Seashore C 路线：Display 覆写编译版不进 merged jar（与 LWJGL2 同类保持同 jar，见 lwjglxPatched）
+    // ★Seashore C 路线：Display/Keyboard/Mouse 覆写编译版不进 merged jar（与 LWJGL2 同类保持同 jar，见 lwjglxPatched）
     exclude("org/lwjgl/opengl/Display.class", "org/lwjgl/opengl/Display\$*.class")
+    exclude("org/lwjgl/input/Keyboard.class", "org/lwjgl/input/Keyboard\$*.class")
+    exclude("org/lwjgl/input/Mouse.class", "org/lwjgl/input/Mouse\$*.class")
+    exclude("org/lwjgl/input/GLFWInputImplementation.class", "org/lwjgl/input/GLFWInputImplementation\$*.class")
     finalizedBy("lwjglxPatched")
 }
 
@@ -99,10 +102,20 @@ tasks.register<Jar>("lwjglxPatched") {
     destinationDirectory.set(file("$rootDir/ZalithLauncher/src/main/assets/app_runtime/lwjgl/${lwjglVersion}"))
     from(zipTree(file("libs/$lwjglVersion/lwjgl-lwjglx.jar"))) {
         exclude("org/lwjgl/opengl/Display.class", "org/lwjgl/opengl/Display\$*.class")
+        // ★Seashore：Keyboard/Mouse.create 放宽检查覆写（Applet 形态宿主窗口在即放行，c0.30 早期 classic 修复）
+        exclude("org/lwjgl/input/Keyboard.class", "org/lwjgl/input/Keyboard\$*.class")
+        exclude("org/lwjgl/input/Mouse.class", "org/lwjgl/input/Mouse\$*.class")
+        exclude("org/lwjgl/input/GLFWInputImplementation.class", "org/lwjgl/input/GLFWInputImplementation\$*.class")
+        // ★Seashore：Project 仓内覆写（与基础 jar 保持同步）
+        exclude("org/lwjgl/util/glu/Project.class", "org/lwjgl/util/glu/Project\$*.class")
         exclude("META-INF/MANIFEST.MF")
     }
     from(tasks.named("compileJava")) {
         include("org/lwjgl/opengl/Display.class", "org/lwjgl/opengl/Display\$*.class")
+        include("org/lwjgl/input/Keyboard.class", "org/lwjgl/input/Keyboard\$*.class")
+        include("org/lwjgl/input/Mouse.class", "org/lwjgl/input/Mouse\$*.class")
+        include("org/lwjgl/input/GLFWInputImplementation.class", "org/lwjgl/input/GLFWInputImplementation\$*.class")
+        include("org/lwjgl/util/glu/Project.class", "org/lwjgl/util/glu/Project\$*.class")
     }
     isPreserveFileTimestamps = false
     isReproducibleFileOrder = true

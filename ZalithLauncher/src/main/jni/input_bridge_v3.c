@@ -304,6 +304,41 @@ Java_org_lwjgl_glfw_GLFW_glfwSetCursorPos(__attribute__((unused)) JNIEnv *env, _
     JavaCritical_org_lwjgl_glfw_GLFW_glfwSetCursorPos(window, xpos, ypos);
 }
 
+// ★Seashore：增量光标通道——基于 native 当前 cursorX/Y 累加（游戏 glfwSetCursorPos recenter
+// 直接写这里，见上方 JavaCritical 实现），早期 classic（c0.0.13a 等「getX-center +
+// setCursorPosition 重定位」模型）因此每帧拿到的是「重定位基准 + 本帧拖动量」= 正确增量。
+// 旧 Java 缓存累加（CallbackBridge.sendCursorDelta）与游戏 recenter 分叉，视角/拾取全乱。
+void sendData(int type, int i1, int i2, int i3, int i4);
+void critical_send_cursor_delta(jfloat dx, jfloat dy) {
+    if (pojav_environ->GLFW_invoke_CursorPos && pojav_environ->isInputReady) {
+        if (!pojav_environ->isCursorEntered) {
+            if (pojav_environ->GLFW_invoke_CursorEnter) {
+                pojav_environ->isCursorEntered = true;
+                if (pojav_environ->isUseStackQueueCall) {
+                    sendData(EVENT_TYPE_CURSOR_ENTER, 1, 0, 0, 0);
+                } else {
+                    pojav_environ->GLFW_invoke_CursorEnter((void*) pojav_environ->showingWindow, 1);
+                }
+            }
+        }
+        if (!pojav_environ->isUseStackQueueCall) {
+            pojav_environ->GLFW_invoke_CursorPos((void*) pojav_environ->showingWindow,
+                                                 (double) (pojav_environ->cursorX += dx),
+                                                 (double) (pojav_environ->cursorY += dy));
+        } else {
+            pojav_environ->cursorX += dx;
+            pojav_environ->cursorY += dy;
+        }
+    } else {
+        pojav_environ->cursorX += dx;
+        pojav_environ->cursorY += dy;
+    }
+}
+
+void noncritical_send_cursor_delta(__attribute__((unused)) JNIEnv* env, __attribute__((unused)) jclass clazz, jfloat dx, jfloat dy) {
+    critical_send_cursor_delta(dx, dy);
+}
+
 
 
 void sendData(int type, int i1, int i2, int i3, int i4) {
@@ -753,6 +788,7 @@ const static JNINativeMethod critical_fcns[] = {
         {"nativeSendCharMods", "(CI)Z", critical_send_char_mods},
         {"nativeSendKey", "(IIII)V", critical_send_key},
         {"nativeSendCursorPos", "(FF)V", critical_send_cursor_pos},
+        {"nativeSendCursorDelta", "(FF)V", critical_send_cursor_delta},
         {"nativeSendMouseButton", "(III)V", critical_send_mouse_button},
         {"nativeResetInputState", "()V", critical_reset_input_state},
         {"nativeSendScroll", "(DD)V", critical_send_scroll},
@@ -765,6 +801,7 @@ const static JNINativeMethod noncritical_fcns[] = {
         {"nativeSendCharMods", "(CI)Z", noncritical_send_char_mods},
         {"nativeSendKey", "(IIII)V", noncritical_send_key},
         {"nativeSendCursorPos", "(FF)V", noncritical_send_cursor_pos},
+        {"nativeSendCursorDelta", "(FF)V", noncritical_send_cursor_delta},
         {"nativeSendMouseButton", "(III)V", noncritical_send_mouse_button},
         {"nativeResetInputState", "()V", noncritical_reset_input_state},
         {"nativeSendScroll", "(DD)V", noncritical_send_scroll},

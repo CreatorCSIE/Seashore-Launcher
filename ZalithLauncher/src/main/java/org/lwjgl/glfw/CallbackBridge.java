@@ -159,6 +159,12 @@ public class CallbackBridge {
     private static @Nullable WeakReference<DirectGamepadEnableHandler> sDirectGamepadEnableHandler;
 
     public static void putMouseEventWithCoords(int button, float x, float y) {
+        // ★Seashore Bug2：grab 态下绝对传送会被物理增量通道当作位移（mouseX += abs-lastPhysical），
+        // 点击位置直接污染 getX 累积 → 拾取方块偏到点击处。grab 态只报按钮，拾取按准星中心走。
+        if (isGrabbing) {
+            putMouseEvent(button);
+            return;
+        }
         sendCursorPos(x, y);
         putMouseEvent(button);
     }
@@ -188,7 +194,10 @@ public class CallbackBridge {
         deltaY = y;
         mouseX += x;
         mouseY += y;
-        nativeSendCursorPos(mouseX, mouseY);
+        // ★Seashore：改走 native 增量通道（基于 native 当前光标累加）。旧实现用 Java 缓存
+        // mouseX 作权威值回写绝对坐标，会覆盖早期 classic（c0.0.13a 等）游戏每帧
+        // glfwSetCursorPos 的 recenter → 视角/拾取错乱；native 累加则与 recenter 兼容。
+        nativeSendCursorDelta(x, y);
         if (!SdlBridge.getSdlEnabled()) return;
         SDLActivity.onNativeMouse(0, MotionEvent.ACTION_MOVE, x, y, true);
     }
@@ -543,6 +552,7 @@ public class CallbackBridge {
     @Keep @CriticalNative private static native void nativeSendKey(int key, int scancode, int action, int mods);
     // private static native void nativeSendCursorEnter(int entered);
     @Keep @CriticalNative private static native void nativeSendCursorPos(float x, float y);
+    @Keep @CriticalNative private static native void nativeSendCursorDelta(float x, float y);
     @Keep @CriticalNative private static native void nativeSendMouseButton(int button, int action, int mods);
     @Keep @CriticalNative private static native void nativeResetInputState();
     @Keep @CriticalNative private static native void nativeSendScroll(double xoffset, double yoffset);
