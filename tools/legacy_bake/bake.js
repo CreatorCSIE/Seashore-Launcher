@@ -99,13 +99,21 @@ const MANIFEST_ALIASES = [
  *  随 `26.12-attic.13` 发版；本块 sha1/size=该 Release 附件实测值（sha256 与 GitHub digest 对账一致）。
  *  ★§8.13 真机复判翻案：Quit 冻结根因=退出三件套被 lf.deawt.disable 连坐（链回归），
  *  ExitAfterRunPatch 拆分修复随 `26.12-attic.14` 发版；本块改钉 .14 附件实测值
- *  （sha1 `76c48460…`/1128970B，sha256 与 GitHub digest 对账一致，jar 内含 ExitAfterRunPatch.class）。 */
+ *  （sha1 `76c48460…`/1128970B，sha256 与 GitHub digest 对账一致，jar 内含 ExitAfterRunPatch.class）。
+ *  ★Bug6（inf-20100629/0630 freeze，案卷 workorder-bug6-9-batch.md）：
+ *  EdtTeardownPatch（crash panel 转 EDT + join 超时 isAlive 守卫）随 `26.12-attic.15` 发版
+ *  （7e15428）；本块曾钉 .15 附件实测值（sha1 `93766f76…`/1137549B）。
+ *  ★§Bug6 改判轮（2026-12-23）：根因改判=AppletLauncher 双开（--appletClass 显式成功后
+ *  fall-through 候选循环再实例化；病态下界=inf-20100624 的 crash-panel catch）；
+ *  `26.12-attic.16` = 双开修复（显式成功即 return）+ EdtTeardownPatch 仅留 Part A（撤 B/C）。
+ *  本块改钉 .16 附件实测值（sha1 `9a65c14e…`/1135451B，launch() 字节码 ifne→return 与
+ *  EdtTeardownPatch 仅剩 Part A 均已 javap 复核）。 */
 const LEGACYFIX = {
-  name: 'uk.betacraft:legacyfix:26.12-attic.14',
-  version: '26.12-attic.14',
-  url: 'https://github.com/CreatorCSIE/legacyfix-attic/releases/download/26.12-attic.14/legacyfix-26.12-attic.14.jar',
-  sha1: '76c484604d0fca3bb069aa31520993dab3fecd01',
-  size: 1128970,
+  name: 'uk.betacraft:legacyfix:26.12-attic.16',
+  version: '26.12-attic.16',
+  url: 'https://github.com/CreatorCSIE/legacyfix-attic/releases/download/26.12-attic.16/legacyfix-26.12-attic.16.jar',
+  sha1: '9a65c14e3166b73607128d54c9c845b3a463bf95',
+  size: 1135451,
 };
 
 /** 全表钉 pre-1.6（QCL legacy_launch_template.json 同值，Mojang 官方件）。 */

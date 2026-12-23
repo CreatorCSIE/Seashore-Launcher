@@ -18,6 +18,7 @@
 
 package com.seashore.launcher.game.download.engine
 
+import com.seashore.launcher.utils.logging.Logger
 import java.io.Closeable
 import java.io.File
 import java.io.IOException
@@ -29,6 +30,8 @@ import java.nio.file.StandardCopyOption
 import java.nio.file.StandardOpenOption
 import java.security.MessageDigest
 
+private const val TAG = "FileSink"
+
 /**
  * [Modified from HMCL FileDownloadTask](https://github.com/HMCL-dev/HMCL/blob/59bcc7fe/HMCLCore/src/main/java/org/jackhuang/hmcl/task/FileDownloadTask.java)
  *
@@ -38,12 +41,22 @@ import java.security.MessageDigest
  */
 class FileSink(
     targetFile: File,
-    private val expectedChecksum: String?
+    expectedChecksum: String?
 ) : Closeable {
+    // ★Bug7：空串 sha1 视为不校验——烘焙表缺哈希的老版本经模板 orEmpty() 落成 ""，
+    // 若按「非 null 即校验」处理则永远 mismatch、临时件永不提交（装机死循环）。
+    // 与 DownloadTask.existingFileValid 的 isNullOrBlank 语义对齐。
+    // 这是有意保留的 fail-open 逃生门：留 warning 使任何缺哈希数据可从日志审计。
+    private val expectedChecksum: String? = if (expectedChecksum != null && expectedChecksum.isBlank()) {
+        Logger.warning(TAG, "Blank checksum provided for ${targetFile.name}; integrity check skipped")
+        null
+    } else {
+        expectedChecksum
+    }
     private val target: Path = targetFile.toPath()
     private val temp: Path
     private val channel: FileChannel
-    private val digest: MessageDigest? = expectedChecksum?.let { MessageDigest.getInstance("SHA-1") }
+    private val digest: MessageDigest? = this.expectedChecksum?.let { MessageDigest.getInstance("SHA-1") }
 
     /** 最近一次写盘是否失败；为真时既有内容不可信，重试不得续传 */
     var broken = false

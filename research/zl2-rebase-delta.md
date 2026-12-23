@@ -236,6 +236,7 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 - **拍板（用户）**：**不做版本门控统一注入**——死面边界维护成本 > 死 UI 暴露风险（活死窗口仅 7 版长尾，且死面需用户主动点 Save file 才触发）。
 - **ZL2 侧取证**：捆绑 `cacio-shared-1.10-SNAPSHOT.jar` 同病（javap 全类零 IFNULL、三连无条件调用）；其 ResConfHack.jar 是 DNS 注入器不含 peer 补丁；注入通道原生=Launcher.kt L581-586 `cacioClassPath`（Java8 线 `-Xbootclasspath/p` 挂 CACIO_8 目录全部 jar）——补丁 jar 入 `assets/components/caciocavallo/` 即搭车（jar 排序决定类解析优先级，施工期验）。
 - **工具留底**：`tools/indev_saveload_fix/`（PatchCacio.java 早期 ASM 件 + CacioFileDialogPeer.java 534 行 QCL 增强版 + CacioFileDialogPeer_v145.java 159 行无启动器依赖简版——rebase 移植以简版为底、去 QCL 耦合）；信箱脚手架（qcl/、game_src/）与 out 产物随 QCL 线删，qcl-base 分支留全史。
+- **UI 生态论证（2026-12-24 用户设计轮）**：QCL 线的文件选择是**第三座 UI 孤岛**——独立 `FilePicker/` 模块（tungsten 系 ListView 选择器）+ `LevelFileChooserActivity extends android.app.Activity`（裸 Activity 程序化拼 LinearLayout/ListView，batch5 重皮账已列旧皮不可达面），桥接=反射 findActivity + 硬编码 FQCN 字符串 + `startActivityForResult` + 系统属性信箱 `qcl.pickedfile`，且自家注释承认游戏进程无 ActivityThread 的 Pojav 硬限制——样式不随主题、重皮不覆盖、通道为私有协议，即「UI 生态断裂」。我方对应面：游戏侧对话走 ZL2 原生 filemanager（Compose MVI，`FileManagerEventService` 独立 `:filemanager` 进程，装机 logcat 实证在跑）——同一套 UI 生态、同一事件总线，主题/重皮/国际化自动覆盖，闭环成立；QCL 的 FilePicker 模块与 LevelFileChooserActivity 不随移植带入。
 - **命名终裁（2026-12-19 用户拍板）**：补丁定名 **Indev_saveload_fix**（替暂称「cacio 补丁 / legacy_filedialog_fix」；产物 jar 同名）。名指**价值面**（indev 活窗存读档），不改「统一注入不门控」拍板——不构成版本边界，inf-20100227+ 死面照注（另设死面豁免边界需额外维护，已议否）。类 FQCN `sun.awt.peer.cacio.CacioFileDialogPeer` **保留**：bootclasspath 同名覆盖通道要求类名与 cacio 原件一致，命名权在产物/目录层而非类名层。
 
 **汉化通道改道（legacy_cn 退役的接替面，用户拍板）**：

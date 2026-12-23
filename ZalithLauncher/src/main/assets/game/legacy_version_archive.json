@@ -1,13 +1,13 @@
 {
- "source": "Betacraft version_list snapshot via files.betacraft.uk, baked 2026-12-20",
+ "source": "Betacraft version_list snapshot via files.betacraft.uk, baked 2026-12-23",
  "note": "Seashore 老版本安装通道烘焙表（案卷 §8.10/§8.11）。old 段（id<1.0）本表遮蔽 Mojang manifest；1.0+ 段官方优先，消费端按 manifest 现量让位。assetIndex 全表钉 pre-1.6（★§8.11）。",
  "count": 287,
  "legacyfix": {
-  "name": "uk.betacraft:legacyfix:26.12-attic.14",
-  "version": "26.12-attic.14",
-  "url": "https://github.com/CreatorCSIE/legacyfix-attic/releases/download/26.12-attic.14/legacyfix-26.12-attic.14.jar",
-  "sha1": "76c484604d0fca3bb069aa31520993dab3fecd01",
-  "size": 1128970
+  "name": "uk.betacraft:legacyfix:26.12-attic.16",
+  "version": "26.12-attic.16",
+  "url": "https://github.com/CreatorCSIE/legacyfix-attic/releases/download/26.12-attic.16/legacyfix-26.12-attic.16.jar",
+  "sha1": "9a65c14e3166b73607128d54c9c845b3a463bf95",
+  "size": 1135451
  },
  "assetIndex": {
   "id": "pre-1.6",
@@ -1763,7 +1763,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.1_01.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.1_01.jar",
+    "sha1": "02c57723da508aab36455782904bfd6e3e1023e6",
+    "size": 739711
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.1_01.info",
    "compileDate": 1278109196000,
@@ -1779,7 +1781,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.2_01.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.2_01.jar",
+    "sha1": "7457e763ad81eee1e63628d628647f53806dab7c",
+    "size": 741502
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.2_01.info",
    "compileDate": 1278426442000,
@@ -1795,7 +1799,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.2_02.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.2_02.jar",
+    "sha1": "4f9ce27cfc6394af533fde11a90b6a233dd908bf",
+    "size": 741753
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.2_02.info",
    "compileDate": 1278445472000,
@@ -1811,7 +1817,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.3.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.3.jar",
+    "sha1": "31e9736457ef3e0bfea69c720137a1bd8ba7caae",
+    "size": 743840
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.3.info",
    "compileDate": 1278532764000,
@@ -1827,7 +1835,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.4.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.4.jar",
+    "sha1": "c4a1074d4b82b4409cd58c7f9eab2023740c4488",
+    "size": 755560
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.4.info",
    "otherName": "Seecret Friday 4",
@@ -1845,7 +1855,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.5-2.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.5-2.jar",
+    "sha1": "fe189e91a3e7166d46fad8ce53ba0ce34b4c5f97",
+    "size": 780225
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.5-2149.info",
    "compileDate": 1279061390000,
@@ -1863,7 +1875,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/73f569bf5556580979606049204835ae1a54f04d/client.jar",
-    "sha1": "73f569bf5556580979606049204835ae1a54f04d"
+    "sha1": "73f569bf5556580979606049204835ae1a54f04d",
+    "size": 783436
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.5_01.info",
    "compileDate": 1279143986000,
@@ -1881,7 +1894,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.6.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.6.jar",
+    "sha1": "5f26478ce68ead9fc1e3557645ebbd4ce15434a6",
+    "size": 809457
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.6.info",
    "otherName": "Seecret Friday 5",
@@ -1899,7 +1914,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.6_01.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.6_01.jar",
+    "sha1": "39b27a069c84f7cc9ec51016b04606287abe4510",
+    "size": 810490
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.6_01.info",
    "compileDate": 1279389802000,
@@ -1916,7 +1933,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.6_03.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.6_03.jar",
+    "sha1": "a7cff59dff577866bda2855a88381c9fb6167b50",
+    "size": 810537
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.6_03.info",
    "compileDate": 1279394698000,
@@ -1933,7 +1952,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.7.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.7.jar",
+    "sha1": "4432fd447b644b033499bd32f2c8441753ade34a",
+    "size": 814463
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.7.info",
    "compileDate": 1279563836000,
@@ -1950,7 +1971,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.8_01.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.8_01.jar",
+    "sha1": "d8cf8d4bb7ef7e244c367966e859f9d5e4a3839d",
+    "size": 817777
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.8_01.info",
    "compileDate": 1279586438000,
@@ -1967,7 +1990,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.9.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.9.jar",
+    "sha1": "282a23b83310c1e56b46c6e7362dad6a1f448ca0",
+    "size": 821374
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.9.info",
    "compileDate": 1279715430000,
@@ -1984,7 +2009,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.10.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.10.jar",
+    "sha1": "f3ce3c8dade481981114ac0a59fe0b554504cd9a",
+    "size": 828710
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.10.info",
    "compileDate": 1279821434000,
@@ -2002,7 +2029,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/d7ceb02909d0e1031a99ff4d8053d3f4abfbb2da/client.jar",
-    "sha1": "d7ceb02909d0e1031a99ff4d8053d3f4abfbb2da"
+    "sha1": "d7ceb02909d0e1031a99ff4d8053d3f4abfbb2da",
+    "size": 839226
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.11.info",
    "otherName": "Seecret Friday 6",
@@ -2021,7 +2049,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.12.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.12.jar",
+    "sha1": "7e66f054416d2a103417abab6fe1f426c9551e0e",
+    "size": 837694
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.12.info",
    "compileDate": 1280164136000,
@@ -2038,7 +2068,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.13.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.13.jar",
+    "sha1": "3ed66eb6ab40d3b71235c7fc1064575821ce1830",
+    "size": 843350
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.13.info",
    "compileDate": 1280338202000,
@@ -2055,7 +2087,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.13_01-1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.13_01-1.jar",
+    "sha1": "bb680bcaa6334c73d10bba7c7a29b4c112d4cdce",
+    "size": 843401
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.13_01-1038.info",
    "compileDate": 1280403496000,
@@ -2072,7 +2106,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.13_01-2.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.13_01-2.jar",
+    "sha1": "7d6efcd302b730c834a9d8040584bf71a7f97d02",
+    "size": 843414
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.13_01-1444.info",
    "compileDate": 1280418292000,
@@ -2089,7 +2125,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.14-1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.14-1.jar",
+    "sha1": "439be76e595fa0850636bd2a2ba991b30c651c7f",
+    "size": 852817
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.14-1603.info",
    "otherName": "Seecret Friday 7",
@@ -2107,7 +2145,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.14-2.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.14-2.jar",
+    "sha1": "5f2965a915fa9f040e6f908cf64e1ee5ba1db44e",
+    "size": 852834
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.14-1659.info",
    "compileDate": 1280512754000,
@@ -2125,7 +2165,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/03edaff812bedd4157a90877e779d7b7ecf78e97/client.jar",
-    "sha1": "03edaff812bedd4157a90877e779d7b7ecf78e97"
+    "sha1": "03edaff812bedd4157a90877e779d7b7ecf78e97",
+    "size": 858725
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.15.info",
    "compileDate": 1280861245000,
@@ -2144,7 +2185,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/98ce80c7630ccb3bb38687ff98bfd18935d49a57/client.jar",
-    "sha1": "98ce80c7630ccb3bb38687ff98bfd18935d49a57"
+    "sha1": "98ce80c7630ccb3bb38687ff98bfd18935d49a57",
+    "size": 860090
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.16.info",
    "compileDate": 1281633504000,
@@ -2162,7 +2204,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.16_01.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.16_01.jar",
+    "sha1": "dafa923dfc1034c995380ff958dc4e3745001998",
+    "size": 860314
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.16_01.info",
    "compileDate": 1281639606000,
@@ -2179,7 +2223,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.16_02.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.16_02.jar",
+    "sha1": "b45ada7f4f421298be217e805d2ccd41e3421c6a",
+    "size": 860260
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.16_02.info",
    "compileDate": 1281695414000,
@@ -2197,7 +2243,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/39f20ee472a40322e034643a8d1668836f5052bd/client.jar",
-    "sha1": "39f20ee472a40322e034643a8d1668836f5052bd"
+    "sha1": "39f20ee472a40322e034643a8d1668836f5052bd",
+    "size": 867241
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.17_02.info",
    "compileDate": 1282314228000,
@@ -2215,7 +2262,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.17_03.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.17_03.jar",
+    "sha1": "d0bfecc9966d6106b304dd219cf73f5e6670203b",
+    "size": 867329
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.17_03.info",
    "compileDate": 1282584150000,
@@ -2233,7 +2282,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/61cb4c717981f34bf90e8502d2eb8cf2aa6db0cd/client.jar",
-    "sha1": "61cb4c717981f34bf90e8502d2eb8cf2aa6db0cd"
+    "sha1": "61cb4c717981f34bf90e8502d2eb8cf2aa6db0cd",
+    "size": 867341
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.0.17_04.info",
    "compileDate": 1282595056000,
@@ -2251,7 +2301,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.1.0-1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.1.0-1.jar",
+    "sha1": "ea8db151ce4d1b2d4c60beb6ebc0abb65e8d7444",
+    "size": 872811
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.1.0-101847.info",
    "otherName": "Seecret Friday 9",
@@ -2269,7 +2321,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.1.0-2.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.1.0-2.jar",
+    "sha1": "66e8319d9b34662cdaf985ec3c1e0e926fcad46e",
+    "size": 873031
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.1.0-131933.info",
    "compileDate": 1284406410000,
@@ -2286,7 +2340,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.1.1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.1.1.jar",
+    "sha1": "6a7c34f0cfc8607fa6ecf171df33a316ab927ced",
+    "size": 897098
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.1.1.info",
    "otherName": "Seecret Saturday",
@@ -2305,7 +2361,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/f9b4b66f9c18bf4800d80f1c8865a837f92c6105/client.jar",
-    "sha1": "f9b4b66f9c18bf4800d80f1c8865a837f92c6105"
+    "sha1": "f9b4b66f9c18bf4800d80f1c8865a837f92c6105",
+    "size": 897054
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.1.2.info",
    "compileDate": 1284836086000,
@@ -2324,7 +2381,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/daa4b9f192d2c260837d3b98c39432324da28e86/client.jar",
-    "sha1": "daa4b9f192d2c260837d3b98c39432324da28e86"
+    "sha1": "daa4b9f192d2c260837d3b98c39432324da28e86",
+    "size": 897164
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.1.2_01.info",
    "compileDate": 1285241960000,
@@ -2342,7 +2400,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.2.0.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.2.0.jar",
+    "sha1": "43ffc4de410512c3ca10dd5cd9812ea5df5dc0ed",
+    "size": 1053286
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.2.0.info",
    "otherName": "Halloween Update",
@@ -2362,7 +2422,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/332bfe7bf26f6a5cc93ee85e6759ce33784409d0/client.jar",
-    "sha1": "332bfe7bf26f6a5cc93ee85e6759ce33784409d0"
+    "sha1": "332bfe7bf26f6a5cc93ee85e6759ce33784409d0",
+    "size": 1053339
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.2.0_01.info",
    "compileDate": 1288475250000,
@@ -2381,7 +2442,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/b99da0a683e6dc1ade4df1bf159e021ad07d4fca/client.jar",
-    "sha1": "b99da0a683e6dc1ade4df1bf159e021ad07d4fca"
+    "sha1": "b99da0a683e6dc1ade4df1bf159e021ad07d4fca",
+    "size": 1053256
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.2.0_02.info",
    "compileDate": 1288533147000,
@@ -2400,7 +2462,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/e4226f9ba622634e3101681bc641eec7ee9e72fd/client.jar",
-    "sha1": "e4226f9ba622634e3101681bc641eec7ee9e72fd"
+    "sha1": "e4226f9ba622634e3101681bc641eec7ee9e72fd",
+    "size": 1053508
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.2.1_01.info",
    "compileDate": 1288951300000,
@@ -2419,7 +2482,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/7d9d85eaca9627d3a40e6d122182f2d22d39dbf9/client.jar",
-    "sha1": "7d9d85eaca9627d3a40e6d122182f2d22d39dbf9"
+    "sha1": "7d9d85eaca9627d3a40e6d122182f2d22d39dbf9",
+    "size": 1098159
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.2.2-1624.info",
    "compileDate": 1289406250000,
@@ -2437,7 +2501,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/1c28c8431392641045b59e98a81877d7c94ff0ca/client.jar",
-    "sha1": "1c28c8431392641045b59e98a81877d7c94ff0ca"
+    "sha1": "1c28c8431392641045b59e98a81877d7c94ff0ca",
+    "size": 1098113
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.2.2-1938.info",
    "compileDate": 1289417910000,
@@ -2455,7 +2520,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/f4be258122cb62208b350cd2068685ad859bb447/client.jar",
-    "sha1": "f4be258122cb62208b350cd2068685ad859bb447"
+    "sha1": "f4be258122cb62208b350cd2068685ad859bb447",
+    "size": 1101109
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.2.3.info",
    "compileDate": 1290590582000,
@@ -2473,7 +2539,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.2.3_01-0956.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.2.3_01-0956.jar",
+    "sha1": "63b19d725f041910d3adf7c9bbbc5f0e433e2b40",
+    "size": 1101133
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.2.3_01-0956.info",
    "compileDate": 1290596162000,
@@ -2491,7 +2559,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/1d46e65022f3a7cf4b8ad30ee5a8d52b3b2b9486/client.jar",
-    "sha1": "1d46e65022f3a7cf4b8ad30ee5a8d52b3b2b9486"
+    "sha1": "1d46e65022f3a7cf4b8ad30ee5a8d52b3b2b9486",
+    "size": 1101132
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.2.3_01-0958.info",
    "compileDate": 1290592708000,
@@ -2509,7 +2578,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/dc61158e1df763f87483abb6ab540dc1c42e63c4/client.jar",
-    "sha1": "dc61158e1df763f87483abb6ab540dc1c42e63c4"
+    "sha1": "dc61158e1df763f87483abb6ab540dc1c42e63c4",
+    "size": 1101006
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.2.3_02.info",
    "compileDate": 1290701544000,
@@ -2528,7 +2598,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/7f60cb9d0d40af20001d15287b78aa26a217a910/client.jar",
-    "sha1": "7f60cb9d0d40af20001d15287b78aa26a217a910"
+    "sha1": "7f60cb9d0d40af20001d15287b78aa26a217a910",
+    "size": 1101135
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.2.3_04.info",
    "compileDate": 1290776384000,
@@ -2546,7 +2617,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.2.3_05.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/a1.2.3_05.jar",
+    "sha1": "cce2759614f05c7dd46670a536c006056b779a8f",
+    "size": 1104176
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.2.3_05.info",
    "compileDate": 1291140412000,
@@ -2564,7 +2637,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/7be6298b05d1b0832ab45467a87a425640bc6bf0/client.jar",
-    "sha1": "7be6298b05d1b0832ab45467a87a425640bc6bf0"
+    "sha1": "7be6298b05d1b0832ab45467a87a425640bc6bf0",
+    "size": 1104200
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.2.4_01.info",
    "compileDate": 1291142542000,
@@ -2583,7 +2657,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/f48c7b6442ad8d01099ecee1c7c7332f1b1a80da/client.jar",
-    "sha1": "f48c7b6442ad8d01099ecee1c7c7332f1b1a80da"
+    "sha1": "f48c7b6442ad8d01099ecee1c7c7332f1b1a80da",
+    "size": 1104244
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.2.5.info",
    "compileDate": 1291216127000,
@@ -2602,7 +2677,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/a68c817afd6c05c253ba5462287c2c19bbb57935/client.jar",
-    "sha1": "a68c817afd6c05c253ba5462287c2c19bbb57935"
+    "sha1": "a68c817afd6c05c253ba5462287c2c19bbb57935",
+    "size": 1105909
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/a1.2.6.info",
    "compileDate": 1291385896000,
@@ -2621,7 +2697,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/93faf3398ebf8008d59852dc3c2b22b909ca8a49/client.jar",
-    "sha1": "93faf3398ebf8008d59852dc3c2b22b909ca8a49"
+    "sha1": "93faf3398ebf8008d59852dc3c2b22b909ca8a49",
+    "size": 1129160
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.0.info",
    "compileDate": 1292866136000,
@@ -2640,7 +2717,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/4caf69885b64132e42d3ce49996dbdb1691d7111/client.jar",
-    "sha1": "4caf69885b64132e42d3ce49996dbdb1691d7111"
+    "sha1": "4caf69885b64132e42d3ce49996dbdb1691d7111",
+    "size": 1129193
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.0_01.info",
    "compileDate": 1292869768000,
@@ -2659,7 +2737,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/76d35cb452e739bd4780e835d17faf0785d755f9/client.jar",
-    "sha1": "76d35cb452e739bd4780e835d17faf0785d755f9"
+    "sha1": "76d35cb452e739bd4780e835d17faf0785d755f9",
+    "size": 1129183
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.0.2.info",
    "compileDate": 1292920904000,
@@ -2677,7 +2756,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.1-1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.1-1.jar",
+    "sha1": "366af727742cff91e37af5cb3155927dfe44fc66",
+    "size": 1129358
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.1-1245.info",
    "compileDate": 1293021910000,
@@ -2694,7 +2775,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.1-2.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.1-2.jar",
+    "sha1": "e6499cd774ebc3f0b633d6fdd8c5a84149ad0aad",
+    "size": 1129359
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.1-1255.info",
    "compileDate": 1293022530000,
@@ -2712,7 +2795,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/6d778940f48389a2741f03c9f17f3c57476fb208/client.jar",
-    "sha1": "6d778940f48389a2741f03c9f17f3c57476fb208"
+    "sha1": "6d778940f48389a2741f03c9f17f3c57476fb208",
+    "size": 1129768
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.1_01.info",
    "compileDate": 1293022920000,
@@ -2731,7 +2815,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/e1c682219df45ebda589a557aadadd6ed093c86c/client.jar",
-    "sha1": "e1c682219df45ebda589a557aadadd6ed093c86c"
+    "sha1": "e1c682219df45ebda589a557aadadd6ed093c86c",
+    "size": 1129768
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.1_02.info",
    "compileDate": 1293023696000,
@@ -2750,7 +2835,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/ba05d7a97926c61c03cf956f7ae92f3bede9474e/client.jar",
-    "sha1": "ba05d7a97926c61c03cf956f7ae92f3bede9474e"
+    "sha1": "ba05d7a97926c61c03cf956f7ae92f3bede9474e",
+    "size": 1180621
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.2.info",
    "compileDate": 1294935268000,
@@ -2769,7 +2855,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/f71a5b58c9bd0e458878d78a34c9fb35e97d5222/client.jar",
-    "sha1": "f71a5b58c9bd0e458878d78a34c9fb35e97d5222"
+    "sha1": "f71a5b58c9bd0e458878d78a34c9fb35e97d5222",
+    "size": 1180596
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.2_01.info",
    "compileDate": 1295011600000,
@@ -2787,7 +2874,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.2_02.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.2_02.jar",
+    "sha1": "551be32655e81a410d81e76259502dde83ebe525",
+    "size": 1182073
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.2_02.info",
    "compileDate": 1295618254000,
@@ -2805,7 +2894,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://vault.omniarchive.uk/archive/java/misc/b1.2_02-20110517.jar"
+    "url": "http://vault.omniarchive.uk/archive/java/misc/b1.2_02-20110517.jar",
+    "sha1": "a9b9522e7b4c1738209694e0546cb9f980401804",
+    "size": 1504433
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.2_02-dev-20110517.info",
    "compileDate": 1305590400000,
@@ -2822,7 +2913,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.3-2.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.3-2.jar",
+    "sha1": "a0f70bcb29666cd4d43a7782bd03ee187772093c",
+    "size": 1250510
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.3-1713.info",
    "compileDate": 1298394784000,
@@ -2839,7 +2932,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.3-1733.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.3-1733.jar",
+    "sha1": "4d035afafb03b8ed7dc3861fca054f44bb79cd6f",
+    "size": 1250427
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.3-1733.info",
    "compileDate": 1298396006000,
@@ -2857,7 +2952,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/e19cfb3a2043f185c44237ef05eac80e8ad2d8e7/client.jar",
-    "sha1": "e19cfb3a2043f185c44237ef05eac80e8ad2d8e7"
+    "sha1": "e19cfb3a2043f185c44237ef05eac80e8ad2d8e7",
+    "size": 1250445
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.3-1750.info",
    "compileDate": 1298397056000,
@@ -2875,7 +2971,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/add3809d2c075e985d4b583632dac3d9c3872945/client.jar",
-    "sha1": "add3809d2c075e985d4b583632dac3d9c3872945"
+    "sha1": "add3809d2c075e985d4b583632dac3d9c3872945",
+    "size": 1250116
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.3_01.info",
    "compileDate": 1298470178000,
@@ -2893,7 +2990,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.3-pcgamer-demo.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.3-pcgamer-demo.jar",
+    "sha1": "4e3f157b48102b099581c726a00ca00d0cb64301",
+    "size": 2586893
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.3-pcgamer_demo.info",
    "compileDate": 1300233632000,
@@ -2909,7 +3008,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.4-1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.4-1.jar",
+    "sha1": "9a6dca2dde3291320aaef0d80146b5a8a218f074",
+    "size": 1309336
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.4-1507.info",
    "compileDate": 1301584044000,
@@ -2927,7 +3028,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/f6dbca5223ea2a7e89806e93d0b18162b2d58c20/client.jar",
-    "sha1": "f6dbca5223ea2a7e89806e93d0b18162b2d58c20"
+    "sha1": "f6dbca5223ea2a7e89806e93d0b18162b2d58c20",
+    "size": 1309277
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.4-1634.info",
    "compileDate": 1301589298000,
@@ -2945,7 +3047,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/6f157f26955c35006c1afa8b0479e0ce785fb864/client.jar",
-    "sha1": "6f157f26955c35006c1afa8b0479e0ce785fb864"
+    "sha1": "6f157f26955c35006c1afa8b0479e0ce785fb864",
+    "size": 1306747
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.4_01.info",
    "compileDate": 1301991752000,
@@ -2964,7 +3067,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/f5ce1699cd728213c21054fa2f1490d162b002b4/client.jar",
-    "sha1": "f5ce1699cd728213c21054fa2f1490d162b002b4"
+    "sha1": "f5ce1699cd728213c21054fa2f1490d162b002b4",
+    "size": 1377412
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.5.info",
    "compileDate": 1303219964000,
@@ -2983,7 +3087,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/e2a692e5e8160c84b29c834ecbf398618db9749c/client.jar",
-    "sha1": "e2a692e5e8160c84b29c834ecbf398618db9749c"
+    "sha1": "e2a692e5e8160c84b29c834ecbf398618db9749c",
+    "size": 1378044
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.5_01.info",
    "compileDate": 1303302600000,
@@ -3001,7 +3106,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.6-test_build_3.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.6-test_build_3.jar",
+    "sha1": "3eddb7fd2e960b19e70a53358d513d4d1dfc43bf",
+    "size": 1421293
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.6-test_build_3.info",
    "compileDate": 1306312543000,
@@ -3019,7 +3126,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/ecc0288d218fd7479027a17c150cbf283fa950a1/client.jar",
-    "sha1": "ecc0288d218fd7479027a17c150cbf283fa950a1"
+    "sha1": "ecc0288d218fd7479027a17c150cbf283fa950a1",
+    "size": 1421757
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.6.info",
    "compileDate": 1306400258000,
@@ -3038,7 +3146,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/63a66d6d145696296bdaaeaba0a42f738b87a362/client.jar",
-    "sha1": "63a66d6d145696296bdaaeaba0a42f738b87a362"
+    "sha1": "63a66d6d145696296bdaaeaba0a42f738b87a362",
+    "size": 1421773
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.6.1.info",
    "compileDate": 1306401548000,
@@ -3057,7 +3166,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/e8aa50949b077b672be2e651ea3f7b1bbd9020e1/client.jar",
-    "sha1": "e8aa50949b077b672be2e651ea3f7b1bbd9020e1"
+    "sha1": "e8aa50949b077b672be2e651ea3f7b1bbd9020e1",
+    "size": 1421781
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.6.2.info",
    "compileDate": 1306402300000,
@@ -3076,7 +3186,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/924e36dbb7c64abb30a95fe35f5affb5176f6cbc/client.jar",
-    "sha1": "924e36dbb7c64abb30a95fe35f5affb5176f6cbc"
+    "sha1": "924e36dbb7c64abb30a95fe35f5affb5176f6cbc",
+    "size": 1422187
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.6.3.info",
    "compileDate": 1306416012000,
@@ -3095,7 +3206,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/b5d3bdb8a7b12d163651f4787ac6ca14689aab9e/client.jar",
-    "sha1": "b5d3bdb8a7b12d163651f4787ac6ca14689aab9e"
+    "sha1": "b5d3bdb8a7b12d163651f4787ac6ca14689aab9e",
+    "size": 1422278
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.6.4.info",
    "compileDate": 1306418950000,
@@ -3114,7 +3226,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/90ed9854b43c4d031ed07381ea3ae3071a8bba6f/client.jar",
-    "sha1": "90ed9854b43c4d031ed07381ea3ae3071a8bba6f"
+    "sha1": "90ed9854b43c4d031ed07381ea3ae3071a8bba6f",
+    "size": 1422774
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.6.5.info",
    "compileDate": 1306595576000,
@@ -3133,7 +3246,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/f95fe05711d09553ca2a9089f981741c13d6b8c4/client.jar",
-    "sha1": "f95fe05711d09553ca2a9089f981741c13d6b8c4"
+    "sha1": "f95fe05711d09553ca2a9089f981741c13d6b8c4",
+    "size": 1423592
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.6.6.info",
    "compileDate": 1306845392000,
@@ -3152,7 +3266,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/ad7960853437bcab86bd72c4a1b95f6fe19f4258/client.jar",
-    "sha1": "ad7960853437bcab86bd72c4a1b95f6fe19f4258"
+    "sha1": "ad7960853437bcab86bd72c4a1b95f6fe19f4258",
+    "size": 1464858
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.7.info",
    "compileDate": 1309440894000,
@@ -3170,7 +3285,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.7_01.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.7_01.jar",
+    "sha1": "b0f67f3105e32b1a905d934f1e56117ef45d7148",
+    "size": 1464960
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.7_01.info",
    "compileDate": 1309444486000,
@@ -3188,7 +3305,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/7dc50cc5e2ff204a7283f0c7d38cd0370b49875b/client.jar",
-    "sha1": "7dc50cc5e2ff204a7283f0c7d38cd0370b49875b"
+    "sha1": "7dc50cc5e2ff204a7283f0c7d38cd0370b49875b",
+    "size": 1465138
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.7.2.info",
    "compileDate": 1309520652000,
@@ -3207,7 +3325,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/43db9b498cb67058d2e12d394e6507722e71bb45/client.jar",
-    "sha1": "43db9b498cb67058d2e12d394e6507722e71bb45"
+    "sha1": "43db9b498cb67058d2e12d394e6507722e71bb45",
+    "size": 1465375
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.7.3.info",
    "compileDate": 1310110334000,
@@ -3225,7 +3344,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.8-pre-1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.8-pre-1.jar",
+    "sha1": "81fe0f9ec4b1d9f861482e4bad2a076dd4ed3e44",
+    "size": 1890166
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.8-pre1-081459.info",
    "compileDate": 1315493988000,
@@ -3242,7 +3363,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.8-pre1-091358.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.8-pre1-091358.jar",
+    "sha1": "6789c69ede3aedf83b800c76bea56855d38a0afc",
+    "size": 1893151
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.8-pre1-091357.info",
    "compileDate": 1315576676000,
@@ -3259,7 +3382,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.8-pre2-121559.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.8-pre2-121559.jar",
+    "sha1": "c58de2b57cd35e84724017cc06ec7391a35654d4",
+    "size": 1896840
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.8-pre2-121559.info",
    "compileDate": 1315839572000,
@@ -3276,7 +3401,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.8-pre2-131225.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.8-pre2-131225.jar",
+    "sha1": "44191f2895bf1e064269c9279778f2e3e9c3c9c7",
+    "size": 1897780
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.8-pre2-131225.info",
    "compileDate": 1315916724000,
@@ -3294,7 +3421,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/3139e9c29b2c74f59ea04de760ac2af5bc21b410/client.jar",
-    "sha1": "3139e9c29b2c74f59ea04de760ac2af5bc21b410"
+    "sha1": "3139e9c29b2c74f59ea04de760ac2af5bc21b410",
+    "size": 1994742
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.8.info",
    "otherName": "Adventure Update pt. 1",
@@ -3314,7 +3442,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/6b562463ccc2c7ff12ff350a2b04a67b3adcd37b/client.jar",
-    "sha1": "6b562463ccc2c7ff12ff350a2b04a67b3adcd37b"
+    "sha1": "6b562463ccc2c7ff12ff350a2b04a67b3adcd37b",
+    "size": 1995166
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.8.1.info",
    "compileDate": 1316074738000,
@@ -3332,7 +3461,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre1.jar",
+    "sha1": "fdeef0129af130aa00702e53c37c5c4029b7d50e",
+    "size": 1966908
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.9-pre.info",
    "compileDate": 1316701228000,
@@ -3349,7 +3480,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre2.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre2.jar",
+    "sha1": "b0d40cf43b625631af65e2a645c34b533251da0e",
+    "size": 1988123
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.9-pre2.info",
    "compileDate": 1317300574000,
@@ -3366,7 +3499,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre3-1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre3-1.jar",
+    "sha1": "21d02c8bbf3bc35e7dc7909808147f8a01126811",
+    "size": 2087212
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.9-pre3-1350.info",
    "compileDate": 1317909020000,
@@ -3383,7 +3518,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre3-1402.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre3-1402.jar",
+    "sha1": "5b7fe76a602b7511c97740e36dc25040ccb6e76b",
+    "size": 2087104
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.9-pre3-1402.info",
    "compileDate": 1317909722000,
@@ -3400,7 +3537,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre4-1415.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre4-1415.jar",
+    "sha1": "17a51d97f30dbe83d182a294aee4702ff7796c68",
+    "size": 2147107
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.9-pre4-1415.info",
    "compileDate": 1318515312000,
@@ -3417,7 +3556,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre4-1435.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre4-1435.jar",
+    "sha1": "5c4831d9705f2e00e3cd993e89b822636492932a",
+    "size": 2147107
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.9-pre4-1434.info",
    "compileDate": 1318516496000,
@@ -3434,7 +3575,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre5.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre5.jar",
+    "sha1": "e109b297d2c4ee7a0bd6aed72f38f7e3185654cf",
+    "size": 2211261
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.9-pre5.info",
    "compileDate": 1319726164000,
@@ -3451,7 +3594,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre6.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/b1.9-pre6.jar",
+    "sha1": "f0983e65cd1c0768b0d1fec471ce4f69173b8126",
+    "size": 2239270
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/b1.9-pre6.info",
    "compileDate": 1321025600000,
@@ -3468,7 +3613,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.0.0-rc1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.0.0-rc1.jar",
+    "sha1": "4df7880d26414b400640f0b8e54344df2b66c51a",
+    "size": 2242107
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.0.0-rc1.info",
    "compileDate": 1321196546000,
@@ -3485,7 +3632,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.0.0-rc2-1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.0.0-rc2-1.jar",
+    "sha1": "9e04e60eef3fb4657b406dcb3ad5e3a675ecf6af",
+    "size": 2242191
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.0.0-rc2-1633.info",
    "compileDate": 1321202014000,
@@ -3502,7 +3651,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.0.0-rc2-2.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.0.0-rc2-2.jar",
+    "sha1": "6a6b67d34149afc47cf9608b3967582639097df9",
+    "size": 2242209
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.0.0-rc2-1649.info",
    "compileDate": 1321202966000,
@@ -3519,7 +3670,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.0.0-rc2-1656.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.0.0-rc2-1656.jar",
+    "sha1": "6e54fbe19b7797f3e3a2cb9feb5da41a40926db8",
+    "size": 2242211
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.0.0-rc2-1656.info",
    "compileDate": 1321203394000,
@@ -3536,7 +3689,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.0.0-proto.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.0.0-proto.jar",
+    "sha1": "9ae183bbdf659ac7186fcb25510e1eb9be70e8d8",
+    "size": 2362834
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.0.0-tominecon.info",
    "compileDate": 1321267414000,
@@ -3554,7 +3709,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/b679fea27f2284836202e9365e13a82552092e5d/client.jar",
-    "sha1": "b679fea27f2284836202e9365e13a82552092e5d"
+    "sha1": "b679fea27f2284836202e9365e13a82552092e5d",
+    "size": 2362837
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.0.0.info",
    "otherName": "Adventure Update pt. 2",
@@ -3572,7 +3728,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.1/11w47a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.1/11w47a.jar",
+    "sha1": "4e327918708d22e7443fbadefb9831ca04af4b90",
+    "size": 2242242
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/11w47a.info",
    "compileDate": 1322140724000,
@@ -3589,7 +3747,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.1/11w48a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.1/11w48a.jar",
+    "sha1": "fede770abe88a19e844d99dda611a7d18184155a",
+    "size": 2242604
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/11w48a.info",
    "compileDate": 1322749830000,
@@ -3606,7 +3766,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.1/11w49a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.1/11w49a.jar",
+    "sha1": "6f92a726e6b8b64f66c7e4d236f983c278d5af54",
+    "size": 3510866
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/11w49a.info",
    "compileDate": 1323360132000,
@@ -3623,7 +3785,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.1/11w50a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.1/11w50a.jar",
+    "sha1": "f4981ba0fee00a16d8dc9ec87bf2c4fdb51e4b7c",
+    "size": 3509701
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/11w50a.info",
    "compileDate": 1323953100000,
@@ -3640,7 +3804,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.1/12w01a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.1/12w01a.jar",
+    "sha1": "653a9cf55884b6bc4dcf3c574331e04bd5ad1032",
+    "size": 3839447
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w01a.info",
    "compileDate": 1325764946000,
@@ -3658,7 +3824,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/f690d4136b0026d452163538495b9b0e8513d718/client.jar",
-    "sha1": "f690d4136b0026d452163538495b9b0e8513d718"
+    "sha1": "f690d4136b0026d452163538495b9b0e8513d718",
+    "size": 3862147
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.1.info",
    "compileDate": 1326378024000,
@@ -3675,7 +3842,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w03a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w03a.jar",
+    "sha1": "e581c7c9dd57cbf73f72b833be5eff6109187df0",
+    "size": 3875210
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w03a.info",
    "compileDate": 1326981604000,
@@ -3692,7 +3861,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w04a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w04a.jar",
+    "sha1": "4911c473e856ec8102b8419eb36d0f54dad029a0",
+    "size": 3911974
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w04a.info",
    "compileDate": 1327588424000,
@@ -3709,7 +3880,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/12w05a-1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/12w05a-1.jar",
+    "sha1": "3a86150e8e6134bc1aabad019b144038dbd946bb",
+    "size": 3931604
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w05a-1454.info",
    "compileDate": 1328190864000,
@@ -3726,7 +3899,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w05a-1442.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w05a-1442.jar",
+    "sha1": "28328e67b82564335aa8280095a0716a2eb790de",
+    "size": 3931639
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w05a-1542.info",
    "compileDate": 1328193752000,
@@ -3743,7 +3918,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w05b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w05b.jar",
+    "sha1": "75fbc4a39a244d0f1eb842ff8385e992e2b47dd5",
+    "size": 3931694
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w05b.info",
    "compileDate": 1328257674000,
@@ -3760,7 +3937,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w06a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w06a.jar",
+    "sha1": "a8403c0d4c0cdb65722d864d9cf42663b8aab08b",
+    "size": 3934973
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w06a.info",
    "compileDate": 1328783450000,
@@ -3777,7 +3956,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w07a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w07a.jar",
+    "sha1": "e7ad115b29612b893972f0817030d993bc56fb7e",
+    "size": 3956252
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w07a.info",
    "compileDate": 1329296594000,
@@ -3794,7 +3975,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w07b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w07b.jar",
+    "sha1": "0eea35d588fc2cee5d397472aa3565f48c220217",
+    "size": 3956323
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w07b.info",
    "compileDate": 1329309354000,
@@ -3811,7 +3994,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w08a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2/12w08a.jar",
+    "sha1": "db2fcfdd23526b0f381ef2f3f2fd049d36227230",
+    "size": 3981486
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w08a.info",
    "compileDate": 1330009644000,
@@ -3828,7 +4013,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2-pre.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.2-pre.jar",
+    "sha1": "a2064011425a5e5befd9dee5eeb4f968ddf5ac77",
+    "size": 3988919
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.2-pre.info",
    "compileDate": 1330518474000,
@@ -3846,7 +4033,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/c7662ac43dd04bfd677694a06972a2aaaf426505/client.jar",
-    "sha1": "c7662ac43dd04bfd677694a06972a2aaaf426505"
+    "sha1": "c7662ac43dd04bfd677694a06972a2aaaf426505",
+    "size": 3988925
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.2.1.info",
    "compileDate": 1330606326000,
@@ -3864,7 +4052,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/1dadfc4de6898751f547f24f72c7271218e4e28f/client.jar",
-    "sha1": "1dadfc4de6898751f547f24f72c7271218e4e28f"
+    "sha1": "1dadfc4de6898751f547f24f72c7271218e4e28f",
+    "size": 3988918
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.2.2.info",
    "compileDate": 1330611590000,
@@ -3882,7 +4071,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/5134e433afeba375c00bbdcd8aead1d3222813ee/client.jar",
-    "sha1": "5134e433afeba375c00bbdcd8aead1d3222813ee"
+    "sha1": "5134e433afeba375c00bbdcd8aead1d3222813ee",
+    "size": 3988921
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.2.3.info",
    "compileDate": 1330677368000,
@@ -3900,7 +4090,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/ad6d1fe7455857269d4185cb8f24e62cc0241aaf/client.jar",
-    "sha1": "ad6d1fe7455857269d4185cb8f24e62cc0241aaf"
+    "sha1": "ad6d1fe7455857269d4185cb8f24e62cc0241aaf",
+    "size": 4005025
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.2.4.info",
    "compileDate": 1332431730000,
@@ -3918,7 +4109,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/4a2fac7504182a97dcbcd7560c6392d7c8139928/client.jar",
-    "sha1": "4a2fac7504182a97dcbcd7560c6392d7c8139928"
+    "sha1": "4a2fac7504182a97dcbcd7560c6392d7c8139928",
+    "size": 4032098
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.2.5.info",
    "otherName": "1.2.5-pre",
@@ -3936,7 +4128,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w15a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w15a.jar",
+    "sha1": "c02a4a6ff3fb8079673c824d17bc8e579b5e4b77",
+    "size": 4038688
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w15a.info",
    "compileDate": 1334242894000,
@@ -3953,7 +4147,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w16a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w16a.jar",
+    "sha1": "6b0a9fe3ac275f79ac6d259f4279752274ec05f8",
+    "size": 4080437
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w16a.info",
    "compileDate": 1334841090000,
@@ -3970,7 +4166,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w17a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w17a.jar",
+    "sha1": "17d41f8a07e054040ba34e523593bdea7f0fb6ba",
+    "size": 4114768
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w17a-1424.info",
    "compileDate": 1335450280000,
@@ -3987,7 +4185,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w21b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w21b.jar",
+    "sha1": "84437ded4839b29d34f83e9f3bab07cc48980faf",
+    "size": 4499708
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w21b.info",
    "compileDate": 1337947608000,
@@ -4004,7 +4204,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w22a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w22a.jar",
+    "sha1": "3631a714cb465d39f5cb5c18aa23abf38031b359",
+    "size": 4542344
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w22a.info",
    "compileDate": 1338452800000,
@@ -4021,7 +4223,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w23a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w23a.jar",
+    "sha1": "4a5a8e3349ea2e9d67fa4dde6ec68d385bff46f0",
+    "size": 4543912
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w23a.info",
    "compileDate": 1339067206000,
@@ -4038,7 +4242,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w23b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w23b.jar",
+    "sha1": "e107667bcbb4443afc160a7eeb8f347acc9826f8",
+    "size": 4543928
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w23b.info",
    "compileDate": 1339070944000,
@@ -4055,7 +4261,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w24a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w24a.jar",
+    "sha1": "e479c425ffe6ca3512d97ad0e02a8cd85356bf83",
+    "size": 4540049
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w24a.info",
    "compileDate": 1339682380000,
@@ -4072,7 +4280,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w25a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w25a.jar",
+    "sha1": "eddf53994e40ecc44f582d4b47b9a441844909b6",
+    "size": 4556548
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w25a.info",
    "compileDate": 1340280702000,
@@ -4089,7 +4299,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w26a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w26a.jar",
+    "sha1": "2d1e782a4c4435fe921027ae464a272945cca925",
+    "size": 4573075
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w26a.info",
    "compileDate": 1340800788000,
@@ -4106,7 +4318,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w27a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w27a.jar",
+    "sha1": "5e69b80f9c757bdc8275c1f6ce7e71820fe6d79a",
+    "size": 4584956
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w27a.info",
    "compileDate": 1341495546000,
@@ -4123,7 +4337,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w30a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w30a.jar",
+    "sha1": "368215d7fd38ee3e829725e11b3f193d45801128",
+    "size": 4584574
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w30a.info",
    "compileDate": 1343037750000,
@@ -4140,7 +4356,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w30b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w30b.jar",
+    "sha1": "9d1e450cdb300ec426b50762e031796a8349aa1c",
+    "size": 4584593
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w30b.info",
    "compileDate": 1343044672000,
@@ -4157,7 +4375,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w30c.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w30c.jar",
+    "sha1": "92817a0c3f3c913ad68bdb082ac1f147db986282",
+    "size": 4584617
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w30c.info",
    "compileDate": 1343130150000,
@@ -4174,7 +4394,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w30d.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w30d.jar",
+    "sha1": "a5e7508de2d3993cb5222d8e4f8415226745d6ff",
+    "size": 4585459
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w30d.info",
    "compileDate": 1343206388000,
@@ -4191,7 +4413,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w30e.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.3/12w30e.jar",
+    "sha1": "1a37562cda14028dae15b331bfd36108e617a477",
+    "size": 4585506
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w30e.info",
    "compileDate": 1343211826000,
@@ -4209,7 +4433,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/4dfb8098b39c122f2aad13768d3f0d04db910f12/client.jar",
-    "sha1": "4dfb8098b39c122f2aad13768d3f0d04db910f12"
+    "sha1": "4dfb8098b39c122f2aad13768d3f0d04db910f12",
+    "size": 4698478
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.3-pre-1249.info",
    "compileDate": 1343306974000,
@@ -4227,7 +4452,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/33167e71e85ab8e6ddbe168bc67f6ec19d708d62/client.jar",
-    "sha1": "33167e71e85ab8e6ddbe168bc67f6ec19d708d62"
+    "sha1": "33167e71e85ab8e6ddbe168bc67f6ec19d708d62",
+    "size": 4583675
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.3.1.info",
    "otherName": "1.3.1-pre",
@@ -4246,7 +4472,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/c2efd57c7001ddf505ca534e54abf3d006e48309/client.jar",
-    "sha1": "c2efd57c7001ddf505ca534e54abf3d006e48309"
+    "sha1": "c2efd57c7001ddf505ca534e54abf3d006e48309",
+    "size": 4586019
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.3.2.info",
    "otherName": "1.3.2-pre",
@@ -4264,7 +4491,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w32a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w32a.jar",
+    "sha1": "13183e023c8918ed08c302c2fe1438f61b53d094",
+    "size": 4628354
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w32a-1533.info",
    "compileDate": 1344526394000,
@@ -4281,7 +4510,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w34a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w34a.jar",
+    "sha1": "41769085c020f4651b5b5dd50a6f83be2b000b29",
+    "size": 4676139
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w34a.info",
    "compileDate": 1345732080000,
@@ -4298,7 +4529,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w34b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w34b.jar",
+    "sha1": "5fb51efc8f07ea57ffc2a02a7dac8a2835651b61",
+    "size": 4682004
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w34b.info",
    "compileDate": 1345810826000,
@@ -4315,7 +4548,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w36a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w36a.jar",
+    "sha1": "914bd89686c4621da327d50375a1edbdd9c177da",
+    "size": 4705667
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w36a.info",
    "compileDate": 1346931816000,
@@ -4332,7 +4567,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w37a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w37a.jar",
+    "sha1": "50ea0bac2c91b13c0881bbf99aad66a046533781",
+    "size": 4727781
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w37a.info",
    "compileDate": 1347539038000,
@@ -4349,7 +4586,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w38a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w38a.jar",
+    "sha1": "69e5a531fa615eb870345feb25f26126fe95586b",
+    "size": 4752649
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w38a.info",
    "compileDate": 1348145604000,
@@ -4366,7 +4605,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w38b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w38b.jar",
+    "sha1": "867505cb4934016bf46cb8c7833ef0eaef8d39d9",
+    "size": 4767044
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w38b.info",
    "compileDate": 1348231014000,
@@ -4383,7 +4624,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w39a-1243.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w39a-1243.jar",
+    "sha1": "65247c02036156b9f34c17f7d8bb053641afd0e7",
+    "size": 4768937
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w39a-1243.info",
    "compileDate": 1348749816000,
@@ -4400,7 +4643,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w39b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w39b.jar",
+    "sha1": "620d02bfd74204462a810874f83929d0b8b0b936",
+    "size": 4766448
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w39b.info",
    "compileDate": 1348830824000,
@@ -4417,7 +4662,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w40a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w40a.jar",
+    "sha1": "434652551e93fdfb4de30cbe64310037777f7eff",
+    "size": 4884173
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w40a.info",
    "compileDate": 1349351008000,
@@ -4434,7 +4681,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w40b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w40b.jar",
+    "sha1": "1612e0fa6062f764844c5a71ff89660c311f38ae",
+    "size": 4884732
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w40b.info",
    "compileDate": 1349437958000,
@@ -4451,7 +4700,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w41a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w41a.jar",
+    "sha1": "7327bcd4da0d194565d6ee732b1fa48e8b14b347",
+    "size": 4900512
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w41a.info",
    "compileDate": 1349963894000,
@@ -4468,7 +4719,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w41b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w41b.jar",
+    "sha1": "d73a5b6919d10689811c11d1c3debcd817050039",
+    "size": 4900976
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w41b.info",
    "compileDate": 1350033424000,
@@ -4485,7 +4738,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w42a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w42a.jar",
+    "sha1": "0b10f7afbd54392b387a23c34547cb0f30d48998",
+    "size": 4919860
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w42a.info",
    "compileDate": 1350474488000,
@@ -4502,7 +4757,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w42b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w42b.jar",
+    "sha1": "74024eab7588bd33dd53baa756fd4deb92557b0a",
+    "size": 4921744
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w42b.info",
    "compileDate": 1350563842000,
@@ -4520,7 +4777,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/2007097b53d3eb43b2c1f3f78caab4a4ef690c7a/client.jar",
-    "sha1": "2007097b53d3eb43b2c1f3f78caab4a4ef690c7a"
+    "sha1": "2007097b53d3eb43b2c1f3f78caab4a4ef690c7a",
+    "size": 4926161
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.4-pre.info",
    "compileDate": 1350649110000,
@@ -4538,7 +4796,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/67604a9c206697032165fc067b6255e333e06275/client.jar",
-    "sha1": "67604a9c206697032165fc067b6255e333e06275"
+    "sha1": "67604a9c206697032165fc067b6255e333e06275",
+    "size": 4928277
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.4.1-pre-1338.info",
    "compileDate": 1350999516000,
@@ -4556,7 +4815,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/42d6744cfbbd2958f9e6688dd6e78d86d658d0d4/client.jar",
-    "sha1": "42d6744cfbbd2958f9e6688dd6e78d86d658d0d4"
+    "sha1": "42d6744cfbbd2958f9e6688dd6e78d86d658d0d4",
+    "size": 4928385
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.4.2.info",
    "otherName": "Pretty Scary Update, 1.4.2-pre",
@@ -4575,7 +4835,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/f7274b201219b5729055bf85683eb6ef4f8024b4/client.jar",
-    "sha1": "f7274b201219b5729055bf85683eb6ef4f8024b4"
+    "sha1": "f7274b201219b5729055bf85683eb6ef4f8024b4",
+    "size": 4959965
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.4.3-pre.info",
    "compileDate": 1351779352000,
@@ -4593,7 +4854,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/b9b2a9e9adf1bc834647febc93a4222b4fd6e403/client.jar",
-    "sha1": "b9b2a9e9adf1bc834647febc93a4222b4fd6e403"
+    "sha1": "b9b2a9e9adf1bc834647febc93a4222b4fd6e403",
+    "size": 4967850
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.4.4.info",
    "otherName": "1.4.4-pre",
@@ -4611,7 +4873,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4.5-pre-1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4.5-pre-1.jar",
+    "sha1": "e4d783004a34d970bb8ffcf18ae696b5ce6da1d4",
+    "size": 4968042
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.4.5-pre-160924.info",
    "compileDate": 1353057886000,
@@ -4629,7 +4893,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/7a8a963ababfec49406e1541d3a87198e50604e5/client.jar",
-    "sha1": "7a8a963ababfec49406e1541d3a87198e50604e5"
+    "sha1": "7a8a963ababfec49406e1541d3a87198e50604e5",
+    "size": 4967927
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.4.5.info",
    "otherName": "1.4.5-pre-172127",
@@ -4647,7 +4912,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w49a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w49a.jar",
+    "sha1": "a5a4cf65cf89207eb6ad7371c9237973865eba81",
+    "size": 4990865
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w49a.info",
    "compileDate": 1354894060000,
@@ -4664,7 +4931,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w50a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w50a.jar",
+    "sha1": "96a6427720aef608a594ed1e0291e77cba398155",
+    "size": 5004175
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w50a.info",
    "compileDate": 1355402638000,
@@ -4681,7 +4950,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w50b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4/12w50b.jar",
+    "sha1": "73dc6efe46fef478cc5ed123e711872450e193fd",
+    "size": 5005360
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/12w50b.info",
    "compileDate": 1355482076000,
@@ -4698,7 +4969,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4.6-pre-1428.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4.6-pre-1428.jar",
+    "sha1": "eb0bf46c454a581ee1afe17d4b6c092eb5795d9c",
+    "size": 5005686
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.4.6-pre-1428.info",
    "compileDate": 1355754498000,
@@ -4711,7 +4984,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4.6-pre-2.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.4.6-pre-2.jar",
+    "sha1": "aca9cd5ec064066e843dc17b7b75d721ad10a482",
+    "size": 5005689
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.4.6-pre-1521.info",
    "compileDate": 1355757692000,
@@ -4725,7 +5000,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/116758f41b32e8d1a71a4ad6236579acd724bca7/client.jar",
-    "sha1": "116758f41b32e8d1a71a4ad6236579acd724bca7"
+    "sha1": "116758f41b32e8d1a71a4ad6236579acd724bca7",
+    "size": 5005686
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.4.6.info",
    "otherName": "1.4.6-pre-1605",
@@ -4740,7 +5016,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/53ed4b9d5c358ecfff2d8b846b4427b888287028/client.jar",
-    "sha1": "53ed4b9d5c358ecfff2d8b846b4427b888287028"
+    "sha1": "53ed4b9d5c358ecfff2d8b846b4427b888287028",
+    "size": 5005735
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.4.7.info",
    "otherName": "1.4.7-pre",
@@ -4758,7 +5035,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w01a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w01a.jar",
+    "sha1": "e3256fe44cd7c6a1bf45570337e634b030589878",
+    "size": 5033591
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w01a.info",
    "compileDate": 1357229350000,
@@ -4775,7 +5054,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w01b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w01b.jar",
+    "sha1": "87f9f88eb3dcc80dcf818e44af774ab7ff63eb66",
+    "size": 5035543
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w01b.info",
    "compileDate": 1357300380000,
@@ -4792,7 +5073,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w02a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w02a.jar",
+    "sha1": "e9a57e8d5dcddcc9d919054c19b10eb71fcc304e",
+    "size": 5499864
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w02a-101431.info",
    "compileDate": 1357828266000,
@@ -4809,7 +5092,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/minecraft_13w02a_pow_of_two_test.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/minecraft_13w02a_pow_of_two_test.jar",
+    "sha1": "994077736f02133d3bdd96c974924890aedf79d5",
+    "size": 5906160
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w02a-110047.info",
    "otherName": "white texture test",
@@ -4827,7 +5112,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w02b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w02b.jar",
+    "sha1": "9289953c82ce69ec3d2e59a6044a9c900a99478f",
+    "size": 5363159
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w02b.info",
    "compileDate": 1357909574000,
@@ -4844,7 +5131,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/13w03a-1613.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/13w03a-1613.jar",
+    "sha1": "1be6ccb2cb2078a9593be2b7027db00ad6f58ee6",
+    "size": 6401652
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w03a-1613.info",
    "compileDate": 1358439236000,
@@ -4861,7 +5150,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w03a-1647.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w03a-1647.jar",
+    "sha1": "6a2d3ffa88b7f5e0949f041193c6525d1c4cc22e",
+    "size": 6401672
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w03a-1647.info",
    "compileDate": 1358441256000,
@@ -4878,7 +5169,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w04a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w04a.jar",
+    "sha1": "dff06285694aab7771682f949d51bca98ce52359",
+    "size": 6426112
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w04a-241349.info",
    "compileDate": 1359035354000,
@@ -4895,7 +5188,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/minecraft_potential_white_line_fix_13w04a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/minecraft_potential_white_line_fix_13w04a.jar",
+    "sha1": "3fc7f23b84751eba1847a45279c10c5cdba24d55",
+    "size": 6433245
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w04a-281033.info",
    "otherName": "white line test 1",
@@ -4913,7 +5208,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/13w05a-1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/13w05a-1.jar",
+    "sha1": "5a74f0e56e0be1313d730fe0e9339b0eac858589",
+    "size": 6442310
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w05a-1504.info",
    "compileDate": 1359644646000,
@@ -4930,7 +5227,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w05a-1538.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w05a-1538.jar",
+    "sha1": "7808f090cb92afc8084545dd2ea305773bbd5e6e",
+    "size": 6442319
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w05a-1538.info",
    "compileDate": 1359646682000,
@@ -4947,7 +5246,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w05b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w05b.jar",
+    "sha1": "72074d7cb843229292f71ae917dcefbc0f01461d",
+    "size": 6442459
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w05b.info",
    "compileDate": 1359725040000,
@@ -4964,7 +5265,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/13w06a-1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/13w06a-1.jar",
+    "sha1": "029481764346e49664a4534d0a31f0b36e8496e8",
+    "size": 6445891
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w06a-1559.info",
    "compileDate": 1360252748000,
@@ -4981,7 +5284,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w06a-1636.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w06a-1636.jar",
+    "sha1": "da409ce9f9c910c08cc729aadc6f592b8ff813cb",
+    "size": 6445893
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w06a-1636.info",
    "compileDate": 1360255002000,
@@ -4998,7 +5303,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w07a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w07a.jar",
+    "sha1": "61f7dad52c34838be7a1e7d37a2370ac847ab87a",
+    "size": 6510193
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w07a.info",
    "compileDate": 1360849744000,
@@ -5015,7 +5322,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w09a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w09a.jar",
+    "sha1": "9ac49c55ca76eedfc985fa245dd0682e08b34982",
+    "size": 5574252
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w09a.info",
    "compileDate": 1361887124000,
@@ -5032,7 +5341,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w09b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w09b.jar",
+    "sha1": "635161d84725b1988f814c890fe5841ad99121e1",
+    "size": 5578604
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w09b.info",
    "compileDate": 1361980602000,
@@ -5049,7 +5360,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w09c.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w09c.jar",
+    "sha1": "1367ef1410c2ce7ac0f1c58727aa4883c8677469",
+    "size": 5533426
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w09c.info",
    "compileDate": 1362149642000,
@@ -5066,7 +5379,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w10a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w10a.jar",
+    "sha1": "9162bca3ba8a77da2cd26cda1e46ca89a44bac4a",
+    "size": 5534991
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w10a.info",
    "compileDate": 1362410936000,
@@ -5083,7 +5398,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w10b.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w10b.jar",
+    "sha1": "21e35ffe1772d1cf89aea653c7a883acb54b13a3",
+    "size": 5555235
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w10b.info",
    "compileDate": 1362568406000,
@@ -5100,7 +5417,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5-pre-1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5-pre-1.jar",
+    "sha1": "aa3ad841108d10b92a200206d6c89af824d6feb3",
+    "size": 5555012
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.5-pre-071309.info",
    "compileDate": 1362661776000,
@@ -5117,7 +5436,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/minecraft_test_whiteline_2.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/minecraft_test_whiteline_2.jar",
+    "sha1": "66a183b9ac6ec330fdb2115a1b46221be509b372",
+    "size": 5562611
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.5-pre-121034.info",
    "otherName": "white line test 2",
@@ -5136,7 +5457,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/a3da981fc9b875a51975d8f8100cc0c201c2ce54/client.jar",
-    "sha1": "a3da981fc9b875a51975d8f8100cc0c201c2ce54"
+    "sha1": "a3da981fc9b875a51975d8f8100cc0c201c2ce54",
+    "size": 5555731
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.5.info",
    "otherName": "Redstone Update, 1.5-pre-121221",
@@ -5154,7 +5476,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w11a.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w11a.jar",
+    "sha1": "bec6c96bc4413ea3092428aba93d7425fe6a4ea9",
+    "size": 5556608
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w11a.info",
    "compileDate": 1363266464000,
@@ -5171,7 +5495,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w12~-1439.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5/13w12~-1439.jar",
+    "sha1": "66d6c6b5205ae1e8f0ad3eb78ccf66500f39c0c7",
+    "size": 5561634
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/13w12~-1439.info",
    "compileDate": 1363703968000,
@@ -5188,7 +5514,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5.1-pre-1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5.1-pre-1.jar",
+    "sha1": "051b1a551ed4276acabb0e0d372aca958193906d",
+    "size": 5561274
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.5.1-pre-191519.info",
    "compileDate": 1363706362000,
@@ -5206,7 +5534,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/047136381a552f34b1963c43304a1ad4dc0d2d8e/client.jar",
-    "sha1": "047136381a552f34b1963c43304a1ad4dc0d2d8e"
+    "sha1": "047136381a552f34b1963c43304a1ad4dc0d2d8e",
+    "size": 5561287
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.5.1.info",
    "otherName": "1.5.1-pre-200838",
@@ -5224,7 +5553,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5.2-pre-1.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/1.5.2-pre-1.jar",
+    "sha1": "ca3b2e326f463a55895e5bbe993c64d6d4149dd2",
+    "size": 5564656
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.5.2-pre-250903.info",
    "compileDate": 1366880618000,
@@ -5242,7 +5573,8 @@
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/465378c9dc2f779ae1d6e8046ebc46fb53a57968/client.jar",
-    "sha1": "465378c9dc2f779ae1d6e8046ebc46fb53a57968"
+    "sha1": "465378c9dc2f779ae1d6e8046ebc46fb53a57968",
+    "size": 5564661
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/1.5.2.info",
    "otherName": "1.5.2-pre-260938",
@@ -5260,7 +5592,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://vault.omniarchive.uk/archive/java/client-april-fools/2.0-preview.jar"
+    "url": "http://vault.omniarchive.uk/archive/java/client-april-fools/2.0-preview.jar",
+    "sha1": "55a8b15c11846eb11dfe5b2e9c776998d539b3f0",
+    "size": 5604736
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/2.0-preview.info",
    "compileDate": 1364841285000,
@@ -5276,7 +5610,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/2.0-red-2.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/2.0-red-2.jar",
+    "sha1": "8da6087efaed9e2397d76e74dd558337cc47538f",
+    "size": 5570878
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/2.0-red.info",
    "compileDate": 1364841286000,
@@ -5293,7 +5629,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/2.0-blue-2.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/2.0-blue-2.jar",
+    "sha1": "a9add3b4aca10f190fec4dd460ccb4f0f9115d5f",
+    "size": 5614735
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/2.0-blue.info",
    "compileDate": 1364841622000,
@@ -5310,7 +5648,9 @@
    "launchMethod": "indev",
    "mainClass": "net.minecraft.client.Minecraft",
    "jar": {
-    "url": "http://files.betacraft.uk/launcher/assets/versions/2.0-purple-2.jar"
+    "url": "http://files.betacraft.uk/launcher/assets/versions/2.0-purple-2.jar",
+    "sha1": "ab9e35004d8dfa8f87419876cd9e0c0df9d2d949",
+    "size": 5616654
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/2.0-purple.info",
    "compileDate": 1364841886000,
