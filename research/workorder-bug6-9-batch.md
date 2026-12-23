@@ -110,14 +110,59 @@
 ## Bug8：inf-20100618 立体云贴图错位（gl4es 有病，Zink 无）
 
 - 定性：Zink 预言机已跑——仅 gl4es 复现 ⇒ 渲染器锅，转交渲染侧流程（Bug3 模式）；
-- 嫌疑面（gl4es FPE/纹理路径）：云层 `glTranslatef` 动画偏移 + 纹理坐标滚动组合下，FPE 顶点变换精度/矩阵栈仿真偏差；或云纹理（far.png/clouds 半透明）NPOT/列表路径残留（Bug3 同族第二现场——查 0618 云是否也在 display list 内贴纹理）；
-- 待办：①截图取证（错位形态：整体偏移/拉伸/滚动不同步）；②读 infdev-20100618 云渲染源码（RenderGlobal/SkyRenderer 前身）定提交路径；③按 Bug3 流程立渲染侧子卷。
+- **源码树定罪轮（2026-12-24，src-minecraft-infdev-20100618）**：
+  - 云渲染=`RenderGlobal.renderClouds` L599-744。**fancy 路径专属面**：TMU1 `/fluff.png` + `glTexGen(OBJECT_LINEAR)`（S=dot(v,(1,0,0,0))、T=dot(v,(0,0,1,0))，L619-622）+ **纹理矩阵滚动**（`glMatrixMode(GL_TEXTURE)`+scale 0.25+translate(d24,d26)，L626-630）；TMU0 `/clouds.png` 走普通顶点 UV；另有 `glColorMask(false)` 深度预 pass 两段式；
+  - **fast 路径（L745+）三者全无**（无 TMU1/texgen/texmat）——**用户实测 FAST 正常 ⇒ 罪面锁定 fancy 专属子系统**；
+  - gl4es 侧静态排查：fpe_shader.c L628-743 texgen+texmat codegen 数学自洽（OBJLINEAR 用 gl_Vertex 点乘平面、texmat 乘后除 q 正确）；fpe.c L1238-1252 texmat uniform 按 TMU 更新（getTexMat(i)）无明显洞；
+  - 剩余嫌疑面（渲染侧接手）：①ObjectPlane uniform 的跟踪/更新（glTexGen(fv) 记录路径，fpe.c 的 ObjectPlane 侧）；②beginend 即时模式批处理 vs 列表 gen_tex_coords CPU 路径差异；③mediump 精度（同 Bug9，fluff UV 值域小时影响有限）；④glColorMask(false) pass 与 FPE shader 缓存键交互；
+  - 零成本实验备选：`LIBGL_NOTEXMAT`（init.c L502）开/关看错位形态变化（需给游戏进程传 env 的通道）。
+- 状态：定罪链=Zink 预言机 + FAST/FANCY A/B + 子系统映射完成，**可转渲染侧立案细查**。
 
-## Bug9：inf-20100618 下雪粒子下落抖动（gl4es 相关，Zink 无）
+## Bug9：a1.1.2_01 雪粒子下落不平滑（阶梯式）（gl4es 相关，Zink 无）
 
-- 定性：同上，gl4es 独有；
-- 嫌疑面：粒子=立即模式小 quad，抖动（不平滑）典型根因：①FPE 顶点→窗口坐标舍入路径（gl4es CPU 侧 float→fixed 量化？）；②时间驱动位移的精度损失（partialTick 混入顶点前的量化）；③vsync/双缓冲时序（但 Zink 同帧率下平滑，排除显示端）；
-- 待办：①录屏/连拍取证抖动幅度与频率（整像素跳 vs 亚像素抖）；②对照 gl4es FPE shader 顶点路径与 CPU 路径开关（LEGACYHINT/FPE 相关环境变量试验）；③并入渲染侧子卷。
+- **主体修正（2026-12-24 用户，三轮）**：①版本=**a1.1.2_01**（非 0618）；②现象=「下落不平滑」规律**阶梯跳格**（非随机抖）；③「独立方片」=`/snow.png` 白点图案在 UV 滚动中的视觉（quad 本身是静止格柱，不是 EntityFX 粒子）；与 fancy/fast 无关（b14 半径 5/10，不改动画机制）；
+- **真实路径（src-minecraft-alpha-v1.1.2 EntityRenderer.renderSnow L431-491）**：`t = i18*2/8 + f22*2 + f24`，`f22=(rendererUpdateCount&511 + partialTick)/512`——下落动画=**UV 滚动**，每 tick 增量 2/512≈0.0039，UV 值域≈16-34；
+- **头号理论：UV 精度量化**——mediump（10-bit 尾数）在 32 量级 ulp≈0.03 → **~8 tick 才跳一格 = 规律阶梯**，与现象精确吻合；桌面/Zink float32（ulp≈4e-6）增量远大于量化步长 → 平滑。gl4es 嫌疑点：fpe_shader.c texcoord varying 无精度限定（L29/L362/965）；Java→Tessellator→gl4es 顶点流均 float32 无罪；
+- **决定性实验（试包已装机）**：`vgpu_precision=1` 强制全 highp 试验版（init.c L717 默认 0→1，★Seashore-debug）——a1.1.2_01 雪生物群系复测：阶梯消失 ⇒ UV 精度定罪（正式修复=精准钉 texcoord 链 highp，非全局）；依旧 ⇒ 精度族排除，转顶点流三点探针（Java 传入/gl4es 存储/重放值）；
+- 历史注记：早期「0618 雨幕/EntityRainFX」分析系版本主体搞错，作废；0618 雨幕与 a1.1.2 renderSnow 同属「固定 quad+UV 滚动」家族，理论通用。
+
+### Bug9 定罪收口（2026-12-24，highp 试验包双验证通过）
+
+- **探针实锤**：`[SEA-SNOW]` 每帧首列采样（a1.1.2_01，4395 帧）——输入 t 时序**完全平滑**（Δt≈0.0008/帧，6ms/帧，无停顿段）→ Java/桥接侧无罪，量化在渲染下游；
+- **根因（定罪）**：gl4es **FPE 内建着色器源码不含 `#version` 行** → vgpu/shaderconv.c `ReplacePrecisionQualifiers` L1528 `doesShaderVersionContainsES`=false **整体跳过精度注入** → 无精度声明的 ESSL100 片元着色器按规范默认 **mediump** → `fpe_shader.c` L362/L965 无限定符的 `_gl4es_TexCoord_%d` varying 被 mediump 插值量化：雪 t≈17 时 ulp≈0.017 vs 每帧增量 0.0008 → **约 21 帧才走一格 = 规律阶梯**；
+- **vgpu_precision=1 试包无效的原因**：该开关在同一个被跳过的函数里（L1580 位于 L1528 早退之后），**FPE 着色器从未被它触及**——非精度族排除，系实验未生效；
+- **修复（终版已装机）**：fpe_shader.c VS/FS 两处 texcoord varying 钉 **`varying highp`**（★Seashore 正式注释）；
+
+
+```diff
+--- a/src/gl/fpe_shader.c
++++ b/src/gl/fpe_shader.c
+@@ -362 (fpe_VertexShader)
+-            sprintf(buff, "varying %s _gl4es_TexCoord_%d;\n", texvecsize[t - 1], i);
++            sprintf(buff, "varying highp %s _gl4es_TexCoord_%d;\n", texvecsize[t - 1], i);  // ★Seashore(FPE着色器无#version, 精度注入被跳过, ESSL100片元默认mediump致UV量化: 钉highp修classic雪阶梯/云错位)
+@@ -965 (fpe_FragmentShader)
+-            sprintf(buff, "varying %s _gl4es_TexCoord_%d;\n", texvecsize[t - 1], i);
++            sprintf(buff, "varying highp %s _gl4es_TexCoord_%d;\n", texvecsize[t - 1], i);  // ★Seashore(FPE着色器无#version, 精度注入被跳过, ESSL100片元默认mediump致UV量化: 钉highp修classic雪阶梯/云错位)
+```
+
+（渲染器工作区已含此改动未 commit；终版 so/APK 即此代码构建。可在工作区直接 commit，或干净树按上 diff 落码。）
+- **验证**：用户实测——a1.1.2_01 雪阶梯消失变平滑；**Bug8 云/TMU 纯白面位置错位一并修好**（fluff 的 OBJECT_LINEAR 生成坐标≈世界坐标 ±1024，mediump ulp(1024)=1 → 整格错位，同根同修）；
+- **Bug8/9 并案结论**：同根=FPE 着色器缺精度声明 → FS 默认 mediump → texcoord varying 量化。Bug8 的 texgen/texmat 嫌疑面（NOTEXMAT 实验等）不再必要，矩阵跟踪静态核验无罪（matrix.c 按 `texture_matrix[active]` 分 TMU 存储 ✓）。
+
+### Bug8 定罪收口
+
+- 同 Bug9（并案），highp texcoord varying 修复后云错位消失（用户实测，含「纯白贴图面单纯位置错位」场景同修）。
+
+### Bug8 残留：fluff 纹理移动时图案跳动（轻微，2026-12-24 用户报告）
+
+- 形态：**相机移动时** fluff 图案逐帧微跳/抽动，静止不明显；错位主症已被 highp varying 修复；
+- 已排除：主 UV varying 量化（已钉 highp）；`vgpu_precision` 族（对 FPE 无效同前）；
+- 嫌疑分级（待探针定夺）：
+  1. **重放时刻读活状态**：云绘制 batch 进 pending list 后走 listdraw.c `gen_tex_coords` CPU 路（L641-651），texgen 平面/texmat 读的是**重放时刻** glstate 而非调用时刻快照——pending 延迟 flush 时值已前进 → 移动时逐帧错位抖动，静止无差（与「移动才有」吻合度最高）；
+  2. **CPU/GPU 双路 texgen 交替**：CPU 路（listdraw）与 shader 路（fpe_shader.c L705 `dot(gl_Vertex, ObjectPlane)`）float32 舍入有微差，移动时两路交替出帧 = 跳动感；探针：draw 时记录所走路径 + 生成 s 首元素时序；
+  3. （同族潜在雷，非现行犯）`push_glTexGenfv` 裸指针记录（wrap/gles.h L6820-6828 `a3=params`）：任何版本若在显示列表编译态调 glTexGenfv(GL_OBJECT_PLANE) 即悬垂读——Bug3 同病，建议渲染侧补值拷贝防患；
+- 状态：轻微级，定罪链待探针轮；主症已闭环。
+
 
 ## 立案状态
 
