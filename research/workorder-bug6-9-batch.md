@@ -5,7 +5,7 @@
 ## Bug6：inf-20100630 启动 StackOverflow（inf-20100629 则 freeze）——已改判结案（根因=AppletLauncher 双开，见文末「改判轮」；原「AWT 死锁+双线程竞态」为下游机制）
 
 - 版本：装机件为 `inf-20100630-1835` 与 `inf-20100629`（真机 versions/ 实测，注意与 unlist_versions.json 的 `inf-20100630-1/-2` 命名不同，装机走的是烘焙表 id）；
-- 源码面修正：分析仓实际已有 src-minecraft-infdev-20100629 / -20100630-1 / -20100630-2 源码树+client.tiny（早前「无源码树」记录作废）；实装 jar 已拉取（research/bug6-forensics/inf20100630-1835.jar，javap 行号表核对过）。
+- 源码面修正：分析仓实际已有 src-minecraft-infdev-20100629 / -20100630-1 / -20100630-2 源码树+client.tiny（早前「无源码树」记录作废）；实装 jar 已拉取（原 research/bug6-forensics/inf20100630-1835.jar，javap 行号表核对过；2026-12-24 取证清理时删除，可经烘焙表 url 重取：files.betacraft.uk/launcher/assets/versions/inf-20100630-1835.jar）。
 
 ### 定罪证据链（2026-12-23 21:38 实机 freeze，SIGQUIT 线程 dump：research/bug6-forensics/inf20100630-freeze-run.log L283+）
 
