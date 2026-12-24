@@ -34,6 +34,7 @@ Seashore Launcher 是基于 **Zalith Launcher 2**（GPL-3.0）rebase 的衍生�
 | NG-GL4ES（`NG-GL4ES-release.aar`） | NG-GL4ES 项目（gl4es fork） | MIT（内嵌 glslang 为 Apache-2.0） | GL→GLES 转译层之一 |
 | gl4es | ptitSeb 等 | MIT | 转译层上游（Seashore-Renderer fork 的根） |
 | **Seashore-Renderer（`libss_gl4es.so`）** | CreatorCSIE（fork NG-GL4ES/Krypton，独立仓） | GPL-3.0（MIT→GPL 方向衍生） | 本项目默认推荐渲染器 |
+| Seashore-Renderer 自有补丁面（★注记，独立仓源码内） | 本项目（Seashore 自有工作） | GPL-3.0（随 fork） | ★Bug2：GL_SELECT 仿真 w=1 补丁+近平面裁剪族（render.c，classic 拾取偏移）；★Bug3：边界纹理模糊修复；★Bug8/9：云错位族——STAGE_MATRIX 归属打标（matrix.c/list.h/listdraw.c）、批记录期 glActiveTexture tmu 即时推进（texture_params.c）、FPE texcoord varying 与顶点 tmp_tex/tmp_tcoor 钉 highp（fpe_shader.c，0618 fancy 云错位反弹根治） |
 | MobileGlues（`MobileGlues-release.aar`） | MobileGlues 项目 | LGPL-2.1（aar 内置许可全文实证） | 另一转译后端选项 |
 | Kopper / Zink（`kopper-zink-release.aar`） | Kopper 项目（Mesa 移植） | MIT 为主（aar 内置 mesa-licenses 实证） | GL 1.x 软件/转译路径 |
 | SDL2-compat / SDL3（`SDL-release.aar`） | Sam Lantinga / libsdl.org | zlib（aar 内置许可全文实证） | 输入/窗口后端 |

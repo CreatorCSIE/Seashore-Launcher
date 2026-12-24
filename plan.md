@@ -60,11 +60,13 @@
 
 **批 H · 实体键鼠桌面等效操控（接口契约已钉板，案卷 §9）**：链路 ZL2 原生已配齐（含 view 级 pointer capture 抓取闭环，驱动权在游戏 glfwSetInputMode），施工面=① **位移三级降级链**（案卷 §9-1，AVD 抓取失效已实测实锤：相对轴→hover 差分兜底（`hasPointerCapture()==false` 时开常规路做坐标差分）→触摸按住滑动；附带 L662 判源修雷）+ AVD/真机全链路实证（console EV_REL 做自动化注入钩子）；② mapToGame 权威尺寸验证随 C 路线后联测（与 classic 象限竞态同根）；③ 设置页「禁用抓取」逃生门随批 G 设置页轮。批 C 挂账的键盘通道判读、indev 深层触控映射并入本批清账。
 
+**批 I · 按键布局权威模型（设计账见案卷 §10，2026-12-24 拍板）**：三层权威=L1 字节码提取 per-version profile（机器生成）/ L2 options.txt overlay（已在位）/ L3 运行时 dump（Phase 3）。铁律=布局只存 action ID、永不快照键码；默认布局面向现代 MC、老版本覆盖靠 L1 可用集。施工面=① 提取脚本+JSON schema 原型（0.30/0618/a1.0.5/b1.7.3 四树验证）；② 默认布局按键位置微调；③ 布局文件 action ID 审计/迁移。
+
 ## 挂账（继承自 QCL 时代，仍有效）
 
 - **账号线·MS 登录 client-id**：`77b8ff69-e48f-4a72-ae7d-f6fb8490b477`（Seashore 自建 Azure 应用注册，公共客户端流，不配 secret）。**批 B 已启用并验证**：gradle 品牌中枢内置 → 生成物 BuildKeys 解码实证=备案 id；MicrosoftAuthenticator 三处消费单点收敛无硬编码漏网；流形态 device_code+/consumers 与注册吻合。**AVD 实号登录已过（2026-12-19，用户截图）**：微软账号入列+皮肤渲染正常——device-code 全链（AAD 设备码→Xbox→MC 档案）用 Seashore AppID 闭环。
 - **键盘输入通道**：缺口在派发链非 lwjglx 兼容层（QCL 时代 lwjglx diff 实锤）；ZL2 侧 InputMap 体系是否已解，批 C 装机验证时顺带判读。
-- **渲染器 Fork 线**：独立仓 `CreatorCSIE/Seashore-Renderer`（工单以其 plan.md 为准）；主仓接口面 = jniLibs 内置 + 插件位注册（已随种子落地）。
+- **渲染器 Fork 线**：独立仓 `CreatorCSIE/Seashore-Renderer`（工单以其 plan.md 为准）；主仓接口面 = jniLibs 内置 + 插件位注册（已随种子落地）。**★首批修复已落工作区并真机复验（2026-12-22~25，未 commit）**：Bug2 select 仿真 w=1+近平面裁剪族（render.c）、Bug3 边界纹理、Bug8/9 云错位族（matrix.c/list.h/listdraw.c STAGE_MATRIX 归属、texture_params.c 批记录期 tmu 即时推进、fpe_shader.c varying+tmp_tex/tmp_tcoor 钉 highp）；定罪链全卷见 `research/workorder-bug2-gl-select-pick.md`、`workorder-bug3-boundary-texture-blur.md`、`workorder-bug6-9-batch.md`。探针已全清，待无探针终版冒烟+两仓 commit。
 - **legacyfix-attic 发版轮**：~~★发 `26.12-attic.11`~~ **已发版销账（2026-12-20，IconNoopPatch setBody 修复）**；**`26.12-attic.12/.13` 已发版销账（ViewportSeedPatch，§8.13 执行记录；.12 崩 classic，.13=`35308f1` 中段插桩修复，烘焙表+bake.js 已改钉实测 sha1 `81f6217a…`/1126309B，装机三点全绿=c0.0.14a_08 加载屏直全屏/b1.7.3 无小窗/indev 无回归）**；**★新工单：退出三件套从 DeAwtPatch 拆独立补丁（Quit 冻结根治，交接单已转，等发版后烘焙表改钉+真机/AVD 双端验收）**；余：测试脚手架出清、s3 文件级 handler、a1.1.1 版本门、`lf.qcl` 预设退役；`lf.gl4esquad` 内化（§35 阴影三角，Android 专属）。
 
 ## 纪律（全线有效）

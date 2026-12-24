@@ -1,0 +1,46 @@
+=== 22:39:15 pid=26604 rss_kb=3331408 ===
+  Native Heap   317978   317900        0      143   319032   370868   362556     2553
+        Stack     3620     3620        0        0     3632                           
+   EGL mtrack    42831    42831        0        0    42831                           
+    GL mtrack  2795084  2795084        0        0  2795084                           
+      Unknown   159226   159032      168       15   159840                           
+ App Summary
+           Java Heap:    46964                          59812
+         Native Heap:   317900                         319032
+                Code:   128732                         302788
+               Stack:     3620                           3632
+            Graphics:  2837915                        2837915
+       Private Other:   169620
+             Unknown:                                  174200
+           TOTAL PSS:  3533796            TOTAL RSS:  3697379       TOTAL SWAP PSS:      456
+=== 22:39:19 pid=26604 rss_kb=5125964 ===
+  Native Heap   351371   351300        0      104   352532   398964   380017    13199
+        Stack     3676     3676        0        0     3688                           
+   EGL mtrack    72553    72553        0        0    72553                           
+    GL mtrack  4574656  4574656        0        0  4574656                           
+      Unknown   292252   292000      216        2   292916                           
+ App Summary
+           Java Heap:    21520                          40544
+         Native Heap:   351300                         352532
+                Code:   128748                         303240
+               Stack:     3676                           3688
+            Graphics:  4647209                        4647209
+       Private Other:   307908
+             Unknown:                                  307708
+           TOTAL PSS:  5489634            TOTAL RSS:  5654921       TOTAL SWAP PSS:      213
+=== 22:39:22 pid=26604 rss_kb=10544896 ===
+  Native Heap   335186   335072       16      143   336304   398964   374206    19017
+        Stack     3676     3676        0        0     3688                           
+   EGL mtrack    72553    72553        0        0    72553                           
+    GL mtrack  9822288  9822288        0        0  9822288                           
+      Unknown   292194   292000      148        3   292824                           
+ App Summary
+           Java Heap:    20576                          39212
+         Native Heap:   335072                         336304
+                Code:   124096                         270956
+               Stack:     3676                           3688
+            Graphics:  9894841                        9894841
+       Private Other:   307236
+             Unknown:                                  306604
+           TOTAL PSS: 10717028            TOTAL RSS: 10851605       TOTAL SWAP PSS:      294
+=== 22:39:25 pid=26604 rss_kb=11697484 ===

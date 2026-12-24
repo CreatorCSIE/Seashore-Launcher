@@ -164,11 +164,60 @@
 - 状态：轻微级，定罪链待探针轮；主症已闭环。
 
 
+#### Bug8 残留探针轮结果（2026-12-24 22:2x，双探针版）
+
+- **排除项（实测）**：`SEA-ZINIT depthbits=24 depthfunc=203(LEQUAL) depthmask=1` ⇒ 深度位宽/函数面干净；`SEA-CMASK` 3000 样本全 `pending=0 act=0x0` ⇒ 云 quad 逐个直绘（GL_QUADS count=4 不入批），glColorMask 不 flush 的时序泄漏对该路径**不可达**；`SEA-ZPIX` 深度回读失败（GL_FLOAT 被拒，未复测）；
+- **新头号定罪证据（SEA-FLUFF）〔★2026-12-25 已翻案，见下「终判收口」〕**：`m12≈511.33、m13≈511.40`，而理论 texmat 平移列应为 `0.25·d24≈10.7、0.25·d26≈10.7`（d24=(playerX+scroll)/12≈42.6，player≈(511,507)）——实测 = `d24×12、d26×12`，**MODELVIEW 的 glScalef(12,1,12)（RenderGlobal L653）串进了纹理矩阵**；且 m12 增量 ≈0.0002/帧（理论 0.003/帧）⇒ fluff 实际几乎不滚动——「移动时图案跳动」= clouds 层正常滚 + fluff 层错scale不滚 的相对位移拍频，非真 Z-fighting；
+- **机制定位（静态）**：matrix.c 批处理路径——`gl4es_glMultMatrixf` L248-258 在 `list.active` 时把矩阵**累积进单一 `matrix_val`（STAGE_MATRIX），不区分 matrix_mode**；`gl4es_glMatrixMode` L119-125 切模式**不闭合当前 STAGE_MATRIX**；重放时混合矩阵按重放时刻 active TMU 落槽 ⇒ TEXTURE/MODELVIEW 操作跨模式污染。修复方向：矩阵 stage 按 matrix_mode 分段（模式切换即 NewStage），或 pending 期间矩阵操作直写 CPU 栈不走列表累积；
+- 附注：`glDepthFunc` 有 `FLUSH_BEGINEND` 而 `glColorMask` 无 flush（潜在雷，本路径不可达，留档）。
+
+#### Bug8 残留终判与结案（2026-12-25，探针轮 3~6）
+
+- **轮2 定罪翻案**：「511=d24×12 污染签名」建立在「玩家在原点附近」的未验证假设上。轮 5 TEXW 探针直读游戏 translate 操作数：`op=(18.25, 2047.98) → res=(4.56, 511.99)`，res=0.25·op 精确——**511 是合法值**（该世界玩家 Z≈24550 远端出生，d26≈2046，游戏侧 wrap 域 [0,2048)）。FLUFF 20978 样本：m12 零跳变、m13 全程仅一处跳变=合法 2048 wrap（Δ=-512 整数纹理周期，设计无缝）⇒ **STAGE_MATRIX 记录/重放/归属链无罪**（轮3 glActiveTexture 批记录期即时推进 tmu 的修复语义正确，保留）；
+- **真根因（轮 6 定罪）**：FPE **顶点着色器 mediump 局部变量量化**。shaderconv.c `wanthighp=!fpeShader` → FPE 着色器头注入 `precision mediump float;`；fpe_shader.c buildVertexShader 的 `vec4 tmp_tex;`/`vec4 tmp_tcoor;` 无限定落 fp16。云 texmat 平移列≈512 处 **fp16 ulp=0.5**：`tmp_tex = highp_texmat × tcoor` 运算 highp 但存 mediump 变量即量化 → fluff UV 半纹理级步进 → 移动错位、跨量化边界「反弹」。既有 varying 钉 highp（Bug9 修复）只覆盖插值段，量化发生在更早的顶点局部变量——解释 classic 雪阶梯已修而 0618 fancy 残留、近原点无症、fancy 专属三特征全自洽；
+- **修复（★Seashore(Bug8)）**：fpe_shader.c `tmp_tcoor`/`tmp_tex` 钉 `highp`；post-fix 日志（latest_game_r6_postfix.log）复验状态链仍干净 + 用户肉眼复验 0618 fancy 移动云图案平滑，跳动消失 ⇒ **Bug8 残留结案**；
+- 全部 ★Seashore-debug 探针（drawing.c SEA-BUILD/SEA-FLUFF+include、matrix.c SEA-TEXW×2）已清，终版 so+APK 装机 Success；取证链全卷：debug-bug8-fluff-bounce.md（结案后删）。
+
 ## 立案状态
 
-- Bug6：已结案（根因=AppletLauncher 双开；.16 已发版，改钉完成，回归面待新 APK 补跑）；
-- Bug7：定罪+修复完成（空串 sha1 死循环；A 代码+B 数据），单测两轮全绿，待真机验收后与 Bug6 一并提交；
+- Bug6：结案+提交（7f6c5dc）——.16 发版改钉，真机 0630/0629/0618 三版本 .16 态回归全过（0629 首轮假警报=旧 .15 手工钉件，清装机态重走即绿）；
+- Bug7：结案+提交（7f6c5dc）——空串 sha1 死循环，A（FileSink 归一+fail-open warning）+B（287/287 补钉 sha1/size，v2 交叉 0 不符），真机 a1.0.1_01 一次装成、进度超 total 根除；
 - Bug8/9 不变；
 - 原「Bug6/7：启动器侧主责，本仓排查」仍成立。
 - Bug8/9：渲染器侧主责（gl4es），定罪链在本卷做（源码+取证），修复转交渲染侧（同 Bug3 流程）；
 - 优先级建议：Bug7（装机可用性）> Bug6（版本面）> Bug8 > Bug9。
+
+---
+
+## 第二线盘查卷（2026-12-24，ZL2 渲染器真机矩阵 + Mesa/Zink/MobileGlues 仓库版图）
+
+### 真机矩阵（用户实测，联发科/Mali-G610 平台）
+
+| 渲染器 | 结果 | 判读 |
+|---|---|---|
+| MobileGlues 内置 | ⚠️ 短程能跑（GL4.0 对老版本可用），有性能损耗+**GPU 慢漏**；0618 特例=10-20s OOM（见 Bug10） | 内置件 SFPEW 默认开（`supportsSfpewByDefault=true`）= 老版本兼容来源；唯一「GL4.0+全系」现成件；**LGPL-2.1 开源可修**（早前「闭源」系误判已更正） |
+| VirGL | ❌ 全系灰屏 | **预期内**：virtio-gpu 是 VM guest 驱动，真机无 host，不立案 |
+| Freedreno | ⚠️ 能跑，进世界 JVM 级崩溃 | **预期内**：Adreno 专属驱动 × 联发科 Mali 平台错配（与「Adreno 需 Turnip」同族谱），不立案 |
+| Panfrost | ⚠️ 能跑，损耗≈Zink | **关键对照**：同属 Mesa 栈，损耗同源 = Mesa GL-on-Vulkan 在 Mali 的架构层固有成本，非 Kopper shim 或 23.0.4 基线特有 |
+| MobileGlues 外置 | ❌ 需开 SFPEW，性能低下+纹理泄露/偏移+垃圾色 | 格式转换层失配典型症状，此路线判死——**★判死成色存疑（2026-12-24 版本带复核）**：设备实装插件=**1.3.4**（versionCode 1340，2026-05-14 更件，2025-04-25 首装），落后三代（1.3.5/2.0.0/2.0.1.1）；而内置件=2.0.1 代——**外置行的烂症状测在旧代上，判死需在 2.0.1.1 插件复测后才能钉死** |
+
+**SFPEW 口径修正**：早前 QCL 记录「MG 插件跑 0618 黑屏（GL1.x 固定管线不被转译）」系**未开 SFPEW** 态；开了即外置行现象（能跑但烂）。三态自洽：黑屏（无 SFPEW）→ 带伤能跑（外置 SFPEW）→ 相对最稳（内置全托管配置）。**注**：三态对照里「外置 vs 内置」混着 1.3.4 vs 2.0.1 的版本差（双变量），「内置相对最稳」暂不能全记在托管模式头上——待外置吃 2.0.1.1 复测拆变量。
+
+### Bug10 立案：内置 MG × 0618 = GPU 对象泄漏 OOM（2026-12-24 实机三轮取证）
+
+- **★2026-12-25 移出成独立卷**：全卷（立案取证/A-B-C 隔离/C++ 静态审计第一轮/内置件版本对账/纪律与缓解）见 `workorder-bug10-mg-gpu-leak.md`，后续过账以新卷为准。
+
+### 仓库版图（第二线施工地图）
+
+- **Zink/Kopper 本体 = Mesa 上游**（gitlab.freedesktop.org/mesa/mesa；`src/gallium/drivers/zink` + EGL kopper 后端已上游化，Haiku patchset 为旁证）；
+- **Android 预制件线**：PojavLauncherTeam/osmesa-zink-builder（OSMesa+Zink 构建 CI 壳，产物形态与 components 注入面对齐）；FCL 走 `kopper-zink-release.aar` 打包件；我们/ZL2 的 `libglxshim.so+libEGL_mesa.so` 同谱系，设备实锤 **Mesa 23.0.4**；
+- **姊妹项目 MobileGL（`MobileGL-Dev/MobileGL`，LGPL-3.0，「为何没人接入」案）**：同团队的重型全实现——桌面 **GL 4.6 Core** 完整状态机+双后端（Espryt=DirectGLES 默认 / **Magma=DirectVulkan**）+ MG_Pipe/MG_Remote 分进程渲染（甚至 TCP 远端出图、GBM/dma-buf、Windows/macOS 面）。**并非无人接入**：用户指南实证 ①存在内置 MobileGL 的 FCL 构建；②兼容 FCL 渲染器插件格式（`setup/android-plugin.md`），接入面与 MG 插件位同型。冷门真因：**零预编译件**（「ships no prebuilt binaries」，文档命令还钉在 `feat/disaggregated` 开发分支=移动靶）、定位是通用驱动研究项目而非 Minecraft 成品（无 MG 那套 config.json/ANGLE/FSR/multidraw 降级启动器接口面）、Minecraft 场景 MG 已够用。**对我方价值**：Magma 后端=Mali 上 GL-on-Vulkan 的**另一条实现**（与 Mesa zink 第二线同架构族，且出自熟 Mali 坑的团队）——第二线预探清单+1；Bug10 插桩件若审出 MG 固有病，MobileGL-Espryt 可作换引擎备胎候选。
+- **MobileGlues 三路径**：官方 = MobileGL-Dev 引擎（源码仓 LGPL-2.1 开源、无 tag；二进制发行在 `MobileGlues-release` 仓，插件 APK=`com.fcl.plugin.mobileglues`，RendererPluginManager L144 探测）；内置 = 同 .so 收编进启动器组件链（版本钉死 + MG_DIR_PATH 全托管 config.json + customGLVersion 3.2~4.6/ANGLE 四态/multidraw 降级链/FSR1 全家桶）；外置 = 插件路线（判死——待 2.0.1.1 插件复测，原判死测在 1.3.4 旧代上）。**授权注记**：内置再分发依赖作者授权，对外分发前查声明。
+
+### 开线判据与修正结论
+
+1. **23.0.4 是血泪钉不是懒惰钉**：社区实证 mesa 24.0.8 modern zink 在 Mali 上 segfault（Termux/Pojav fork 同题帖）——「升基线白捡红利」作废；第二线真命题 = **把 modern zink 修到 Mali 可用+性能可接受**，研究本身即工作；
+2. Panfrost≡Zink 损耗同源 ⇒ 开源 Mesa 线性能天花板在架构层，短期无解；
+3. 岔路定型：**开源性能解（等/修 Mesa 上游）** vs **闭源现成件（MobileGlues 内置，GL4.0 全系但不可修）**；
+4. 施工形态（若开线）：初始只 fork osmesa-zink-builder（Mesa 保持版本指针，升级=改一行）；遇上游没有的 patch 需求才建 seashore-mesa，按当时 tag 切基线；**开线第一查** = builder 的 mesa 源指针指向上游还是 Pojav 自有 fork；
+5. 触发条件不变：gl4es 主路线遇到修不动的 GL3.3+ 需求才开线；23.0.4 老件保留当 Zink 预言机基线继续服务分诊。

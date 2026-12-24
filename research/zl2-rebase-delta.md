@@ -414,7 +414,13 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 
 **Bug1 定罪（真机日志实锤）**：`java.lang.IllegalStateException: Display must be created.` @ `org.lwjgl.input.Keyboard.create(Keyboard.java:326)` @ `com.mojang.minecraft.l.run()`——lwjglx 上游 `Keyboard.create()`/`Mouse.create()` 均为 `if (!Display.isCreated()) throw` 硬检查，而 legacyfix Applet 形态游戏不调 `Display.create()`（displayCreated 恒 false）→ 主线程直接炸。**修复=启动器层 lwjglx 覆写面扩两文件**（钉 `wip/rebase_3.3.3 @ 5a85b23b`/`wip/rebase_3.4.1` 分支切源，纪律同 Display.java：仓内只放覆写源+★注记）：放宽为 `if (!Display.isCreated() && Display.getWindow() == 0L) throw`——宿主 GLFW stub 窗口在即放行（键盘焦点挂宿主窗，GLFW 回调不依赖 displayCreated 标志）。`lwjglxPatched` 注入面扩 Display/Keyboard/Mouse 三类×双版本；jar 字节码已验双条件在位。附带真机日志第二例 `FileNotFoundException: level.dat`（c0.30 单人档不存在，游戏侧 catch，非阻塞）。
 
-**Bug2 定罪（字节码+源码对账，修复层待拍板）**：c0.30 主循环 recenter 走 **`java.awt.Robot.mouseMove`**（`l.class` 字节码 L1785 `getfield v:Ljava/awt/Robot`+`invokevirtual mouseMove`；`new Robot()` L231 有 catch），而拾取用 `Mouse.getX()/getY()` 绝对坐标（L1924）——headless Caciocavallo 下 Robot.mouseMove **no-op** → 虚拟光标（`input_bridge_v3.c` cursorX/Y，`glfwSetCursorPos` 直更，通道本身健康）停在最后触点 → 拾取射线打偏 → **高亮方块偏移至准星下方**。与桌面侧 `M:\LWJGLC` 同构（那边 Robot 不搬真光标，同因同症状；桌面修复=真 Robot+MouseInfo 同步读，触屏无 OS 光标不可照搬）。**启动器侧无干净修复面**（改不了游戏字节码；Caciocavallo Robot 预编译 jar 覆写走 `-Xbootclasspath/p` 属高危面）——**天然解=attic 侧 MousePatch 扩 Robot.mouseMove→Mouse.setCursorPosition 重定向（第二张交接单，待拍板）**。注：MousePatch 在 c0.30 上 `Unapplicable: No MouseHelper found`（早期 classic 无独立 MouseHelper 类，recenter 内联在 Minecraft 主类）——交接单需同时覆盖「无 MouseHelper 形态的 Minecraft 类 Robot 重定向」。
+**Bug2 定罪（字节码+源码对账，修复层待拍板）〔★2026-12-22 已翻案，见下「§8.14 后续」〕**：c0.30 主循环 recenter 走 **`java.awt.Robot.mouseMove`**（`l.class` 字节码 L1785 `getfield v:Ljava/awt/Robot`+`invokevirtual mouseMove`；`new Robot()` L231 有 catch），而拾取用 `Mouse.getX()/getY()` 绝对坐标（L1924）——headless Caciocavallo 下 Robot.mouseMove **no-op** → 虚拟光标（`input_bridge_v3.c` cursorX/Y，`glfwSetCursorPos` 直更，通道本身健康）停在最后触点 → 拾取射线打偏 → **高亮方块偏移至准星下方**。与桌面侧 `M:\LWJGLC` 同构（那边 Robot 不搬真光标，同因同症状；桌面修复=真 Robot+MouseInfo 同步读，触屏无 OS 光标不可照搬）。**启动器侧无干净修复面**（改不了游戏字节码；Caciocavallo Robot 预编译 jar 覆写走 `-Xbootclasspath/p` 属高危面）——**天然解=attic 侧 MousePatch 扩 Robot.mouseMove→Mouse.setCursorPosition 重定向（第二张交接单，待拍板）**。注：MousePatch 在 c0.30 上 `Unapplicable: No MouseHelper found`（早期 classic 无独立 MouseHelper 类，recenter 内联在 Minecraft 主类）——交接单需同时覆盖「无 MouseHelper 形态的 Minecraft 类 Robot 重定向」。
+
+### §8.14 后续（2026-12-22~25，Bug1/Bug2 收口 + 翻案记录）
+
+- **Bug1 已修已验**：Keyboard/Mouse.java 双版本覆写入仓+★放宽（`Display.getWindow()!=0` 放行），`lwjglxPatched` 注入面扩三类×双版本，jar 字节码已验；真机 c0.30 可启动。
+- **Bug2 翻案+真凶结案**：Robot.mouseMove no-op 假说**非现行犯**——真根因在 **gl4es GL_SELECT CPU 仿真**：`copy_gl_array` 把 size=3 位置展开成 4 分量时 w 补 0（texcoord 版补 1，通用版漏）→ `vector_matrix` 平移列整项清零 → 变换退化 `P·R·v` → 远处块经负 w 翻号镜像进拾取窗 → 高亮套偏。修复落渲染器侧 render.c（w=1 补丁 + w 门 + z 带 + 近平面裁剪 + 三维 Liang-Barsky 一族），v9 终判全绿+用户实测拾取跟准星（截图 `research/evidence/bug2-v9-final-check.png`），定罪链全卷 `workorder-bug2-gl-select-pick.md`。Robot recenter 议题降级为潜在账（症状已消，attic 交接单不必开）；启动器侧零改动。
+- **同域连带结案**：Bug3（边界纹理模糊，渲染侧）、Bug8/9（云错位+fluff 移动跳动，渲染侧 STAGE_MATRIX 归属+FPE 精度族，含轮2 定罪翻案）修复全落 Seashore-Renderer 工作区，终版 so+APK 装机复验通过——详见 `workorder-bug6-9-batch.md`「Bug8 残留终判与结案」。两仓改动**未 commit**（明示才提交）。
 
 ## 9. 实体键盘/鼠标直通接口设计（桌面等效操控，2026-12-20 拍板）
 
@@ -438,3 +444,77 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 3. **逃生门**：「锁定鼠标在 Android 侧不合理」的顾虑对现状不成立（view 级 capture、系统托管、失焦自动释放、游戏请求驱动——非桌面式全局锁），但仍设用户出口：设置页轮补「禁用抓取」开关（强制 CURSOR_ENABLED，相对位移转绝对发送），随批 G 设置页轮挂账。
 
 **验收判据（真机+OTG 键鼠）**：c0.0.14a_08（C 后）/ in-20100223 / b1.7.3 三点——绝对模式准星跟手不漂；游戏抓取后视角连续不甩飞；滚轮切物品栏；侧键 4/5 映射；WASD+聊天 IME 往返（直通态↔文本态切换不漏键、不回弹）。
+## 10. 按键布局权威模型设计（2026-12-24 拍板）
+
+**议题**：触控按键布局能否由 MC 做权威数据驱动，对不同版本键位均可适配？
+
+**拍板：三层权威模型，MC 只对 action→键 权威**
+
+| 层 | 来源 | 权威内容 | 状态 |
+|---|---|---|---|
+| L1 | 字节码提取的 per-version profile（机器生成，非手写表） | 动作集、默认键、options 存储键名、可用性 | 挂账，待脚本原型 |
+| L2 | options.txt overlay | 用户改键差异 | 已在位（MCOptions FileObserver 热更 + refreshKey） |
+| L3 | 运行时 dump 真实 KeyBindingList | 含 mod 新增键的实际生效绑定 | Phase 3 愿望单（lwjglx 补丁面在手，成本低） |
+
+**权威切分铁律**：MC 拥有 action→键，启动器拥有 屏幕→action。布局文件只存 action ID（InputMap `key_key.forward` 体系），**永不快照原始键码**；用户在游戏内改键，布局标签自动跟随。
+
+**options.txt 非完全权威（四理由）**：① 只存"游戏注册过的绑定"子集，classic 干脆零键位项；② 存储键名跨时代漂移（`key_Forward:17` → `key_key.forward:17` → `key_key.forward:key.keyboard.w`）；③ 绑定表外的硬编码动作（F3、双击 sprint、鼠标语义）永不出现；④ 老版本点 Done/退出才落盘，mod 键要首次保存才写入。→ **默认值与动作集的真权威在代码常量**（用户方法，抽查实证）：
+
+- `src-minecraft-infdev-20100618/net/minecraft/client/GameSettings.java` L23-33：`new KeyBinding("Forward", Keyboard.KEY_W)` 一行同时给动作集+默认键+存储键名（`key_<description>` 式），并暴露 0618 独有动作 `Save location(RETURN)/Load location(R)`——手写表极易漏。
+- `src-minecraft-alpha-v1.0.5/net/minecraft/src/GameSettings.java` L34：`keyBindings[]` 数组才是该版本动作全集的权威声明（扫描以数组为准，字段面有 private 陷阱如 keyBindChat）。
+- classic 0.30：无 KeyBinding 类，键散在 `Minecraft`/`InputHandler` 的 case 常量与 GameMode 鼠标语义——唯一权威即代码常量。
+
+**L1 提取方法（挂账待开工）**：提取脚本扫 `minecraft-verification-analysis/src-minecraft` 反混淆树——有 KeyBinding 的版本正则 `new KeyBinding\("(.+?)", Keyboard\.(\w+)\)` + `keyBindings[]` 数组收全集；classic 单独规则抽 case 常量+鼠标语义；输出 per-version JSON 进 launcher assets。适配新版本=跑一遍脚本，可复现。若直接从字节码提取（不经反混淆树），常量是裸数字，仍属 LWJGL2 体系，`Lwjgl2Keycode` 现成可转 GLFW。
+
+**按键布局调整（用户拍板）**：仅**按键位置微调**（既有控件默认坐标小调），动作集结构不动。背景注：现默认布局面向现代 MC 动作集、**覆盖不全老版本**——legacy 覆盖不靠改默认布局，靠 L1 profile 可用集：该版本不存在的动作不进控件库、默认布局自动隐藏缺项；版本私有动作（0618 Save/Load、a1.x Toggle fog）由 profile 补增量控件。
+
+**既有地基（链路已搭一半）**：InputMap 语义 action ID 常量（`key_key.forward` 风格）；launcher 侧 `mapToKeycode/mapToControlEvent` 已兼容 `key.keyboard.*` 字符串与 LWJGL2 数字双格式；`MCOptions` 已监听 options.txt 热更。
+
+**坑账**：① `KeyBinding("Forward",…)` 的 description 是存储键名非语义 ID，description→action ID 对齐表需一次性人工审（Forward→MOVEMENT_FORWARD），之后机器用；② 挖掘/放置等鼠标动作不在 keybindings 体系，classic 左键=放置+破坏一键双职责——这部分永远启动器权威，勿硬塞 MC 数据驱动；③ 若既有布局文件存过原始键码，需一次迁移。
+
+**施工面（挂账，开工各待用户令）**：① 提取脚本 + JSON schema 原型（0.30/0618/a1.0.5/b1.7.3 四棵树验证）；② 默认布局按键位置微调（可用集隐藏规则随 L1 落地）；③ 布局文件 action ID 审计/迁移。与批 H（实体键鼠）同域不同面，互不阻塞。
+
+## 11. 版本带欠账盘查：2.8.2 → 2.9.3（2026-12-24 立案）
+
+**背景**：种子迁入钉 **ZL2 2.8.2**（11-06 发布，`edfbb30`）；上游 5 周内连发 **2.9（11-29）/ 2.9.1（12-05）/ 2.9.2（12-06）/ 2.9.3（12-12）** 四档，compare 实数 **251 commits / 300+ 文件（API 截断，实际更多）**——本文全部差集研究口径停留在 2.8.2，已构成系统性欠账。batch5 轮仅装过 2.9.3 APK 当视觉参照，工程盘查未做。
+
+**与我方 ★改动面直接重叠的上游变更（冲突热区）**：
+
+| 热区 | 上游动作 | 我方对应改动 |
+|---|---|---|
+| 渲染器系统 | `Renderers.kt`/`MobileGluesRenderer.kt`/`RendererInterface.kt` 全改，新增 `LoadedRenderer.kt`/`SimpleRendererInfo.kt`（#2259 启动时显示渲染器信息），`RendererConfigSession/Store` 重构 | 我们的 configSpec 全家桶（multidraw 有序选项等）与 `supportsSfpewByDefault` 面 |
+| 启动链 | `GameLauncher.kt`/`GameLaunchFlow.kt`/`JvmLauncher.kt`/`LaunchArgs.kt`/`handler/*` 全动 | ★LegacyInstall 注入面 + SFPEW 注入（GameLauncher L491-502） |
+| 下载引擎 | `Fetcher.kt` +52/-1（2.9.1 #2366「下载超时后任务不可中断」修复）、`BatchDownloader/TaskBatch/MinecraftDownloader` 动 | **Bug7 修复区（FileSink/DownloadTask）同文件邻域**；上游 #2366 或与我们 retryLimit 隐患评估相关 |
+| GLFW/SDL 桥 | `LWJGL/3.3.3+3.4.1 GLFW.java` +77/-18（2.9.1 #2346 GLFW→pojavexec Functions 指针路由）、`SdlBridge.kt`、**`libs/SDL-release.aar` 二进制换件**（#2363 SDL 更新 + 2.9.3「SDL OpenGL ES context 兼容性修复」） | ★sdl_hook.c、gl4es/MG 的 SDL  EGL 路径——2.9.3 的 ES context 修复与我们渲染线直接相关 |
+| 设置持久层 | `AllSettings.kt` **删除拆分为 6 文件**（#2240） | 我方所有新增 setting 挂载点 |
+| 内置 JRE | 四档全更（Internal-17: 17.0.10→**17.0.21.1**、21→21.0.13.1、8→1.8.0_482） | 老版本 AWT/legacyfix 跑的正是这套 JRE，行为可能随 JDK 补丁漂移 |
+| 版本目录 | `assets/game/versions.txt` +20/-1 | 烘焙表对账基线 |
+
+**其他值得吃的上游件**：2.8.1 #2177 内置组件 SHA-1 manifest 校验（我们 components 注入面受益）；2.9.1 #2356 Java 环境损坏回退；2.9.2 #2381 上游自己 revert 了「导致部分系统崩溃」的实验件——提示 2.9.1 带雷，追平目标应 ≥2.9.3。
+
+**同步策略选项（待定夺）**：
+- **甲·整带 rebase 到 2.9.3**：一次吃满，但热区全撞——我方 ★改动需逐区重落（渲染器/启动链/下载引擎三处是硬骨头），工程量≈一次小型 rebase 建仓；
+- **乙·定向 cherry-pick**：只吃 SDL ES context 修复（2.9.3）、GLFW 路由（若与 PoC 冲突面小）、Fetcher 中断修复、JRE 更新；欠账继续滚，冲突面最小；
+- **丙·先盘后决**：clone 上游打 `2.8.2..2.9.3` 逐 commit 热区标注卷（尤其 MobileGluesRenderer/GLFW/SDL 三处的 patch 原文），再定甲/乙——补上「基础研究落后」的欠账本身。
+
+**纪律沉淀**：rebase 路线的可持续性取决于追平节奏——建议本轮定了策略后，把「上游版本带盘查」固化为周期性动作（上游月更 2 档的节奏）。
+
+### 11.1 实地盘查发现（2026-12-24，`reference/ZalithLauncher2` 已更 2.9.3=`a82ffd63b`，本地 git 净 diff 口径）
+
+compare API 的 300 文件是「历史触碰面」，**tag 间净 diff 才是真冲突面**，实测小得多：
+
+| 热区 | 净 diff（2.8.2→2.9.3） | 判读 |
+|---|---|---|
+| **FileSink.kt（Bug7 修复区）** | **零漂移** | 上游没碰；我们的修复无冲突 |
+| Fetcher.kt | +53：不可达源 300s TTL 黑名单+候选排序（防每文件吃连接超时） | 与 Bug7 正交，纯增益，建议吃 |
+| MobileGluesRenderer.kt | **+4**：`getMinMCVersion`——SFPEW 关→最低 1.17（1.17 前无 FPE） | 上游自己确认了 SFPEW=老版本兼容来源（与我方矩阵判读互证）；增量小，建议吃 |
+| Renderers.kt | +4：`setCurrentRenderer` 返回 RendererInterface | 琐碎 |
+| GameLauncher.kt | **+106（最大热区）**：初始化即设渲染器（f6f8327c6）+渲染器信息展示+JRE 回落+PanVK | ★SFPEW 注入面（L491-502）落在此文件，重落主战场 |
+| GLFW.java | +95：限帧忙等修复+内核唤醒补偿+解绑防护（c33cff53f）；**PR#2346 Functions 路由已 revert（6d0d288d4）** | 2.9.1 的激进重构上游自己回滚了（2.9.2 #2381「部分系统崩溃」）；剩余为稳态修复，对 legacy 路径是红利非冲突 |
+| SDL-release.aar / lwjgl-3.4.1-natives.aar | 二进制换件（f6436a441 **SDL OpenGL ES context 兼容性修复**+c6e233d82 JNI 注册/设备枚举+0570d599a shaderc SPV 符号） | **2.9.3 的 SDL ES context 修复与 gl4es/MG 渲染线直接相关，最高优先吃** |
+| 设置持久层 | AllSettings 拆 6 文件（#2240） | 机械性大改，我方新增 setting 挂载点需迁移 |
+| JRE assets | 四档 tar.xz 全更（17.0.10→17.0.21.1 等） | 老版本 AWT 行为基线漂移，追平后需回归 0618/0630 |
+
+**策略更新**：净冲突面收敛到 GameLauncher.kt(+106) + 设置层拆分迁移 + JRE 回归三处，比 compare 初判乐观——**甲（整带 rebase 到 2.9.3）可行性显著上升**；即便走乙（cherry-pick），必吃件清单=SDL aar 换件、Fetcher、getMinMCVersion、GLFW 限帧修复、JRE 更新。
+
+**同期 reference 军械库状态**：`reference/MobileGlues`（HEAD `e341beb`，源码线停在 2.0.1 RELEASE，无 tag）+ `reference/SimpleFPEWrapper`（HEAD `566fb5f`，LGPL-3.0 官方仓，早前「无源」误判已正）——Bug10 审计与 SFPEW 交互案（probe -1 降级）均有源可依。
