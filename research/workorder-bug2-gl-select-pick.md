@@ -136,9 +136,9 @@ Java 侧 v6 同步加打印：`LWJGLX-Pick beforePersp args=[fovy,aspect,n,f]`�
 - v9 日志终判全绿：`r0[3]=1.00`（补丁生效）、`nonzero=8101/pass`（每轮有命中）、`vtxF=128088 vs vtxB=16`（旧全拒翻案）、`minposW=0.80`（正常块距）、命中块 (131,32,86) 与玩家位 mvT≈(133.5,34.6,83.8)±3 吻合。
 - 用户实测确认拾取跟准星；截图 `research/evidence/bug2-v9-final-check.png`（准星正贴石砖块）。
 - **Bug2 根因一句话**：gl4es select 仿真用 `copy_gl_array` 把 size=3 位置展开成 4 分量时 **w 补 0**（texcoord 版补 1，通用版漏），致 `vector_matrix` 平移列 `a3·m[12..14]` 整项清零，变换退化为 `P·R·v`——远处块经负 w 翻号镜像进拾取窗 → 高亮套到偏离准星的近块。上游 gl4es 原生缺陷，所有 gl4es 系共同继承。
-- 探针已全部移除（render.c SEA-*；lwjglx Project/Display/Mouse/GLFWInputImplementation/CallbackBridge；input_bridge_v3.c；gl_bridge.c；build.gradle.kts 注释改写），正式修复（w 门/近平面裁剪/三维 Liang-Barsky/SH 近裁剪/盒角修正/窗口深度/w=1 补丁）核验保留。终版 so+双版本 jar+APK 已重打装机（Success），待无探针版冒烟。两仓改动均未 commit。
+- 探针已全部移除（render.c SEA-*；lwjglx Project/Display/Mouse/GLFWInputImplementation/CallbackBridge；input_bridge_v3.c；gl_bridge.c；build.gradle.kts 注释改写），正式修复（w 门/近平面裁剪/三维 Liang-Barsky/SH 近裁剪/盒角修正/窗口深度/w=1 补丁）核验保留。终版 so+双版本 jar+APK 已重打装机（Success）。**★收口（2026-12-25）**：无探针终版冒烟全绿（c0.0.13a 拾取/拖拽、c0.30 键盘、a1.0.5/b1.7.3 主渲染，用户实测）；两仓已 commit（渲染仓 `60016fe`，启动器仓 `d9804b0`）。
 
-## 七、修好后本侧待办（Seashore-Launcher）
+## 七、修好后本侧待办（Seashore-Launcher）〔★2026-12-25 全部销账：探针已清、终版重打装机、§8.14/plan.md/THIRD_PARTY_NOTICES 已过账、两仓已 commit〕
 - 移除全部 ★Seashore-debug 探针：render.c `SEA-PICK*`；lwjglx `Project.gluPickMatrix/gluPerspective`；`Display.create/grabMouse/cb#`、`Mouse poll/scpos`、`CallbackBridge sendCursorDelta`、`gl_bridge.c make_current`、`input_bridge_v3.c native#/pump#`；
 - 重打双版本 jar + so + APK 终验；
 - 过账 §8.14、plan.md、THIRD_PARTY_NOTICES；本轮全部改动未 commit（明示才提交）。

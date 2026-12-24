@@ -420,7 +420,7 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 
 - **Bug1 已修已验**：Keyboard/Mouse.java 双版本覆写入仓+★放宽（`Display.getWindow()!=0` 放行），`lwjglxPatched` 注入面扩三类×双版本，jar 字节码已验；真机 c0.30 可启动。
 - **Bug2 翻案+真凶结案**：Robot.mouseMove no-op 假说**非现行犯**——真根因在 **gl4es GL_SELECT CPU 仿真**：`copy_gl_array` 把 size=3 位置展开成 4 分量时 w 补 0（texcoord 版补 1，通用版漏）→ `vector_matrix` 平移列整项清零 → 变换退化 `P·R·v` → 远处块经负 w 翻号镜像进拾取窗 → 高亮套偏。修复落渲染器侧 render.c（w=1 补丁 + w 门 + z 带 + 近平面裁剪 + 三维 Liang-Barsky 一族），v9 终判全绿+用户实测拾取跟准星（截图 `research/evidence/bug2-v9-final-check.png`），定罪链全卷 `workorder-bug2-gl-select-pick.md`。Robot recenter 议题降级为潜在账（症状已消，attic 交接单不必开）；启动器侧零改动。
-- **同域连带结案**：Bug3（边界纹理模糊，渲染侧）、Bug8/9（云错位+fluff 移动跳动，渲染侧 STAGE_MATRIX 归属+FPE 精度族，含轮2 定罪翻案）修复全落 Seashore-Renderer 工作区，终版 so+APK 装机复验通过——详见 `workorder-bug6-9-batch.md`「Bug8 残留终判与结案」。两仓改动**未 commit**（明示才提交）。
+- **同域连带结案**：Bug3（边界纹理模糊，渲染侧）、Bug8/9（云错位+fluff 移动跳动，渲染侧 STAGE_MATRIX 归属+FPE 精度族，含轮2 定罪翻案）修复全落 Seashore-Renderer，终版 so+APK 装机复验通过，无探针终版冒烟全绿（2026-12-25 用户实测销账）——详见 `workorder-bug6-9-batch.md`「Bug8 残留终判与结案」。两仓已 commit（渲染仓 `60016fe`，启动器仓 `d9804b0`）。
 
 ## 9. 实体键盘/鼠标直通接口设计（桌面等效操控，2026-12-20 拍板）
 
