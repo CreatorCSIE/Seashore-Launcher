@@ -2,7 +2,7 @@
 const fs = require('fs');
 const https = require('https');
 
-const bake = JSON.parse(fs.readFileSync('e:/4k/github-projects/Seashore-Launcher/ZalithLauncher/src/main/assets/game/legacy_version_archive.json', 'utf8'));
+const bake = JSON.parse(fs.readFileSync('<repo>/ZalithLauncher/src/main/assets/game/legacy_version_archive.json', 'utf8'));
 const missing = bake.entries.filter(e => e.jar && !e.jar.sha1).map(e => e.id);
 console.log('缺 sha1 条目数:', missing.length);
 
@@ -32,7 +32,7 @@ function fetchJson(url, timeoutMs = 20000) {
     }
   });
   await Promise.all(workers);
-  fs.writeFileSync('e:/4k/github-projects/Seashore-Launcher/research/bug7-forensics/v2-probe-results.json', JSON.stringify(results, null, 1));
+  fs.writeFileSync('<repo>/research/bug7-forensics/v2-probe-results.json', JSON.stringify(results, null, 1));
   const ok = Object.values(results).filter(r => r.sha1 && r.size).length;
   const noSha = Object.entries(results).filter(([, r]) => r.status === 200 && !r.sha1).map(([id]) => id);
   const bad = Object.entries(results).filter(([, r]) => r.status !== 200).map(([id, r]) => `${id}(${r.status})`);

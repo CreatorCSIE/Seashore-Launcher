@@ -5,9 +5,9 @@ const https = require('https');
 const crypto = require('crypto');
 const http = require('http');
 
-const bake = JSON.parse(fs.readFileSync('e:/4k/github-projects/Seashore-Launcher/ZalithLauncher/src/main/assets/game/legacy_version_archive.json', 'utf8'));
+const bake = JSON.parse(fs.readFileSync('<repo>/ZalithLauncher/src/main/assets/game/legacy_version_archive.json', 'utf8'));
 const targets = ['a1.2.0','b1.6-test_build_3','b1.3-pcgamer_demo','b1.9-pre4-1434','12w05a-1454','12w05a-1542','12w32a-1533','13w02a-101431','13w02a-110047','13w04a-281033','13w04a-241349','1.5-pre-121034'];
-const names = fs.readFileSync('e:/4k/github-projects/Seashore-Launcher/research/bug7-forensics/v2-names.txt', 'utf8').trim().split(/\r?\n/).map(decodeURIComponent);
+const names = fs.readFileSync('<repo>/research/bug7-forensics/v2-names.txt', 'utf8').trim().split(/\r?\n/).map(decodeURIComponent);
 
 function get(url, binary = false, timeoutMs = 60000) {
   return new Promise((resolve, reject) => {
@@ -60,5 +60,5 @@ function get(url, binary = false, timeoutMs = 60000) {
       console.log(id, 'DOWNLOAD FAIL:', err.message);
     }
   }
-  fs.writeFileSync('e:/4k/github-projects/Seashore-Launcher/research/bug7-forensics/v2-match-results.json', JSON.stringify(out, null, 1));
+  fs.writeFileSync('<repo>/research/bug7-forensics/v2-match-results.json', JSON.stringify(out, null, 1));
 })();

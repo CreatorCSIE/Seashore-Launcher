@@ -1,7 +1,7 @@
 # Seashore-Launcher — QCL/Android 壳调研纪要
 
 > 2026-10-28 自 Attic-Minecraft-Launcher 会话探讨落档（plan.md L339「Android 第三壳调研」条的展开，该条本体尚未改写，等崩溃界面落地闸门）。
-> 取证面：QCL 源码稀疏检出（分支 1.5.7）于 `e:\4k\github-projects\Attic-Minecraft-Launcher\reference\Quanta-Craft-Launcher`（blob:none + sparse，只含源码目录，JRE/so 资产未拉）；legacyfix 源码于同项目 `reference\legacyfix`（v3 @ 6ed9e82）。
+> 取证面：QCL 源码稀疏检出（分支 1.5.7）于 `<projects>/Attic-Minecraft-Launcher\reference\Quanta-Craft-Launcher`（blob:none + sparse，只含源码目录，JRE/so 资产未拉）；legacyfix 源码于同项目 `reference\legacyfix`（v3 @ 6ed9e82）。
 
 ## 0. 结论一句话
 
@@ -317,7 +317,7 @@
 2. **版本轴**：设备 Holy = `libgl4es_114.so`（1.1.4 系）；CHANGELOG 实锤 **1.1.6 有 "Fixed many issues with VAO and VBO"**——恰是 §20 嫌疑 A 的领地，用 1.1.7 编 trace 可能"病已自愈"误判。1.1.2 的 merger 改进/GL_BGRA VA 均在 1.1.4 之前，基线一致。
 3. 两渲染器同复现（§13）→ 共同祖先代码取证成立，且 Phase1 覆盖对象可换 **Holy 的 so**（同目录），不必碰 NG。
 
-**工具链账**：NDK r30 = `D:\Android\Sdk\ndk\30.0.16248370`（便携版，不走 PATH，一切用绝对路径）；cmake 3.29.3 + ninja 1.12.1 来自 `D:\mingw64\bin`（宿主无关，MinGW 的 gcc 与 VS BuildTools 均不参与——编译器 = NDK clang）。`ANDROID_HOME` 未设，SDK = `D:\Android\Sdk`。
+**工具链账**：NDK r30 = `<android-sdk>\ndk\30.0.16248370`（便携版，不走 PATH，一切用绝对路径）；cmake 3.29.3 + ninja 1.12.1 来自 `<mingw64>\bin`（宿主无关，MinGW 的 gcc 与 VS BuildTools 均不参与——编译器 = NDK clang）。`ANDROID_HOME` 未设，SDK = `<android-sdk>`。
 
 **构建入口 = ndk-build，非 CMake**：1.1.4 的 CMakeLists **没有 ANDROID 分支**（链接缺 `glx_init/FreeFBVisual/BlitEmulatedPixmap` + `__android_log_vprint`——Android 路走的是 `Android.mk`，Pojav 当年同款）。CMake 路另需 `-include include/android_debug.h -DNOX11 -DNO_GBM` 才能对齐（android_debug.h 声明 log 接口并把全部 printf 重定向 logcat "LIBGL" tag——trace 输出通道天然就位）。本地改动三处（全部只记在 clone 里，不 commit）：
 - `Android.mk`：`LOCAL_MODULE := gl4es_114`（产物名=设备 so 名）+ 去 `-DSTATICLIB` + `BUILD_STATIC_LIBRARY→BUILD_SHARED_LIBRARY`
@@ -326,7 +326,7 @@
 **构建命令**（cwd = `reference/gl4es-1.1.4`）：
 
 ```powershell
-& 'D:\Android\Sdk\ndk\30.0.16248370\ndk-build.cmd' NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=Android.mk NDK_APPLICATION_MK=Application.mk
+& '<android-sdk>\ndk\30.0.16248370\ndk-build.cmd' NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=Android.mk NDK_APPLICATION_MK=Application.mk
 ```
 
 **冒烟 PASS（未打 trace 补丁）**：`libs/x86_64/libgl4es_114.so` = 1.2MB；SONAME=`libgl4es_114.so`；NEEDED 仅 dl/log/c/m（gl4es 走 dlopen 取 GLES，无 libGLESv2 硬依赖）；`glBegin/glColor4f/glVertex3fv/glDrawArrays` 导出齐。坑一枚记账：1.1.4 `logs.c` 裸用 `__android_log_vprint` 靠 Android.mk 的 `-include android_debug.h` 兜底，NDK r30 clang 已把隐式声明升 error——**CMake 路必挂，ndk-build 路天然活**。
@@ -507,7 +507,7 @@ TRW 探针版（1223064B）16:50 部署；第一轮 logcat 后台进程 17:23 �
 
 **责任定位**：TRPC 的 28/4 不是游戏直接调用，而是 **gl4es `glInterleavedArrays` 自拆 pointer**（gl4es.c L167-170）：`case GL_C3F_V3F: color=3; vert=4;`。vert=4 → `stride=tex*4+color*4+normal*4+vert*4` 误算 12+16=**28**（规范 C3F+V3F=6 float=24B），且 vertex size=4、偏移 +12，与 TRPC 观测逐位吻合。全 switch 其余格式（T2F_C3F_V3F=32、C4UB_V3F、T2F_V3F 等）均核对无误，**仅此一处 typo**。**上游溯源（已证）**：raw.githubusercontent ptitSeb/gl4es **v1.1.4** 同文件同分支亦为 `vert = 4`（本地 WebFetch 核对 L146-149）→ **真实上游 bug，非本仓库注入**，OpenGL 1.2 附录表 C3F_V3F=6 float/24B，正确值 `vert=3`。
 
-**游戏侧调用点（源码回源，E:\4k\github-projects\minecraft-verification-analysis\src-minecraft）**：`LevelRenderer.renderClouds`（0.0.14a_08 树 L250-263）云层下蓝色垫层 plane：`tesselator.color(0.5F,0.8F,1.0F)` + `vertex(x, depth+10, z)`，±2048 步长 512——与 TRV6 观测色值、y=74、tile 尺寸**字面全等**。Tesselator 数据驱动 mode：`hasColor && !hasTexture → GL11.glInterleavedArrays(GL_C3F_V3F, 0, buf)`，全游戏唯一 color-only 大 plane 调用方。
+**游戏侧调用点（源码回源，<projects>/minecraft-verification-analysis\src-minecraft）**：`LevelRenderer.renderClouds`（0.0.14a_08 树 L250-263）云层下蓝色垫层 plane：`tesselator.color(0.5F,0.8F,1.0F)` + `vertex(x, depth+10, z)`，±2048 步长 512——与 TRV6 观测色值、y=74、tile 尺寸**字面全等**。Tesselator 数据驱动 mode：`hasColor && !hasTexture → GL11.glInterleavedArrays(GL_C3F_V3F, 0, buf)`，全游戏唯一 color-only 大 plane 调用方。
 
 **版本窗口四树复核（用户报告合龙，雾为共变混杂）**：
 - 0.0.13a_03 干净：**无 renderClouds**（grep 0 hits）→ 从不触发 GL_C3F_V3F 路径，与雾模式无关

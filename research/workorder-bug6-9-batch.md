@@ -39,9 +39,9 @@
 ### 改判结论：**根因 = legacyfix AppletLauncher 双开缺陷；原「shutdown join 超时=双开来源」系误判**
 
 1. **装包反证链**：attic.15（Part A/B 运行时确认生效）装机后 0630 仍 crash（22:27 exit / 22:43 SIGSEGV）；23:03 轮 Part C 命中（`neutralized in s`，修掉初版 7 字节偏移 bug 后）仍 ISE——A/B/C 全开都拦不住，说明线程 B 来源不在 teardown 侧。
-2. **真凶现形**：游戏日志 applet 参数读取成双（两实例各跑 init）但 `Main:` 仅一条 → [AppletLauncher.launch()](file:///E:/4k/github-projects/legacyfix-attic/common/src/main/java/uk/betacraft/legacyfix/applet/AppletLauncher.java) 的 fall-through：`--appletClass` 显式 launchEntry 成功后不 return，继续落入候选循环对同类再 launchEntry；而 `AppletFrame.launch()` 自上游 decd643 起就是非阻塞的（init/start 即返回，DeAWT 态连 setVisible 都跳过）。`mcThread` 是 per-instance 字段，实例级守卫天然拦不住跨实例双开。
+2. **真凶现形**：游戏日志 applet 参数读取成双（两实例各跑 init）但 `Main:` 仅一条 → [AppletLauncher.launch()](file:///<projects>/legacyfix-attic/common/src/main/java/uk/betacraft/legacyfix/applet/AppletLauncher.java) 的 fall-through：`--appletClass` 显式 launchEntry 成功后不 return，继续落入候选循环对同类再 launchEntry；而 `AppletFrame.launch()` 自上游 decd643 起就是非阻塞的（init/start 即返回，DeAWT 态连 setVisible 都跳过）。`mcThread` 是 per-instance 字段，实例级守卫天然拦不住跨实例双开。
 3. **上游定性**：潜伏设计缺陷（fall-through 隐含「launchEntry 阻塞」假设，与实现矛盾）。上游从未触发：`--appletClass` 实际只用于候选表外的类（循环空转 ClassNotFound，不起第二实例）。桌面端同样零免疫——真双开照样被 exitAfterRun `System.exit(0)` 连坐，「桌面容忍」实为「没人走过这条路」。
-4. **★Seashore 引信**：烘焙模板给 applet 形态无条件注入 `--appletClass`（[LegacyInstall L75](file:///e:/4k/github-projects/Seashore-Launcher/ZalithLauncher/src/main/java/com/seashore/launcher/game/download/game/LegacyInstall.kt#L75)），infdev 族取值恰=候选[0] → 每次启动必双开。不能反向撤参数：烘焙表 `com.mojang.rubydung.RubyDung`/`com.mojang.minecraft.RubyDung`/`"M"` 条目依赖显式指名。
+4. **★Seashore 引信**：烘焙模板给 applet 形态无条件注入 `--appletClass`（[LegacyInstall L75](file:///<repo>/ZalithLauncher/src/main/java/com/seashore/launcher/game/download/game/LegacyInstall.kt#L75)），infdev 族取值恰=候选[0] → 每次启动必双开。不能反向撤参数：烘焙表 `com.mojang.rubydung.RubyDung`/`com.mojang.minecraft.RubyDung`/`"M"` 条目依赖显式指名。
 5. **判决实验（两轮对照）**：
    - 23:08 轮（双开修复+A/B/C）：0630 正常进游戏，autosave/皮肤全绿，SIGQUIT dump「Minecraft main thread」恰 1；
    - 23:33 对照轮（`-Dlf.edtTeardown.disable=true`，只留双开修复）：**同样正常**——翻动风暴独立致死推演被否（hide 路径不级联 canvas removeNotify，removeNotify 仅 dispose 触发；原 EDT 边实为 B 的 crash-panel dispose 链牵出）。
@@ -85,7 +85,7 @@
 ### 修复轮（2026-12-24 00:00-00:30，A+B 已实施）
 
 - **哈希源（用户指定）**：betacraft v2 清单 `https://files.betacraft.uk/launcher/v2/assets/jsons/`（ImprovedJsons v1.0.0，2026-06-07 版）；
-- **A（代码）**：[FileSink.kt](file:///e:/4k/github-projects/Seashore-Launcher/ZalithLauncher/src/main/java/com/seashore/launcher/game/download/engine/FileSink.kt#L44-L53) 构造里空串 sha1 归一为 null，与 existingFileValid 语义对齐——防未来任何空哈希数据再引爆；
+- **A（代码）**：[FileSink.kt](file:///<repo>/ZalithLauncher/src/main/java/com/seashore/launcher/game/download/engine/FileSink.kt#L44-L53) 构造里空串 sha1 归一为 null，与 existingFileValid 语义对齐——防未来任何空哈希数据再引爆；
   - **fail-open 逃生门处置（用户质询轮，方案 2）**：归一为「不校验」是有意的 fail-open，构造处对空哈希打 `Logger.warning(TAG, "Blank checksum provided for ...; integrity check skipped")` 留痕——缺哈希数据可从日志审计，不静默裸奔；
   - 数据纯度复核：v2 仅作烘焙期索引/交叉验证，写入表的 sha1/size 全部经烘焙表原 url 实测/HEAD 复核（287/287 Content-Length 一致），运行时零新增源依赖；
 - **B（数据）**：
@@ -187,37 +187,11 @@
 - Bug8/9：渲染器侧主责（gl4es），定罪链在本卷做（源码+取证），修复转交渲染侧（同 Bug3 流程）；
 - 优先级建议：Bug7（装机可用性）> Bug6（版本面）> Bug8 > Bug9。
 
+
 ---
 
-## 第二线盘查卷（2026-12-24，ZL2 渲染器真机矩阵 + Mesa/Zink/MobileGlues 仓库版图）
+## 第二线盘查卷（2026-12-25 迁出）
 
-### 真机矩阵（用户实测，联发科/Mali-G610 平台）
-
-| 渲染器 | 结果 | 判读 |
-|---|---|---|
-| MobileGlues 内置 | ⚠️ 短程能跑（GL4.0 对老版本可用），有性能损耗+**GPU 慢漏**；0618 特例=10-20s OOM（见 Bug10） | 内置件 SFPEW 默认开（`supportsSfpewByDefault=true`）= 老版本兼容来源；唯一「GL4.0+全系」现成件；**LGPL-2.1 开源可修**（早前「闭源」系误判已更正） |
-| VirGL | ❌ 全系灰屏 | **预期内**：virtio-gpu 是 VM guest 驱动，真机无 host，不立案 |
-| Freedreno | ⚠️ 能跑，进世界 JVM 级崩溃 | **预期内**：Adreno 专属驱动 × 联发科 Mali 平台错配（与「Adreno 需 Turnip」同族谱），不立案 |
-| Panfrost | ⚠️ 能跑，损耗≈Zink | **关键对照**：同属 Mesa 栈，损耗同源 = Mesa GL-on-Vulkan 在 Mali 的架构层固有成本，非 Kopper shim 或 23.0.4 基线特有 |
-| MobileGlues 外置 | ❌ 需开 SFPEW，性能低下+纹理泄露/偏移+垃圾色 | 格式转换层失配典型症状，此路线判死——**★判死成色存疑（2026-12-24 版本带复核）**：设备实装插件=**1.3.4**（versionCode 1340，2026-05-14 更件，2025-04-25 首装），落后三代（1.3.5/2.0.0/2.0.1.1）；而内置件=2.0.1 代——**外置行的烂症状测在旧代上，判死需在 2.0.1.1 插件复测后才能钉死** |
-
-**SFPEW 口径修正**：早前 QCL 记录「MG 插件跑 0618 黑屏（GL1.x 固定管线不被转译）」系**未开 SFPEW** 态；开了即外置行现象（能跑但烂）。三态自洽：黑屏（无 SFPEW）→ 带伤能跑（外置 SFPEW）→ 相对最稳（内置全托管配置）。**注**：三态对照里「外置 vs 内置」混着 1.3.4 vs 2.0.1 的版本差（双变量），「内置相对最稳」暂不能全记在托管模式头上——待外置吃 2.0.1.1 复测拆变量。
-
-### Bug10 立案：内置 MG × 0618 = GPU 对象泄漏 OOM（2026-12-24 实机三轮取证）
-
-- **★2026-12-25 移出成独立卷**：全卷（立案取证/A-B-C 隔离/C++ 静态审计第一轮/内置件版本对账/纪律与缓解）见 `workorder-bug10-mg-gpu-leak.md`，后续过账以新卷为准。
-
-### 仓库版图（第二线施工地图）
-
-- **Zink/Kopper 本体 = Mesa 上游**（gitlab.freedesktop.org/mesa/mesa；`src/gallium/drivers/zink` + EGL kopper 后端已上游化，Haiku patchset 为旁证）；
-- **Android 预制件线**：PojavLauncherTeam/osmesa-zink-builder（OSMesa+Zink 构建 CI 壳，产物形态与 components 注入面对齐）；FCL 走 `kopper-zink-release.aar` 打包件；我们/ZL2 的 `libglxshim.so+libEGL_mesa.so` 同谱系，设备实锤 **Mesa 23.0.4**；
-- **姊妹项目 MobileGL（`MobileGL-Dev/MobileGL`，LGPL-3.0，「为何没人接入」案）**：同团队的重型全实现——桌面 **GL 4.6 Core** 完整状态机+双后端（Espryt=DirectGLES 默认 / **Magma=DirectVulkan**）+ MG_Pipe/MG_Remote 分进程渲染（甚至 TCP 远端出图、GBM/dma-buf、Windows/macOS 面）。**并非无人接入**：用户指南实证 ①存在内置 MobileGL 的 FCL 构建；②兼容 FCL 渲染器插件格式（`setup/android-plugin.md`），接入面与 MG 插件位同型。冷门真因：**零预编译件**（「ships no prebuilt binaries」，文档命令还钉在 `feat/disaggregated` 开发分支=移动靶）、定位是通用驱动研究项目而非 Minecraft 成品（无 MG 那套 config.json/ANGLE/FSR/multidraw 降级启动器接口面）、Minecraft 场景 MG 已够用。**对我方价值**：Magma 后端=Mali 上 GL-on-Vulkan 的**另一条实现**（与 Mesa zink 第二线同架构族，且出自熟 Mali 坑的团队）——第二线预探清单+1；Bug10 插桩件若审出 MG 固有病，MobileGL-Espryt 可作换引擎备胎候选。
-- **MobileGlues 三路径**：官方 = MobileGL-Dev 引擎（源码仓 LGPL-2.1 开源、无 tag；二进制发行在 `MobileGlues-release` 仓，插件 APK=`com.fcl.plugin.mobileglues`，RendererPluginManager L144 探测）；内置 = 同 .so 收编进启动器组件链（版本钉死 + MG_DIR_PATH 全托管 config.json + customGLVersion 3.2~4.6/ANGLE 四态/multidraw 降级链/FSR1 全家桶）；外置 = 插件路线（判死——待 2.0.1.1 插件复测，原判死测在 1.3.4 旧代上）。**授权注记**：内置再分发依赖作者授权，对外分发前查声明。
-
-### 开线判据与修正结论
-
-1. **23.0.4 是血泪钉不是懒惰钉**：社区实证 mesa 24.0.8 modern zink 在 Mali 上 segfault（Termux/Pojav fork 同题帖）——「升基线白捡红利」作废；第二线真命题 = **把 modern zink 修到 Mali 可用+性能可接受**，研究本身即工作；
-2. Panfrost≡Zink 损耗同源 ⇒ 开源 Mesa 线性能天花板在架构层，短期无解；
-3. 岔路定型：**开源性能解（等/修 Mesa 上游）** vs **闭源现成件（MobileGlues 内置，GL4.0 全系但不可修）**；
-4. 施工形态（若开线）：初始只 fork osmesa-zink-builder（Mesa 保持版本指针，升级=改一行）；遇上游没有的 patch 需求才建 seashore-mesa，按当时 tag 切基线；**开线第一查** = builder 的 mesa 源指针指向上游还是 Pojav 自有 fork；
-5. 触发条件不变：gl4es 主路线遇到修不动的 GL3.3+ 需求才开线；23.0.4 老件保留当 Zink 预言机基线继续服务分诊。
+- 渲染器真机矩阵 / Mesa·Zink·MobileGlues 仓库版图 / 开线判据 / ShirosakiMio 插件拆解 / 归因分层：见 [workorder-renderer-line2.md](./workorder-renderer-line2.md)；
+- Bug10（内置 MG × 0618 GPU 泄漏）：见 [workorder-bug10-mg-gpu-leak.md](./workorder-bug10-mg-gpu-leak.md)；
+- 取证目录不变：research/renderer-matrix/。

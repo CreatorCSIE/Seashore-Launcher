@@ -47,8 +47,8 @@ SEA-PICK pass=26880..28200 hits=4 mvp=[-257.7,242.5,56990.7,-16633.0]
 
 | 位置 | 缺陷 |
 |---|---|
-| [select_transform L197-206](file:///e:/4k/github-projects/Seashore-Renderer/src/gl/render.c#L197-L206) | 除以 `a[3]` 得 NDC，**不检查 w>0**；w 符号丢失后仅靠 x/y 无法区分前后景 |
-| [select_point_in_viewscreen L208-217](file:///e:/4k/github-projects/Seashore-Renderer/src/gl/render.c#L208-217) | 只测 `x,y∈(-1,1)`，**不测 `z∈(-1,1)`**（近平面/远平面/深度带全缺） |
+| [select_transform L197-206](file:///<projects>/Seashore-Renderer/src/gl/render.c#L197-L206) | 除以 `a[3]` 得 NDC，**不检查 w>0**；w 符号丢失后仅靠 x/y 无法区分前后景 |
+| [select_point_in_viewscreen L208-217](file:///<projects>/Seashore-Renderer/src/gl/render.c#L208-217) | 只测 `x,y∈(-1,1)`，**不测 `z∈(-1,1)`**（近平面/远平面/深度带全缺） |
 | select_segment / select_triangle（L219-285） | 继承同一缺陷：端点/线段测试无 w 门、无 z 裁剪 |
 | push_hit（L41-73） | 次要：`glLoadName` 出 hit（L183）与真 GL「pop 才出记录」边界语义有差，face 归因可能错位一格；主罪修完后若仍有 face 偏差再处理 |
 
@@ -69,7 +69,7 @@ SEA-PICK pass=26880..28200 hits=4 mvp=[-257.7,242.5,56990.7,-16633.0]
 
 ### 1. 消费方实测（GL_SELECT 使用面普查，90 个反混淆源码树）
 
-对 `E:\4k\github-projects\minecraft-verification-analysis\src-minecraft` 全树 grep `GL_SELECT|glRenderMode|glSelectBuffer`：
+对 `<projects>/minecraft-verification-analysis\src-minecraft` 全树 grep `GL_SELECT|glRenderMode|glSelectBuffer`：
 
 - **命中（有 GL 拾取）**：**pre-classic pc-132011、pc-132128、pc-152252、pc-161148** + **classic c0.0.11a、c0.0.12a_03、c0.0.13a_03、c0.0.14a_08、c0.0.15a、c0.0.16a_02、c0.0.17a、c0.0.18a_02、c0.0.19a_04、c0.0.20a_01**（+ **c0.0.20a_02**，实测确认；分析仓库缺该树故 grep 未覆盖）；
 - **机制换代（diff 定罪）**：c0.0.21a 起 GL 选择拾取整体删除，改为纯 CPU DDA 射线（Minecraft.java L787-801 由 yaw/pitch 三角函数构造 5.0F 射线 → `Level.clip` 体素行进，L700-758 返回 HitResult+face）。**0.0.21a+ 的拾取与 GL 矩阵/视口/select 仿真零耦合，对本修复结构性免疫**；
@@ -128,7 +128,7 @@ Java 侧 v6 同步加打印：`LWJGLX-Pick beforePersp args=[fovy,aspect,n,f]`�
 
 ### 6. v8 定罪（根因实锤）：select 顶点 w 分量被 copy_gl_array 补 0 → 平移列整项清零
 - `SEA-RAW E #1-12`：`r0=[144,32,125,0.00]`——**原始顶点 w=0**（块整数世界坐标 ✓ 几何来源正确）；`dirty=1` 时缓存待重算、`dirty=0` 时 `cachedT==P·mvT` 逐位吻合 → **矩阵链/缓存/dirty 全部无罪**，v6/v7 的「平移缺席」是下游症状。
-- 机制链：Tesselator `glInterleavedArrays(GL_V3F)`（size=3）→ `glDrawArrays(GL_QUADS,4)` → drawing.c `glDrawElementsCommon` 把 QUADS 展开成 6 索引 → `select_glDrawElements` → [copy_gl_array L38-47](file:///e:/4k/github-projects/Seashore-Renderer/src/gl/array.c#L38-L47) 对 width 之外分量 **补 0**（texcoord 版对 `j==3` 补 1，通用版没有）→ `vector_matrix` 的 `a3·m[12..14]=0` → 变换退化为 `P·R·v`。
+- 机制链：Tesselator `glInterleavedArrays(GL_V3F)`（size=3）→ `glDrawArrays(GL_QUADS,4)` → drawing.c `glDrawElementsCommon` 把 QUADS 展开成 6 索引 → `select_glDrawElements` → [copy_gl_array L38-47](file:///<projects>/Seashore-Renderer/src/gl/array.c#L38-L47) 对 width 之外分量 **补 0**（texcoord 版对 `j==3` 补 1，通用版没有）→ `vector_matrix` 的 `a3·m[12..14]=0` → 变换退化为 `P·R·v`。
 - 两症状同根闭环：老代码（无 w 门）→ 缺平移下远处块负 w 翻号镜像进窗 = 原偏移假命中；新代码（w 门）→ 同批顶点全拒 = 「修复版全拒」。arr=0 之谜同解：QUADS 恒被展开成索引，走 elem 分支。
 - **修复**（render.c，select_glDrawArrays/Elements 两处）：`copy_gl_array` 后 `if (vtx->size<4) vert[i*4+3]=1.0f`（位置向量 GL 语义 size<4 ⇒ w=1；不动通用 copy_gl_array 以免波及他用的 0 填充语义）。v9 已装机（修复+探针共存），复验判据：`SEA-RAW r0[3]=1.00`、`SEA-FOUND` 出现、`SEA-PICK rec->ndc` 收敛 |x|<1、用户实测拾取跟准星。
 

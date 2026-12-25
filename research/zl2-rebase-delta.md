@@ -242,7 +242,7 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 **汉化通道改道（legacy_cn 退役的接替面，用户拍板）**：
 
 - 账不变：LegacyChinesePack/legacy_cn 退役（§5 批 6 已钉，两条路线皆成立）。
-- 接替=姊妹仓 **LegacyMCLocalization**（`e:\4k\github-projects\LegacyMCLocalization`，v0.2.8 已发版）：独立 agent jar、独立 premain，注入面 Classic→Beta/RC，绘制期查表+字形层内嵌，零写版本 jar——与「合成 json 不改游戏件」纪律一致。
+- 接替=姊妹仓 **LegacyMCLocalization**（`<projects>/LegacyMCLocalization`，v0.2.8 已发版）：独立 agent jar、独立 premain，注入面 Classic→Beta/RC，绘制期查表+字形层内嵌，零写版本 jar——与「合成 json 不改游戏件」纪律一致。
 - 通道=**进 libraries**：库坐标入合成 json `libraries`（url=GitHub Releases、sha1/size 随烘焙表内置，悬案 2 同款）→ 安装期回填 libraries 池 → `arguments.jvm` 加第二条 `-javaagent:${library_directory}/…`（多 javaagent 链式合法，悬案 3 token 接线复用）。版本门控在 agent 自身（行为指纹+era 表），烘焙表**不加** localization 字段。
 
 ### 8.10 下载 UI + 老版本去重定案（2026-12-19，批 C 预研轮，用户四拍）
@@ -305,7 +305,7 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 
 ### 8.12 装机实证三修正 + 黑屏悬案结案（2026-12-20，批 C 验收轮）
 
-终版合成链（模板+烘焙表+attic.11）三点验收全绿后钉板。证据图 `e:/4k/scratch/seashore-c/final_{c0014,in223,b173}.png`。
+终版合成链（模板+烘焙表+attic.11）三点验收全绿后钉板。证据图 `<scratch>/seashore-c/final_{c0014,in223,b173}.png`。
 
 **修正一：DeAWT 条件挂载（推翻 §8.1「一刀切默认关」）**。判据=主类形态：`AppletLauncher` 形态**禁挂** `-Dlf.deawt.disable`——disable 下 AWT 落 Cacio 离屏，游戏画面永不到达 Android surface（黑屏）；`Minecraft` 主类形态维持关（§8.1 实证无收益）。LegacyInstall 合成期按 mainClass 前缀分流（`__DEAWT__` 占位）。副产物：classic 硬分辨率左下象限问题随终链**消失**（deawt 桥 + classic-resize 补丁全屏渲染）——§7.3 挂 legacyfix-attic 的「classic 分辨率」悬案视为已闭。
 
@@ -319,7 +319,7 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 
 ### 8.13 classic 象限竞态根因 + A/B/C 修复链（2026-12-20，插桩取证→stub 修复→lwjglx 入补丁面）
 
-**§8.12「classic 分辨率悬案已闭」判早，复开并已修**。装机插桩实证（e:/4k/scratch/seashore-c/，instr_r1-6）钉死三事实：① native 第一枪 `changeMonitorSize` 恒先于 createWindow，窗口出生=屏真尺寸（2400×1080），「出生 0」假设出局；② 象限尺寸=游戏请求值 640×480——lwjglx `Display.createWindow` 里 `displayWidth = mode.getWidth()` 覆写权威值，native 第二枪永不到达时无纠偏（左下象限渲染+拉伸）；③ 全屏轮=第二枪到达触发派发（竞态非确定性）。根因=**事件先于订阅 + 请求值覆写权威值**双叠加。
+**§8.12「classic 分辨率悬案已闭」判早，复开并已修**。装机插桩实证（<scratch>/seashore-c/，instr_r1-6）钉死三事实：① native 第一枪 `changeMonitorSize` 恒先于 createWindow，窗口出生=屏真尺寸（2400×1080），「出生 0」假设出局；② 象限尺寸=游戏请求值 640×480——lwjglx `Display.createWindow` 里 `displayWidth = mode.getWidth()` 覆写权威值，native 第二枪永不到达时无纠偏（左下象限渲染+拉伸）；③ 全屏轮=第二枪到达触发派发（竞态非确定性）。根因=**事件先于订阅 + 请求值覆写权威值**双叠加。
 
 **修复 A+B（GLFW.java stub，3.3.3/3.4.1 双落，★注记）**：A=`glfwSetWindowSizeCallback`/`glfwSetFramebufferSizeCallback` 注册即重放（判据 `cbfun!=null && mGLFWWindowWidth!=0 && mGLFWWindowMap.containsKey(window)`，晚订阅者补发已达事件）；B=`glfwPollEvents` 开头电平对账（遍历 `mGLFWWindowMap`，lastDispatched 与权威值不符即 `internalWindowSizeChanged`，边沿丢事件兜底）。验证=插桩形态 4 有效轮全屏（fix_r3/V1/V3/V5，V5 实证 B 先投+迟到枪被 SkipDedup 吞）；**干净无桩版复验两轮全绿**（clean_r1/r2）。
 
@@ -358,7 +358,7 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 
 - 修复 commit `35308f1`「mid-body code insertion」= 交接单方向 1：弃 insertAfter，改在构造器主路径首个原码 `putfield <width>:I` 之后 CodeIterator 插入 seed 赋值（local0 无汇合污染）。
 - Release 附件实测 **sha1 `81f6217ad36ed552cb9136cbc27ddd9e559198b3` / 1126309B**（sha256 与 GitHub digest 对账一致）；烘焙表+bake.js 已改钉 .13（.12 钉版作废，未走「暂回 .11」备选）。
-- 装机三点复验（清版本重装走新链，证据 `e:/4k/scratch/lf12/r13_*.png`）：**c0.0.14a_08** `Generating level` 加载屏直全屏（`r13_c0014_10.png`，640 小窗根除）+ 世界渲染 33fps（`r13_c0014_16.png`）+ 无 VerifyError，**现象2/classic 640 悬案销案**；**b1.7.3** 主菜单直全屏 56fps 无角落小窗（`r13_b173_11.png`，现象1 维持销案）；**in-20100223** 主菜单全屏 35fps 无回归（`r13_in223_12.png`）。
+- 装机三点复验（清版本重装走新链，证据 `<scratch>/lf12/r13_*.png`）：**c0.0.14a_08** `Generating level` 加载屏直全屏（`r13_c0014_10.png`，640 小窗根除）+ 世界渲染 33fps（`r13_c0014_16.png`）+ 无 VerifyError，**现象2/classic 640 悬案销案**；**b1.7.3** 主菜单直全屏 56fps 无角落小窗（`r13_b173_11.png`，现象1 维持销案）；**in-20100223** 主菜单全屏 35fps 无回归（`r13_in223_12.png`）。
 - 装机插曲一笔：AVD 重装后曾入 freeform 小窗态干扰点按，`user_rotation=1`+关自动旋转恢复；**纪律补：装机轮前验 `screencap` 尺寸=2400×1080 且应用全屏**。
 - 挂账不变：classic 首跑 `Keyboard.create` IllegalStateException 观察项；Quit freeze 修复路线待拍板（真机复判优先）。
 
@@ -374,7 +374,7 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 - 取证方法论一笔：`latest_game.log` 写入有缓冲，**日志 grep 触发器不可靠**（检出 Stopping! 时进程可能已死）；正确姿势=点击后立即无条件高频抓 /proc 线程表。kill -3 会打挂 AVD，用 /proc wchan+state+utime 采样即可定位自旋线程。
 
 *现象2 真机复判执行 + 根因翻案（26.12-21，免 Root 真机 zircon/23090RA98C/Mali/Android 16，`com.seashore.launcher.debug` 手装）*：
-- **复现成立，非 AVD 特异**：b1.7.3 主菜单 Quit Game（00:37:52 日志 `Stopping!`→`Command thread did not die!`）→ 00:40:22 复查进程仍活（**定格 150+s**），两轮 screencap 字节级一致（`e:/4k/scratch/quitreal/r1_now.png`/`r2_now.png`）。免 Root 取证姿势：`pidof`+`top -H -b -p`+`run-as cat` 三件套够用。
+- **复现成立，非 AVD 特异**：b1.7.3 主菜单 Quit Game（00:37:52 日志 `Stopping!`→`Command thread did not die!`）→ 00:40:22 复查进程仍活（**定格 150+s**），两轮 screencap 字节级一致（`<scratch>/quitreal/r1_now.png`/`r2_now.png`）。免 Root 取证姿势：`pidof`+`top -H -b -p`+`run-as cat` 三件套够用。
 - **形态差异**：真机 61 线程全睡无自旋（AVD 是 CommandThread R 态单核 100%）——同判据不同死法，都卡「JVM 等一个不死线程」。
 - **根因翻案（用户指方向「LW 链路正常」引发取证，链回归确诊）**：
   - LW 上游对照：launchwrapper 1.5/1.6（libraries.minecraft.net jar 反汇编）`Launch.main = new Launch().launch(args); return`，**无 System.exit**（1.6 异常路径连 exit(1) 都没有）；LegacyLauncher（1.12 版）同样无；`mio.Wrapper`（ZL2 捆绑，我方链实际入口，日志栈 `Minecraft.main←mio.Wrapper.main:21`）正常路径也无 exit——**wrapper 尾巴不是差集**。

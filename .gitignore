@@ -49,3 +49,6 @@ PetLib/rust/target/
 
 # 批 C 烘焙脚本中间缓存（version_list/.info/jar 抓取件，可重跑再生）
 tools/legacy_bake/cache/
+
+# 取证/实验工作目录（大件+本机路径，永不入库）
+build-sfpew-exp/

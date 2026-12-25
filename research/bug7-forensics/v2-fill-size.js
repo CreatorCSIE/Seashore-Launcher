@@ -2,7 +2,7 @@
 const fs = require('fs');
 const https = require('https');
 
-const BAKE = 'e:/4k/github-projects/Seashore-Launcher/ZalithLauncher/src/main/assets/game/legacy_version_archive.json';
+const BAKE = '<repo>/ZalithLauncher/src/main/assets/game/legacy_version_archive.json';
 const bake = JSON.parse(fs.readFileSync(BAKE, 'utf8'));
 const targets = bake.entries.filter(e => e.jar && e.jar.sha1 && !e.jar.size);
 console.log('缺 size 待补:', targets.length);

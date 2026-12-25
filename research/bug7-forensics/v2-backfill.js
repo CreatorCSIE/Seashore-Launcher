@@ -6,10 +6,10 @@ const http = require('http');
 const https = require('https');
 const crypto = require('crypto');
 
-const BAKE = 'e:/4k/github-projects/Seashore-Launcher/ZalithLauncher/src/main/assets/game/legacy_version_archive.json';
+const BAKE = '<repo>/ZalithLauncher/src/main/assets/game/legacy_version_archive.json';
 const bake = JSON.parse(fs.readFileSync(BAKE, 'utf8'));
-const probe = JSON.parse(fs.readFileSync('e:/4k/github-projects/Seashore-Launcher/research/bug7-forensics/v2-probe-results.json', 'utf8'));
-const match = JSON.parse(fs.readFileSync('e:/4k/github-projects/Seashore-Launcher/research/bug7-forensics/v2-match-results.json', 'utf8'));
+const probe = JSON.parse(fs.readFileSync('<repo>/research/bug7-forensics/v2-probe-results.json', 'utf8'));
+const match = JSON.parse(fs.readFileSync('<repo>/research/bug7-forensics/v2-match-results.json', 'utf8'));
 
 function getBuffer(url, timeoutMs = 120000) {
   return new Promise((resolve, reject) => {

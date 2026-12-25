@@ -19,21 +19,21 @@ terrain.png 之所以清晰：它首次加载在 `render()` 里（列表外，�
 
 ### 游戏侧（src-minecraft-0.0.13a_03）
 
-- [LevelRenderer L86-152](../../../E:/4k/github-projects/minecraft-verification-analysis/src-minecraft/src-minecraft-0.0.13a_03/com/mojang/minecraft/level/LevelRenderer.java)：`glNewList(surroundLists, GL_COMPILE)` 内 L89 直接内联 `this.textures.loadTexture("/rock.png", ...)`；第二张列表（surroundLists+1，水面）L157 同型；
-- [Textures.loadTexture L27-51](../../../E:/4k/github-projects/minecraft-verification-analysis/src-minecraft/src-minecraft-0.0.13a_03/com/mojang/minecraft/renderer/Textures.java)：bind → `glTexParameteri(MIN/MAG, GL_NEAREST)` → `gluBuild2DMipmaps`（glTexImage2D×5 级）——全部发生在列表编译态；
-- [LevelRenderer L201-203](../../../E:/4k/github-projects/minecraft-verification-analysis/src-minecraft/src-minecraft-0.0.13a_03/com/mojang/minecraft/level/LevelRenderer.java)：terrain.png 首载在 render()（列表外）→ 对照组；
+- [LevelRenderer L86-152](../../../<projects>/minecraft-verification-analysis/src-minecraft/src-minecraft-0.0.13a_03/com/mojang/minecraft/level/LevelRenderer.java)：`glNewList(surroundLists, GL_COMPILE)` 内 L89 直接内联 `this.textures.loadTexture("/rock.png", ...)`；第二张列表（surroundLists+1，水面）L157 同型；
+- [Textures.loadTexture L27-51](../../../<projects>/minecraft-verification-analysis/src-minecraft/src-minecraft-0.0.13a_03/com/mojang/minecraft/renderer/Textures.java)：bind → `glTexParameteri(MIN/MAG, GL_NEAREST)` → `gluBuild2DMipmaps`（glTexImage2D×5 级）——全部发生在列表编译态；
+- [LevelRenderer L201-203](../../../<projects>/minecraft-verification-analysis/src-minecraft/src-minecraft-0.0.13a_03/com/mojang/minecraft/level/LevelRenderer.java)：terrain.png 首载在 render()（列表外）→ 对照组；
 - 素材实测（.betacraft/versions/c0.0.13a_03.jar 解包）：rock.png **16×16**、water.png 16×16、terrain.png 256×256——全 POT，排除 NPOT 缩放路径；
 - 0.0.20a_01 同型（LevelRenderer L68-136），非 0.0.13a 特有 → 「变模糊」更可能是 Bug2 修好后玩家首次能正常逛世界才注意到。
 
 ### 渲染器侧（Seashore-Renderer src/gl）
 
-- [texture_params.c L189-192](../../../E:/4k/github-projects/Seashore-Renderer/src/gl/texture_params.c)：编译态 glBindTexture 只记 `STAGE_BINDTEX` 阶段，不更新 `glstate->texture.bound`；
-- [texture_params.c L314-324](../../../E:/4k/github-projects/Seashore-Renderer/src/gl/texture_params.c)：编译态 glTexParameterfv `PUSH_IF_COMPILING` 记录后直接 return（参数不在编译态落地，靠重放）；
-- [texture.c L1416-1420](../../../E:/4k/github-projects/Seashore-Renderer/src/gl/texture.c)：编译态 glTexImage2D `PUSH_IF_COMPILING` → 只记录；
-- [wrap/gles.h L6844-6859](../../../E:/4k/github-projects/Seashore-Renderer/src/gl/wrap/gles.h)：`push_glTexImage2D` 打包 `a9 = (GLvoid*)data` **裸指针，零拷贝**；
-- [listdraw.c L404-407](../../../E:/4k/github-projects/Seashore-Renderer/src/gl/listdraw.c)：`glCallList` 重放时 `glPackedCall(cl->calls[i])` 每帧用记录的原指针重跑 glTexImage2D；
-- [gl4es.c L948-957](../../../E:/4k/github-projects/Seashore-Renderer/src/gl/gl4es.c)：glCallList → draw_renderlist 确认重放链；
-- [lwjglx MipMap.java L112-155](../../../E:/4k/github-projects/Seashore-Launcher/reference/lwjgl3/modules/lwjgl/lwjglx/src/main/java/org/lwjgl/util/glu/MipMap.java)：bufferA/bufferB 交替复用，level3+ 覆写 level1/2 缓冲（真 GL 无害，gl4es 记录指针模型有害）。
+- [texture_params.c L189-192](../../../<projects>/Seashore-Renderer/src/gl/texture_params.c)：编译态 glBindTexture 只记 `STAGE_BINDTEX` 阶段，不更新 `glstate->texture.bound`；
+- [texture_params.c L314-324](../../../<projects>/Seashore-Renderer/src/gl/texture_params.c)：编译态 glTexParameterfv `PUSH_IF_COMPILING` 记录后直接 return（参数不在编译态落地，靠重放）；
+- [texture.c L1416-1420](../../../<projects>/Seashore-Renderer/src/gl/texture.c)：编译态 glTexImage2D `PUSH_IF_COMPILING` → 只记录；
+- [wrap/gles.h L6844-6859](../../../<projects>/Seashore-Renderer/src/gl/wrap/gles.h)：`push_glTexImage2D` 打包 `a9 = (GLvoid*)data` **裸指针，零拷贝**；
+- [listdraw.c L404-407](../../../<projects>/Seashore-Renderer/src/gl/listdraw.c)：`glCallList` 重放时 `glPackedCall(cl->calls[i])` 每帧用记录的原指针重跑 glTexImage2D；
+- [gl4es.c L948-957](../../../<projects>/Seashore-Renderer/src/gl/gl4es.c)：glCallList → draw_renderlist 确认重放链；
+- [lwjglx MipMap.java L112-155](../../../<repo>/reference/lwjgl3/modules/lwjgl/lwjglx/src/main/java/org/lwjgl/util/glu/MipMap.java)：bufferA/bufferB 交替复用，level3+ 覆写 level1/2 缓冲（真 GL 无害，gl4es 记录指针模型有害）。
 
 ## 三、修复方向（渲染器侧，向真 GL 语义收敛）
 
