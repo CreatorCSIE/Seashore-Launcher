@@ -156,4 +156,10 @@
 - **FPS≈10 归因注记（非心跳税）**：run21 阻塞件同节奏 FPS≈5 更差；S1 的慢=MG probe-1 返回 -1 后 SFPEW 逐笔 unroll 固有路径（本卷「probe 小案」独立条目），性能杠杆在 MG 侧注入面，不随本修复收敛。**定稿件复验（14:4x）**：FPS 稳定 ~10，与 S1 轮一致——异步心跳边际成本≈0 再证。
 - **现场**：设备=定稿件 `launcher-sfpew-s1final.apk`（N=64，14:05 装机 ✓，与 S1 存活件同参）；采样网已拆；SFPEW 源树留 S1 补丁一处★（正式件候选形态）；**出货下一步（2026-12-26 用户拍板）**=built-in AAR 暂不替换，维持 arm64 真机验证态（另三 ABI 未实测不固化）；挂账触发条件=上游 issue 反馈或他机 Mali 复测，届时四 ABI 重编+LGPL 注记过账随更新链出货。
 
+## 性能案挂账与 issue 挂起（2026-12-26 用户拍板）
+
+- **issue 挂起**：MobileGlues/SFPEW 上游 issue **暂不提交**（素材稿留 `research/issue-draft-sfpew-mali-retirement.md`，恢复条件=性能案定论或用户发令）；
+- **性能案现状**：定稿件稳定 ~10 FPS（复验 `ee8fd8a`）——泄漏已治、帧率未治，本底=probe-1 失败后逐笔 unroll 的调用放大，杠杆在 SFPEW 批合路径×MG multidraw 实现质量；
+- **候选实验 S2（待令）**：SFPEW 侧伪造 probe=2010 强制启用 glMultiDrawArrays 批合，真机测 FPS——判据=抬升则 unroll 案有 SFPEW 侧解、崩花则 probe=-1 属保护性降级且天花板压 MG 侧（非本仓可控，转入 issue 谈判素材）；施工注意=心跳钩子现挂 `glDrawElementsBaseVertex`，批合路径改走 multidraw 后覆盖面需同步核。
+
 
