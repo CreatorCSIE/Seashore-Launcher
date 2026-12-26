@@ -54,6 +54,13 @@
 
 **批 E · LegacyMCLocalization 通道**：库坐标进合成 json `libraries`（url=GitHub Releases、sha1/size 随烘焙表）+ 第二条 `-javaagent`；烘焙表不加 localization 字段（门控在 agent 自身）。
 
+**批 E 工单要点（2026-12-26 rebase 收口轮拍板入账）**：
+- **闸门=家族白名单谓词**：rc2 系/1.0/1.0.1 合并为单一 "1.0" 桶（用户实证 1.0.0-rc2 末构建≈1.0，agent 形状探测同视）。
+- **数据源=结构化字段**：烘焙表 era 字段（LegacyArchive.kt L76/L200-216）+ 官方 type + isLegacy 标，**勿用版本 id 字符串比较**。
+- **落码=单谓词两处共用**：`LmcGate` 供 MinecraftDownloader libraries 注入 + LaunchArgs `-javaagent` 装配共同消费，并与设置开关相与。
+- **对表改写**：LMC agent HEAD 参数面已无 `version=` 参数（L10nAgent.java L11-13 实证，路由全在 FrTransformer 形状探测 quad/amp/beta-§ 带）——方案书 §3「版本参数传家族名」旧口径需改写后再开工。
+- **回归项**：重试路径必须保留旗标（LMC 放启动参数末位，宿主自有 agent 之后）。
+
 **批 F · §8.4 残留探针工单**：早期 indev 无 main 的 jar 探测（probeIndevEntry 等价物，放合成期）· classic 多人 proxy-args（betacraft.uk:11702）Android 网络面 · ZL2 下载器对本地库 url/文件协议兼容性。
 
 **批 G · 悬案收口**：公告/合规提示取舍（rebase 定案轮已议面，终拍随批 B）· 信箱存读档桥必要性复核（ZL2 无对应，Indev_saveload_fix 已覆盖 indev 存读档主诉求）· arm64 真机性能 sanity · release 签名 keystore 自建（上游 .jks 已挡外）。
