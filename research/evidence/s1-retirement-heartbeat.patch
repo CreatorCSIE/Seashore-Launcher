@@ -1,0 +1,83 @@
+diff --git a/SimpleFPEWrapper/init.cpp b/SimpleFPEWrapper/init.cpp
+index aa31f1c..6538675 100644
+--- a/SimpleFPEWrapper/init.cpp
++++ b/SimpleFPEWrapper/init.cpp
+@@ -82,9 +82,78 @@ bool InitBackend() noexcept {
+ 
+ } // namespace
+ 
++// ★Seashore S1 (Bug10): stream-retirement heartbeat for the replay path.
++// Mali's closed GLES driver defers retirement of command-stream allocations
++// until sync objects complete; SFPEW's small-list glDrawElementsBaseVertex
++// replay path (indev 0212+/infdev data shape) otherwise never creates a sync,
++// so the driver accumulates ~300-430 MB/s until the OOM killer fires. The
++// blocking variant (fence+wait every 64 draws) verifiably stops the leak but
++// stalls the pipeline (FPS ~5). This async variant gives the driver its
++// retirement cue without waiting: place a fence every N backend BV draws,
++// retire completed ones by non-blocking poll (the list_capture reapRetired
++// pattern), and only block on the oldest when the window is full (GPU a full
++// window behind = genuine backpressure).
++// On-device bisection (Mali-G610 test device, 0618xMG2.0.1.1xANGLE-off): N=64
++// (~1300 fences/s) survives with a bounded sawtooth; N=256 (~400/s) and
++// N=1024 (~60/s) both still OOM-kill within ~40s once the world draws. The
++// retirement cue must arrive faster than the driver's chunk recycling, so
++// the shipping value stays at 64. (FPS ~10 with any of these is the MG
++// probe-1 unroll path, not the heartbeat: the blocking variant at the same
++// cadence measured worse, and SFPEW-off never leaks at all.)
++static decltype(g_glFuncs.glDrawElementsBaseVertex) sfpewRealDrawBV = nullptr;
++static unsigned sfpewBeatTick = 0;
++constexpr unsigned kSfpewBeatEveryDraws = 64;
++constexpr size_t kSfpewBeatWindow = 256;
++static GLsync sfpewBeatFences[kSfpewBeatWindow];
++static size_t sfpewBeatHead = 0;
++static size_t sfpewBeatCount = 0;
++
++static void sfpewRetirementBeat() {
++    if (g_glFuncs.glFenceSync == nullptr || g_glFuncs.glClientWaitSync == nullptr ||
++        g_glFuncs.glDeleteSync == nullptr) {
++        return;
++    }
++    // Retire in submission order; stop at the first fence that has not completed.
++    while (sfpewBeatCount > 0) {
++        const GLsync oldest = sfpewBeatFences[sfpewBeatHead];
++        const GLenum result = g_glFuncs.glClientWaitSync(oldest, 0, 0);
++        if (result != GL_ALREADY_SIGNALED && result != GL_CONDITION_SATISFIED &&
++            result != GL_WAIT_FAILED) {
++            break;
++        }
++        g_glFuncs.glDeleteSync(oldest);
++        sfpewBeatFences[sfpewBeatHead] = nullptr;
++        sfpewBeatHead = (sfpewBeatHead + 1) % kSfpewBeatWindow;
++        --sfpewBeatCount;
++    }
++    if (sfpewBeatCount == kSfpewBeatWindow) {
++        // Full window pending: block on the oldest instead of growing further.
++        const GLsync oldest = sfpewBeatFences[sfpewBeatHead];
++        g_glFuncs.glClientWaitSync(oldest, GL_SYNC_FLUSH_COMMANDS_BIT, 1000000000ull);
++        g_glFuncs.glDeleteSync(oldest);
++        sfpewBeatFences[sfpewBeatHead] = nullptr;
++        sfpewBeatHead = (sfpewBeatHead + 1) % kSfpewBeatWindow;
++        --sfpewBeatCount;
++    }
++    const GLsync fence = g_glFuncs.glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
++    if (fence == nullptr) return;
++    sfpewBeatFences[(sfpewBeatHead + sfpewBeatCount) % kSfpewBeatWindow] = fence;
++    ++sfpewBeatCount;
++}
++
++static void sfpewBeatenDrawBV(GLenum mode, GLsizei count, GLenum type, const void* indices,
++                              GLint basevertex) {
++    if (++sfpewBeatTick % kSfpewBeatEveryDraws == 0) sfpewRetirementBeat();
++    if (sfpewRealDrawBV != nullptr) sfpewRealDrawBV(mode, count, type, indices, basevertex);
++}
++
+ bool sfpewEnsureBackend() noexcept {
+     // Magic-static: thread-safe, runs once; a failed attempt stays failed
+     // and every caller degrades to a no-op instead of terminating.
+     static const bool ok = InitBackend();
++    if (ok && sfpewRealDrawBV == nullptr && g_glFuncs.glDrawElementsBaseVertex != nullptr) {
++        sfpewRealDrawBV = g_glFuncs.glDrawElementsBaseVertex;
++        g_glFuncs.glDrawElementsBaseVertex = sfpewBeatenDrawBV;
++    }
+     return ok;
+ }
