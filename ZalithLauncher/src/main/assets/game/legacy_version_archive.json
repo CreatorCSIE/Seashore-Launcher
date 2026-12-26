@@ -1699,7 +1699,7 @@
   },
   {
    "id": "inf-20100629",
-   "era": "alpha",
+   "era": "infdev",
    "launchMethod": "indev",
    "mainClass": "uk.betacraft.legacyfix.applet.AppletLauncher",
    "jar": {
@@ -1719,7 +1719,7 @@
   },
   {
    "id": "inf-20100630-1340",
-   "era": "alpha",
+   "era": "infdev",
    "launchMethod": "indev",
    "mainClass": "uk.betacraft.legacyfix.applet.AppletLauncher",
    "jar": {
@@ -1739,7 +1739,7 @@
   },
   {
    "id": "inf-20100630-1835",
-   "era": "alpha",
+   "era": "infdev",
    "launchMethod": "indev",
    "mainClass": "uk.betacraft.legacyfix.applet.AppletLauncher",
    "jar": {
@@ -5597,8 +5597,8 @@
     "size": 5604736
    },
    "infoUrl": "https://files.betacraft.uk/launcher/assets/jsons/2.0-preview.info",
-   "compileDate": 1364841285000,
-   "releaseDate": 1364841285000,
+   "compileDate": 1363978458000,
+   "releaseDate": 1363978458000,
    "proxyArgs": [
     "-Dhttp.proxyHost=betacraft.uk",
     "-Dhttp.proxyPort=11707"

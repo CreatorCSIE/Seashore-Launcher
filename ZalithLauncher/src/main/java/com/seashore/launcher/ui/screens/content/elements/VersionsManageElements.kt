@@ -1051,14 +1051,14 @@ private fun getLoaderIconRes(
 fun getGameVersionIconRes(type: MinecraftVersion.Type): Int {
     return when (type) {
         MinecraftVersion.Type.Snapshot -> R.drawable.img_command_block
-        MinecraftVersion.Type.OldBeta -> R.drawable.img_old_cobblestone
-        MinecraftVersion.Type.OldAlpha -> R.drawable.img_old_grass_block
+        MinecraftVersion.Type.OldBeta -> R.drawable.img_old_piston
+        MinecraftVersion.Type.OldAlpha -> R.drawable.img_old_netherrack
         MinecraftVersion.Type.AprilFools -> R.drawable.img_diamond_block
-        // ★Seashore 批 C：era 徽标图标（与 SelectGameVersionScreen 同映射，自建图标批 G）
-        MinecraftVersion.Type.PreClassic -> R.drawable.img_command_block
+        // ★Seashore 批 C/G：era 徽标图标（与 SelectGameVersionScreen 同映射；批 G 产线件已换）
+        MinecraftVersion.Type.PreClassic -> R.drawable.img_old_stone
         MinecraftVersion.Type.Classic -> R.drawable.img_old_grass_block
-        MinecraftVersion.Type.Indev -> R.drawable.img_old_cobblestone
-        MinecraftVersion.Type.Infdev -> R.drawable.img_old_cobblestone
+        MinecraftVersion.Type.Indev -> R.drawable.img_old_mossy_cobblestone
+        MinecraftVersion.Type.Infdev -> R.drawable.img_old_bricks
         MinecraftVersion.Type.RC -> R.drawable.img_minecraft
         else -> R.drawable.img_minecraft
     }

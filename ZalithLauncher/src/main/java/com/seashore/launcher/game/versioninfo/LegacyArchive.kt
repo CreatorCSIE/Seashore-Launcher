@@ -120,9 +120,35 @@ object LegacyArchive {
 
     /**
      * manifest 现量已删 13w16a 前的周快照，且 1.0.0 官方 id 写作 "1.0"——
-     * 同构建异形名让位表（与 bake.js MANIFEST_EQUIV 同源，改一处必改两处 ★）
+     * 同构建异形名让位表（与 bake.js MANIFEST_EQUIV 同源，改一处必改两处 ★）。
+     * ★2.0 彩版三条（2026-12-26）：BC 连字符 id 与 unlist 表官方下划线 id 同构建
+     * （jar sha1 逐一相等实证），撞名让位面含 unlist 条目（officialIds 取自合并后列表）。
      */
-    private val MANIFEST_EQUIV = mapOf("1.0.0" to "1.0")
+    private val MANIFEST_EQUIV = mapOf(
+        "1.0.0" to "1.0",
+        "2.0-red" to "2.0_red",
+        "2.0-blue" to "2.0_blue",
+        "2.0-purple" to "2.0_purple",
+        // ★sha1 级去重（2026-12-26 对账轮）：BC 给官方终版件另起的 dev 后缀别名，
+        // jar 与 unlist 在册件字节全等——让位官方形，防同 jar 双条（真中间构建不在此列）
+        "12w05a-1542" to "12w05a",
+        "12w17a-1424" to "12w17a",
+        "12w32a-1533" to "12w32a",
+        "12w39a-1243" to "12w39a",
+        "13w02a-101431" to "13w02a",
+        "13w03a-1647" to "13w03a",
+        "13w04a-241349" to "13w04a",
+        "13w05a-1538" to "13w05a",
+        "13w06a-1636" to "13w06a",
+        "13w12~-1439" to "13w12~"
+    )
+
+    /**
+     * 快照语义形：周快照系（含字母位与 dev 后缀）+ `1.x-pre` 系（含时间戳后缀）——
+     * 归 Snapshot chip（2026-12-26 用户裁定）。★matches() 为全串匹配，后缀段必须显式入式。
+     */
+    private val SNAPSHOT_SHAPE =
+        Regex("^\\d{2}w\\d{2}[a-z]?(-.*)?|^\\d\\.\\d+(\\.\\d+)?-pre(-.*)?")
 
     /** 内置 launch-method → 主类映射（Attic info.ts 表照抄，热更消费） */
     private val LAUNCH_METHOD_MAIN_CLASS = mapOf(
@@ -159,10 +185,13 @@ object LegacyArchive {
             otherName?.let { add(it) }
             aliasByBcId?.get(id)?.let { addAll(it) }
         }
+        // ★愚人节档对齐官方面呈现：summary/wiki 后缀取 catalog（与 mapVersion 同口径）
+        val fools = allAprilFools.find { it.version.equals(id, ignoreCase = true) }
         return MinecraftVersion(
             version = version,
             type = typeFor(this),
-            summary = null,
+            summary = fools?.type?.summary,
+            urlSuffix = fools?.type?.urlSuffix,
             isLegacy = true,
             searchTerms = search
         )
@@ -179,6 +208,9 @@ object LegacyArchive {
             entry.era == "indev" -> MinecraftVersion.Type.Indev
             entry.era == "infdev" -> MinecraftVersion.Type.Infdev
             entry.era == "alpha" -> MinecraftVersion.Type.OldAlpha
+            // ★快照语义路由（2026-12-26 用户裁定）：周快照/pre 系落 Snapshot chip，
+            // RC 徽标只留豁免件（1.0.0-rc 系走 era=beta 分支、tominecon）
+            entry.era == "release" && SNAPSHOT_SHAPE.matches(entry.id) -> MinecraftVersion.Type.Snapshot
             entry.era == "release" -> MinecraftVersion.Type.RC
             entry.era == "beta" && entry.id.startsWith("1.0.0-rc") -> MinecraftVersion.Type.RC
             entry.era == "beta" -> MinecraftVersion.Type.OldBeta

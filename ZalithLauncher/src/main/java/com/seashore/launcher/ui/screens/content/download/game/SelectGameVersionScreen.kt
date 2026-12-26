@@ -627,7 +627,8 @@ private fun getVersionComponents(
         }
         MinecraftVersion.Type.OldBeta -> {
             Quadruple(
-                painterResource(R.drawable.img_old_cobblestone),
+                // 批 G：活塞（b1.6 转正=Beta 红石机械头条；顶 (6,11)/侧 (6,12) 多面纹）
+                painterResource(R.drawable.img_old_piston),
                 stringResource(R.string.download_game_type_old_beta),
                 null,
                 summary
@@ -635,7 +636,8 @@ private fun getVersionComponents(
         }
         MinecraftVersion.Type.OldAlpha -> {
             Quadruple(
-                painterResource(R.drawable.img_old_grass_block),
+                // 批 G：地狱岩（a1.2.0 下界更新=Alpha 时代头条；(6,8) 灵魂沙备查）
+                painterResource(R.drawable.img_old_netherrack),
                 stringResource(R.string.download_game_type_old_alpha),
                 null,
                 summary
@@ -644,7 +646,8 @@ private fun getVersionComponents(
         // ★Seashore 批 C：era 徽标五分支（案卷 §8.11-3；图标暂复用旧版素材，自建归批 G）
         MinecraftVersion.Type.PreClassic -> {
             Quadruple(
-                painterResource(R.drawable.img_command_block),
+                // 批 G：rd-132128 terrain 第2格老 stone（该代 stone 即后世 cobblestone 前身）
+                painterResource(R.drawable.img_old_stone),
                 stringResource(R.string.download_game_type_pre_classic),
                 null,
                 summary
@@ -660,7 +663,8 @@ private fun getVersionComponents(
         }
         MinecraftVersion.Type.Indev -> {
             Quadruple(
-                painterResource(R.drawable.img_old_cobblestone),
+                // 批 G 首件：wiki 规格 iso 渲染自 Indev terrain 苔石（§8.11 图标轮）
+                painterResource(R.drawable.img_old_mossy_cobblestone),
                 stringResource(R.string.download_game_type_indev),
                 null,
                 summary
@@ -668,7 +672,8 @@ private fun getVersionComponents(
         }
         MinecraftVersion.Type.Infdev -> {
             Quadruple(
-                painterResource(R.drawable.img_old_cobblestone),
+                // 批 G：砖块（Classic 0.26 已有，Infdev 在册新增基岩/黑曜石均撞档弃用）
+                painterResource(R.drawable.img_old_bricks),
                 stringResource(R.string.download_game_type_infdev),
                 null,
                 summary

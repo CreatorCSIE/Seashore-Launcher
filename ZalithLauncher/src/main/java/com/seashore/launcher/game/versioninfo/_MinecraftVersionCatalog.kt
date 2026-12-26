@@ -110,6 +110,9 @@ val allAprilFools = listOf(
     AprilFoolsVersion("2.0_blue", AprilFoolsType.`2_0`),
     AprilFoolsVersion("2.0_red", AprilFoolsType.`2_0`),
     AprilFoolsVersion("2.0_purple", AprilFoolsType.`2_0`),
+    // ★Seashore 批 C：2.0-preview 官方通道无件（manifest/unlist 均无），唯一源=BC 归档条目
+    // （jar 在 OmniArchive vault）；入表使 LegacyArchive.typeFor 命中愚人节档，安装走 legacyfix 链
+    AprilFoolsVersion("2.0-preview", AprilFoolsType.`2_0`),
 )
 
 /**

@@ -52,3 +52,4 @@ tools/legacy_bake/cache/
 
 # 取证/实验工作目录（大件+本机路径，永不入库）
 build-sfpew-exp/
+tools/era_icons/work/

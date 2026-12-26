@@ -61,15 +61,35 @@ const ERA_TABLE = [
 ];
 const DATE_FIXUPS = {
   'b1.2_02-dev-20110517': Date.UTC(2011, 4, 17),
-  '2.0-preview': 1364841285000,
+  // ★史实核正（用户核查日期 2026-12-26；时刻取 BetterJSONs 真值 2013-03-22T18:54:18Z）
+  '2.0-preview': 1363978458000,
 };
 const ERA_FIXUPS = [
   { prefix: '4k-', era: '4k' },
+  { prefix: 'inf-', era: 'infdev' }, // ★BC id 前缀=代码族 era 权威声明，date 锚不得越权（inf-20100629/0630×3 误归 alpha 修正；与运行期 eraForListEntry 前缀优先同模型）
   { prefix: '1.0.0-rc', era: 'beta' }, // 口径：rc 属 beta 段（发布候选）；release 锚只吃 tominecon/1.0.0 起
 ];
 
-/** manifest 现量已删 13w16a 前周快照，且 1.0.0 官方 id 写作 "1.0"——同构建异形名让位表。 */
-const MANIFEST_EQUIV = { '1.0.0': '1.0' };
+/** manifest 现量已删 13w16a 前周快照，且 1.0.0 官方 id 写作 "1.0"——同构建异形名让位表。
+ *  ★2.0 彩版三条对 unlist 表官方下划线 id（jar sha1 逐一相等）；bake 面 manifestById 不含
+ *  unlist，此三行仅同源记账，实际拦截在运行期 LegacyArchive.MANIFEST_EQUIV。 */
+const MANIFEST_EQUIV = {
+  '1.0.0': '1.0',
+  '2.0-red': '2.0_red',
+  '2.0-blue': '2.0_blue',
+  '2.0-purple': '2.0_purple',
+  // sha1 级去重别名（对账轮 2026-12-26，与 LegacyArchive.kt 同源）
+  '12w05a-1542': '12w05a',
+  '12w17a-1424': '12w17a',
+  '12w32a-1533': '12w32a',
+  '12w39a-1243': '12w39a',
+  '13w02a-101431': '13w02a',
+  '13w03a-1647': '13w03a',
+  '13w04a-241349': '13w04a',
+  '13w05a-1538': '13w05a',
+  '13w06a-1636': '13w06a',
+  '13w12~-1439': '13w12~',
+};
 
 /** §8.10 别名总表：manifestId → bcId（全部 sha1 复核钉死，烘焙期校验 bcId 在场）。 */
 const MANIFEST_ALIASES = [
