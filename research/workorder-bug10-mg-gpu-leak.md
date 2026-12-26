@@ -161,5 +161,6 @@
 - **issue 挂起**：MobileGlues/SFPEW 上游 issue **暂不提交**（素材稿留 `research/issue-draft-sfpew-mali-retirement.md`，恢复条件=性能案定论或用户发令）；
 - **性能案现状**：定稿件稳定 ~10 FPS（复验 `ee8fd8a`）——泄漏已治、帧率未治，本底=probe-1 失败后逐笔 unroll 的调用放大，杠杆在 SFPEW 批合路径×MG multidraw 实现质量；
 - **候选实验 S2（待令）**：SFPEW 侧伪造 probe=2010 强制启用 glMultiDrawArrays 批合，真机测 FPS——判据=抬升则 unroll 案有 SFPEW 侧解、崩花则 probe=-1 属保护性降级且天花板压 MG 侧（非本仓可控，转入 issue 谈判素材）；施工注意=心跳钩子现挂 `glDrawElementsBaseVertex`，批合路径改走 multidraw 后覆盖面需同步核。
+- **S2 真机结果（2026-12-26，阴性·归因修正）**：capabilities.cpp probe<0 乐观覆盖 + init.cpp 心跳扩三入口（MDA/MDEBV 按子绘制数计节拍）重编装机，FPS 仍 ~10 无变化；**决定性证据=probe 横幅行全程未出现**——`tryExecuteCapturedDisplayLists` 在 `listCount<2` 早退，probe 调用（L1569）在早退之后，0618 碎列表绘制**从不进批合分支** ⇒ S2 覆盖是空操作。**归因修正**：10 FPS 瓶颈≠SFPEW multidraw/probe 门控，而是**单发重放路径本身**（draw_now/fpe 逐笔 `glDrawElementsBaseVertex`，run9 的 27K 笔 count=6 碎绘制）——早前「probe-1 unroll 是性能杠杆」证伪（probe 返 -1 或 2010 皆不进批合，unroll/批合之争在此数据形态下不存在）。S1 心跳在单发路径照旧生效（RSS 有界不爬）。**性能真杠杆（均不在 SFPEW probe 面）**：①让 0618 碎列表可批合（凑进 listCount≥2 批路径，工程在 capture 侧，未探）；②MG 侧降单发重放成本（非本仓可控，即 issue 面，已挂起）。**S2 试改已摘回源树**（保留 S1 定稿形态），设备回 S1 定稿件。
 
 

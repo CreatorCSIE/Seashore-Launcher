@@ -1,8 +1,8 @@
 diff --git a/SimpleFPEWrapper/init.cpp b/SimpleFPEWrapper/init.cpp
-index aa31f1c..6538675 100644
+index aa31f1c..0157731 100644
 --- a/SimpleFPEWrapper/init.cpp
 +++ b/SimpleFPEWrapper/init.cpp
-@@ -82,9 +82,78 @@ bool InitBackend() noexcept {
+@@ -82,9 +82,80 @@ bool InitBackend() noexcept {
  
  } // namespace
  
@@ -21,9 +21,11 @@ index aa31f1c..6538675 100644
 +// (~1300 fences/s) survives with a bounded sawtooth; N=256 (~400/s) and
 +// N=1024 (~60/s) both still OOM-kill within ~40s once the world draws. The
 +// retirement cue must arrive faster than the driver's chunk recycling, so
-+// the shipping value stays at 64. (FPS ~10 with any of these is the MG
-+// probe-1 unroll path, not the heartbeat: the blocking variant at the same
-+// cadence measured worse, and SFPEW-off never leaks at all.)
++// the shipping value stays at 64. (FPS ~10 with any of these is the per-draw
++// replay cost in the backend itself, not the heartbeat: the blocking variant
++// at the same cadence measured worse, the S2 probe override that would have
++// enabled multi-draw batching never even reached its probe on this data
++// shape, and SFPEW-off never leaks at all.)
 +static decltype(g_glFuncs.glDrawElementsBaseVertex) sfpewRealDrawBV = nullptr;
 +static unsigned sfpewBeatTick = 0;
 +constexpr unsigned kSfpewBeatEveryDraws = 64;
