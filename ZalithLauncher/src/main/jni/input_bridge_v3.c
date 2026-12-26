@@ -304,6 +304,41 @@ Java_org_lwjgl_glfw_GLFW_glfwSetCursorPos(__attribute__((unused)) JNIEnv *env, _
     JavaCritical_org_lwjgl_glfw_GLFW_glfwSetCursorPos(window, xpos, ypos);
 }
 
+// ★Seashore：增量光标通道——基于 native 当前 cursorX/Y 累加（游戏 glfwSetCursorPos recenter
+// 直接写这里，见上方 JavaCritical 实现），早期 classic（c0.0.13a 等「getX-center +
+// setCursorPosition 重定位」模型）因此每帧拿到的是「重定位基准 + 本帧拖动量」= 正确增量。
+// 旧 Java 缓存累加（CallbackBridge.sendCursorDelta）与游戏 recenter 分叉，视角/拾取全乱。
+void sendData(int type, int i1, int i2, int i3, int i4);
+void critical_send_cursor_delta(jfloat dx, jfloat dy) {
+    if (pojav_environ->GLFW_invoke_CursorPos && pojav_environ->isInputReady) {
+        if (!pojav_environ->isCursorEntered) {
+            if (pojav_environ->GLFW_invoke_CursorEnter) {
+                pojav_environ->isCursorEntered = true;
+                if (pojav_environ->isUseStackQueueCall) {
+                    sendData(EVENT_TYPE_CURSOR_ENTER, 1, 0, 0, 0);
+                } else {
+                    pojav_environ->GLFW_invoke_CursorEnter((void*) pojav_environ->showingWindow, 1);
+                }
+            }
+        }
+        if (!pojav_environ->isUseStackQueueCall) {
+            pojav_environ->GLFW_invoke_CursorPos((void*) pojav_environ->showingWindow,
+                                                 (double) (pojav_environ->cursorX += dx),
+                                                 (double) (pojav_environ->cursorY += dy));
+        } else {
+            pojav_environ->cursorX += dx;
+            pojav_environ->cursorY += dy;
+        }
+    } else {
+        pojav_environ->cursorX += dx;
+        pojav_environ->cursorY += dy;
+    }
+}
+
+void noncritical_send_cursor_delta(__attribute__((unused)) JNIEnv* env, __attribute__((unused)) jclass clazz, jfloat dx, jfloat dy) {
+    critical_send_cursor_delta(dx, dy);
+}
+
 
 
 void sendData(int type, int i1, int i2, int i3, int i4) {
@@ -431,7 +466,7 @@ Java_org_lwjgl_glfw_CallbackBridge_nativeEnableGamepadDirectInput(__attribute__(
 }
 
 JNIEXPORT void JNICALL
-Java_com_movtery_zalithlauncher_game_sdl_SdlBridge_initializeControllerSubsystems(__attribute__((unused)) JNIEnv* env, __attribute__((unused)) jclass clazz) {
+Java_com_seashore_launcher_game_sdl_SdlBridge_initializeControllerSubsystems(__attribute__((unused)) JNIEnv* env, __attribute__((unused)) jclass clazz) {
     typedef int (*SDL_Init_Func)(unsigned int flags);
     void* handle = dlopen("libSDL3.so", RTLD_NOW);
     if (handle == NULL) {
@@ -483,13 +518,13 @@ static void sdlTextInputMainThreadCallback(void *userdata) {
 }
 
 JNIEXPORT jboolean JNICALL
-Java_com_movtery_zalithlauncher_game_sdl_SdlBridge_isSdlRenderActive(__attribute__((unused)) JNIEnv* env, __attribute__((unused)) jclass clazz) {
+Java_com_seashore_launcher_game_sdl_SdlBridge_isSdlRenderActive(__attribute__((unused)) JNIEnv* env, __attribute__((unused)) jclass clazz) {
     // SDL 渲染路径以首个 SDL 窗口创建为标志；仅手柄子系统初始化 SDL（MC 26.2 挂 Controlify）时无窗口
     return sSdlPrimaryWindow != NULL ? JNI_TRUE : JNI_FALSE;
 }
 
 JNIEXPORT jboolean JNICALL
-Java_com_movtery_zalithlauncher_game_sdl_SdlBridge_setNativeTextInputActive(__attribute__((unused)) JNIEnv* env, __attribute__((unused)) jclass clazz, jboolean active) {
+Java_com_seashore_launcher_game_sdl_SdlBridge_setNativeTextInputActive(__attribute__((unused)) JNIEnv* env, __attribute__((unused)) jclass clazz, jboolean active) {
     if (sSdlPrimaryWindow == NULL) {
         LOG_TO_W("<%s> %s", "SDL", "setNativeTextInputActive: no SDL window (SDL render path inactive)");
         return JNI_FALSE;
@@ -514,7 +549,7 @@ Java_com_movtery_zalithlauncher_game_sdl_SdlBridge_setNativeTextInputActive(__at
 }
 
 JNIEXPORT jboolean JNICALL
-Java_com_movtery_zalithlauncher_game_sdl_SdlBridge_isNativeTextInputActive(__attribute__((unused)) JNIEnv* env, __attribute__((unused)) jclass clazz) {
+Java_com_seashore_launcher_game_sdl_SdlBridge_isNativeTextInputActive(__attribute__((unused)) JNIEnv* env, __attribute__((unused)) jclass clazz) {
     if (sSdlPrimaryWindow == NULL) return JNI_FALSE;
     void *handle = dlopen("libSDL3.so", RTLD_NOW);
     if (handle == NULL) {
@@ -753,6 +788,7 @@ const static JNINativeMethod critical_fcns[] = {
         {"nativeSendCharMods", "(CI)Z", critical_send_char_mods},
         {"nativeSendKey", "(IIII)V", critical_send_key},
         {"nativeSendCursorPos", "(FF)V", critical_send_cursor_pos},
+        {"nativeSendCursorDelta", "(FF)V", critical_send_cursor_delta},
         {"nativeSendMouseButton", "(III)V", critical_send_mouse_button},
         {"nativeResetInputState", "()V", critical_reset_input_state},
         {"nativeSendScroll", "(DD)V", critical_send_scroll},
@@ -765,6 +801,7 @@ const static JNINativeMethod noncritical_fcns[] = {
         {"nativeSendCharMods", "(CI)Z", noncritical_send_char_mods},
         {"nativeSendKey", "(IIII)V", noncritical_send_key},
         {"nativeSendCursorPos", "(FF)V", noncritical_send_cursor_pos},
+        {"nativeSendCursorDelta", "(FF)V", noncritical_send_cursor_delta},
         {"nativeSendMouseButton", "(III)V", noncritical_send_mouse_button},
         {"nativeResetInputState", "()V", noncritical_reset_input_state},
         {"nativeSendScroll", "(DD)V", noncritical_send_scroll},
@@ -788,7 +825,7 @@ static bool tryCriticalNative(JNIEnv *env) {
     static const JNINativeMethod testJNIMethod[] = {
             { "testCriticalNative", "(II)V", dvm_testCriticalNative}
     };
-    jclass criticalNativeTest = (*env)->FindClass(env, "com/movtery/zalithlauncher/game/input/CriticalNativeTest");
+    jclass criticalNativeTest = (*env)->FindClass(env, "com/seashore/launcher/game/input/CriticalNativeTest");
     if(criticalNativeTest == NULL) {
         LOG_TO_D("No CriticalNativeTest class found !");
         (*env)->ExceptionClear(env);

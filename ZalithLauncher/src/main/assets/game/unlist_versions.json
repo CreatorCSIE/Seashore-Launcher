@@ -221,21 +221,21 @@
     "type": "snapshot",
     "url": "https://zkitefly.github.io/unlisted-versions-of-minecraft/files/2point0_blue/2point0_blue.json",
     "time": "2013-08-06T06:00:02-05:00",
-    "releaseTime": "2013-03-20T05:00:02-05:00"
+    "releaseTime": "2013-04-01T19:40:10+00:00"
   },
   {
     "id": "2.0_red",
     "type": "snapshot",
     "url": "https://zkitefly.github.io/unlisted-versions-of-minecraft/files/2point0_red/2point0_red.json",
     "time": "2013-08-06T06:00:01-05:00",
-    "releaseTime": "2013-03-20T05:00:01-05:00"
+    "releaseTime": "2013-04-01T19:34:32+00:00"
   },
   {
     "id": "2.0_purple",
     "type": "snapshot",
     "url": "https://zkitefly.github.io/unlisted-versions-of-minecraft/files/2point0_purple/2point0_purple.json",
     "time": "2013-08-06T06:00:00-05:00",
-    "releaseTime": "2013-03-20T05:00:00-05:00"
+    "releaseTime": "2013-04-01T19:44:32+00:00"
   },
   {
     "id": "13w12~",

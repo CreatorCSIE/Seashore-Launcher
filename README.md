@@ -1,108 +1,146 @@
-# Zalith Launcher 2
-![Downloads](https://img.shields.io/github/downloads/ZalithLauncher/ZalithLauncher2/total)
-[![Sponsor](https://img.shields.io/badge/sponsor-30363D?logo=GitHub-Sponsors)](https://afdian.com/a/MovTery)
+# Seashore Launcher - 远古 Minecraft Android 启动器 (Legacy Minecraft Android Launcher)
 
-[English](README_EN_US.md) | [繁體中文](README_ZH_TW.md)
+`Seashore Launcher` 是一个**面向 Minecraft 早期历史版本（Pre-Classic、Classic、Indev、Infdev、Alpha、Beta 直至 b1.8 / 1.5.2）的 Android 特化启动器**——在手机上跑官方启动器早已不再提供、桌面端由姊妹项目 Attic 覆盖的那段历史。
 
+**基座 = [Zalith Launcher 2 (ZL2)](https://github.com/ZalithLauncher/ZalithLauncher2) 2.8.2**（GPL-3.0，原生 Compose Material 3），以 **rebase 方式**继承其全部现代能力（下载/账户/整合包/控制器/联机/渲染器插件位），在其上补齐 ZL2 缺失的**老版本通道**——这是立项唯一硬骨头，也是路线差集盘点的结论（[research/zl2-rebase-delta.md](./research/zl2-rebase-delta.md)）。
 
-> [!IMPORTANT]
-> 该项目与 [ZalithLauncher](https://github.com/ZalithLauncher/ZalithLauncher) 属于两个完全不同的项目  
+**当前处于 Phase 1.5（rebase 建仓段）**：QCL 基座线已归档（`qcl-base` 分支留全史）；ZL2 2.8.2 种子迁入主仓根（commit `edfbb30`）；老版本通道 PoC 全通过（b1.7.3 零移植代码原生装机启动 + ss_gl4es 渲染正确；classic 合成版本 json 直启）——**转线判据成立**，进入施工段。
 
-**Zalith Launcher 2** 是一个全新设计、面向 **Android 设备** 的 [Minecraft: Java Edition](https://www.minecraft.net/) 启动器。项目使用 [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher/tree/v3_openjdk/app_pojavlauncher/src/main/jni) 作为启动核心，采用 **Jetpack Compose** 与 **Material Design 3** 构建现代化 UI 体验。  
-我们目前正在搭建自己的官方网站 [zalithlauncher.cn](https://zalithlauncher.cn)  
-此外，我们已注意到有第三方使用“Zalith Launcher”名称搭建了一个看似官方的网站。请注意：**该网站并非我们创建**，其通过冒用名义并植入广告牟利。我们对此类行为**不参与、不认可、不信任**。  
-请务必提高警惕，**谨防个人隐私信息泄露**！
+名字取自"海岸"：远古版本是被主流潮水留在滩涂上的贝壳，这个项目负责把它们拾回来——与桌面端"阁楼（Attic）"同一收藏观。
 
+<p align="center"><img src="docs/banner.png" alt="Seashore Launcher banner" width="100%"/></p>
 
-## 🌐 语言与翻译支持
+> **免责声明**：本项目是独立开发的第三方开源启动器，并非 Minecraft 官方产品，未获 Microsoft、Mojang Studios 或任何第三方平台的赞助、认可或背书。
+> *Independently developed third-party open-source launcher. Not an official Minecraft product; not approved or endorsed by Microsoft or Mojang Studios.*
 
-我们正在使用 Weblate 平台翻译 Zalith Launcher 2，欢迎您前往我们的 [Weblate 项目](https://hosted.weblate.org/projects/zalithlauncher2) 参与翻译！  
-感谢每一位语言贡献者的支持，让 Zalith Launcher 2 更加多语、更加全球化！
+它的核心理念是**基座继承 + 老版本补全 + 跨仓通道复用**：
 
-
-
-
-## 📦 构建方式（开发者）
-
-> 以下内容适用于希望参与开发或自行构建应用的用户。
-
-### 环境要求
-
-* Android Studio Bumblebee 以上
-* Android SDK：
-    * **最低 API**：26
-    * **目标 API**：35
-* JDK 11
-
-### 构建步骤
-
-```bash
-git clone git@github.com:ZalithLauncher/ZalithLauncher2.git
-# 使用 Android Studio 打开项目并进行构建
+```text
+基座供给（ZL2，GPL-3.0）                    通道复用（Attic 桌面仓，数据与语义）
+├── Compose MD3 UI + 渲染器插件位            ├── Betacraft 端点 / version_list 版本表
+├── 捆绑 JRE 移植（8/17/21/25）+ lwjglx      ├── legacyfix-attic 补丁矩阵（纯 -javaagent 链）
+├── caciocavallo AWT + 下载器/版本管理器      ├── 活死窗口 / AgentMount 决策纪律
+└── 导出/控制器/联机/收藏/皮肤 原生现成        └── 汉化通道（LegacyMCLocalization 姊妹仓）
+            ↓                                        ↓
+   Seashore 补三件事：老版本安装通道 · Indev_saveload_fix · 渲染修复（Seashore-Renderer fork）
 ```
 
+> **戒律**：与 ZL2 的关系 = **rebase 继承 + 上游可同步**（ZL2 活跃且老版本通道恰是其定位外，补全件提上游可谈）；与 QCL 线的关系已成历史（归档 `qcl-base`）。GPL 血脉允许代码继承，**不自动允许商标**：名字与图标等品牌资产自建。
 
+完整决策案卷见 [research/zl2-rebase-delta.md](./research/zl2-rebase-delta.md)（差集盘点 / PoC 记录 / §8 启动链设计拍板全账），QCL 时代纪要归档于 [research/qcl-android-shell.md](./research/qcl-android-shell.md)，分阶段计划见 [plan.md](./plan.md)。
 
+---
 
-## 📜 License
+## 🌟 技术要点
 
-本项目代码遵循 **[GPL-3.0 license](LICENSE)** 开源协议。
+- **老版本通道（本项目核心增量，乙-2 原生重建路线）**：不嫁接 Pojav 模块，走 ZL2 自己的 Launcher.kt 启动管线；合成版本 json（mainClass=AppletLauncher/Minecraft、库池去 launchwrapper、legacyfix jar 走 ZL2 libraries 下载面）+ Betacraft 档案 jar 拉取；数据面采**烘焙表内置 + version_list 热更**（§8.7 终裁）。PoC 已证 ZL2 管线能吃合成版本（`c0.0.14a_08` 直启）。
+- **启动链拍板（§8.1/§8.2）**：**抛弃 launchwrapper，纯 legacyfix-attic agent 链**（`-javaagent` 直连，classpath 双上由 ZL2 libraries 面天然替代）；**DeAWT 默认关闭**（手机端无收益实证，且避开 QCL 实测的左下小窗根因）。
+- **渲染器线**：Seashore 自家 fork **libss_gl4es.so**（Seashore-Renderer 独立仓，NG-GL4ES/Krypton 血统）走 ZL2 渲染器插件位体系——`SSGL4ESRenderer` 约 60 行落地（比 QCL 侧反编译 switch 补丁干净一个量级），注册置首为默认推荐位。渲染三案根因（C3F 色块 typo / 阴影三角数据面 / listdraw sizeof）QCL 时代已定罪，修复随 fork 走。
+- **Indev_saveload_fix（§8.9 定名）**：indev 存读档 FileDialog 修复件——终态非弹对话框，而是 peer 替换**「替游戏作答」**（读=目录内最新文件；存=自动起名），走 ZL2 原生 `-Xbootclasspath/p` 通道（`assets/components/caciocavallo/` 搭车）；统一注入不门控。工具三件留底 `tools/indev_saveload_fix/`。
+- **汉化通道（§8.9）**：LegacyChinesePack 退役，接替 = 姊妹仓 **LegacyMCLocalization**（独立 agent jar、零写版本 jar）；通道 = 库坐标进合成 json `libraries` + 第二条 `-javaagent`，版本门控在 agent 自身。
+- **鼠标/窗口（§8.8）**：MousePatch 按 indev 20100131+ 类形状门控、classic 恒 Unapplicable；≤0.0.13a 故障面被 classic-resize 静态覆盖；探针单点 = `setCursorPosition` 归心有效性。
+- **ZL2 原生白捡面**：整合包多平台导出、InputMap/LayerController 控制器体系、多人联机（Terracotta）、下载收藏、皮肤衣柜、materialKolor 种子色链——QCL 换肤线花 5 万行追的形态，基座即答案。
 
-### 附加条款 (依据 GPLv3 开源协议第七条)  
+---
 
-1. 当你分发该程序的修改版本时，你必须以合理方式修改该程序的名称或版本号，以示其与原始版本不同。(依据 [GPLv3, 7(c)](https://github.com/ZalithLauncher/ZalithLauncher2/blob/969827b/LICENSE#L372-L374))
-   - 修改版本 **不得在名称中包含原程序名称 “ZalithLauncher” 或其缩写 “ZL”，也不得使用与官方名称相近、可能导致混淆的名称**。
-   - 所有修改版本 **必须在程序启动页面或主界面中以明显方式标注其为“非官方修改版”**。
-   - 该程序的应用名称可在 [gradle.properties](./ZalithLauncher/gradle.properties) 中修改。
+## 🧭 开发状态
 
-2. 你不得移除该程序所显示的版权声明。(依据 [GPLv3, 7(b)](https://github.com/ZalithLauncher/ZalithLauncher2/blob/969827b/LICENSE#L368-L370))
+| 阶段 | 内容 | 状态 |
+|---|---|---|
+| QCL 基座线（历史） | Phase 0 调研 / Phase 1 脚手架 / Phase 1.5 换肤批 1–5c | 🗄️ 已归档 `qcl-base` 分支（全史 + 可构建状态）；结论沉淀见两份案卷 |
+| 差集盘点 + PoC | QCL 换肤 vs rebase ZL2 路线决策；老版本通道嫁接可行性 | ✅ 收口（2026-12-19，案卷 §1–§7）：A 层资产 <250 行平移无风险；b1.7.3 零改动全通；classic 合成 json 直启 |
+| 设计拍板 | §8.1–§8.9 启动链/数据面/鼠标/FileDialog/汉化悬案 | ✅ 全部钉板入案卷 |
+| **Phase 1.5 · rebase 建仓** | ZL2 2.8.2 种子迁入 main 仓根 | ✅ 已过（`edfbb30`，1740 文件；PoC 四件随迁；上游 debug keystore 挡外） |
+| 三件套重写 | README / plan.md / THIRD_PARTY_NOTICES 转 ZL2 线叙述 | ✅ 本 commit |
+| 品牌剥离 | `com.movtery` → `com.seashore.*` 全量迁移 | ✅ 已过（2026-12-19）：包名/applicationId/gradle 品牌中枢/legal 资产/JNI 符号全迁，新包 `com.seashore.launcher` 版本线 0.1.0，上游致谢面按 GPL 保留 |
+| 构建复验 | main 根直接 assembleDebug（验迁入完整性） | ✅ 已过（2026-12-19）：426MB 出包 + AVD 冒烟五项全过（启动零崩、远古版 tab 可用、版本配置页「当前选择项：Seashore Renderer」实证） |
+| 老版本安装通道 | LegacyArchiveInstallTask 的 Kotlin 化（烘焙表 + json 合成 + jar 拉取，数百行级） | 📋 一期主线 |
+| Indev_saveload_fix 构建 | 简版为底去 QCL 耦合 → 补丁 jar → caciocavallo 通道实挂 | 📋 一期 |
+| §8.4 残留探针工单 | 早期 indev jar 探测 / classic 多人 proxy-args / 本地库 url 协议兼容 | 📋 一期验证面 |
 
-## 引用开源项目
+---
 
-本软件使用以下开源库:
+## 💻 开发环境要求
 
-| Library                               | Copyright                                                                                                     | License              | Official Link                                                                    |
-|---------------------------------------|---------------------------------------------------------------------------------------------------------------|----------------------|----------------------------------------------------------------------------------|
-| androidx-appcompat                    | Copyright © The Android Open Source Project                                                                   | Apache 2.0           | [链接↗](https://developer.android.com/jetpack/androidx/releases/appcompat)         |
-| androidx-constraintlayout-compose     | Copyright © The Android Open Source Project                                                                   | Apache 2.0           | [链接↗](https://developer.android.com/develop/ui/compose/layouts/constraintlayout) |
-| androidx-webkit                       | Copyright © The Android Open Source Project                                                                   | Apache 2.0           | [链接↗](https://developer.android.com/jetpack/androidx/releases/webkit)            |
-| ANGLE                                 | Copyright 2018 The ANGLE Project Authors                                                                      | BSD 3-Clause License | [链接↗](http://angleproject.org/)                                                  |
-| Apache Commons Codec                  | -                                                                                                             | Apache 2.0           | [链接↗](https://commons.apache.org/proper/commons-codec)                           |
-| Apache Commons Compress               | -                                                                                                             | Apache 2.0           | [链接↗](https://commons.apache.org/proper/commons-compress)                        |
-| Apache Commons IO                     | -                                                                                                             | Apache 2.0           | [链接↗](https://commons.apache.org/proper/commons-io)                              |
-| ByteHook                              | Copyright © 2020-2024 ByteDance, Inc.                                                                         | MIT License          | [链接↗](https://github.com/bytedance/bhook)                                        |
-| BuildKeys                             | Copyright © 2026 MovTery                                                                                      | Aoache 2.0           | [链接↗](https://github.com/MovTery/BuildKeys)                                      |
-| Coil Compose                          | Copyright © 2025 Coil Contributors                                                                            | Apache 2.0           | [链接↗](https://github.com/coil-kt/coil)                                           |
-| Coil Gifs                             | Copyright © 2025 Coil Contributors                                                                            | Apache 2.0           | [链接↗](https://github.com/coil-kt/coil)                                           |
-| Coil SVG                              | Copyright © 2025 Coil Contributors                                                                            | Apache 2.0           | [链接↗](https://github.com/coil-kt/coil)                                           |
-| Fishnet                               | Copyright © 2025 Kyant                                                                                        | Apache 2.0           | [链接↗](https://github.com/Kyant0/Fishnet)                                         |
-| gl4es_extra_extra                     | Copyright © 2016-2018 Sebastien Chevalier; Copyright (c) 2013-2016 Ryan Hileman                               | MIT License          | [链接↗](https://github.com/PojavLauncherTeam/gl4es_extra_extra)                    |
-| Gson                                  | Copyright © 2008 Google Inc.                                                                                  | Apache 2.0           | [链接↗](https://github.com/google/gson)                                            |
-| kotlinx.coroutines                    | Copyright © 2000-2020 JetBrains s.r.o.                                                                        | Apache 2.0           | [链接↗](https://github.com/Kotlin/kotlinx.coroutines)                              |
-| ktor-client-content-negotiation       | Copyright © 2000-2023 JetBrains s.r.o.                                                                        | Apache 2.0           | [链接↗](https://ktor.io)                                                           |
-| ktor-client-core                      | Copyright © 2000-2023 JetBrains s.r.o.                                                                        | Apache 2.0           | [链接↗](https://ktor.io)                                                           |
-| ktor-client-okhttp                    | Copyright © 2000-2023 JetBrains s.r.o.                                                                        | Apache 2.0           | [链接↗](https://ktor.io)                                                           |
-| ktor-http                             | Copyright © 2000-2023 JetBrains s.r.o.                                                                        | Apache 2.0           | [链接↗](https://ktor.io)                                                           |
-| ktor-serialization-kotlinx-json       | Copyright © 2000-2023 JetBrains s.r.o.                                                                        | Apache 2.0           | [链接↗](https://ktor.io)                                                           |
-| LWJGL - Lightweight Java Game Library | Copyright © 2012-present Lightweight Java Game Library All rights reserved.                                   | BSD 3-Clause License | [链接↗](https://github.com/LWJGL/lwjgl3)                                           |
-| material-color-utilities              | Copyright 2021 Google LLC                                                                                     | Apache 2.0           | [链接↗](https://github.com/material-foundation/material-color-utilities)           |
-| Maven Artifact                        | Copyright © The Apache Software Foundation                                                                    | Apache 2.0           | [链接↗](https://github.com/apache/maven/tree/maven-3.9.9/maven-artifact)           |
-| Media3                                | Copyright © The Android Open Source Project                                                                   | Apache 2.0           | [链接↗](https://developer.android.com/jetpack/androidx/releases/media3)            |
-| Mesa                                  | Copyright © The Mesa Authors                                                                                  | MIT License          | [链接↗](https://mesa3d.org/)                                                       |
-| MobileGlues                           | Copyright © 2025-2026 MobileGL-Dev                                                                           | LGPL-2.1 License     | [链接↗](https://github.com/MobileGL-Dev/MobileGlues)                         |
-| MMKV                                  | Copyright © 2018 THL A29 Limited, a Tencent company.                                                          | BSD 3-Clause License | [链接↗](https://github.com/Tencent/MMKV)                                           |
-| Navigation 3                          | Copyright © The Android Open Source Project                                                                   | Apache 2.0           | [链接↗](https://developer.android.com/jetpack/androidx/releases/navigation3)       |
-| NG-GL4ES                              | Copyright © 2016-2018 Sebastien Chevalier; Copyright © 2013-2016 Ryan Hileman; Copyright (c) 2025-2026 BZLZHH | MIT License          | [链接↗](https://github.com/BZLZHH/NG-GL4ES)                                        |
-| OkHttp                                | Copyright © 2019 Square, Inc.                                                                                 | Apache 2.0           | [链接↗](https://github.com/square/okhttp)                                          |
-| Okio                                  | Copyright © 2013 Square, Inc.                                                                                 | Apache 2.0           | [链接↗](https://square.github.io/okio/)                                            |
-| OpenNBT                               | Copyright © 2013-2021 Steveice10.                                                                             | MIT License          | [链接↗](https://github.com/GeyserMC/OpenNBT)                                       |
-| Process Phoenix                       | Copyright © 2015 Jake Wharton                                                                                 | Apache 2.0           | [链接↗](https://github.com/JakeWharton/ProcessPhoenix)                             |
-| proxy-client-android                  | -                                                                                                             | LGPL-3.0 License     | [链接↗](https://github.com/TouchController/TouchController)                        |
-| Reorderable                           | Copyright © 2023 Calvin Liang                                                                                 | Apache 2.0           | [链接↗](https://github.com/Calvin-LL/Reorderable)                                  |
-| sdl2-compat                           | Copyright (C) 2026 Sam Lantinga <slouken@libsdl.org>                                                          | Zlib License         | [链接↗](https://github.com/libsdl-org/sdl2-compat)                                 |
-| SDL3                                  | Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>                                                     | Zlib License         | [链接↗](https://github.com/libsdl-org/SDL)                                         |
-| SimpleFPEWrapper                      | Copyright © 2026 MobileGL-Dev                                                                                | LGPL-3.0 License     | [链接↗](https://github.com/MobileGL-Dev/SimpleFPEWrapper)                    |
-| sora-editor                           | Copyright (C) 2020-2026  Rosemoe                                                                              | LGPL-2.1 License     | [链接↗](https://github.com/Rosemoe/sora-editor)                                    |
-| StringFog                             | Copyright © 2016-2023, Megatron King                                                                          | Apache 2.0           | [链接↗](https://github.com/MegatronKing/StringFog)                                 |
-| tm4e (TextMate for Eclipse)           | Copyright © Eclipse Foundation                                                                                | EPL-2.0 License      | [链接↗](https://github.com/eclipse-tm4e/tm4e)                                      |
-| XZ for Java                           | Copyright © The XZ for Java authors and contributors                                                          | 0BSD License         | [链接↗](https://tukaani.org/xz/java.html)                                          |
+- **AGP 9.3 / Kotlin 2.4 工具链**（ZL2 上游钉版）：JDK 17+、Android SDK、**NDK 25.2.9519653**（`ANDROID_NDK_HOME`）、**cargo-ndk 4.1.2** + 4 个 Android Rust target（PetLib 等 Rust 子模块需要）——PoC 轮已实证此组合可出包。
+- **主力开发台 = x86_64 AVD**；真机（arm64）= 发版 sanity。
+- 网络面：`settings.gradle.kts` 已前置阿里云镜像（★注释标明=本机环境对策，非产品改动）。
+- 渲染器 fork 线在独立仓 [CreatorCSIE/Seashore-Renderer](https://github.com/CreatorCSIE/Seashore-Renderer)（NDK 侧工单以该仓 plan.md 为准）。
+
+---
+
+## 🚀 仓库结构
+
+```text
+Seashore-Launcher
+├── ZalithLauncher/              主应用模块（ZL2 2.8.2 血脉，含 SSGL4ESRenderer + jniLibs/libss_gl4es.so）
+├── CardGrid/ ColorPicker/ Guide/ InputMap/ LayerController/ LWJGL/ PetLib/ Terracotta/   ZL2 子模块群
+├── gradle/ gradlew* settings.gradle.kts build.gradle.kts          构建链（AGP 9.3 / Kotlin 2.4）
+├── tools/indev_saveload_fix/    indev 存读档修复件三留底（PatchCacio / CacioFileDialogPeer ×2）
+├── plan.md                      施工计划（rebase 账本）
+├── research/zl2-rebase-delta.md    路线决策案卷（差集盘点 / PoC / §8 拍板全账——决策权威）
+├── research/qcl-android-shell.md   QCL 时代调研纪要（历史归档，渲染根因等结论仍在引用）
+├── docs/                        banner 等品牌资产
+├── reference/                   上游源码稀疏检出（QCL / ZL2 / FCL / Amethyst / legacyfix / gl4es 等，gitignore 不入库）
+└── build/                       取证脚本与构件（gitignore 不入库）
+```
+
+构建（PoC 环境前置见上）：
+
+```bash
+./gradlew :ZalithLauncher:assembleDebug
+```
+
+`reference/` 大仓稀疏检出方式：
+
+```bash
+git clone --depth 1 --filter=blob:none --no-checkout <url> reference/<name>
+git -C reference/<name> sparse-checkout set --no-cone '<源码目录模式>'
+git -C reference/<name> checkout -f
+```
+
+---
+
+## 🌐 Localization / 国际化
+
+界面继承 ZL2 中文血脉（简中/繁中/英）。游戏侧远古版本汉化采**姊妹仓 LegacyMCLocalization 通道**（独立 agent、绘制期查表、零写版本 jar），替代已退役的 LegacyChinesePack 方案。
+
+---
+
+## ❓ 常见问题（FAQ）
+
+### Q1：现在能装能用吗？
+
+开发台可装可跑（构建复验已过：main 根出包 + AVD 冒烟零崩、远古版 tab 与 Seashore Renderer 条目实证），但老版本安装通道（一期主线）未开工、品牌剥离未收口——非正式发布。
+
+### Q2：和 Zalith Launcher 2 什么关系？
+
+rebase 继承：ZL2 2.8.2 种子整体入仓根，Seashore 补其定位外的老版本通道 + 自家渲染器 fork + indev 存读档修复。ZL2 上游活跃，同步策略 = 保留上游可 cherry-pick/rebase 的改动纪律（自家件全部 ★注释标偏离）。
+
+### Q3：和 QCL（Quanta-Craft-Launcher）什么关系？
+
+历史基座。2026-10~12 曾以 QCL 1.5.9 为基座做换肤线，差集盘点证明「让 QCL 长得像 ZL2」需 5 万行而 rebase 直接「是 ZL2」，遂转线（案卷 §4/§5/§6）。QCL 全史 + 当时可构建状态归档在 `qcl-base` 分支；渲染三案根因等调研结论仍在案卷引用。
+
+### Q4：和 Attic-Minecraft-Launcher 什么关系？
+
+姊妹仓。跨仓复用 = 数据与通道（Betacraft 端点、版本表、legacyfix 补丁矩阵、AgentMount 决策纪律），**不复用代码和 UI**；两仓共享同一非目标（1.6+ 不做**施工承诺**——Attic 侧是功能排除，Seashore 侧现代版本能力随 ZL2 基座自然存在，见 Q5）。
+
+### Q5：支持 1.6 及以上版本吗？
+
+不做目标谱系承诺。基座 ZL2 本就支持现代版本，但 Seashore 的**特化价值面**收敛 Pre-Classic → b1.8/1.5.2，与桌面端 Attic 同一非目标；现代面随上游自然存在、不额外施工。
+
+### Q6：远古版在手机上色块/天空三角/阴影三角？
+
+两案均已根因定位且可修，**不是天花板**：色块/天空三角 = gl4es 上游一行步长 typo（`GL_C3F_V3F vert=4` 应 3，已修）；阴影三角 = 游戏预三角化零法线重复顶点的数据 bug（映射表 / `-Dlf.gl4esquad` 修复）。详见 [qcl-android-shell.md](./research/qcl-android-shell.md) §31–§35。
+
+---
+
+## 📄 许可证与版权声明 (License & Copyright)
+
+- 本项目仅供 Minecraft 历史版本研究、怀旧与技术交流使用。
+- 为了防止代码被恶意倒卖、闭源修改或注入恶意软件，本项目源码采用 **[GNU General Public License v3 (GPL v3) 许可证](LICENSE)** 进行强制开源（继承 ZL2 基座许可）。
+  - **Copyright (c) 2026 CreatorCSIE. All rights reserved.**
+- **血脉致谢与合规**：基座继承 Zalith Launcher 2（Copyright © 2025-2026 MovTery，GPL-3.0），并规划继承其执行栈上游（Pojav 谱系 / caciocavallo / LWJGL / NG-GL4ES / Terracotta 等，均 GPL 系或兼容许可）；完整义务清单见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
+- **第三方资产与商标免责声明**：
+  - `reference/` 下的上游源码仅作本地研究用途，不随本仓库分发。
+  - Minecraft 游戏资产、商标与品牌版权（含 Mojang/Betacraft 构件）归 **Mojang Studios / Microsoft** 及相关权利方所有，本仓库零入库、零分发。

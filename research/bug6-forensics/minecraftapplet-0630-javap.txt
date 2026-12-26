@@ -1,0 +1,271 @@
+Compiled from "SourceFile"
+public class net.minecraft.client.MinecraftApplet extends java.applet.Applet {
+  private java.awt.Canvas a;
+
+  private aw b;
+
+  private java.lang.Thread c;
+
+  public net.minecraft.client.MinecraftApplet();
+    Code:
+       0: aload_0
+       1: invokespecial #44                 // Method java/applet/Applet."<init>":()V
+       4: aload_0
+       5: aconst_null
+       6: putfield      #39                 // Field c:Ljava/lang/Thread;
+       9: return
+
+  public void init();
+    Code:
+       0: aload_0
+       1: new           #27                 // class s
+       4: dup
+       5: aload_0
+       6: invokespecial #69                 // Method s."<init>":(Lnet/minecraft/client/MinecraftApplet;)V
+       9: putfield      #37                 // Field a:Ljava/awt/Canvas;
+      12: iconst_0
+      13: istore_1
+      14: aload_0
+      15: ldc           #4                  // String fullscreen
+      17: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+      20: ifnull        35
+      23: aload_0
+      24: ldc           #4                  // String fullscreen
+      26: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+      29: ldc           #11                 // String true
+      31: invokevirtual #49                 // Method java/lang/String.equalsIgnoreCase:(Ljava/lang/String;)Z
+      34: istore_1
+      35: aload_0
+      36: new           #26                 // class r
+      39: dup
+      40: aload_0
+      41: aload_0
+      42: aload_0
+      43: getfield      #37                 // Field a:Ljava/awt/Canvas;
+      46: aload_0
+      47: aload_0
+      48: invokevirtual #64                 // Method getWidth:()I
+      51: aload_0
+      52: invokevirtual #62                 // Method getHeight:()I
+      55: iload_1
+      56: invokespecial #68                 // Method r."<init>":(Lnet/minecraft/client/MinecraftApplet;Ljava/awt/Component;Ljava/awt/Canvas;Lnet/minecraft/client/MinecraftApplet;IIZ)V
+      59: putfield      #38                 // Field b:Law;
+      62: aload_0
+      63: getfield      #38                 // Field b:Law;
+      66: aload_0
+      67: invokevirtual #61                 // Method getDocumentBase:()Ljava/net/URL;
+      70: invokevirtual #57                 // Method java/net/URL.getHost:()Ljava/lang/String;
+      73: putfield      #31                 // Field aw.j:Ljava/lang/String;
+      76: aload_0
+      77: invokevirtual #61                 // Method getDocumentBase:()Ljava/net/URL;
+      80: invokevirtual #58                 // Method java/net/URL.getPort:()I
+      83: ifle          125
+      86: new           #22                 // class java/lang/StringBuilder
+      89: dup
+      90: invokespecial #50                 // Method java/lang/StringBuilder."<init>":()V
+      93: aload_0
+      94: getfield      #38                 // Field b:Law;
+      97: dup_x1
+      98: getfield      #31                 // Field aw.j:Ljava/lang/String;
+     101: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     104: ldc           #1                  // String :
+     106: invokevirtual #52                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     109: aload_0
+     110: invokevirtual #61                 // Method getDocumentBase:()Ljava/net/URL;
+     113: invokevirtual #58                 // Method java/net/URL.getPort:()I
+     116: invokevirtual #51                 // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     119: invokevirtual #53                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     122: putfield      #31                 // Field aw.j:Ljava/lang/String;
+     125: aload_0
+     126: ldc           #12                 // String username
+     128: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+     131: ifnull        194
+     134: aload_0
+     135: ldc           #10                 // String sessionid
+     137: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+     140: ifnull        194
+     143: aload_0
+     144: getfield      #38                 // Field b:Law;
+     147: new           #14                 // class gg
+     150: dup
+     151: aload_0
+     152: ldc           #12                 // String username
+     154: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+     157: aload_0
+     158: ldc           #10                 // String sessionid
+     160: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+     163: invokespecial #43                 // Method gg."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+     166: putfield      #30                 // Field aw.i:Lgg;
+     169: aload_0
+     170: ldc           #7                  // String mppass
+     172: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+     175: ifnull        194
+     178: aload_0
+     179: getfield      #38                 // Field b:Law;
+     182: getfield      #30                 // Field aw.i:Lgg;
+     185: aload_0
+     186: ldc           #7                  // String mppass
+     188: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+     191: putfield      #36                 // Field gg.d:Ljava/lang/String;
+     194: aload_0
+     195: ldc           #6                  // String loadmap_user
+     197: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+     200: ifnull        244
+     203: aload_0
+     204: ldc           #5                  // String loadmap_id
+     206: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+     209: ifnull        244
+     212: aload_0
+     213: getfield      #38                 // Field b:Law;
+     216: aload_0
+     217: ldc           #6                  // String loadmap_user
+     219: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+     222: putfield      #34                 // Field aw.s:Ljava/lang/String;
+     225: aload_0
+     226: getfield      #38                 // Field b:Law;
+     229: aload_0
+     230: ldc           #5                  // String loadmap_id
+     232: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+     235: invokestatic  #48                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+     238: putfield      #35                 // Field aw.t:I
+     241: goto          284
+     244: aload_0
+     245: ldc           #9                  // String server
+     247: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+     250: ifnull        284
+     253: aload_0
+     254: ldc           #8                  // String port
+     256: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+     259: ifnull        284
+     262: aload_0
+     263: getfield      #38                 // Field b:Law;
+     266: aload_0
+     267: ldc           #9                  // String server
+     269: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+     272: aload_0
+     273: ldc           #8                  // String port
+     275: invokevirtual #63                 // Method getParameter:(Ljava/lang/String;)Ljava/lang/String;
+     278: invokestatic  #48                 // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+     281: invokevirtual #40                 // Method aw.a:(Ljava/lang/String;I)V
+     284: aload_0
+     285: getfield      #38                 // Field b:Law;
+     288: iconst_1
+     289: putfield      #32                 // Field aw.l:Z
+     292: aload_0
+     293: new           #16                 // class java/awt/BorderLayout
+     296: dup
+     297: invokespecial #45                 // Method java/awt/BorderLayout."<init>":()V
+     300: invokevirtual #66                 // Method setLayout:(Ljava/awt/LayoutManager;)V
+     303: aload_0
+     304: aload_0
+     305: getfield      #37                 // Field a:Ljava/awt/Canvas;
+     308: ldc           #2                  // String Center
+     310: invokevirtual #59                 // Method add:(Ljava/awt/Component;Ljava/lang/Object;)V
+     313: aload_0
+     314: getfield      #37                 // Field a:Ljava/awt/Canvas;
+     317: iconst_1
+     318: invokevirtual #46                 // Method java/awt/Canvas.setFocusable:(Z)V
+     321: aload_0
+     322: invokevirtual #67                 // Method validate:()V
+     325: return
+
+  public void a();
+    Code:
+       0: aload_0
+       1: getfield      #39                 // Field c:Ljava/lang/Thread;
+       4: ifnull        8
+       7: return
+       8: aload_0
+       9: new           #23                 // class java/lang/Thread
+      12: dup
+      13: aload_0
+      14: getfield      #38                 // Field b:Law;
+      17: ldc           #3                  // String Minecraft main thread
+      19: invokespecial #54                 // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;Ljava/lang/String;)V
+      22: putfield      #39                 // Field c:Ljava/lang/Thread;
+      25: aload_0
+      26: getfield      #39                 // Field c:Ljava/lang/Thread;
+      29: invokevirtual #56                 // Method java/lang/Thread.start:()V
+      32: return
+
+  public void start();
+    Code:
+       0: aload_0
+       1: getfield      #38                 // Field b:Law;
+       4: ifnull        15
+       7: aload_0
+       8: getfield      #38                 // Field b:Law;
+      11: iconst_0
+      12: putfield      #33                 // Field aw.m:Z
+      15: return
+
+  public void stop();
+    Code:
+       0: aload_0
+       1: getfield      #38                 // Field b:Law;
+       4: ifnull        15
+       7: aload_0
+       8: getfield      #38                 // Field b:Law;
+      11: iconst_1
+      12: putfield      #33                 // Field aw.m:Z
+      15: return
+
+  public void destroy();
+    Code:
+       0: aload_0
+       1: invokevirtual #60                 // Method b:()V
+       4: return
+
+  public void b();
+    Code:
+       0: aload_0
+       1: getfield      #39                 // Field c:Ljava/lang/Thread;
+       4: ifnonnull     8
+       7: return
+       8: aload_0
+       9: getfield      #38                 // Field b:Law;
+      12: invokevirtual #42                 // Method aw.d:()V
+      15: aload_0
+      16: getfield      #39                 // Field c:Ljava/lang/Thread;
+      19: ldc2_w        #28                 // long 10000l
+      22: invokevirtual #55                 // Method java/lang/Thread.join:(J)V
+      25: goto          44
+      28: astore_1
+      29: aload_0
+      30: getfield      #38                 // Field b:Law;
+      33: invokevirtual #41                 // Method aw.c:()V
+      36: goto          44
+      39: astore_2
+      40: aload_2
+      41: invokevirtual #47                 // Method java/lang/Exception.printStackTrace:()V
+      44: aload_0
+      45: aconst_null
+      46: putfield      #39                 // Field c:Ljava/lang/Thread;
+      49: return
+    Exception table:
+       from    to  target type
+          15    25    28   Class java/lang/InterruptedException
+          29    36    39   Class java/lang/Exception
+
+  public void c();
+    Code:
+       0: aload_0
+       1: aconst_null
+       2: putfield      #37                 // Field a:Ljava/awt/Canvas;
+       5: aload_0
+       6: aconst_null
+       7: putfield      #38                 // Field b:Law;
+      10: aload_0
+      11: aconst_null
+      12: putfield      #39                 // Field c:Ljava/lang/Thread;
+      15: aload_0
+      16: invokevirtual #65                 // Method removeAll:()V
+      19: aload_0
+      20: invokevirtual #67                 // Method validate:()V
+      23: goto          27
+      26: astore_1
+      27: return
+    Exception table:
+       from    to  target type
+          15    23    26   Class java/lang/Exception
+}

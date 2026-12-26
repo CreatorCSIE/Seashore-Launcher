@@ -1,0 +1,61 @@
+#round 38 09:16:32.643943700 mainstate=S
+cher.debug:game|S|do_epoll_wait
+Signal Catcher|S|do_sigtimedwait
+perfetto_hprof_|S|pipe_read
+ADB-JDWP Connec|S|do_sys_poll
+Jit thread pool|S|futex_wait
+HeapTaskDaemon|S|futex_wait
+ReferenceQueueD|S|futex_wait
+FinalizerDaemon|S|futex_wait
+FinalizerWatchd|S|futex_wait
+binder:4484_1|S|binder_ioctl_write_read
+binder:4484_2|S|binder_ioctl_write_read
+binder:4484_3|S|binder_ioctl_write_read
+binder:4484_4|S|binder_ioctl_write_read
+Profile Saver|S|futex_wait
+DefaultDispatch|S|futex_wait
+queued-work-loo|S|do_epoll_wait
+RenderThread|S|do_epoll_wait
+DefaultDispatch|S|futex_wait
+DefaultDispatch|S|futex_wait
+arch_disk_io_1|S|futex_wait
+arch_disk_io_0|S|futex_wait
+arch_disk_io_2|S|futex_wait
+DefaultDispatch|S|futex_wait
+Thread-12|S|pipe_read
+DefaultExecutor|S|futex_wait
+SurfaceSyncGrou|S|do_epoll_wait
+hwuiTask0|S|futex_wait
+hwuiTask1|S|futex_wait
+FileObserver|S|wait_woken
+binder:4484_4|S|futex_wait
+DefaultDispatch|S|pipe_read
+DefaultDispatch|S|futex_wait
+GC task thread#|S|futex_wait
+GC task thread#|S|futex_wait
+GC task thread#|S|futex_wait
+GC task thread#|S|futex_wait
+VM Thread|S|futex_wait
+Reference Handl|S|futex_wait
+Finalizer|S|futex_wait
+Signal Dispatch|S|futex_wait
+InteractionJank|S|do_epoll_wait
+GrallocUploadTh|S|do_epoll_wait
+C2 CompilerThre|S|futex_wait
+C2 CompilerThre|S|futex_wait
+C1 CompilerThre|S|futex_wait
+Service Thread|S|futex_wait
+VM Periodic Tas|S|futex_wait
+Java2D Disposer|S|futex_wait
+CacioEventPump|S|futex_wait
+AWT-Shutdown|S|futex_wait
+AWT-EventQueue-|S|futex_wait
+binder:4484_5|S|binder_ioctl_write_read
+Timer hack thre|S|futex_wait
+Thread-14|S|futex_wait
+Thread-3|R|0
+Thread-4|S|futex_wait
+AudioTrack|S|futex_wait
+alsoft-mixer|S|futex_wait
+Thread-3|S|futex_wait
+binder:4484_6|S|binder_ioctl_write_read

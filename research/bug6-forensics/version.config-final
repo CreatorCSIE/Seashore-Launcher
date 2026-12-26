@@ -1,0 +1,19 @@
+{
+  "control": "",
+  "customInfo": "",
+  "customPath": "",
+  "driver": "",
+  "gameArgs": "",
+  "isolationType": "FOLLOW_GLOBAL",
+  "javaRuntime": "",
+  "jvmArgs": "",
+  "pinned": false,
+  "ramAllocation": -1,
+  "renderer": "",
+  "serverIp": "",
+  "sfpewPluginLayer": "FOLLOW_GLOBAL",
+  "sfpewRelaxedContext": "FOLLOW_GLOBAL",
+  "skipGameIntegrityCheck": "ENABLE",
+  "touchVibrateDuration": 100,
+  "versionSummary": ""
+}
