@@ -76,6 +76,7 @@
 **批 F · §8.4 残留探针工单**：早期 indev 无 main 的 jar 探测（probeIndevEntry 等价物，放合成期）· classic 多人 proxy-args（betacraft.uk:11702）Android 网络面 · ZL2 下载器对本地库 url/文件协议兼容性。
 
 **批 G · 悬案收口**：公告/合规提示取舍（rebase 定案轮已议面，终拍随批 B）· 信箱存读档桥必要性复核（ZL2 无对应，Indev_saveload_fix 已覆盖 indev 存读档主诉求）· arm64 真机性能 sanity · release 签名 keystore 自建（上游 .jks 已挡外）。
+→ ★启动图标定稿+接线（2026-12-27）：路线=草图（左崖右浪）→ AI 抽卡六轮不收敛 → **转 SVG 矢量化母版**（`research/icon-drafts/export/{full,fg,mono}-1024.svg`+`raster.js` 重导出链，resvg 光栅→PIL 切密度）；定稿形态=双脊线标（崖：顶横+凹扫+竖落；浪：三拱），每脊三层（主脊渐变 `#35D6E8→#2E86AB`、右上 ±36 偏影 40%、左下 ±36 淡回声 17%，斜二测纵深轴统一）+暗底 squircle `#141926`+中心冷光晕。接线面=mipmap 五档 webp 双套（round=圆裁）、adaptive foreground/monochrome 五档 PNG（旧 ZL2 立方矢量 XML 出局）、`ic_launcher_background` 改钉 `#141926`、splash 补底色层（前景已透明化）。★与 AML 路线差注记：其管线=AI 位图母图+tauri icon 链（线标亦非矢量），我们改走 SVG 母版=改色/改版/多尺寸零成本。资源编译+出包+真机装机三绿；桌面/splash 终验用户自验通过。
 
 **批 H · 实体键鼠桌面等效操控（接口契约已钉板，案卷 §9）**：链路 ZL2 原生已配齐（含 view 级 pointer capture 抓取闭环，驱动权在游戏 glfwSetInputMode），施工面=① **位移三级降级链**（案卷 §9-1，AVD 抓取失效已实测实锤：相对轴→hover 差分兜底（`hasPointerCapture()==false` 时开常规路做坐标差分）→触摸按住滑动；附带 L662 判源修雷）+ AVD/真机全链路实证（console EV_REL 做自动化注入钩子）；② mapToGame 权威尺寸验证随 C 路线后联测（与 classic 象限竞态同根）；③ 设置页「禁用抓取」逃生门随批 G 设置页轮。批 C 挂账的键盘通道判读、indev 深层触控映射并入本批清账。
 
