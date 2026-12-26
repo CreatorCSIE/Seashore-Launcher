@@ -123,7 +123,7 @@ rebase 继承：ZL2 2.8.2 种子整体入仓根，Seashore 补其定位外的老
 
 ### Q4：和 Attic-Minecraft-Launcher 什么关系？
 
-姊妹仓。跨仓复用 = 数据与通道（Betacraft 端点、版本表、legacyfix 补丁矩阵、AgentMount 决策纪律），**不复用代码和 UI**；两仓共享同一非目标（1.6+ 不做）。
+姊妹仓。跨仓复用 = 数据与通道（Betacraft 端点、版本表、legacyfix 补丁矩阵、AgentMount 决策纪律），**不复用代码和 UI**；两仓共享同一非目标（1.6+ 不做**施工承诺**——Attic 侧是功能排除，Seashore 侧现代版本能力随 ZL2 基座自然存在，见 Q5）。
 
 ### Q5：支持 1.6 及以上版本吗？
 

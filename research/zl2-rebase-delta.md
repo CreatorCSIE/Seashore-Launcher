@@ -408,6 +408,14 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 - **AVD 污染件一笔**：AVD 端 `.14` jar 实测 sha1 `8b5c2f37…`/1134614B ≠ 钉值（前轮推送环节被污染），**AVD 复跑前须重推宿主原件**；真机侧无此问题。
 - **真机 Quit 验收（26.12-22 00:2x，销案）**：进世界（沙地/水面/玩家正常，FPS 179，**阴影三角干净**——`-Dlf.gl4esquad` 随合成 json 生效实证，截图 `research/evidence/b173-realdevice-002111.png`）→ 手点 Quit → `:game` 收尸、`latest_game.log` 尾部 `Stopping!`→`SoundSystem shutting down...` 正常退出序列（非 freeze 非强杀）。**§8.13 三层根因全部真机闭环：①退出链（ExitAfterRunPatch）✓ ②资产缺口（预取链）✓ ③布局错位（hash 布局落盘）✓**。收尸精确秒数因设备中途掉线监视数据污染未取（体感秒退，无 freeze 复现）。classic/indev 真机抽验可选（AVD 三点回归 .13 全绿 + .14 分支实证已覆盖风险面；真机 versions 现仅 b1.7.3）。
 
+**官方×BC 资产共存态定调（2026-12-26 讨论，`reference/legacyfix` 源码复核）**：
+
+- **撕裂根源在官方重发布**：官方老版本 .json 清一色 `assets: pre-1.6` 单索引，legacyfix 运行期只认 BC 日期索引（`GameArgs.getAssetIndexPath()`）——同一版本两份「资产真相」，非我方造成；
+- **分层定调**：**池层**=官方 pre-1.6 ∪ BC 各 era 索引特有件（hash 寻址、键名无关，b1.7.3 实测 69/70 同 hash+explode 同物系巧合非契约）作预取；**视图层**=BC 日期索引（运行期消费权威）；json 的 `assetIndex` 字段语义降级为**预取 hint**。「全面官方化」路径写死不通：custom 段（calm1-3/bow）官方池没有，直接结构性缺件；
+- **官方层保险评级=半层**：保文件面（池落盘后 99% 消费不碰网）+ sha1 对账锚（BC 活体上游可被识破）；不保视图面（BC 域名挂→日期索引拉不到，池再全也不知道铺什么键）+ 不保 custom 段。**转正动作（待施工）**：BC 各 era 日期索引进烘焙表（url+sha1 钉值）随预取落 `assets/indexes/`，需核 attic `initAssets` local-first 行为；配套下载链加 BC 回落候选（objects 同名 hash 天然可用，与 L407 legacyfix jar 镜像同模式）；
+- **legacyfix 反哺机制源码钉死**（`proxy/assets/AssetUtils.java`）：`initAssets` 按索引键→hash 把 `objects/xx/hash` **物化成 `resources/<键路径>`** 老布局 + `GameDirPatch` 注 java.io 路径重定向，缺件回落 `resources.download.minecraft.net`——**`resources/` 是派生缓存、池才是真相**；
+- **★语义债降级**：官方 `map_to_resources:true` 本意即「游戏从 resources/ 键路径读」，legacyfix 物化恰好在游戏可见层实现同语义（源用 hash 池）——我方「强读 hash 布局」未违背官方 json 意图，官方意图由 legacyfix 运行期代偿；§3 记债从「语义冲突」改记「存储布局单侧押注（已闭环）」。
+
 ## 8.14 早期 classic（c0.30）两 bug：lwjglx 输入 create 硬检查 + Robot 光标 no-op（2026-12-22）
 
 **真机现场**（用户报「0.30 启动不了」+「早期 Classic 十字准星对准方块偏移」，后者指认典型 LWJGL3 坑，参照桌面侧 `M:\LWJGLC` 对话导出件 `N:\LWJGL3 兼容层任务交接.md`）。
@@ -444,7 +452,7 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 3. **逃生门**：「锁定鼠标在 Android 侧不合理」的顾虑对现状不成立（view 级 capture、系统托管、失焦自动释放、游戏请求驱动——非桌面式全局锁），但仍设用户出口：设置页轮补「禁用抓取」开关（强制 CURSOR_ENABLED，相对位移转绝对发送），随批 G 设置页轮挂账。
 
 **验收判据（真机+OTG 键鼠）**：c0.0.14a_08（C 后）/ in-20100223 / b1.7.3 三点——绝对模式准星跟手不漂；游戏抓取后视角连续不甩飞；滚轮切物品栏；侧键 4/5 映射；WASD+聊天 IME 往返（直通态↔文本态切换不漏键、不回弹）。
-## 10. 按键布局权威模型设计（2026-12-24 拍板）
+## 10. 按键布局权威模型设计（2026-12-24 拍板；2026-12-26 差分裁定修正，见「布局差分裁定修正」节）
 
 **议题**：触控按键布局能否由 MC 做权威数据驱动，对不同版本键位均可适配？
 
@@ -468,11 +476,36 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 
 **按键布局调整（用户拍板）**：仅**按键位置微调**（既有控件默认坐标小调），动作集结构不动。背景注：现默认布局面向现代 MC 动作集、**覆盖不全老版本**——legacy 覆盖不靠改默认布局，靠 L1 profile 可用集：该版本不存在的动作不进控件库、默认布局自动隐藏缺项；版本私有动作（0618 Save/Load、a1.x Toggle fog）由 profile 补增量控件。
 
+**布局差分裁定修正（2026-12-26，用户指认「单布局+隐藏」两缺陷后重议）**：
+
+- **缺陷认定**：①单布局须装全时代动作并集（估 25-30 控件）→ 布局文件胖、屏幕留洞、编辑器噪声高（违背小白友好）；②各时代差异是**簇重构非增删**（classic 重心=鼠标+快捷栏、infdev=E 背包+视角、beta+=疾跑/列表），隐藏表达不了位置重心迁移。
+- **键位年代表（2026-12-26 扫描 `minecraft-verification-analysis/src-minecraft` 9 棵树；★口径注：可读树=语义级取证，键码/存储名最终权威在 javap jar，与 L1 提取口径一致，本表不补 javap）**：
+
+  | 时代 | 权威形态 | 动作集要点 |
+  |---|---|---|
+  | classic 0.30 | 无 KeyBinding 表，`Minecraft.java` 硬编码 | ESC 暂停、**F5=开关下雨**、**TAB=生存拔箭**、**1-9 快捷栏**、SHIFT；无背包/丢弃/聊天/雾键。**带内注（用户指认）**：0.0.18a_02 前换方块**只有**数字键（1-9 或 1-4、6）——数字键簇是唯一切换入口，模板必含且置显眼位；0.0.19a 起有物品栏 palette 可点选，数字键降为快捷（增强非替代，不拆带） |
+  | 0.31c→infdev 0618→a1.0.5 | GameSettings 11 键（**十一个月零变化**） | WASD/跳/**Inventory=I**/Q/T/`fog=F`/`Save=RETURN`/`Load=R`；无 sneak、无 Tab 列表；硬编码 F11 全屏 |
+  | a1.2.6 | 10 键 | 砍 Save/Load，**+Sneak=LSHIFT** |
+  | b1.7.3 | 10 键，`key.forward` 式+裸数字码 | **Inventory I→E 漂移实锤**；Minecraft.java 出现 F1/F2/F3/F7/F8 |
+  | b1.8.1 | 14 键 | fog 死；**+attack(-100)/use(-99)/pickItem(-98) 鼠标伪码入表 + playerlist=TAB**。注：b1.8-pre1 另有 **F6/F8/F9 临时调试键**（pre1 树 F 系=F1/F2/F3/F5/F6/F7/F8/F9/F11，b1.8.1 收敛为 F1/F2/F3/F5/F7/F11）——**不入设计**，见剔除口径 |
+
+- **裁定（二次修正，用户否决「一带一布局」+重叠实证）**：~~4 套分带模板~~ → **单布局 + 带增量层**。重叠实证：摇杆/跳跃/潜行/鼠标键/ESC/背包/Q/T/F5 等核心 8-9 件**全带 100% 重叠**（背包 I→E 是 action ID 不变、标签跟 profile），每带真增量仅 2-5 键——为 15% 差异复制整套资产不值。形态：
+  - **基座层**（全带常驻，位置唯一）：移动摇杆+跳跃/潜行+鼠标左右键+ESC+背包+Q/T，肌肉记忆完全统一；
+  - **带增量成层**：数字键簇（classic 必含，见年代表带内注）、Save/Load（0.31-a1.0.5）、playerlist/F3（b1.8+）等各自成层，层加 `bandTags` 字段（缺省=全带，向后兼容），启动时**按带激活**——不激活=整层不存在，**无空洞**；增量层置预留位（顶部功能行/右上），classic 重心差由层位置补偿；
+  - 成本账：全并集 ≈20 件、任意时刻上屏 ≈12 件；编辑器按当前带过滤层（层面板现成）；用户编辑=单套资产。
+  - IN_MP/IN_SP 场景差分与 `bandTags` 同机制（层标签正交维度），T/Tab 多人层为首个客户。
+- **原「L1 可用集隐藏」降级**为防御性兜底（布局出现本版本不存在的动作→置灰），不再是版本适配主机制；带内私有动作（0618 Save/Load 级）由**带增量层**承接（静态随布局文件，免去了原「profile 加载时 merge 注入控件」的格式外能力——该 merge 方案作废）。
+- **场景差分（T/Tab 多人可见案）**：`VisibilityType` 三值扩五值（+`IN_MP/IN_SP`，与 IN_GAME/IN_MENU 做 AND），**布局文件格式不动**（editorVersion 不升）。供值=「初值+运行期覆盖」两段：
+  - 断代实证（同上树扫描）：**classic→infdev 游戏内无连服 UI**（0618 仅 GuiSelectWorld，MP 全靠 `--server` 启动参数）→ 初值即终值，零信号源；**a1.0.5 起 GuiConnecting 进游戏内**（a1.2.6 加 GuiMultiplayer 列表）→ SP/MP 成运行时状态，启动判法失效；
+  - **窗口标题通道判死**：legacy 全系 `Display.setTitle` 为启动一次性静态串，无运行时改标题（现代 MC 的标题嗅探在此不存在）；
+  - 信号三档：**①手动档先出货**——T/Tab 归「MP 层」，复用现成 `switch_layer`（GUI 键同机制），零工程；**②legacyfix 钩子=终解**——`createNewMultiplayerClient` 置位/`disconnect()` 清位写标志，每时代一钉点，agent 补丁面在手成本低（与 L3 同源）；**③`/proc/self/net/tcp` 轮询**（同进程 JVM，看服务器列表端口的 ESTABLISHED）=免补丁降级替身，侧信道会漏非默认端口，仅当 ② 不可用时。
+- **profile 范围剔除（用户拍板）**：F11 类**桌面专属键不进 profile**（Android 全屏归启动器 deawt 层，游戏内为死路径）；**调试用键同口径剔除**（b1.8-pre 的 F6/F8/F9 类——pre1 树 F 系含 F6/F8/F9，b1.8.1 收敛消失，随预发布消亡的非玩法面）；鼠标伪码（attack/use/pickItem）单列走 `launcher_event` 通道，勿塞 MC 键位驱动（坑账②同源）。
+
 **既有地基（链路已搭一半）**：InputMap 语义 action ID 常量（`key_key.forward` 风格）；launcher 侧 `mapToKeycode/mapToControlEvent` 已兼容 `key.keyboard.*` 字符串与 LWJGL2 数字双格式；`MCOptions` 已监听 options.txt 热更。
 
 **坑账**：① `KeyBinding("Forward",…)` 的 description 是存储键名非语义 ID，description→action ID 对齐表需一次性人工审（Forward→MOVEMENT_FORWARD），之后机器用；② 挖掘/放置等鼠标动作不在 keybindings 体系，classic 左键=放置+破坏一键双职责——这部分永远启动器权威，勿硬塞 MC 数据驱动；③ 若既有布局文件存过原始键码，需一次迁移。
 
-**施工面（挂账，开工各待用户令）**：① 提取脚本 + JSON schema 原型（0.30/0618/a1.0.5/b1.7.3 四棵树验证）；② 默认布局按键位置微调（可用集隐藏规则随 L1 落地）；③ 布局文件 action ID 审计/迁移。与批 H（实体键鼠）同域不同面，互不阻塞。
+**施工面（挂账，开工各待用户令；2026-12-26 按上方修正改写）**：① 提取脚本 + JSON schema 原型（0.30/0618/a1.0.5/b1.7.3 四棵树验证；产出须逐行复现键位年代表，F11 类剔除、鼠标伪码单列）；② **默认布局现代化：单布局+带增量层**（基座层全带常驻，增量层挂 `bandTags` 按带激活；替代原「分带 4 套模板」与更早的「单布局+可用集隐藏」两版）；③ 布局文件 action ID 审计/迁移；④ `VisibilityType` 扩 IN_MP/IN_SP + 启动初值注入 + MP 层手动开关（② 钩子与 ③ 轮询缓议，随带模板落地后再排）。与批 H（实体键鼠）同域不同面，互不阻塞。
 
 ## 11. 版本带欠账盘查：2.8.2 → 2.9.3（2026-12-24 立案）
 
@@ -518,3 +551,22 @@ compare API 的 300 文件是「历史触碰面」，**tag 间净 diff 才是真
 **策略更新**：净冲突面收敛到 GameLauncher.kt(+106) + 设置层拆分迁移 + JRE 回归三处，比 compare 初判乐观——**甲（整带 rebase 到 2.9.3）可行性显著上升**；即便走乙（cherry-pick），必吃件清单=SDL aar 换件、Fetcher、getMinMCVersion、GLFW 限帧修复、JRE 更新。
 
 **同期 reference 军械库状态**：`reference/MobileGlues`（HEAD `e341beb`，源码线停在 2.0.1 RELEASE，无 tag）+ `reference/SimpleFPEWrapper`（HEAD `566fb5f`，LGPL-3.0 官方仓，早前「无源」误判已正）——Bug10 审计与 SFPEW 交互案（probe -1 降级）均有源可依。
+
+## 12. Ornithe 无头安装线（2026-12-26 拍板）
+
+- **拍板**：Ornithe loader **全无头安装流程**做进启动器，给老版本（classic→b1.7.3）提供 mod 接口；1.0+ 段维持 LF 现接线。此单价值=完成桌面版 Attic 没做到的一件事——Attic 走 BetaCraft v1（.info 数据驱动）安装面，与 Ornithe 的 profile-merge 安装流不适应；我方 ZL2-native 安装面（versions json + libraries + `FabricLikeVersions` 基类）恰是对的形状。
+- **生态事实（2026-12-26 官网核读）**：ornithemc.net / maven=**maven.ornithemc.net** / GitHub=OrnitheMC；**自带 installer fork（v0.5.6）**——无头流=拉 loader profile json → merge 版本 json → libraries 下载，与 LF meta v2 流程同型；工具链族=Feather（映射）/Calamus（跨版本中间层）/OSL（轻量 API）/Ploceus（Loom 插件）；覆盖 **pre-classic rd-132211 → 1.14.4**，与我方烘焙表射程重合（pc-132011=rd-132211 别名正好在册）。
+- **四个硬点（上轮讨论结论，施工须解）**：① profile 库池**剥 lwjgl\* 条目**（LF 魔改件 `2.9.4+legacyfabric.17` 实证见 `research/bug7-forensics/v2-a1.0.1_01.json`，与 lwjglx/GLFW 链 native 冲突——Android 特有工序，桌面启动器无此问题）；② **legacyfix-attic × Knot 共存**：agent javassist 全局变换、老版本原版类运行期保持 notch（remap 只在 mod 侧），理论域不撞——但 agent 主类/`sun.java.command` 门控在 KnotClient 下需真机重验（launchwrapper 门控同族问题）；③ **版本 id 对账**：烘焙 id（`pc-132011`/`in-20100223`/`inf-20100618`）vs loader meta game id——QCL「LF 版本名对不上」同款坑（batch 卷 L623），`manifestAliases`+version-alias.csv 扩到 loader 维度；④ **网络面**：`meta.legacyfabric.net` 真机代理可达已实证；Ornithe maven/meta 可达性 + BMCLAPI 镜像覆盖未查（legacyfix jar 单源同模式处理）。
+- **★Attic 源码钉死（2026-12-26，`<projects>/Attic-Minecraft-Launcher`，同级目录非 reference/）**：「不适应 Ornithe」判定**成立**——
+  - `packages/runtime/src/info.ts` L47-80：`.info`（Java properties）→ VersionJson 合成，**无任何 loader profile fetch/merge 逻辑**；
+  - `packages/runtime/src/launch.ts` L333-344：classpath=版本 jar + `bin/` 池，**无 maven libraries 解析下载入口**（profile merge 的第一块地基就不存在）；L263-290：扩展面走 `-Dlf.addons` agent 通道；
+  - `packages/runtime/src/mods.ts` L161-204：Attic 老版本 mod 主路=**base jar + mod jar rezip 合并**（jar 合成语义，非加载器语义）；
+  - `packages/core-spec/src/version.ts` L74-97：AgentMount（`javaagent|coremod|mod`）挂载决策数据化——**结构上把「补丁/挂载」当第一公民，loader profile 无位可插**；
+  - `packages/runtime/src/legacyAssets.ts` L151-164：资产索引优先级链（.info→BC v2 表→version_data regex）纯 BC 数据表驱动，同族佐证。
+  - **可借鉴回流**（与 ZL2 Fabric 安装流互鉴方向）：AgentMount 的「挂载决策进数据不进代码」+ `base-version` 键控 mod 兼容判断（mods.ts）值得进我们的 loader 安装器设计；反向 ZL2 的 profile-merge/libraries 下载面正是 Attic 缺的那半条腿——**互鉴成立且各缺一半**。
+- **接线形态定稿（2026-12-26，用户两轮指认 + 代码复核修正）**：版本管理列表的「可安装 mod category（与原版相对）」机制真身=**库坐标探测**——`VersionInfoUtils.detectModLoaders` L201-284 扫版本 json `libraries` 按坐标打 `LoaderInfo` 标（`net.fabricmc:fabric-loader` 基座 + `net.legacyfabric:intermediary`/`babric:intermediary-upstream` 三岔改判 L276-283；forge/quilt/optifine 各分支），`ModifyVersionScreen.installedLoaders`（L194）消费——**非 inheritsFrom 条目本身**（那只是安装形态）。**Ornithe 现状=探测表全盲**（loader 坐标 `dev.ornithe.loader:*` 无分支，装了当原版），接线量=一个 `when` 分支 + `ModLoader` 枚举 + LoaderInfo→loaderSupports→mod 下载页 platform=`ornithe` 过滤器（Modrinth 已有 Ornithe 标签，实证：Legacy OptiFabric/Fabricated Legacy Forge）——**安装流管装上、探测分支管认出，两处解耦各改各的**。供给面预期=ornithe 标签件集中 b1.7.3，classic/indev 段空池，勿当第一步生态目标。老版本特有注意：①三层继承链（Ornithe profile→合成 json→jar/assets）`VersionInfoParser` 须吃得住，`minecraftArguments`/assetIndex 从合成层透传；②profile 覆盖主类成 KnotClient——正是硬点② agent 门控真机重验的具体复现形态。卸载=删条目回落原版（非合并模式红利，Attic rezip 不可逆）。
+- **供给侧归因修正（2026-12-26 用户指正）**：「国内没人接 Ornithe/BTA」≠「国内没老版本 mod」——真实原因是需求被**直接改类范式**接走（改好的 jar 整包/class 替换/客户端补丁，国内老版本与私服生态主流解法），该范式天然无需 loader。推论：①Attic rezip（mods.ts）=改类范式的工程化，其不接 Ornithe 是**范式站队**不止结构不适配；legacyfix 同族（运行期版）；②§12 线价值定位改写=非「满足存量需求」，是**引入此前不存在的可组合接口**（多 mod 共存/单独禁用/可卸载/版本声明，rezip 给不了）；③成功指标相应=「b1.7.3+ 在 Android 首次具备可组合 mod 能力」，非 mod 装机量（范式迁移有惯性）。
+- **javaagent 通道分界（同轮拍板倾向）**：legacyfix agent=平台层（退出/资产/渲染/输入，常驻，不承担 mod 语义）+ tweaks 类走 addons 入口露出；Ornithe=功能 mod 层（mod 列表只放容器件，勿混排 agent 件）；双写冲突（agent 补丁 × mod 混改同一方法，如 OptiFabric 系 × 我方渲染补丁）解法照抄 Attic AgentMount 纪律——挂载矩阵进数据表 + 冲突科目门控。
+- **老版本带 loader 版图收齐（2026-12-26，用户定带界：特化覆盖面上界 1.5.2，版本全能形态维持）**：**Ornithe**（rd-132211→1.14.4，全带唯一打穿，§12 主线）／**Risugami ModLoader**（Risugami=作者 handle，英文圈通称 Risugami's ModLoader，即中文圈「ModLoader/API 模组」本体，非新 loader；b1.7.3→1.5.2 段事实标准，zip class 覆盖=改类范式的存量本体，BC 26.12 仍单列）／**Legacy Fabric**（带内仅 1.0-1.5.2 段）／**Babric/BTA**（b1.7.3 点）。**LiteLoader 出局不进老版本策略**：射程 1.5.2→1.12.2，带内只触 1.5.2 一点且项目已死——枚举分支仅服务现代段常规支持。待议项：ModLoader 存量是 b1.7.3-1.5.2 最大 mod 池，其安装（zip 注入，天然 rezip 范式）是否做自动安装通道，视 Ornithe 线后用户信号再定。
+- **全能×特化隔离纪律（2026-12-26，用户悬案「全能是否是特化障碍」收口）**：**不做能力隔离，通道隔离基座已天然完成**——`GameInstaller.getTaskPhase` L257 `isLegacy` 入口分岔独立 legacy 任务链（值源=烘焙表，LegacyInstall.composeVersionJson），现代走官方 manifest，两侧仅汇合于底层下载管线（=基座继承的设计意图非污染）；远古 tab 独立 UI 面。Attic 的「1.6+ 不做」是从零数据驱动的**零成本自然结果**，移植到基座模型需写减法代码（拦 manifest/UI 过滤）——减法本身违反「现代面不额外施工」，且减法全落 §11 热区把同步冲突面永久化。**唯一真隔离点是前向**（硬点① lwjgl 剥离：防现代库坐标渗入老 json）；反向不存在（classpath 按版本 json 自组 + 渲染器/键位/汉化全版本门控）。特化判据=「只为 ≤1.5.2 施工」非「跑不了 1.6+」；特化感如需强化走呈现层（默认 tab/排序/发版叙事），能力层不动。**存储层复核（同轮用户实机翻案+代码重钉，初版「四池随实例」判错已废）**：真实模型=**池恒共享 + gameDir opt-in 隔离**——libraries/assets 全取 `version.getGameHome()`（Version.kt L111=根目录字段，LaunchArgs L258/L265/L335/L369-371、BaseMinecraftDownloader L48/L50 同口径），**版本隔离开关（版本级 isolationType 三态←全局 AllSettings.versionIsolation L131）不碰这两池**；隔离只切 `getGameDir()`（L201-206：isolated→versions/<id>/，否则根/customPath）=saves/logs/**resources/（legacyfix 物化落点）**。互证回收：PoC「b1.7.3 顺带下齐 pre-1.6 资产、classic 复用」正是池共享产物（初版误读为实例隔离）。修正推论：①池共享无害且是上游有意去重（GAV/index id/hash 键，新老键空间不相交；同坐标不同内容防线=SHA-1）；②真坑在**非隔离模式多 pre-1.6 版本共享 root/resources/**（键路径同、内容随日期索引链异，跨版本覆盖/残留）→ **施工纪律：老版本侧安装默认开版本隔离**（resources/ 物化随版本，即实机的「手动开启资产隔离」），legacy 安装分支 createIsolation 生效性待施工钉死；③硬点①理由微调=渗漏件会进共享池成磁盘死重，但运行期污染仍由 json classpath 决定，剥离工序留合成期不变；④「独立实例」建议撤回（隔离旋钮本就版本级）；DIR_COMPONENTS 装级共享面结论不变。
+- **施工面（挂账待令）**：① 端点与 profile 格式核对（meta API 形状 vs maven 直取 loader json，installer fork 的 server 端点顺路查）；② `OrnitheVersions : FabricLikeVersions` + 枚举 + UI 接线（抄改级）；③ lwjgl 剥离规则进安装器；④ 共存取证轮（b1.7.3×Ornithe×legacyfix 真机全链）；⑤ 版本 id 对账表。

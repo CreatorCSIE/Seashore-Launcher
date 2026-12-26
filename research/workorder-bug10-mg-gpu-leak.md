@@ -13,7 +13,7 @@
   - A：0618+MG+**SFPEW 关**（黑屏态）→ 照爆（10s，更快）⇒ **SFPEW 无罪**（黑屏期 GL 调用链照走）；
   - B=原复现×2（SFPEW 开）→ 同爆；
   - C：正常版本（a1.1.2_01/b1.7.3 类）+MG+SFPEW 开 → 1.05GB 平台稳 16s，缓爬至 1.3-1.57GB **带锯齿回落**，60s 存活 ⇒ 0618 专属高频放大路径 + MG 对 classic 族的**共性慢漏**（~百MB/min）；
-- **泄漏主体**：MobileGlues 引擎本体；MG 已确认 LGPL-2.1 开源 ⇒ **根因审计走 clone MobileGlues 源码路线**（重点：infdev 独有用法对应的对象创建无销毁路径；候选面=显示列表重放/字体 atlas 重建/像素格式）；
+- **泄漏主体**：~~MobileGlues 引擎本体~~ **（12-26 终审改判：泄漏主体=Mali 闭源驱动内部，MG 仅为触发流形态的一方，见文末「终审定性」节；源码审计路线降级）**；
 - **SFPEW 定性再修正（12-24 二轮）**：早前「第三方预制 AAR，本仓无源」不准——SFPEW 同为 **MobileGL-Dev 官方仓**（github.com/MobileGL-Dev/SimpleFPEWrapper，C++，**LGPL-3.0**，活跃：HEAD `566fb5f` 12-05；文档站 docs-sfpew.mobilegl.top）；已 clone 至 `reference/SimpleFPEWrapper`。我方 `libs/SimpleFPEWrapper-release.aar` 内 .so 的 `sfpew*ForTest` 测试钩子在 upstream HEAD 源码存在 ⇒ AAR 系近期构建，非陈件；
 - **内置代次运行时铁证 + 交互注记**：logcat-mg0618 L94 `SFPEW: backend "4.0.0 MobileGlues 2.0.1·Dev1"`——SFPEW 侧横幅实锤内置件=**2.0.1.Dev1**（VERSION_TYPE=DEVELOPMENT/DEV_NUMBER=1 窗口，即 c65cfb8→99c5dbf 区间，与 11-01 构建戳/审计基线自洽）；同行 `MG_MOBILEGLUES_VERSION probe returned -1; glMultiDrawArrays avoided`——SFPEW 探测 MG 版本失败 ⇒ 保守降级避开 glMultiDrawArrays（逐笔 unroll），**调用放大面**或参与 0618 高频泄漏速率，审计时列入嫌疑交互（probe 为何返回 -1 亦是独立小案。**probe 小案数据点（2026-12-25 gui.png 案副产）**：插件态 ANGLE-on probe=0（官方件未向 probe shader 注入宏）、ANGLE-off probe=-1（与内置同形）——三态皆避开 multidraw，本卷「multidraw 调用放大参与泄漏」嫌疑面在默认配置下不存在，活跃的是 unroll 逐笔路径本身，审计重心转移）。
 
@@ -134,4 +134,11 @@
 - **对照的排除价值**：run21b 同环境（官方 MG×正式 SFPEW）照爆 ⇒ MG trap2→官方换轨非混淆、B 轮形态数据可信；fence 存活 2/2 vs 无 fence 历史 0/11+（run1-16+B 轮+run21b），偶态论出局。
 - **修复方向（报告升级素材）**：暴力注入性能代价大（每 64 笔掐流水线）——正确形态=**异步退休**：提交时打 fence、延迟至段复用前才 wait（0207 路径原生模式），或降频找最小有效同步节奏；两者皆 SFPEW 侧一行级改动，上游报 issue 从「现象学」升级为「带验证过的规避方案」。
 - **现场回档（本轮次后）**：设备=正式 AAR 件 5889728 ✓；源树干净 `566fb5f`（★E8 已摘，补丁存 .patch）；采集网（zlaqrxzkdi/nogjdkcbmq）已拆。
+
+## 终审定性（2026-12-26 用户拍板 + run21 收束）
+
+- **定性**：Bug10 = **真机 Mali 驱动侧行为案**（惰性退休分配 + 仅 sync 点退休——未必是 bug，更像设计行为；「SFPEW×0212/0618 零 sync 流」是异常输入方）。MG 本体无罪、源码审计路线**关闭**（run3/6 钓子零对应物 + run20 三层解耦 + run21 单变量裁决三重封死）；
+- **环境限域纪律（用户方法论，本案及第二线通用）**：一切「绕路成功」证据只证**该环境下成立**，不外推——run12 ANGLE=1 存活=「ANGLE-on-Mali 环境不触发」非「MG 无罪证明」；run21 fence 存活=「本机 Mali 退休机制被驱动」非「所有驱动皆需此药」；Termux 判废只说 Termux，我方 kopper 能跑只说我方注入面。**修复的普适性在触发侧**：SFPEW 补异步退休（fence 打点+延迟 wait）对任何惰性回收驱动都是正当用法，这才是上游报 issue 的落点；驱动侧措辞按「本机观测」组织；
+- **收尾待办**：①SFPEW 正式修复（异步退休形态，非暴力注入）走上游 issue + 我方 fork 兜底；②出货警示维持（源树 6 处★实验标记需还原重编）；③0618/0212 装机缓解开关（SFPEW 关=黑屏不可用，ANGLE=1 不可用）——修复件出来前该组合维持「已知高风险」标注。
+
 

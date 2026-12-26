@@ -105,3 +105,14 @@
   - **存活嫌疑（按优先，均需 MG 侧动态取证才能裁决，与 Bug10 插桩件同批）**：① fpe_ibo/环形 VBO 的动态缓冲重传 × ANGLE 延迟执行（首帧新建自洽、后续帧命中缓存不重传→若 ANGLE 跨 swap 丢缓冲内容/绑定则正好复现「首帧免疫」）；② MG-ANGLE 每帧内部段（present/sRGB/MSAA resolve）破坏 VAO 元素绑定（元素绑定是 VAO 状态，drawing1x L978-991 注释自证）；③ constant 属性（无色数组的 blit 走 glVertexAttrib4fv 常量色）在 ANGLE 下 alpha 丢失→全透明；
   - 上游 issue 素材地位不变（MG #57/#60 外新样本）。
 - **启动器行动项（待拍板）**：插件态配置治理——启动器对 MG 插件也写/合并 `MG_DIR_PATH` 托管键（至少 enableANGLE），或在插件位置给出 ANGLE 开关提示；否则「插件能跑」完全取决用户摸索出来。
+
+## 开线：MG×SFPEW 性能线（Seashore-MobileGlues fork，2026-12-26 拍板）
+
+- **触发**：Bug10 收官后转段（run21 fence 定罪→绕过路径施工）；用户定调**分仓即 Seashore-MobileGlues**——引擎层从「审计+报上游」升级为「直接落码」，性能目标口径=对 MG 栈自身榨干并给出与 gl4es 主路线的差距归因表（不强求 classic 族追平 gl4es，结构性优势在 GL3.3+ 新版本面）；
+- **授权注记**：MG=LGPL-2.1、SFPEW=LGPL-3.0，fork 修改开源即合规；SFPEW 构建链已跑通（NDK 27.2，`build-sfpew-exp/arm64`），MG 插桩件构建链已跑通（`reference/MobileGlues`@e341beb，同 NDK）；内置/插件两形态都吃我方件；
+- **施工序（一条 benchmark harness 贯穿）**：
+  1. **基准三件套**：gl4es 主路线 / MG 现态 / MG+配置调优（`maxGlslCacheSize`↑、`enableNoError`、`customGLVersion`）——固定版本（c0.30+b1.7.3+0618）×固定场景，采 SFPEW perf CSV frame.time + 游戏 FPS；
+  2. **SFPEW 三连改**（每步单独 A/B，顺带每步验泄漏存亡）：①probe 硬跳⇒multidraw 批合复活（0207 形态 ~43× 调用削减，且批合路径天然带 fence——可能性能+免疫一票双雕）；②跨列表程序缓存（run19 签名=每列表一次 glUseProgram）；③异步退休 fence+频率寻优（Bug10 绕过本体）；
+  3. **MG 引擎层优化面**（fork 内落码，按盘点结果排序）：shaderconv 转译缓存、VAO/状态去重、present 路径——先出归因表再决定投入；
+  4. **交付**：性能盘点+归因表并入 Bug10 报告 §8 上游素材（issue=「退休缺失+已验证规避+性能改进」三合一）；patched AAR/插件件入本仓组件链。
+- **关联卷**：`workorder-bug10-mg-gpu-leak.md`（run1-21c 全链）、`report-bug10-mali-sfpew-leak.md`（§6 缓解/§8 报障）。
