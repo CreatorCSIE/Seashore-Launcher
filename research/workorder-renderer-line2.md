@@ -1,14 +1,14 @@
 # 工单：渲染器第二线盘查卷（ZL2 真机矩阵 + Mesa/Zink/MobileGlues 仓库版图 + 开线判据）
 
 - **来源**：2026-12-24 起原寄于 `workorder-bug6-9-batch.md`，2026-12-25 移出成独立卷；Bug10 另见 `workorder-bug10-mg-gpu-leak.md`。
-- **状态**：[盘查卷]（未开线；触发条件见「开线判据」）
+- **状态**：[盘查卷→**MG 整线降为参考件（2026-12-26 拍板，见文末节）**；zink 第二线记账不开线；开线判据保留]
 - **取证件**：`research/renderer-matrix/`（hs_err ×4、logcat、rss/meminfo 采样）
 
 ## 真机矩阵（用户实测，联发科/Mali-G610 平台）
 
 | 渲染器 | 结果 | 判读 |
 |---|---|---|
-| MobileGlues 内置 | ⚠️ 短程能跑（GL4.0 对老版本可用），有性能损耗+**GPU 慢漏**；0618 特例=10-20s OOM（见 Bug10 卷） | 内置件 SFPEW 默认开（`supportsSfpewByDefault=true`）= 老版本兼容来源；唯一「GL4.0+全系」现成件；**LGPL-2.1 开源可修**（早前「闭源」系误判已更正） |
+| MobileGlues 内置 | **★整线降为参考件（2026-12-26 用户拍板，非出货支柱）**——a1.x+/b1.7.3 段能跑（run5 平稳铁证）但内置默认 `enableANGLE=true` 即 2FPS+花（gui.png 案）；indev 0212+/0618 段=泄漏（需我方 S1 补丁续命）+10 FPS（S2 证明 SFPEW 侧无杠杆，本底=MG 逐笔重放翻译成本）**双重不可出货** | 原「唯一 GL4.0+全系现成件/老版本兼容来源」定位**作废**：非全系（indev 段接不住）、性能无解；LGPL-2.1 开源可修属实，但性能修复在 MG 引擎侧非我方可及。老版本兼容面=gl4es 主线 + zink 第二线（压力记账见终审节） |
 | VirGL | ❌ 全系灰屏 | **预期内**：virtio-gpu 是 VM guest 驱动，真机无 host，不立案 |
 | Freedreno | ⚠️ 能跑，进世界 JVM 级崩溃 | **预期内**：Adreno 专属驱动 × 联发科 Mali 平台错配（与「Adreno 需 Turnip」同族谱），不立案 |
 | Panfrost | ⚠️ 能跑，损耗≈Zink（**限我方 2300d 件**；mio Mesa25 插件的 Panfrost 位=真 panfrost，启动即崩，见下文三签名） | **关键对照**：同属 Mesa 栈，损耗同源 = Mesa GL-on-Vulkan 在 Mali 的架构层固有成本，非 Kopper shim 或 23.0.4 基线特有 |
@@ -27,7 +27,7 @@
 
 1. **23.0.4 是血泪钉不是懒惰钉**：社区实证 mesa 24.0.8 modern zink 在 Mali 上 segfault（Termux/Pojav fork 同题帖）——「升基线白捡红利」作废；第二线真命题 = **把 modern zink 修到 Mali 可用+性能可接受**，研究本身即工作；
 2. Panfrost≡Zink 损耗同源 ⇒ 开源 Mesa 线性能天花板在架构层，短期无解；
-3. 岔路定型：**开源性能解（等/修 Mesa 上游）** vs **闭源现成件（MobileGlues 内置，GL4.0 全系但不可修）**；
+3. 岔路定型（**2026-12-26 修订**，原句「闭源现成件（GL4.0 全系但不可修）」两处皆错——MG 系 LGPL-2.1 开源、且非全系）：**开源性能解（等/修 Mesa 上游 zink）** vs **现成件（MobileGlues 内置——已整线降为参考件，indev 段泄漏+10FPS 双重不可出货，见矩阵行）**。岔路天平由此改向：最老段（indev/0618）开源线从「备选」升为**唯一候选**；
 4. 施工形态（若开线）：初始只 fork osmesa-zink-builder（Mesa 保持版本指针，升级=改一行）；遇上游没有的 patch 需求才建 seashore-mesa，按当时 tag 切基线；**开线第一查** = builder 的 mesa 源指针指向上游还是 Pojav 自有 fork；
 5. 触发条件不变：gl4es 主路线遇到修不动的 GL3.3+ 需求才开线；23.0.4 老件保留当 Zink 预言机基线继续服务分诊。
 
@@ -106,7 +106,9 @@
   - 上游 issue 素材地位不变（MG #57/#60 外新样本）。
 - **启动器行动项（待拍板）**：插件态配置治理——启动器对 MG 插件也写/合并 `MG_DIR_PATH` 托管键（至少 enableANGLE），或在插件位置给出 ANGLE 开关提示；否则「插件能跑」完全取决用户摸索出来。
 
-## 开线：MG×SFPEW 性能线（Seashore-MobileGlues fork，2026-12-26 拍板）
+## ~~开线：MG×SFPEW 性能线（Seashore-MobileGlues fork，2026-12-26 拍板）~~ **同日撤回（见下节）**
+
+- **★撤回判词（2026-12-26 S2 轮，用户改判整线降级）**：本节施工序①「probe 硬跳⇒multidraw 批合复活，性能+免疫一票双雕」已被 S2 真机**证伪**——0618 碎列表在 `tryExecuteCapturedDisplayLists` 的 `listCount<2` 处早退，从不进批合分支，probe 横幅全程未出；10 FPS 本底=MG 单发重放路径的引擎内翻译成本，SFPEW 侧（施工序②③）与 fork 引擎层（施工序③）投入产出比未验而**前提已塌**（性能解只剩「capture 侧批合化」一条深水区，不保 MG 接得住）。整线降为参考件后本线不再排产，留档=施工序盘点本身仍是 MG 引擎结构的有效笔记；
 
 - **触发**：Bug10 收官后转段（run21 fence 定罪→绕过路径施工）；用户定调**分仓即 Seashore-MobileGlues**——引擎层从「审计+报上游」升级为「直接落码」，性能目标口径=对 MG 栈自身榨干并给出与 gl4es 主路线的差距归因表（不强求 classic 族追平 gl4es，结构性优势在 GL3.3+ 新版本面）；
 - **授权注记**：MG=LGPL-2.1、SFPEW=LGPL-3.0，fork 修改开源即合规；SFPEW 构建链已跑通（NDK 27.2，`build-sfpew-exp/arm64`），MG 插桩件构建链已跑通（`reference/MobileGlues`@e341beb，同 NDK）；内置/插件两形态都吃我方件；
@@ -116,3 +118,10 @@
   3. **MG 引擎层优化面**（fork 内落码，按盘点结果排序）：shaderconv 转译缓存、VAO/状态去重、present 路径——先出归因表再决定投入；
   4. **交付**：性能盘点+归因表并入 Bug10 报告 §8 上游素材（issue=「退休缺失+已验证规避+性能改进」三合一）；patched AAR/插件件入本仓组件链。
 - **关联卷**：`workorder-bug10-mg-gpu-leak.md`（run1-21c 全链）、`report-bug10-mali-sfpew-leak.md`（§6 缓解/§8 报障）。
+
+## MG 整线降为参考件（2026-12-26 用户拍板，本案卷定位终笔）
+
+- **判词**：Bug10 全链（run1-21c + S1/S2）把 MG 的两块招牌同时砸实——①**兼容招牌**：indev 0212+/0618 段泄漏（需我方 S1 心跳补丁续命，出货 AAR 未含）；②**性能招牌**：同段 10 FPS 且 S2 证明 SFPEW 侧零杠杆（瓶颈=MG 单发重放引擎内成本）。叠加内置默认 `enableANGLE=true` 即 2FPS+花（gui.png 案）——**「唯一 GL4.0+全系现成件/老版本兼容来源」定位作废**；
+- **新地位**：**实验/历史对照件**——不再当出货支柱，不进「老版本能跑」承诺面；保留价值=①a1.x+/b1.7.3 段仍能用（分诊预言机对照，同 mio 标本库角色）；②GL3.3+ 新版本面结构性优势留档（若未来新版本光影需求 gl4es 撞墙，MG 是现成第二意见）；③S1 心跳补丁=issue 谈判素材与 fork 技术储备；
+- **兼容面交接**：老版本（含 indev/0618 最老段）=**gl4es 主线（Seashore-Renderer）+ zink 第二线**双轨；**zink 立项压力记账（用户拍板=记账不开线）**：最老段开源线由备选升唯一候选（L30 岔路修订同义），开线触发条件不变（gl4es 主线遇修不动的 GL3.3+ 需求）；
+- **遗留必验科目（降级派生）**：①**ss_gl4es 对 indev/0618 段覆盖面未验**——PoC 只钉过 b1.7.3+classic，MG 摘帽后最老段唯一指望就是这项，下轮真机实测；②出货面 MG 内置件处置（保留当可选参考项 vs UI 加降级提示 vs 从组件链摘出）待产品面拍板；③「全系能跑」表述在 README/矩阵/更新说明的清查改写（Bug10 卷「纪律与缓解」节旧待定项就此拍板）。
