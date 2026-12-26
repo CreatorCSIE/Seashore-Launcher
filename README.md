@@ -2,9 +2,9 @@
 
 `Seashore Launcher` 是一个**面向 Minecraft 早期历史版本（Pre-Classic、Classic、Indev、Infdev、Alpha、Beta 直至 b1.8 / 1.5.2）的 Android 特化启动器**——在手机上跑官方启动器早已不再提供、桌面端由姊妹项目 Attic 覆盖的那段历史。
 
-**基座 = [Zalith Launcher 2 (ZL2)](https://github.com/ZalithLauncher/ZalithLauncher2) 2.8.2**（GPL-3.0，原生 Compose Material 3），以 **rebase 方式**继承其全部现代能力（下载/账户/整合包/控制器/联机/渲染器插件位），在其上补齐 ZL2 缺失的**老版本通道**——这是立项唯一硬骨头，也是路线差集盘点的结论（[research/zl2-rebase-delta.md](./research/zl2-rebase-delta.md)）。
+**基座 = [Zalith Launcher 2 (ZL2)](https://github.com/ZalithLauncher/ZalithLauncher2)**（GPL-3.0，原生 Compose Material 3；种子 2.8.2 入仓，2026-12-26 已 rebase 同步至 **2.9.3**），以 **rebase 方式**继承其全部现代能力（下载/账户/整合包/控制器/联机/渲染器插件位），在其上补齐 ZL2 缺失的**老版本通道**——这是立项唯一硬骨头，也是路线差集盘点的结论（[research/zl2-rebase-delta.md](./research/zl2-rebase-delta.md)）。
 
-**当前处于 Phase 1.5（rebase 建仓段）**：QCL 基座线已归档（`qcl-base` 分支留全史）；ZL2 2.8.2 种子迁入主仓根（commit `edfbb30`）；老版本通道 PoC 全通过（b1.7.3 零移植代码原生装机启动 + ss_gl4es 渲染正确；classic 合成版本 json 直启）——**转线判据成立**，进入施工段。
+**当前处于 Phase 1.5（rebase 建仓段）**：QCL 基座线已归档（`qcl-base` 分支留全史）；ZL2 2.8.2 种子迁入主仓根（commit `edfbb30`）；老版本通道 PoC 全通过（b1.7.3 零移植代码原生装机启动 + ss_gl4es 渲染正确；classic 合成版本 json 直启）——**转线判据成立**，进入施工段；批 A–C 已过（构建/品牌剥离/老版本安装通道三点验收），并完成首轮上游同步 **2.8.2 → 2.9.3**（三道闸全过，[案卷 §11.2](./research/zl2-rebase-delta.md)）。
 
 名字取自"海岸"：远古版本是被主流潮水留在滩涂上的贝壳，这个项目负责把它们拾回来——与桌面端"阁楼（Attic）"同一收藏观。
 
@@ -54,7 +54,8 @@
 | 三件套重写 | README / plan.md / THIRD_PARTY_NOTICES 转 ZL2 线叙述 | ✅ 本 commit |
 | 品牌剥离 | `com.movtery` → `com.seashore.*` 全量迁移 | ✅ 已过（2026-12-19）：包名/applicationId/gradle 品牌中枢/legal 资产/JNI 符号全迁，新包 `com.seashore.launcher` 版本线 0.1.0，上游致谢面按 GPL 保留 |
 | 构建复验 | main 根直接 assembleDebug（验迁入完整性） | ✅ 已过（2026-12-19）：426MB 出包 + AVD 冒烟五项全过（启动零崩、远古版 tab 可用、版本配置页「当前选择项：Seashore Renderer」实证） |
-| 老版本安装通道 | LegacyArchiveInstallTask 的 Kotlin 化（烘焙表 + json 合成 + jar 拉取，数百行级） | 📋 一期主线 |
+| 老版本安装通道 | LegacyArchiveInstallTask 的 Kotlin 化（烘焙表 + json 合成 + jar 拉取，数百行级） | ✅ 已过（2026-12-20 批 C：装机三点验收全绿，案卷 §8.12/§8.13） |
+| **上游同步 2.8.2 → 2.9.3** | 首轮 rebase 合流（冲突 14 件 + 命名归一 + 品牌面重修） | ✅ 已过（2026-12-26，三道闸全过：构建/装机冒烟 0618+13a_03 两腿/JRE-8 回归，案卷 §11.2） |
 | Indev_saveload_fix 构建 | 简版为底去 QCL 耦合 → 补丁 jar → caciocavallo 通道实挂 | 📋 一期 |
 | §8.4 残留探针工单 | 早期 indev jar 探测 / classic 多人 proxy-args / 本地库 url 协议兼容 | 📋 一期验证面 |
 
@@ -115,7 +116,7 @@ git -C reference/<name> checkout -f
 
 ### Q2：和 Zalith Launcher 2 什么关系？
 
-rebase 继承：ZL2 2.8.2 种子整体入仓根，Seashore 补其定位外的老版本通道 + 自家渲染器 fork + indev 存读档修复。ZL2 上游活跃，同步策略 = 保留上游可 cherry-pick/rebase 的改动纪律（自家件全部 ★注释标偏离）。
+rebase 继承：ZL2 2.8.2 种子整体入仓根（现已同步至 2.9.3），Seashore 补其定位外的老版本通道 + 自家渲染器 fork + indev 存读档修复。ZL2 上游活跃，同步策略 = 保留上游可 cherry-pick/rebase 的改动纪律（自家件全部 ★注释标偏离）。
 
 ### Q3：和 QCL（Quanta-Craft-Launcher）什么关系？
 
