@@ -36,9 +36,12 @@ import com.seashore.launcher.game.version.download.filterLibrary
 import com.seashore.launcher.game.version.download.getLibraryReplacement
 import com.seashore.launcher.game.version.installed.Version
 import com.seashore.launcher.game.version.installed.VersionInfo
+import com.seashore.launcher.game.versioninfo.LegacyArchive
+import com.seashore.launcher.game.versioninfo.LmcGate
 import com.seashore.launcher.game.versioninfo.models.GameManifest
 import com.seashore.launcher.path.LibPath
 import com.seashore.launcher.path.PathManager
+import com.seashore.launcher.setting.enums.LmcLangs
 import com.seashore.launcher.ui.screens.content.elements.QuickPlay
 import com.seashore.launcher.utils.file.child
 import com.seashore.launcher.utils.logging.Logger
@@ -221,6 +224,26 @@ class LaunchArgs(
 
         //MioLibPatcher 需作为 JVM 选项注册在 cacio agent 之后、-cp 之前
         argsList.add("-javaagent:${LibPath.MIO_LIB_PATCHER.absolutePath}")
+
+        // ★Seashore 批 E：LMC 汉化 agent（案卷 §8.9）——追加在宿主自有 agent 之后（末位序纪律）。
+        // 三条件相与：闸门白名单 ∧ 设置开关（resolve 非 null）∧ jar 在池（缺件=本次不挂，fail-open）。
+        // jar 不入游戏 classpath（classpath 卫生），仅经 -javaagent 装载；mode=zh 为 banner 标记位
+        // （agent 侧无行为分支），log= 指 miss 台账落 filesDir/debug。
+        val lmcLang = LmcLangs.resolve(version.getVersionConfig())
+        if (lmcLang != null && LmcGate.supports(gameManifest.id, gameManifest.type)) {
+            val lmcJar = LegacyArchive.peekLmcArtifact()?.let {
+                LmcGate.poolFileOf(it, File(getLibrariesHome(version.getGameHome())))
+            }?.takeIf { it.isFile }
+            if (lmcJar != null) {
+                val missLog = File(PathManager.DIR_FILES_PRIVATE, "debug/lmc-miss.tsv")
+                missLog.parentFile?.mkdirs()
+                // ★四轮：强制 Unicode 开关→`uni=force`（不勾=不传，保持 agent 按语面自动裁决）
+                val uniArg = LmcLangs.resolveUni(version.getVersionConfig())?.let { ",uni=$it" } ?: ""
+                argsList.add("-javaagent:${lmcJar.absolutePath}=lang=$lmcLang,mode=zh,log=${missLog.absolutePath}$uniArg")
+            } else {
+                Logger.info(TAG, "LMC localization skipped: agent jar absent in libraries pool (launch-time repair will retry)")
+            }
+        }
 
         val configFilePath = version.getVersionPath().child("log4j2.xml")
         if (!configFilePath.exists()) {

@@ -76,6 +76,9 @@ fun getLibraryReplacement(libraryName: String, versionParts: List<String>): Libr
  */
 fun GameManifest.Library.filterLibrary(): Boolean {
     return when {
+        // ★Seashore 批 E 五轮（案 F）：LMC agent 经 json 豁免条目管下载，
+        // 但不上游戏 classpath（javassist 裸包名防与 mod 冲突），仅 -javaagent 装载
+        name?.startsWith("com.legacymc:l10n-agent") == true -> true
         name?.contains("org.lwjgl") == true -> true
         name?.contains("jinput-platform") == true -> true
         name?.contains("twitch-platform") == true -> true

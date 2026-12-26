@@ -44,6 +44,8 @@ import com.seashore.launcher.game.plugin.natives.NativePluginManager
 import com.seashore.launcher.path.URL_CLOUD_NATIVE_LIB_PLUGINS
 import com.seashore.launcher.path.URL_GITHUB_NATIVE_LIB_PLUGINS
 import com.seashore.launcher.setting.GameSettings
+import com.seashore.launcher.setting.enums.LmcLanguage
+import com.seashore.launcher.setting.enums.LmcMode
 import com.seashore.launcher.setting.unit.floatRange
 import com.seashore.launcher.setting.unit.min
 import com.seashore.launcher.ui.base.BaseScreen
@@ -108,11 +110,50 @@ fun GameSettingsScreen(
 
                     TextInputSettingsCard(
                         modifier = Modifier.fillMaxWidth(),
-                        position = CardPosition.Bottom,
+                        position = CardPosition.Middle,
                         unit = GameSettings.versionCustomInfo,
                         title = stringResource(R.string.settings_game_version_custom_info_title),
                         summary = stringResource(R.string.settings_game_version_custom_info_summary)
                     )
+
+                    // ★Seashore 批 E：LMC 多语言（案卷 §8.9，UI 拍板 2026-12-26 四轮）——
+                    // 并入首卡组，图形 API 同款折页；末位挂强制 Unicode 开关（OFF 档隐藏），
+                    // 圆角收口恒在组内最后一张可见卡
+                    val lmcMode = GameSettings.lmcMode.state
+                    ListSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = if (lmcMode == LmcMode.OFF) CardPosition.Bottom else CardPosition.Middle,
+                        unit = GameSettings.lmcMode,
+                        items = LmcMode.entries,
+                        title = stringResource(R.string.settings_game_lmc_title),
+                        summary = stringResource(R.string.settings_game_lmc_summary),
+                        getItemText = {
+                            when (it) {
+                                LmcMode.OFF -> stringResource(R.string.generic_disable)
+                                LmcMode.FOLLOW_LAUNCHER -> stringResource(R.string.settings_game_lmc_follow_launcher)
+                                LmcMode.CUSTOM -> stringResource(R.string.generic_custom)
+                            }
+                        }
+                    )
+                    if (lmcMode == LmcMode.CUSTOM) {
+                        ListSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            unit = GameSettings.lmcLanguage,
+                            items = LmcLanguage.entries,
+                            title = stringResource(R.string.settings_game_lmc_language_title),
+                            getItemText = { it.autonym }
+                        )
+                    }
+                    if (lmcMode != LmcMode.OFF) {
+                        SwitchSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Bottom,
+                            unit = GameSettings.lmcForceUnicode,
+                            title = stringResource(R.string.settings_game_lmc_unicode_title),
+                            summary = stringResource(R.string.settings_game_lmc_unicode_summary)
+                        )
+                    }
                 }
             }
 

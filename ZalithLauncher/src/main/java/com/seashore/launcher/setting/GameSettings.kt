@@ -19,6 +19,8 @@
 package com.seashore.launcher.setting
 
 import com.seashore.launcher.BuildKeys
+import com.seashore.launcher.setting.enums.LmcLanguage
+import com.seashore.launcher.setting.enums.LmcMode
 
 object GameSettings : SettingsRegistry() {
     /**
@@ -75,4 +77,20 @@ object GameSettings : SettingsRegistry() {
      * 日志缓冲区刷新时间
      */
     val logBufferFlushInterval = intSetting("logBufferFlushInterval", 200, 100..1000)
+
+    /**
+     * ★Seashore 批 E：LMC 老版本汉化档位（案卷 §8.9；默认跟随启动器语言，方案书 §6 决策 3）
+     */
+    val lmcMode = enumSetting("lmcMode", LmcMode.FOLLOW_LAUNCHER)
+
+    /**
+     * ★Seashore 批 E：LMC 汉化语言（仅 CUSTOM 档消费，恒非空，默认简体中文）
+     */
+    val lmcLanguage = enumSetting("lmcLanguage", LmcLanguage.SIMPLIFIED_CHINESE)
+
+    /**
+     * ★Seashore 批 E：强制 Unicode 字形腿（agent `uni=force`；关=按语面自动裁决，
+     * 拉丁面默认开、非拉丁默认开不了=系统字体优先，v0.2.3 裁决 2026-12-12）
+     */
+    val lmcForceUnicode = boolSetting("lmcForceUnicode", false)
 }

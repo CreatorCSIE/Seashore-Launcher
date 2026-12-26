@@ -26,6 +26,8 @@ import com.seashore.launcher.R
 import com.seashore.launcher.game.support.touch_controller.VibrationHandler
 import com.seashore.launcher.setting.GameSettings
 import com.seashore.launcher.setting.RendererSettings
+import com.seashore.launcher.setting.enums.LmcLanguage
+import com.seashore.launcher.setting.enums.LmcMode
 import com.seashore.launcher.utils.GSON
 import com.seashore.launcher.utils.logging.Logger
 import com.seashore.launcher.utils.string.getStringNotNull
@@ -113,6 +115,17 @@ class VersionConfig(
     var touchVibrateDuration: Int = 100
     @SerializedName("touchVibrateKind")
     var touchVibrateKind: VibrationHandler.VibrateKind? = null
+    // ★Seashore 批 E：LMC 汉化版本级覆盖（UI 拍板 2026-12-26 三轮，接在自动加入服务器之后）
+    @SerializedName("lmcMode")
+    var lmcMode: VersionLmcMode = VersionLmcMode.FOLLOW_GLOBAL
+        get() = getVersionLmcModeNotNull(field)
+    @SerializedName("lmcLanguage")
+    var lmcLanguage: String = ""
+        get() = getStringNotNull(field)
+    // ★四轮：强制 Unicode 字形腿的版本覆盖（ENABLE=uni=force / DISABLE=uni=off / FOLLOW_GLOBAL=吃全局开关）
+    @SerializedName("lmcUnicode")
+    var lmcUnicode: SettingState = SettingState.FOLLOW_GLOBAL
+        get() = getSettingStateNotNull(field)
 
     constructor(
         filePath: File,
@@ -135,6 +148,9 @@ class VersionConfig(
         ramAllocation: Int = -1,
         touchVibrateDuration: Int = 100,
         touchVibrateKind: VibrationHandler.VibrateKind? = null,
+        lmcMode: VersionLmcMode = VersionLmcMode.FOLLOW_GLOBAL,
+        lmcLanguage: String = "",
+        lmcUnicode: SettingState = SettingState.FOLLOW_GLOBAL,
     ) : this(filePath) {
         this.isolationType = isolationType
         this.skipGameIntegrityCheck = skipGameIntegrityCheck
@@ -155,6 +171,9 @@ class VersionConfig(
         this.ramAllocation = ramAllocation
         this.touchVibrateDuration = touchVibrateDuration
         this.touchVibrateKind = touchVibrateKind
+        this.lmcMode = lmcMode
+        this.lmcLanguage = lmcLanguage
+        this.lmcUnicode = lmcUnicode
     }
 
     fun copy(): VersionConfig = VersionConfig(
@@ -178,6 +197,9 @@ class VersionConfig(
         ramAllocation,
         touchVibrateDuration,
         touchVibrateKind,
+        getVersionLmcModeNotNull(lmcMode),
+        getStringNotNull(lmcLanguage),
+        getSettingStateNotNull(lmcUnicode),
     )
 
     /**
@@ -202,7 +224,10 @@ class VersionConfig(
                 getStringNotNull(serverIp) != getStringNotNull(other.serverIp) ||
                 ramAllocation != other.ramAllocation ||
                 touchVibrateDuration != other.touchVibrateDuration ||
-                touchVibrateKind != other.touchVibrateKind
+                touchVibrateKind != other.touchVibrateKind ||
+                getVersionLmcModeNotNull(lmcMode) != getVersionLmcModeNotNull(other.lmcMode) ||
+                getStringNotNull(lmcLanguage) != getStringNotNull(other.lmcLanguage) ||
+                getSettingStateNotNull(lmcUnicode) != getSettingStateNotNull(other.lmcUnicode)
     }
 
     fun save() {
@@ -242,6 +267,18 @@ class VersionConfig(
 
     fun isZinkPreferSystemDriverEnabled(): Boolean = zinkPreferSystemDriver.toBoolean(RendererSettings.zinkPreferSystemDriver.getValue())
 
+    /** ★批 E：LMC 档位版本覆盖（null=跟随全局） */
+    fun getLmcModeOverride(): LmcMode? = when (getVersionLmcModeNotNull(lmcMode)) {
+        VersionLmcMode.FOLLOW_GLOBAL -> null
+        VersionLmcMode.OFF -> LmcMode.OFF
+        VersionLmcMode.FOLLOW_LAUNCHER -> LmcMode.FOLLOW_LAUNCHER
+        VersionLmcMode.CUSTOM -> LmcMode.CUSTOM
+    }
+
+    /** ★批 E：LMC 语言版本覆盖（null=未设，跟随全局语言） */
+    fun getLmcLanguageOverride(): LmcLanguage? =
+        LmcLanguage.entries.firstOrNull { it.tag == getStringNotNull(lmcLanguage) }
+
     private fun SettingState.toBoolean(global: Boolean) = when(getSettingStateNotNull(this)) {
         SettingState.FOLLOW_GLOBAL -> global
         SettingState.ENABLE -> true
@@ -272,6 +309,9 @@ class VersionConfig(
             writeInt(ramAllocation)
             writeInt(touchVibrateDuration)
             writeInt(touchVibrateKind?.ordinal ?: -1)
+            writeInt(getVersionLmcModeNotNull(lmcMode).ordinal)
+            writeString(getStringNotNull(lmcLanguage))
+            writeInt(getSettingStateNotNull(lmcUnicode).ordinal)
         }
     }
 
@@ -297,6 +337,9 @@ class VersionConfig(
             val ramAllocation = parcel.readInt()
             val touchVibrateDuration = parcel.readInt()
             val touchVibrateKind = VibrationHandler.VibrateKind.entries.getOrNull(parcel.readInt())
+            val lmcMode = VersionLmcMode.entries.getOrNull(parcel.readInt()) ?: VersionLmcMode.FOLLOW_GLOBAL
+            val lmcLanguage = parcel.readString().orEmpty()
+            val lmcUnicode = SettingState.entries.getOrNull(parcel.readInt()) ?: SettingState.FOLLOW_GLOBAL
 
             return VersionConfig(
                 versionPath,
@@ -319,6 +362,9 @@ class VersionConfig(
                 ramAllocation,
                 touchVibrateDuration,
                 touchVibrateKind,
+                lmcMode,
+                lmcLanguage,
+                lmcUnicode,
             )
         }
 
@@ -409,3 +455,20 @@ enum class GraphicsApi(
 }
 
 private fun getSettingStateNotNull(type: SettingState?) = type ?: SettingState.FOLLOW_GLOBAL
+
+/**
+ * ★Seashore 批 E：LMC 汉化档位的全局覆盖态（FOLLOW_GLOBAL=沿用全局设置，
+ * 其余三值与 [com.seashore.launcher.setting.enums.LmcMode] 同义）
+ */
+enum class VersionLmcMode {
+    @SerializedName("FOLLOW_GLOBAL")
+    FOLLOW_GLOBAL,
+    @SerializedName("OFF")
+    OFF,
+    @SerializedName("FOLLOW_LAUNCHER")
+    FOLLOW_LAUNCHER,
+    @SerializedName("CUSTOM")
+    CUSTOM
+}
+
+private fun getVersionLmcModeNotNull(mode: VersionLmcMode?) = mode ?: VersionLmcMode.FOLLOW_GLOBAL

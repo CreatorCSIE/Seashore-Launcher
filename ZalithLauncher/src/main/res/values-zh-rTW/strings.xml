@@ -932,6 +932,12 @@
     <string name="settings_game_skip_game_integrity_check_summary">啟動遊戲時，若已存在的遊戲檔案與實際不符，是否進行重新下載</string>
     <string name="settings_game_version_custom_info_title">自訂版本資訊</string>
     <string name="settings_game_version_custom_info_summary">自訂資訊會顯示在遊戲主選單左下角和 F3 偵錯介面左上角。部分特殊版本或使用外部帳號登入時可能不生效。您也可以加入 [zl_version] 欄位，啟動器會自動替換為目前版本號</string>
+    <string name="settings_game_lmc_title">遠古版多語言支持</string>
+    <string name="settings_game_lmc_summary">透過 LegacyMCLocalization 元件對 1.1 以前的遊戲提供多語言支持</string>
+    <string name="settings_game_lmc_follow_launcher">跟隨啟動器語言</string>
+    <string name="settings_game_lmc_language_title">本地化語言</string>
+    <string name="settings_game_lmc_unicode_title">強制 Unicode 字體</string>
+    <string name="settings_game_lmc_unicode_summary">對非拉丁語言也啟用 unifont 字形腿；關閉時按語言自動裁決（拉丁開、其餘走系統字體）</string>
     <string name="settings_game_auto_pick_java_runtime_title">自動選擇 Java 環境</string>
     <string name="settings_game_auto_pick_java_runtime_summary">在需要使用 Java 時，啟動器將自動選擇合適的環境。若無法判斷，將使用預設 Java 環境</string>
     <string name="settings_game_java_runtime_title">遊戲 Java 環境</string>

@@ -57,6 +57,8 @@ import com.seashore.launcher.game.version.installed.GraphicsApi
 import com.seashore.launcher.game.version.installed.SettingState
 import com.seashore.launcher.game.version.installed.Version
 import com.seashore.launcher.game.version.installed.VersionConfig
+import com.seashore.launcher.game.version.installed.VersionLmcMode
+import com.seashore.launcher.setting.enums.LmcLanguage
 import com.seashore.launcher.setting.GameSettings
 import com.seashore.launcher.setting.RendererSettings
 import com.seashore.launcher.setting.unit.floatRange
@@ -495,7 +497,7 @@ private fun GameConfigs(
 
         TextInputSettingsCard(
             modifier = Modifier.fillMaxWidth(),
-            position = CardPosition.Bottom,
+            position = CardPosition.Middle,
             value = stateful.serverIp,
             title = stringResource(R.string.versions_config_auto_join_server_ip_title),
             summary = stringResource(R.string.versions_config_auto_join_server_ip_summary),
@@ -504,6 +506,51 @@ private fun GameConfigs(
                 Text(text = stringResource(R.string.versions_config_disable_if_blank))
             }
         )
+
+        // ★Seashore 批 E：LMC 多语言版本覆盖（UI 拍板 2026-12-26 四轮）——
+        // 接在自动加入服务器之后，折页排版对齐全局页；末位挂强制 Unicode 三态（OFF 档隐藏）
+        ListSettingsCard(
+            modifier = Modifier.fillMaxWidth(),
+            position = if (stateful.lmcMode == VersionLmcMode.OFF) CardPosition.Bottom else CardPosition.Middle,
+            items = VersionLmcMode.entries,
+            currentId = stateful.lmcMode.name,
+            defaultId = VersionLmcMode.FOLLOW_GLOBAL.name,
+            title = stringResource(R.string.settings_game_lmc_title),
+            summary = stringResource(R.string.settings_game_lmc_summary),
+            getItemText = {
+                when (it) {
+                    VersionLmcMode.FOLLOW_GLOBAL -> stringResource(R.string.generic_follow_global)
+                    VersionLmcMode.OFF -> stringResource(R.string.generic_disable)
+                    VersionLmcMode.FOLLOW_LAUNCHER -> stringResource(R.string.settings_game_lmc_follow_launcher)
+                    VersionLmcMode.CUSTOM -> stringResource(R.string.generic_custom)
+                }
+            },
+            getItemId = { it.name },
+            onValueChange = { stateful.lmcMode = it }
+        )
+        if (stateful.lmcMode == VersionLmcMode.CUSTOM) {
+            ListSettingsCard(
+                modifier = Modifier.fillMaxWidth(),
+                position = CardPosition.Middle,
+                items = LmcLanguage.entries,
+                currentId = stateful.lmcLanguage.ifEmpty { GameSettings.lmcLanguage.getValue().tag },
+                defaultId = GameSettings.lmcLanguage.getValue().tag,
+                title = stringResource(R.string.settings_game_lmc_language_title),
+                getItemText = { it.autonym },
+                getItemId = { it.tag },
+                onValueChange = { stateful.lmcLanguage = it.tag }
+            )
+        }
+        if (stateful.lmcMode != VersionLmcMode.OFF) {
+            StatefulDropdownMenuFollowGlobal(
+                modifier = Modifier.fillMaxWidth(),
+                position = CardPosition.Bottom,
+                currentValue = stateful.lmcUnicode,
+                onValueChange = { stateful.lmcUnicode = it },
+                title = stringResource(R.string.settings_game_lmc_unicode_title),
+                summary = stringResource(R.string.settings_game_lmc_unicode_summary)
+            )
+        }
     }
 }
 

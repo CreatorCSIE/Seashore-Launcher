@@ -45,6 +45,14 @@ FCL 1.3.4.4 x86_64 装机挂 `l10n-agent.jar` 跑 b1.7.3 + a1.2.0_02 两带，�
 
 ## 3. 集成规格（LMC agent 上链）
 
+> ★批 E 施工对表（2026-12-26，案卷 §8.9 终拍修订本节旧口径）：
+> ① 构件不再走「assets 内置 + 首启解包」——改**烘焙表表级 `lmc` 块**（bake.js 常量，v0.3.0 实测 sha1 `47962d5a…`/1,404,999B），安装期由 MinecraftDownloader 按 LmcGate 闸门挂下载任务落 libraries 池（GitHub 直链不走 BMCL 镜像）；
+> ② `-javaagent` 路径=池绝对路径（`LmcGate.poolFileOf` 坐标推导，两消费点单一事实源），非 filesDir；`diag=` 不传（诊断腿不进产品链）；`mode=zh` 实证仅为 banner 标记位（L10n.java L171 无行为分支）；
+> ③ 语言面 v0.3.0=**26 语**（旧口径 21 语作废；zh_CN/zh_TW/lzh+23，LmcLanguage 枚举与 LMC 仓 dicts 清单同源钉死）；
+> ④ 「版本参数传家族名」**作废**——agent HEAD 无 `version=` 参数（路由全在 FrTransformer 形状探测）；闸门=启动器侧 `LmcGate` 家族白名单谓词（id+type 结构化字段，1.0 桶走 GameVersionNumber 数值比较，非 id 字符串比较）；
+> ⑤ 版本 json 的 libraries **不加** LMC 条目（jar 经 json 条目会进 LW URLs 造双副本，classpath 卫生从源头断）——只挂文件下载任务 + LaunchArgs 末位手工装配；末位装配序/重试保旗标纪律照旧执行。
+> ⑥ ★UI 拍板（2026-12-26 用户改案）：设置页=游戏设置页独立卡组（首卡组下方），`EnumSettingsCard` 三档圆选择（**关闭 / 跟随启动器语言 / 自定义**），自定义档下挂 26 语折页（`ListSettingsCard`，默认简体中文、语言键恒非空）——§6 决策 3「跟随系统」语义升级为**跟随启动器语言**（启动器自身处跟随系统档时才落系统 locale 兜底）；下载判档按 `lmcMode≠OFF`（FOLLOW_LAUNCHER 落无词典语言仍进池，切语言免重装）。
+
 - **构件**：`lmc-agent.jar`（fat，~1.2MB）入 `assets/game/`，首启解到 filesDir（照 MioLibPatcher 模式，我们自家代码可控）。GPL-3.0 兼容 ✓，发版需附 LMC 源码获取途径（THIRD_PARTY_NOTICES 加条）。
 - **参数**：`-javaagent:<filesDir>/lmc-agent.jar=lang=<语言码>,mode=zh,log=<filesDir>/debug/lmc-miss.tsv,diag=<debug构建开关>`
 - **★21 语面定位**（LMC v0.2.3 起 fat jar 内置 zh_CN/zh_TW/lzh+18 语，各面 925~964 行）：本集成不是「汉化开关」而是**远古版本地化引擎**——设置项=语言选择器（`off/跟随系统/21 语直选`），启动时按系统语言→`lang=` 映射（Seashore 现成三语名称串的 locale 基建顺势扩表）；Unicode 腿由 agent 按语面自动处理（拉丁面自动开、非拉丁默认关，用户裁决 2026-12-12 已内置），启动器零干预。

@@ -96,12 +96,14 @@ object LegacyArchive {
         val source: String?,
         val count: Int?,
         val legacyfix: LegacyFixArtifact,
+        /** ★批 E：LMC 汉化 agent 构件块（案卷 §8.9，表级常量仿 legacyfix；可空防旧缓存反序列化） */
+        val lmc: LegacyFixArtifact? = null,
         val assetIndex: BakedAssetIndex,
         val manifestAliases: List<ManifestAlias>,
         val entries: List<LegacyEntry>
     )
 
-    /** legacyfix 构件常量块（§8.11：Releases 端点为产品事实源） */
+    /** 表级构件常量块（§8.11：Releases 端点为产品事实源）：legacyfix 与 ★批 E lmc 共用形状 */
     data class LegacyFixArtifact(
         val name: String,
         val version: String,
@@ -239,6 +241,12 @@ object LegacyArchive {
 
     /** legacyfix 构件块（安装通道合成 json 用） */
     suspend fun legacyFixArtifact(): LegacyFixArtifact? = loadBaked()?.legacyfix
+
+    /** ★批 E：LMC 汉化 agent 构件块（下载注入 + -javaagent 装配共用，案卷 §8.9） */
+    suspend fun lmcArtifact(): LegacyFixArtifact? = loadBaked()?.lmc
+
+    /** ★批 E：lmc 块同步读（启动装配非 suspend 面）——表未加载返回 null，本次不挂（fail-open） */
+    fun peekLmcArtifact(): LegacyFixArtifact? = bakedTable?.lmc
 
     /** 全表钉死的资产索引块（安装通道合成 json 用） */
     suspend fun assetIndexBlock(): BakedAssetIndex? = loadBaked()?.assetIndex

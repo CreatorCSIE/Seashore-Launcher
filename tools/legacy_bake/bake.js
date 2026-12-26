@@ -136,6 +136,19 @@ const LEGACYFIX = {
   size: 1135451,
 };
 
+/** LMC（LegacyMCLocalization）汉化 agent 构件块（案卷 §8.9，批 E）。
+ *  ★钉 v0.3.0 发版件实测值（2026-12-26 下载对账）：1,404,999B，
+ *  sha1 `47962d5a…`，sha256 `0c71cd64…` 与 GitHub digest 一致；内置 26 语词典。
+ *  消费面：安装通道按 LmcGate 白名单注入 libraries 下载任务 + 启动装配挂
+ *  第二条 -javaagent（jar 不入游戏 classpath）。 */
+const LMC = {
+  name: 'com.legacymc:l10n-agent:0.3.0',
+  version: '0.3.0',
+  url: 'https://github.com/CreatorCSIE/LegacyMCLocalization/releases/download/v0.3.0/l10n-agent.jar',
+  sha1: '47962d5affe13fd0df6dd5c4966b0f3a4e22fbd4',
+  size: 1404999,
+};
+
 /** 全表钉 pre-1.6（QCL legacy_launch_template.json 同值，Mojang 官方件）。 */
 const ASSET_INDEX = {
   id: 'pre-1.6',
@@ -376,11 +389,16 @@ async function main() {
   }
 
   // 6. 输出
+  // ★重跑警告（批 E，2026-12-26 实证）：在册 json 的 alpha/beta/release 段 jar sha1/size
+  // 是 Bug7 结账轮一次性补钉产物（137 条 url 实测 + v2 交叉、12 条哈希反查、66+1 条 size 补齐），
+  // 本脚本无该回填逻辑——直接重跑会把 287/287 覆盖打回 ~150/287。增量改表请外科式编辑 json；
+  // 全量重烘须先恢复补钉流程再跑。
   const out = {
     source: `Betacraft version_list snapshot via files.betacraft.uk, baked ${new Date().toISOString().slice(0, 10)}`,
     note: 'Seashore 老版本安装通道烘焙表（案卷 §8.10/§8.11）。old 段（id<1.0）本表遮蔽 Mojang manifest；1.0+ 段官方优先，消费端按 manifest 现量让位。assetIndex 全表钉 pre-1.6（★§8.11）。',
     count: entries.filter((e) => !e.probeSkip).length,
     legacyfix: LEGACYFIX,
+    lmc: LMC,
     assetIndex: ASSET_INDEX,
     manifestAliases: MANIFEST_ALIASES,
     entries: entries.filter((e) => !e.probeSkip).map((e) => {

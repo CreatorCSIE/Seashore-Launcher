@@ -45,6 +45,10 @@ class StatefulVersionConfig(private val config: VersionConfig) {
     var ramAllocation by mutableIntStateOf(config.ramAllocation)
     var touchVibrateKind by mutableStateOf(config.touchVibrateKind)
     var touchVibrateDuration by mutableIntStateOf(config.touchVibrateDuration)
+    // ★Seashore 批 E：LMC 汉化版本覆盖（UI 拍板 2026-12-26 三轮）
+    var lmcMode by mutableStateOf(config.lmcMode)
+    var lmcLanguage by mutableStateOf(config.lmcLanguage)
+    var lmcUnicode by mutableStateOf(config.lmcUnicode)
 
     /**
      * 将当前状态重新打包为新的 [VersionConfig] 对象
@@ -76,6 +80,9 @@ class StatefulVersionConfig(private val config: VersionConfig) {
         target.ramAllocation = ramAllocation
         target.touchVibrateKind = touchVibrateKind
         target.touchVibrateDuration = touchVibrateDuration
+        target.lmcMode = lmcMode
+        target.lmcLanguage = lmcLanguage
+        target.lmcUnicode = lmcUnicode
     }
 
     /**

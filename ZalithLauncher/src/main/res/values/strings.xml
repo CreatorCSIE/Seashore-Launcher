@@ -1976,6 +1976,12 @@
     <string name="settings_game_version_custom_info_title">Custom Version Info</string>
     <!-- Summary of the custom version info field, explaining where the text appears and the [zl_version] tag -->
     <string name="settings_game_version_custom_info_summary">Custom info is shown at the bottom-left of the main menu and top-left of the F3 debug screen. It may not work for special versions or external account logins. You can add the [zl_version] tag, which will be replaced with the current version number automatically</string>
+    <string name="settings_game_lmc_title">Legacy game multilingual support</string>
+    <string name="settings_game_lmc_summary">Provides multilingual support for pre-1.1 games via the LegacyMCLocalization agent</string>
+    <string name="settings_game_lmc_follow_launcher">Follow launcher language</string>
+    <string name="settings_game_lmc_language_title">Localization language</string>
+    <string name="settings_game_lmc_unicode_title">Force Unicode font</string>
+    <string name="settings_game_lmc_unicode_summary">Enables the unifont glyph leg even for non-Latin languages; when off the agent decides per language (Latin on, others use the system font)</string>
     <!-- Switch title in the Game settings tab to let the launcher pick a matching Java runtime -->
     <string name="settings_game_auto_pick_java_runtime_title">Auto-Select Java</string>
     <!-- Summary of the auto-select Java switch in the Game settings tab -->

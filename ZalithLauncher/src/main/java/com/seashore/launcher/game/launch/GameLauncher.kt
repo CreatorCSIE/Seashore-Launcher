@@ -55,6 +55,7 @@ import com.seashore.launcher.game.version.installed.GraphicsApi
 import com.seashore.launcher.game.version.installed.Version
 import com.seashore.launcher.game.version.installed.VersionInfoParser
 import com.seashore.launcher.game.version.installed.utils.isLowerVer
+import com.seashore.launcher.game.versioninfo.LegacyArchive
 import com.seashore.launcher.game.versioninfo.models.GameManifest
 import com.seashore.launcher.path.LibPath
 import com.seashore.launcher.path.PathManager
@@ -284,6 +285,9 @@ class GameLauncher(
 
         //初始化运行环境
         this.runtime = runtime
+        // ★批 E 五轮：游戏进程不预载烘焙表，peekLmcArtifact 恒 null 会漏挂已在池的
+        // agent（四轮盲区，真机实锤）。装配前唤醒表（幂等，进程内缓存）。
+        LegacyArchive.lmcArtifact()
         val launchArgs = LaunchArgs(
             runtimeLibraryPath = getRuntimeLibraryPath(),
             account = usingAccount,

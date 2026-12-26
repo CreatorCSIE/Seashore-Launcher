@@ -9,6 +9,13 @@
   "sha1": "9a65c14e3166b73607128d54c9c845b3a463bf95",
   "size": 1135451
  },
+ "lmc": {
+  "name": "com.legacymc:l10n-agent:0.3.0",
+  "version": "0.3.0",
+  "url": "https://github.com/CreatorCSIE/LegacyMCLocalization/releases/download/v0.3.0/l10n-agent.jar",
+  "sha1": "47962d5affe13fd0df6dd5c4966b0f3a4e22fbd4",
+  "size": 1404999
+ },
  "assetIndex": {
   "id": "pre-1.6",
   "sha1": "3d8e55480977e32acd9844e545177e69a52f594b",

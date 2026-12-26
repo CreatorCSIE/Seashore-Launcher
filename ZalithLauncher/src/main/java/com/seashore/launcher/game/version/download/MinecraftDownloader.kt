@@ -23,6 +23,8 @@ import com.seashore.launcher.R
 import com.seashore.launcher.components.jre.ensureJnaNative
 import com.seashore.launcher.coroutine.Task
 import com.seashore.launcher.game.path.getGameHome
+import com.seashore.launcher.game.versioninfo.LegacyArchive
+import com.seashore.launcher.game.versioninfo.LmcGate
 import com.seashore.launcher.game.versioninfo.models.GameManifest
 import com.seashore.launcher.game.versioninfo.models.VersionManifest
 import com.seashore.launcher.ui.androidText
@@ -99,6 +101,7 @@ class MinecraftDownloader(
                         tasks = allDownloadTasks,
                         maxConnections = maxDownloadThreads,
                         retryRounds = 1,
+                        acceptFailure = ::acceptLmcFailure,
                         onSnapshot = { snapshot ->
                             task.updateSpeed(snapshot.speedBytesPerSec)
                             task.updateMessage(androidText(
@@ -164,6 +167,7 @@ class MinecraftDownloader(
                         tasks = allDownloadTasks,
                         maxConnections = maxDownloadThreads,
                         retryRounds = 1,
+                        acceptFailure = ::acceptLmcFailure,
                         onSnapshot = { snapshot ->
                             task.updateSpeed(snapshot.speedBytesPerSec)
                             task.updateMessage(androidText(
@@ -295,10 +299,89 @@ class MinecraftDownloader(
         downloader.loadAssetsDownload(assetsIndex) { urls, hash, targetFile, size ->
             scheduleDownload(urls, hash, targetFile, size)
         }
+        // ★Seashore 批 E 五轮（案 F）：LMC json 豁免注入须在库枚举之前——
+        // 条目进 gameManifest 后由 loadLibraryDownloads 走标准枚举下载
+        ensureLmcEntry(gameManifest, clientName, clientVersionsDir)
         downloader.loadLibraryDownloads(gameManifest) { urls, hash, targetFile, size, isDownloadable ->
             scheduleDownload(urls, hash, targetFile, size, isDownloadable)
         }
         gameManifests += gameManifest
+    }
+
+    /**
+     * ★Seashore 批 E 五轮（案卷 §8.9，方案 F=legacyfix 豁免同构）：lmc 构件注入版本 json。
+     *
+     * 取代四轮前的自建下载任务：条目落盘 json 后，安装枚举与启动 VERIFY_AND_REPAIR 校验链
+     * 天然覆盖 → 缺件自愈免重装（旧 json 下次校验期自动补条目）。classpath 卫生改由
+     * filterLibrary 按坐标剔除保证；下载失败经 acceptFailure 宽容，不阻断启动（fail-open）。
+     * ★不再按设置档位门控：json 是装机期静态事实，OFF 语义收窄为「启动参数零痕迹」。
+     */
+    private suspend fun ensureLmcEntry(
+        gameManifest: GameManifest,
+        clientName: String,
+        clientVersionsDir: File
+    ) {
+        // 附加产品 json（Forge 等）只继承不注入，基版本 json 自带条目
+        if (gameManifest.inheritsFrom != null) return
+        if (!LmcGate.supports(gameManifest.id, gameManifest.type)) return
+        val lmc = LegacyArchive.lmcArtifact() ?: return
+        val relPath = LmcGate.poolPathOf(lmc) ?: run {
+            Logger.warning(TAG, "LMC artifact name malformed: ${lmc.name}")
+            return
+        }
+
+        val libs = gameManifest.libraries
+        if (libs == null) {
+            gameManifest.libraries = mutableListOf(newLmcLibrary(lmc, relPath))
+        } else if (libs.none { it.name == lmc.name }) {
+            @Suppress("UNCHECKED_CAST")
+            val mutable = libs as? MutableList<GameManifest.Library>
+            if (mutable != null) {
+                mutable.add(newLmcLibrary(lmc, relPath))
+            } else {
+                gameManifest.libraries = libs + newLmcLibrary(lmc, relPath)
+            }
+        }
+
+        val jsonFile = downloader.getVersionJsonPath(clientName, clientVersionsDir)
+        if (!jsonFile.isFile) return
+        val text = jsonFile.readText()
+        if (text.contains(lmc.name)) return
+        // 字符串级注入（非 Gson 回写）：getAssetIndex 是合成 getter，回写会污染资产面
+        val entryJson = "{\"downloads\":{\"artifact\":{\"path\":\"$relPath\"," +
+            "\"sha1\":\"${lmc.sha1.orEmpty()}\",\"size\":${lmc.size ?: 0L}," +
+            "\"url\":\"${lmc.url}\"}},\"name\":\"${lmc.name}\"},"
+        val match = Regex("(\"libraries\"\\s*:\\s*\\[)").find(text) ?: return
+        val replaced = text.replaceRange(match.range.last + 1, match.range.last + 1, entryJson)
+        if (replaced != text) {
+            jsonFile.writeText(replaced)
+            Logger.info(TAG, "LMC library entry injected into ${jsonFile.name}")
+        }
+    }
+
+    private fun newLmcLibrary(
+        lmc: LegacyArchive.LegacyFixArtifact,
+        relPath: String
+    ): GameManifest.Library = GameManifest.Library().apply {
+        name = lmc.name
+        downloads = GameManifest.DownloadsX().apply {
+            artifact = GameManifest.Artifact().apply {
+                path = relPath
+                sha1 = lmc.sha1
+                size = lmc.size ?: 0L
+                url = lmc.url
+            }
+        }
+    }
+
+    /**
+     * ★五轮（案 F）：LMC 构件下载失败宽容——汉化缺失不阻断安装/启动（fail-open），
+     * 下次校验链自动重试；路径特征匹配（不依赖烘焙表加载态）。
+     */
+    private fun acceptLmcFailure(task: DownloadTask, error: Throwable): Boolean {
+        if (!task.targetFile.invariantSeparatorsPath.contains("/com/legacymc/l10n-agent/")) return false
+        Logger.warning(TAG, "LMC agent download failed; localization stays off until next repair pass", error)
+        return true
     }
 
     /**
