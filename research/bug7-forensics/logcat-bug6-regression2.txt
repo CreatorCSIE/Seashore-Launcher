@@ -1,0 +1,677 @@
+--------- beginning of main
+12-24 00:42:20.878 I/AppLog  (26009): [00:42:20.876] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-8/bin-arm64.tar.xz, contains = true
+12-24 00:42:20.879 I/AppLog  (26009): [00:42:20.877] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-17/bin-arm64.tar.xz, contains = true
+12-24 00:42:20.879 I/AppLog  (26009): [00:42:20.878] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-21/bin-arm64.tar.xz, contains = true
+12-24 00:42:20.880 I/AppLog  (26009): [00:42:20.879] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-25/bin-arm64.tar.xz, contains = true
+12-24 00:42:21.029 I/AppLog  (26009): [00:42:21.027] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:21.031 I/AppLog  (26009): [00:42:21.027] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:21.032 I/AppLog  (26009): [00:42:21.027] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:21.033 I/AppLog  (26009): [00:42:21.027] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:21.034 I/AppLog  (26009): [00:42:21.027] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:21.034 I/AppLog  (26009): [00:42:21.027] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/x86/libjnidispatch.so
+12-24 00:42:21.034 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/x86/libjnidispatch.so
+12-24 00:42:21.035 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:21.035 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:21.036 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:21.037 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/x86/libjnidispatch.so
+12-24 00:42:21.037 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:21.037 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:21.037 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:21.037 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/x86/libjnidispatch.so
+12-24 00:42:21.038 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:21.038 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:21.038 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:21.038 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/x86/libjnidispatch.so
+12-24 00:42:21.038 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:21.038 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:21.039 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:21.039 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/x86/libjnidispatch.so
+12-24 00:42:21.039 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:21.039 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:21.039 I/AppLog  (26009): [00:42:21.028] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:21.039 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/x86/libjnidispatch.so
+12-24 00:42:21.040 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/x86_64/libjnidispatch.so
+12-24 00:42:21.040 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/manifest.json
+12-24 00:42:21.040 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-arm.tar.xz
+12-24 00:42:21.040 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-arm64.tar.xz
+12-24 00:42:21.040 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-x86.tar.xz
+12-24 00:42:21.041 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-x86_64.tar.xz
+12-24 00:42:21.041 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/universal.tar.xz
+12-24 00:42:21.041 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/version
+12-24 00:42:21.041 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-arm.tar.xz
+12-24 00:42:21.041 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-arm64.tar.xz
+12-24 00:42:21.041 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-x86.tar.xz
+12-24 00:42:21.044 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-x86_64.tar.xz
+12-24 00:42:21.045 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/universal.tar.xz
+12-24 00:42:21.045 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/version
+12-24 00:42:21.045 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/bin-arm.tar.xz
+12-24 00:42:21.046 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/bin-arm64.tar.xz
+12-24 00:42:21.046 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/bin-x86_64.tar.xz
+12-24 00:42:21.046 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/universal.tar.xz
+12-24 00:42:21.046 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/version
+12-24 00:42:21.046 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-arm.tar.xz
+12-24 00:42:21.047 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-arm64.tar.xz
+12-24 00:42:21.047 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-x86.tar.xz
+12-24 00:42:21.048 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-x86_64.tar.xz
+12-24 00:42:21.048 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/universal.tar.xz
+12-24 00:42:21.048 I/AppLog  (26009): [00:42:21.029] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/version
+12-24 00:42:21.049 I/AppLog  (26009): [00:42:21.035] [UnpackSingleTask/INFO] auth_libs: Pack passed SHA-1 verification, continuing...
+12-24 00:42:21.049 I/AppLog  (26009): [00:42:21.037] [UnpackSingleTask/INFO] caciocavallo: Pack passed SHA-1 verification, continuing...
+12-24 00:42:21.049 I/AppLog  (26009): [00:42:21.039] [UnpackSingleTask/INFO] caciocavallo17: Pack passed SHA-1 verification, continuing...
+12-24 00:42:21.053 I/AppLog  (26009): [00:42:21.053] [UnpackSingleTask/INFO] jna: Pack passed SHA-1 verification, continuing...
+12-24 00:42:21.056 I/AppLog  (26009): [00:42:21.056] [UnpackSingleTask/INFO] launcher: Pack passed SHA-1 verification, continuing...
+12-24 00:42:21.160 I/AppLog  (26009): [00:42:21.158] [UnpackSingleTask/INFO] lwjgl/3.3.3: Pack passed SHA-1 verification, continuing...
+12-24 00:42:21.269 I/AppLog  (26009): [00:42:21.269] [UnpackSingleTask/INFO] lwjgl/3.4.1: Pack passed SHA-1 verification, continuing...
+12-24 00:42:21.270 I/AppLog  (26009): [00:42:21.269] [SplashActivity/INFO] All content that needs to be extracted is already the latest version!
+12-24 00:42:21.313 I/AppLog  (26009): [00:42:21.311] [AccountManager/INFO] Loaded 0 auth servers
+12-24 00:42:21.315 I/AppLog  (26009): [00:42:21.312] [AccountManager/INFO] Loaded 1 accounts
+12-24 00:42:21.316 I/AppLog  (26009): [00:42:21.312] [GamePathManager/INFO] Loaded 1 game paths
+12-24 00:42:21.318 I/AppLog  (26009): [00:42:21.316] [VersionsManager/INFO] Identified and added version: c0.0.17a-2014, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.17a-2014), Info: c0.0.17a-2014
+12-24 00:42:21.319 I/AppLog  (26009): [00:42:21.318] [LauncherUpgradeVM/INFO] App start check: Within rate limit, skipping
+12-24 00:42:21.321 I/AppLog  (26009): [00:42:21.320] [VersionsManager/INFO] Identified and added version: c0.0.13a_03, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.13a_03), Info: c0.0.13a_03
+12-24 00:42:21.323 I/AppLog  (26009): [00:42:21.321] [VersionsManager/INFO] Identified and added version: c0.30-c-1900, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.30-c-1900), Info: c0.30-c-1900
+12-24 00:42:21.324 I/AppLog  (26009): [00:42:21.323] [VersionsManager/INFO] Identified and added version: in-20100130, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/in-20100130), Info: in-20100130
+12-24 00:42:21.328 I/AppLog  (26009): [00:42:21.326] [VersionsManager/INFO] Identified and added version: c0.0.23a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.23a_01), Info: c0.0.23a_01
+12-24 00:42:21.335 I/AppLog  (26009): [00:42:21.332] [VersionsManager/INFO] Identified and added version: c0.0.21a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a_01), Info: c0.0.21a_01
+12-24 00:42:21.340 I/AppLog  (26009): [00:42:21.338] [VersionsManager/INFO] Identified and added version: c0.0.20a_02, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.20a_02), Info: c0.0.20a_02
+12-24 00:42:21.344 I/AppLog  (26009): [00:42:21.343] [VersionsManager/INFO] Identified and added version: c0.0.21a-2008, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a-2008), Info: c0.0.21a-2008
+12-24 00:42:21.346 I/AppLog  (26009): [00:42:21.345] [VersionsManager/INFO] Identified and added version: inf-20100618, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100618), Info: inf-20100618
+12-24 00:42:21.348 I/AppLog  (26009): [00:42:21.346] [VersionsManager/INFO] Identified and added version: inf-20100630-1835, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100630-1835), Info: inf-20100630-1835
+12-24 00:42:21.353 I/AppLog  (26009): [00:42:21.351] [VersionsManager/INFO] Identified and added version: inf-20100629, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100629), Info: inf-20100629
+12-24 00:42:21.355 I/AppLog  (26009): [00:42:21.353] [VersionsManager/INFO] Identified and added version: a1.2.6, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.2.6), Info: a1.2.6
+12-24 00:42:21.357 I/AppLog  (26009): [00:42:21.355] [VersionsManager/INFO] Identified and added version: a1.1.2_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.1.2_01), Info: a1.1.2_01
+12-24 00:42:21.358 I/AppLog  (26009): [00:42:21.357] [VersionsManager/INFO] Identified and added version: a1.0.17_04, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.17_04), Info: a1.0.17_04
+12-24 00:42:21.361 I/AppLog  (26009): [00:42:21.359] [VersionsManager/INFO] Identified and added version: a1.0.1_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.1_01), Info: a1.0.1_01
+12-24 00:42:29.808 I/AppLog  (27118): [00:42:29.802] [Renderers/INFO] Renderer loaded: Seashore Renderer (opengles3 - 3f0a2b71-8c4d-4e9a-b6f2-71554ea01101)
+12-24 00:42:29.811 I/AppLog  (27118): [00:42:29.802] [Renderers/INFO] Renderer loaded: Krypton Wrapper (opengles3 - e7b90ed6-e518-4d4e-93dc-5c7133cd5b31)
+12-24 00:42:29.813 I/AppLog  (27118): [00:42:29.802] [Renderers/INFO] Renderer loaded: GL4ES (opengles2 - 8b52d82d-8f6d-4d3a-a767-dc93f8b72fc7)
+12-24 00:42:29.816 I/AppLog  (27118): [00:42:29.802] [Renderers/INFO] Renderer loaded: Kopper Zink (opengles3_desktopgl_zink_kopper - 0fa435e2-46df-45c9-906c-b29606aaef00)
+12-24 00:42:29.818 I/AppLog  (27118): [00:42:29.802] [Renderers/INFO] Renderer loaded: MobileGlues (opengles3_mobileglues - acaf8100-bbaf-4d68-b30d-38bf42fcd640)
+12-24 00:42:29.821 I/AppLog  (27118): [00:42:29.803] [Renderers/INFO] Renderer loaded: VirGLRenderer (gallium_virgl - a3ccc1fe-de3f-4a81-8c45-2485181b63b3)
+12-24 00:42:29.824 I/AppLog  (27118): [00:42:29.803] [Renderers/INFO] Renderer loaded: Freedreno (Adreno) (gallium_freedreno - 1ad7249f-5784-4f00-bc72-174b3578ee46)
+12-24 00:42:29.826 I/AppLog  (27118): [00:42:29.803] [Renderers/INFO] Renderer loaded: Panfrost (Mali) (gallium_panfrost - 9b2808c4-11af-4c72-a9c6-94c940396475)
+12-24 00:42:29.873 I/AppLog  (27118): [00:42:29.871] [Renderers/INFO] Renderer loaded: MobileGlues (OpenGL 4.0, 1.17+) (opengles3 - com.fcl.plugin.mobileglues)
+12-24 00:42:29.883 I/AppLog  (27118): [00:42:29.879] [PhysicalMouseChecker/INFO] Initialization complete, physical mouse connection status: false
+12-24 00:42:29.915 I/AppLog  (27118): [00:42:29.911] [AccountManager/INFO] Loaded 0 auth servers
+12-24 00:42:29.916 I/AppLog  (27118): [00:42:29.912] [AccountManager/INFO] Loaded 1 accounts
+12-24 00:42:29.916 I/AppLog  (27118): [00:42:29.914] [GamePathManager/INFO] Loaded 1 game paths
+12-24 00:42:29.944 I/AppLog  (27118): [00:42:29.940] [VersionsManager/INFO] Identified and added version: c0.0.17a-2014, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.17a-2014), Info: c0.0.17a-2014
+12-24 00:42:29.951 I/AppLog  (27118): [00:42:29.948] [VersionsManager/INFO] Identified and added version: c0.0.13a_03, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.13a_03), Info: c0.0.13a_03
+12-24 00:42:29.955 I/AppLog  (27118): [00:42:29.953] [VersionsManager/INFO] Identified and added version: c0.30-c-1900, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.30-c-1900), Info: c0.30-c-1900
+12-24 00:42:29.964 I/AppLog  (27118): [00:42:29.961] [VersionsManager/INFO] Identified and added version: in-20100130, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/in-20100130), Info: in-20100130
+12-24 00:42:29.969 I/AppLog  (27118): [00:42:29.966] [VersionsManager/INFO] Identified and added version: c0.0.23a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.23a_01), Info: c0.0.23a_01
+12-24 00:42:29.973 I/AppLog  (27118): [00:42:29.972] [VersionsManager/INFO] Identified and added version: c0.0.21a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a_01), Info: c0.0.21a_01
+12-24 00:42:29.987 I/AppLog  (27118): [00:42:29.984] [VersionsManager/INFO] Identified and added version: c0.0.20a_02, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.20a_02), Info: c0.0.20a_02
+12-24 00:42:29.995 I/AppLog  (27118): [00:42:29.993] [VersionsManager/INFO] Identified and added version: c0.0.21a-2008, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a-2008), Info: c0.0.21a-2008
+12-24 00:42:30.011 I/AppLog  (27118): [00:42:30.008] [VersionsManager/INFO] Identified and added version: inf-20100618, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100618), Info: inf-20100618
+12-24 00:42:30.029 I/AppLog  (27118): [00:42:30.025] [VersionsManager/INFO] Identified and added version: inf-20100630-1835, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100630-1835), Info: inf-20100630-1835
+12-24 00:42:30.042 I/AppLog  (27118): [00:42:30.039] [VersionsManager/INFO] Identified and added version: inf-20100629, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100629), Info: inf-20100629
+12-24 00:42:30.052 I/AppLog  (27118): [00:42:30.049] [VersionsManager/INFO] Identified and added version: a1.2.6, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.2.6), Info: a1.2.6
+12-24 00:42:30.062 I/AppLog  (27118): [00:42:30.058] [VersionsManager/INFO] Identified and added version: a1.1.2_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.1.2_01), Info: a1.1.2_01
+12-24 00:42:30.077 I/AppLog  (27118): [00:42:30.075] [VersionsManager/INFO] Identified and added version: a1.0.17_04, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.17_04), Info: a1.0.17_04
+12-24 00:42:30.084 I/AppLog  (27118): [00:42:30.081] [VersionsManager/INFO] Identified and added version: a1.0.1_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.1_01), Info: a1.0.1_01
+12-24 00:42:31.060 I/AppLog  (27118): [00:42:31.059] [UnpackSingleTask/INFO] lwjgl/3.3.3: Pack passed SHA-1 verification, continuing...
+12-24 00:42:31.143 I/AppLog  (27118): [00:42:31.141] [Launcher/INFO] Using DNS servers for game: [172.19.0.2, 223.5.5.5, 119.29.29.29]
+12-24 00:42:34.429 I/AppLog  (26009): [00:42:34.427] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-8/bin-arm64.tar.xz, contains = true
+12-24 00:42:34.430 I/AppLog  (26009): [00:42:34.428] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-17/bin-arm64.tar.xz, contains = true
+12-24 00:42:34.432 I/AppLog  (26009): [00:42:34.429] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-21/bin-arm64.tar.xz, contains = true
+12-24 00:42:34.433 I/AppLog  (26009): [00:42:34.430] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-25/bin-arm64.tar.xz, contains = true
+12-24 00:42:34.605 I/AppLog  (26009): [00:42:34.604] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:34.607 I/AppLog  (26009): [00:42:34.604] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:34.607 I/AppLog  (26009): [00:42:34.604] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:34.608 I/AppLog  (26009): [00:42:34.604] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/x86/libjnidispatch.so
+12-24 00:42:34.608 I/AppLog  (26009): [00:42:34.604] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:34.608 I/AppLog  (26009): [00:42:34.604] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:34.609 I/AppLog  (26009): [00:42:34.604] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/x86/libjnidispatch.so
+12-24 00:42:34.609 I/AppLog  (26009): [00:42:34.605] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:34.609 I/AppLog  (26009): [00:42:34.605] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:34.609 I/AppLog  (26009): [00:42:34.605] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:34.609 I/AppLog  (26009): [00:42:34.605] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/x86/libjnidispatch.so
+12-24 00:42:34.610 I/AppLog  (26009): [00:42:34.606] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:34.610 I/AppLog  (26009): [00:42:34.606] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:34.610 I/AppLog  (26009): [00:42:34.606] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:34.611 I/AppLog  (26009): [00:42:34.606] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/x86/libjnidispatch.so
+12-24 00:42:34.612 I/AppLog  (26009): [00:42:34.606] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:34.615 I/AppLog  (26009): [00:42:34.606] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:34.616 I/AppLog  (26009): [00:42:34.607] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:34.619 I/AppLog  (26009): [00:42:34.607] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/x86/libjnidispatch.so
+12-24 00:42:34.620 I/AppLog  (26009): [00:42:34.607] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:34.620 I/AppLog  (26009): [00:42:34.607] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:34.621 I/AppLog  (26009): [00:42:34.607] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:34.621 I/AppLog  (26009): [00:42:34.608] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/x86/libjnidispatch.so
+12-24 00:42:34.621 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:34.621 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:34.622 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:34.622 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/x86/libjnidispatch.so
+12-24 00:42:34.622 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/x86_64/libjnidispatch.so
+12-24 00:42:34.622 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/manifest.json
+12-24 00:42:34.623 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-arm.tar.xz
+12-24 00:42:34.623 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-arm64.tar.xz
+12-24 00:42:34.623 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-x86.tar.xz
+12-24 00:42:34.623 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/universal.tar.xz
+12-24 00:42:34.623 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/version
+12-24 00:42:34.624 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-arm.tar.xz
+12-24 00:42:34.624 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-arm64.tar.xz
+12-24 00:42:34.624 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-x86.tar.xz
+12-24 00:42:34.624 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-x86_64.tar.xz
+12-24 00:42:34.624 I/AppLog  (26009): [00:42:34.612] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-x86_64.tar.xz
+12-24 00:42:34.625 I/AppLog  (26009): [00:42:34.613] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/universal.tar.xz
+12-24 00:42:34.625 I/AppLog  (26009): [00:42:34.613] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/version
+12-24 00:42:34.625 I/AppLog  (26009): [00:42:34.613] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/bin-arm.tar.xz
+12-24 00:42:34.625 I/AppLog  (26009): [00:42:34.613] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/bin-arm64.tar.xz
+12-24 00:42:34.625 I/AppLog  (26009): [00:42:34.613] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/bin-x86_64.tar.xz
+12-24 00:42:34.626 I/AppLog  (26009): [00:42:34.613] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/universal.tar.xz
+12-24 00:42:34.626 I/AppLog  (26009): [00:42:34.613] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/version
+12-24 00:42:34.626 I/AppLog  (26009): [00:42:34.613] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-arm.tar.xz
+12-24 00:42:34.627 I/AppLog  (26009): [00:42:34.613] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-x86.tar.xz
+12-24 00:42:34.630 I/AppLog  (26009): [00:42:34.613] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-arm64.tar.xz
+12-24 00:42:34.631 I/AppLog  (26009): [00:42:34.613] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-x86_64.tar.xz
+12-24 00:42:34.631 I/AppLog  (26009): [00:42:34.613] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/universal.tar.xz
+12-24 00:42:34.631 I/AppLog  (26009): [00:42:34.613] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/version
+12-24 00:42:34.631 I/AppLog  (26009): [00:42:34.619] [UnpackSingleTask/INFO] auth_libs: Pack passed SHA-1 verification, continuing...
+12-24 00:42:34.631 I/AppLog  (26009): [00:42:34.621] [UnpackSingleTask/INFO] caciocavallo: Pack passed SHA-1 verification, continuing...
+12-24 00:42:34.632 I/AppLog  (26009): [00:42:34.624] [UnpackSingleTask/INFO] caciocavallo17: Pack passed SHA-1 verification, continuing...
+12-24 00:42:34.636 I/AppLog  (26009): [00:42:34.634] [UnpackSingleTask/INFO] jna: Pack passed SHA-1 verification, continuing...
+12-24 00:42:34.642 I/AppLog  (26009): [00:42:34.642] [UnpackSingleTask/INFO] launcher: Pack passed SHA-1 verification, continuing...
+12-24 00:42:34.749 I/AppLog  (26009): [00:42:34.748] [UnpackSingleTask/INFO] lwjgl/3.3.3: Pack passed SHA-1 verification, continuing...
+12-24 00:42:34.895 I/AppLog  (26009): [00:42:34.894] [UnpackSingleTask/INFO] lwjgl/3.4.1: Pack passed SHA-1 verification, continuing...
+12-24 00:42:34.897 I/AppLog  (26009): [00:42:34.895] [SplashActivity/INFO] All content that needs to be extracted is already the latest version!
+12-24 00:42:34.939 I/AppLog  (26009): [00:42:34.936] [AccountManager/INFO] Loaded 1 accounts
+12-24 00:42:34.941 I/AppLog  (26009): [00:42:34.936] [GamePathManager/INFO] Loaded 1 game paths
+12-24 00:42:34.942 I/AppLog  (26009): [00:42:34.937] [AccountManager/INFO] Loaded 0 auth servers
+12-24 00:42:34.945 I/AppLog  (26009): [00:42:34.941] [VersionsManager/INFO] Identified and added version: c0.0.17a-2014, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.17a-2014), Info: c0.0.17a-2014
+12-24 00:42:34.948 I/AppLog  (26009): [00:42:34.946] [VersionsManager/INFO] Identified and added version: c0.0.13a_03, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.13a_03), Info: c0.0.13a_03
+12-24 00:42:34.949 I/AppLog  (26009): [00:42:34.947] [LauncherUpgradeVM/INFO] App start check: Within rate limit, skipping
+12-24 00:42:34.951 I/AppLog  (26009): [00:42:34.948] [VersionsManager/INFO] Identified and added version: c0.30-c-1900, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.30-c-1900), Info: c0.30-c-1900
+12-24 00:42:34.956 I/AppLog  (26009): [00:42:34.955] [VersionsManager/INFO] Identified and added version: in-20100130, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/in-20100130), Info: in-20100130
+12-24 00:42:34.963 I/AppLog  (26009): [00:42:34.962] [VersionsManager/INFO] Identified and added version: c0.0.23a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.23a_01), Info: c0.0.23a_01
+12-24 00:42:34.969 I/AppLog  (26009): [00:42:34.967] [VersionsManager/INFO] Identified and added version: c0.0.21a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a_01), Info: c0.0.21a_01
+12-24 00:42:34.977 I/AppLog  (26009): [00:42:34.975] [VersionsManager/INFO] Identified and added version: c0.0.20a_02, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.20a_02), Info: c0.0.20a_02
+12-24 00:42:34.983 I/AppLog  (26009): [00:42:34.981] [VersionsManager/INFO] Identified and added version: c0.0.21a-2008, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a-2008), Info: c0.0.21a-2008
+12-24 00:42:34.990 I/AppLog  (26009): [00:42:34.988] [VersionsManager/INFO] Identified and added version: inf-20100618, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100618), Info: inf-20100618
+12-24 00:42:34.996 I/AppLog  (26009): [00:42:34.994] [VersionsManager/INFO] Identified and added version: inf-20100630-1835, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100630-1835), Info: inf-20100630-1835
+12-24 00:42:35.004 I/AppLog  (26009): [00:42:35.002] [VersionsManager/INFO] Identified and added version: inf-20100629, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100629), Info: inf-20100629
+12-24 00:42:35.010 I/AppLog  (26009): [00:42:35.008] [VersionsManager/INFO] Identified and added version: a1.2.6, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.2.6), Info: a1.2.6
+12-24 00:42:35.017 I/AppLog  (26009): [00:42:35.015] [VersionsManager/INFO] Identified and added version: a1.1.2_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.1.2_01), Info: a1.1.2_01
+12-24 00:42:35.023 I/AppLog  (26009): [00:42:35.021] [VersionsManager/INFO] Identified and added version: a1.0.17_04, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.17_04), Info: a1.0.17_04
+12-24 00:42:35.029 I/AppLog  (26009): [00:42:35.027] [VersionsManager/INFO] Identified and added version: a1.0.1_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.1_01), Info: a1.0.1_01
+12-24 00:42:37.368 I/AppLog  (27271): [00:42:37.363] [Renderers/INFO] Renderer loaded: Seashore Renderer (opengles3 - 3f0a2b71-8c4d-4e9a-b6f2-71554ea01101)
+12-24 00:42:37.368 I/AppLog  (27271): [00:42:37.364] [Renderers/INFO] Renderer loaded: Krypton Wrapper (opengles3 - e7b90ed6-e518-4d4e-93dc-5c7133cd5b31)
+12-24 00:42:37.369 I/AppLog  (27271): [00:42:37.364] [Renderers/INFO] Renderer loaded: GL4ES (opengles2 - 8b52d82d-8f6d-4d3a-a767-dc93f8b72fc7)
+12-24 00:42:37.369 I/AppLog  (27271): [00:42:37.364] [Renderers/INFO] Renderer loaded: Kopper Zink (opengles3_desktopgl_zink_kopper - 0fa435e2-46df-45c9-906c-b29606aaef00)
+12-24 00:42:37.370 I/AppLog  (27271): [00:42:37.364] [Renderers/INFO] Renderer loaded: MobileGlues (opengles3_mobileglues - acaf8100-bbaf-4d68-b30d-38bf42fcd640)
+12-24 00:42:37.370 I/AppLog  (27271): [00:42:37.364] [Renderers/INFO] Renderer loaded: VirGLRenderer (gallium_virgl - a3ccc1fe-de3f-4a81-8c45-2485181b63b3)
+12-24 00:42:37.371 I/AppLog  (27271): [00:42:37.364] [Renderers/INFO] Renderer loaded: Freedreno (Adreno) (gallium_freedreno - 1ad7249f-5784-4f00-bc72-174b3578ee46)
+12-24 00:42:37.371 I/AppLog  (27271): [00:42:37.365] [Renderers/INFO] Renderer loaded: Panfrost (Mali) (gallium_panfrost - 9b2808c4-11af-4c72-a9c6-94c940396475)
+12-24 00:42:37.450 I/AppLog  (27271): [00:42:37.447] [Renderers/INFO] Renderer loaded: MobileGlues (OpenGL 4.0, 1.17+) (opengles3 - com.fcl.plugin.mobileglues)
+12-24 00:42:37.457 I/AppLog  (27271): [00:42:37.453] [PhysicalMouseChecker/INFO] Initialization complete, physical mouse connection status: false
+12-24 00:42:37.477 I/AppLog  (27271): [00:42:37.473] [GamePathManager/INFO] Loaded 1 game paths
+12-24 00:42:37.480 I/AppLog  (27271): [00:42:37.475] [AccountManager/INFO] Loaded 0 auth servers
+12-24 00:42:37.482 I/AppLog  (27271): [00:42:37.477] [AccountManager/INFO] Loaded 1 accounts
+12-24 00:42:37.487 I/AppLog  (27271): [00:42:37.485] [VersionsManager/INFO] Identified and added version: c0.0.17a-2014, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.17a-2014), Info: c0.0.17a-2014
+12-24 00:42:37.495 I/AppLog  (27271): [00:42:37.492] [VersionsManager/INFO] Identified and added version: c0.0.13a_03, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.13a_03), Info: c0.0.13a_03
+12-24 00:42:37.498 I/AppLog  (27271): [00:42:37.496] [VersionsManager/INFO] Identified and added version: c0.30-c-1900, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.30-c-1900), Info: c0.30-c-1900
+12-24 00:42:37.508 I/AppLog  (27271): [00:42:37.507] [VersionsManager/INFO] Identified and added version: in-20100130, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/in-20100130), Info: in-20100130
+12-24 00:42:37.513 I/AppLog  (27271): [00:42:37.511] [VersionsManager/INFO] Identified and added version: c0.0.23a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.23a_01), Info: c0.0.23a_01
+12-24 00:42:37.517 I/AppLog  (27271): [00:42:37.515] [VersionsManager/INFO] Identified and added version: c0.0.21a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a_01), Info: c0.0.21a_01
+12-24 00:42:37.524 I/AppLog  (27271): [00:42:37.521] [VersionsManager/INFO] Identified and added version: c0.0.20a_02, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.20a_02), Info: c0.0.20a_02
+12-24 00:42:37.531 I/AppLog  (27271): [00:42:37.529] [VersionsManager/INFO] Identified and added version: c0.0.21a-2008, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a-2008), Info: c0.0.21a-2008
+12-24 00:42:37.536 I/AppLog  (27271): [00:42:37.534] [VersionsManager/INFO] Identified and added version: inf-20100618, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100618), Info: inf-20100618
+12-24 00:42:37.542 I/AppLog  (27271): [00:42:37.540] [VersionsManager/INFO] Identified and added version: inf-20100630-1835, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100630-1835), Info: inf-20100630-1835
+12-24 00:42:37.547 I/AppLog  (27271): [00:42:37.545] [VersionsManager/INFO] Identified and added version: inf-20100629, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100629), Info: inf-20100629
+12-24 00:42:37.551 I/AppLog  (27271): [00:42:37.549] [VersionsManager/INFO] Identified and added version: a1.2.6, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.2.6), Info: a1.2.6
+12-24 00:42:37.557 I/AppLog  (27271): [00:42:37.554] [VersionsManager/INFO] Identified and added version: a1.1.2_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.1.2_01), Info: a1.1.2_01
+12-24 00:42:37.568 I/AppLog  (27271): [00:42:37.566] [VersionsManager/INFO] Identified and added version: a1.0.17_04, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.17_04), Info: a1.0.17_04
+12-24 00:42:37.577 I/AppLog  (27271): [00:42:37.575] [VersionsManager/INFO] Identified and added version: a1.0.1_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.1_01), Info: a1.0.1_01
+12-24 00:42:38.577 I/AppLog  (27271): [00:42:38.576] [UnpackSingleTask/INFO] lwjgl/3.3.3: Pack passed SHA-1 verification, continuing...
+12-24 00:42:38.663 I/AppLog  (27271): [00:42:38.660] [Launcher/INFO] Using DNS servers for game: [172.19.0.2, 223.5.5.5, 119.29.29.29]
+12-24 00:42:41.751 I/AppLog  (26009): [00:42:41.749] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-8/bin-arm64.tar.xz, contains = true
+12-24 00:42:41.756 I/AppLog  (26009): [00:42:41.753] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-17/bin-arm64.tar.xz, contains = true
+12-24 00:42:41.758 I/AppLog  (26009): [00:42:41.756] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-21/bin-arm64.tar.xz, contains = true
+12-24 00:42:41.759 I/AppLog  (26009): [00:42:41.758] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-25/bin-arm64.tar.xz, contains = true
+12-24 00:42:41.914 I/AppLog  (26009): [00:42:41.913] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:41.914 I/AppLog  (26009): [00:42:41.913] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:41.915 I/AppLog  (26009): [00:42:41.913] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/x86/libjnidispatch.so
+12-24 00:42:41.915 I/AppLog  (26009): [00:42:41.913] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:41.915 I/AppLog  (26009): [00:42:41.913] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:41.916 I/AppLog  (26009): [00:42:41.913] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:41.916 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/x86/libjnidispatch.so
+12-24 00:42:41.916 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:41.917 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:41.917 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:41.917 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:41.917 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/x86/libjnidispatch.so
+12-24 00:42:41.917 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:41.917 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:41.918 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/x86/libjnidispatch.so
+12-24 00:42:41.918 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:41.918 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:41.918 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:41.918 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/x86/libjnidispatch.so
+12-24 00:42:41.919 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:41.919 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:41.919 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:41.919 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/x86/libjnidispatch.so
+12-24 00:42:41.919 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/x86_64/libjnidispatch.so
+12-24 00:42:41.919 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/arm64-v8a/libjnidispatch.so
+12-24 00:42:41.920 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/x86/libjnidispatch.so
+12-24 00:42:41.920 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:42:41.920 I/AppLog  (26009): [00:42:41.914] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/x86_64/libjnidispatch.so
+12-24 00:42:41.920 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/manifest.json
+12-24 00:42:41.920 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-arm.tar.xz
+12-24 00:42:41.920 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-arm64.tar.xz
+12-24 00:42:41.921 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-x86.tar.xz
+12-24 00:42:41.921 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-x86_64.tar.xz
+12-24 00:42:41.921 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/universal.tar.xz
+12-24 00:42:41.921 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/version
+12-24 00:42:41.921 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-arm.tar.xz
+12-24 00:42:41.922 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-arm64.tar.xz
+12-24 00:42:41.922 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-x86.tar.xz
+12-24 00:42:41.922 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-x86_64.tar.xz
+12-24 00:42:41.923 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/universal.tar.xz
+12-24 00:42:41.923 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/version
+12-24 00:42:41.923 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/bin-arm.tar.xz
+12-24 00:42:41.923 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/bin-arm64.tar.xz
+12-24 00:42:41.923 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/bin-x86_64.tar.xz
+12-24 00:42:41.924 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/universal.tar.xz
+12-24 00:42:41.924 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/version
+12-24 00:42:41.924 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-arm.tar.xz
+12-24 00:42:41.924 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-arm64.tar.xz
+12-24 00:42:41.924 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-x86.tar.xz
+12-24 00:42:41.925 I/AppLog  (26009): [00:42:41.915] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-x86_64.tar.xz
+12-24 00:42:41.925 I/AppLog  (26009): [00:42:41.916] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/universal.tar.xz
+12-24 00:42:41.925 I/AppLog  (26009): [00:42:41.916] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/version
+12-24 00:42:41.925 I/AppLog  (26009): [00:42:41.919] [UnpackSingleTask/INFO] auth_libs: Pack passed SHA-1 verification, continuing...
+12-24 00:42:41.925 I/AppLog  (26009): [00:42:41.922] [UnpackSingleTask/INFO] caciocavallo: Pack passed SHA-1 verification, continuing...
+12-24 00:42:41.926 I/AppLog  (26009): [00:42:41.924] [UnpackSingleTask/INFO] caciocavallo17: Pack passed SHA-1 verification, continuing...
+12-24 00:42:41.932 I/AppLog  (26009): [00:42:41.932] [UnpackSingleTask/INFO] jna: Pack passed SHA-1 verification, continuing...
+12-24 00:42:41.936 I/AppLog  (26009): [00:42:41.935] [UnpackSingleTask/INFO] launcher: Pack passed SHA-1 verification, continuing...
+12-24 00:42:42.032 I/AppLog  (26009): [00:42:42.031] [UnpackSingleTask/INFO] lwjgl/3.3.3: Pack passed SHA-1 verification, continuing...
+12-24 00:42:42.183 I/AppLog  (26009): [00:42:42.181] [UnpackSingleTask/INFO] lwjgl/3.4.1: Pack passed SHA-1 verification, continuing...
+12-24 00:42:42.185 I/AppLog  (26009): [00:42:42.182] [SplashActivity/INFO] All content that needs to be extracted is already the latest version!
+12-24 00:42:42.233 I/AppLog  (26009): [00:42:42.231] [AccountManager/INFO] Loaded 0 auth servers
+12-24 00:42:42.235 I/AppLog  (26009): [00:42:42.232] [GamePathManager/INFO] Loaded 1 game paths
+12-24 00:42:42.236 I/AppLog  (26009): [00:42:42.232] [AccountManager/INFO] Loaded 1 accounts
+12-24 00:42:42.240 I/AppLog  (26009): [00:42:42.235] [LauncherUpgradeVM/INFO] App start check: Within rate limit, skipping
+12-24 00:42:42.241 I/AppLog  (26009): [00:42:42.240] [VersionsManager/INFO] Identified and added version: c0.0.17a-2014, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.17a-2014), Info: c0.0.17a-2014
+12-24 00:42:42.245 I/AppLog  (26009): [00:42:42.243] [VersionsManager/INFO] Identified and added version: c0.0.13a_03, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.13a_03), Info: c0.0.13a_03
+12-24 00:42:42.247 I/AppLog  (26009): [00:42:42.245] [VersionsManager/INFO] Identified and added version: c0.30-c-1900, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.30-c-1900), Info: c0.30-c-1900
+12-24 00:42:42.249 I/AppLog  (26009): [00:42:42.246] [VersionsManager/INFO] Identified and added version: in-20100130, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/in-20100130), Info: in-20100130
+12-24 00:42:42.251 I/AppLog  (26009): [00:42:42.249] [VersionsManager/INFO] Identified and added version: c0.0.23a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.23a_01), Info: c0.0.23a_01
+12-24 00:42:42.253 I/AppLog  (26009): [00:42:42.252] [VersionsManager/INFO] Identified and added version: c0.0.21a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a_01), Info: c0.0.21a_01
+12-24 00:42:42.254 I/AppLog  (26009): [00:42:42.254] [VersionsManager/INFO] Identified and added version: c0.0.20a_02, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.20a_02), Info: c0.0.20a_02
+12-24 00:42:42.260 I/AppLog  (26009): [00:42:42.258] [VersionsManager/INFO] Identified and added version: c0.0.21a-2008, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a-2008), Info: c0.0.21a-2008
+12-24 00:42:42.261 I/AppLog  (26009): [00:42:42.260] [VersionsManager/INFO] Identified and added version: inf-20100618, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100618), Info: inf-20100618
+12-24 00:42:42.263 I/AppLog  (26009): [00:42:42.262] [VersionsManager/INFO] Identified and added version: inf-20100630-1835, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100630-1835), Info: inf-20100630-1835
+12-24 00:42:42.264 I/AppLog  (26009): [00:42:42.263] [VersionsManager/INFO] Identified and added version: inf-20100629, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100629), Info: inf-20100629
+12-24 00:42:42.266 I/AppLog  (26009): [00:42:42.266] [VersionsManager/INFO] Identified and added version: a1.2.6, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.2.6), Info: a1.2.6
+12-24 00:42:42.270 I/AppLog  (26009): [00:42:42.268] [VersionsManager/INFO] Identified and added version: a1.1.2_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.1.2_01), Info: a1.1.2_01
+12-24 00:42:42.271 I/AppLog  (26009): [00:42:42.270] [VersionsManager/INFO] Identified and added version: a1.0.17_04, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.17_04), Info: a1.0.17_04
+12-24 00:42:42.273 I/AppLog  (26009): [00:42:42.272] [VersionsManager/INFO] Identified and added version: a1.0.1_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.1_01), Info: a1.0.1_01
+12-24 00:42:48.380 I/AppLog  (26009): [00:42:48.379] [TaskBatch/INFO] Local file check done: reusable=753 pending=0, took=257ms
+12-24 00:42:48.692 W/AppLog  (26009): [00:42:48.689] [BatchDownloader/WARNING] Completed-count mismatch: requests=0 finished=753 failures=all
+12-24 00:42:49.898 I/AppLog  (27441): [00:42:49.894] [Renderers/INFO] Renderer loaded: Seashore Renderer (opengles3 - 3f0a2b71-8c4d-4e9a-b6f2-71554ea01101)
+12-24 00:42:49.901 I/AppLog  (27441): [00:42:49.895] [Renderers/INFO] Renderer loaded: Krypton Wrapper (opengles3 - e7b90ed6-e518-4d4e-93dc-5c7133cd5b31)
+12-24 00:42:49.903 I/AppLog  (27441): [00:42:49.895] [Renderers/INFO] Renderer loaded: GL4ES (opengles2 - 8b52d82d-8f6d-4d3a-a767-dc93f8b72fc7)
+12-24 00:42:49.905 I/AppLog  (27441): [00:42:49.895] [Renderers/INFO] Renderer loaded: Kopper Zink (opengles3_desktopgl_zink_kopper - 0fa435e2-46df-45c9-906c-b29606aaef00)
+12-24 00:42:49.908 I/AppLog  (27441): [00:42:49.895] [Renderers/INFO] Renderer loaded: MobileGlues (opengles3_mobileglues - acaf8100-bbaf-4d68-b30d-38bf42fcd640)
+12-24 00:42:49.910 I/AppLog  (27441): [00:42:49.895] [Renderers/INFO] Renderer loaded: VirGLRenderer (gallium_virgl - a3ccc1fe-de3f-4a81-8c45-2485181b63b3)
+12-24 00:42:49.913 I/AppLog  (27441): [00:42:49.896] [Renderers/INFO] Renderer loaded: Freedreno (Adreno) (gallium_freedreno - 1ad7249f-5784-4f00-bc72-174b3578ee46)
+12-24 00:42:49.914 I/AppLog  (27441): [00:42:49.898] [Renderers/INFO] Renderer loaded: Panfrost (Mali) (gallium_panfrost - 9b2808c4-11af-4c72-a9c6-94c940396475)
+12-24 00:42:49.972 I/AppLog  (27441): [00:42:49.969] [Renderers/INFO] Renderer loaded: MobileGlues (OpenGL 4.0, 1.17+) (opengles3 - com.fcl.plugin.mobileglues)
+12-24 00:42:49.977 I/AppLog  (27441): [00:42:49.974] [PhysicalMouseChecker/INFO] Initialization complete, physical mouse connection status: false
+12-24 00:42:50.005 I/AppLog  (27441): [00:42:50.004] [AccountManager/INFO] Loaded 0 auth servers
+12-24 00:42:50.007 I/AppLog  (27441): [00:42:50.006] [AccountManager/INFO] Loaded 1 accounts
+12-24 00:42:50.010 I/AppLog  (27441): [00:42:50.007] [GamePathManager/INFO] Loaded 1 game paths
+12-24 00:42:50.039 I/AppLog  (27441): [00:42:50.035] [VersionsManager/INFO] Identified and added version: c0.0.17a-2014, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.17a-2014), Info: c0.0.17a-2014
+12-24 00:42:50.050 I/AppLog  (27441): [00:42:50.046] [VersionsManager/INFO] Identified and added version: c0.0.13a_03, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.13a_03), Info: c0.0.13a_03
+12-24 00:42:50.061 I/AppLog  (27441): [00:42:50.058] [VersionsManager/INFO] Identified and added version: c0.30-c-1900, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.30-c-1900), Info: c0.30-c-1900
+12-24 00:42:50.066 I/AppLog  (27441): [00:42:50.063] [VersionsManager/INFO] Identified and added version: in-20100130, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/in-20100130), Info: in-20100130
+12-24 00:42:50.073 I/AppLog  (27441): [00:42:50.070] [VersionsManager/INFO] Identified and added version: c0.0.23a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.23a_01), Info: c0.0.23a_01
+12-24 00:42:50.082 I/AppLog  (27441): [00:42:50.079] [VersionsManager/INFO] Identified and added version: c0.0.21a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a_01), Info: c0.0.21a_01
+12-24 00:42:50.089 I/AppLog  (27441): [00:42:50.086] [VersionsManager/INFO] Identified and added version: c0.0.20a_02, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.20a_02), Info: c0.0.20a_02
+12-24 00:42:50.098 I/AppLog  (27441): [00:42:50.094] [VersionsManager/INFO] Identified and added version: c0.0.21a-2008, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a-2008), Info: c0.0.21a-2008
+12-24 00:42:50.107 I/AppLog  (27441): [00:42:50.104] [VersionsManager/INFO] Identified and added version: inf-20100618, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100618), Info: inf-20100618
+12-24 00:42:50.120 I/AppLog  (27441): [00:42:50.116] [VersionsManager/INFO] Identified and added version: inf-20100630-1835, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100630-1835), Info: inf-20100630-1835
+12-24 00:42:50.138 I/AppLog  (27441): [00:42:50.136] [VersionsManager/INFO] Identified and added version: inf-20100629, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100629), Info: inf-20100629
+12-24 00:42:50.147 I/AppLog  (27441): [00:42:50.145] [VersionsManager/INFO] Identified and added version: a1.2.6, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.2.6), Info: a1.2.6
+12-24 00:42:50.160 I/AppLog  (27441): [00:42:50.156] [VersionsManager/INFO] Identified and added version: a1.1.2_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.1.2_01), Info: a1.1.2_01
+12-24 00:42:50.182 I/AppLog  (27441): [00:42:50.177] [VersionsManager/INFO] Identified and added version: a1.0.17_04, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.17_04), Info: a1.0.17_04
+12-24 00:42:50.198 I/AppLog  (27441): [00:42:50.195] [VersionsManager/INFO] Identified and added version: a1.0.1_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.1_01), Info: a1.0.1_01
+12-24 00:42:51.169 I/AppLog  (27441): [00:42:51.167] [UnpackSingleTask/INFO] lwjgl/3.3.3: Pack passed SHA-1 verification, continuing...
+12-24 00:42:51.240 I/AppLog  (27441): [00:42:51.238] [Launcher/INFO] Using DNS servers for game: [172.19.0.2, 223.5.5.5, 119.29.29.29]
+12-24 00:43:01.151 I/AppLog  (26009): [00:43:01.150] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-8/bin-arm64.tar.xz, contains = true
+12-24 00:43:01.152 I/AppLog  (26009): [00:43:01.151] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-17/bin-arm64.tar.xz, contains = true
+12-24 00:43:01.152 I/AppLog  (26009): [00:43:01.152] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-21/bin-arm64.tar.xz, contains = true
+12-24 00:43:01.153 I/AppLog  (26009): [00:43:01.152] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-25/bin-arm64.tar.xz, contains = true
+12-24 00:43:01.262 I/AppLog  (26009): [00:43:01.261] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:43:01.262 I/AppLog  (26009): [00:43:01.261] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/x86/libjnidispatch.so
+12-24 00:43:01.262 I/AppLog  (26009): [00:43:01.261] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:43:01.263 I/AppLog  (26009): [00:43:01.261] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/x86_64/libjnidispatch.so
+12-24 00:43:01.263 I/AppLog  (26009): [00:43:01.261] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:43:01.263 I/AppLog  (26009): [00:43:01.261] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:43:01.264 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/x86/libjnidispatch.so
+12-24 00:43:01.264 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/x86_64/libjnidispatch.so
+12-24 00:43:01.264 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:43:01.264 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:43:01.264 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/x86/libjnidispatch.so
+12-24 00:43:01.265 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:43:01.268 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/x86_64/libjnidispatch.so
+12-24 00:43:01.270 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:43:01.272 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/x86/libjnidispatch.so
+12-24 00:43:01.272 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/x86_64/libjnidispatch.so
+12-24 00:43:01.273 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:43:01.273 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:43:01.274 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/x86/libjnidispatch.so
+12-24 00:43:01.274 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/x86_64/libjnidispatch.so
+12-24 00:43:01.275 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:43:01.275 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:43:01.276 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/x86/libjnidispatch.so
+12-24 00:43:01.276 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/x86_64/libjnidispatch.so
+12-24 00:43:01.276 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/arm64-v8a/libjnidispatch.so
+12-24 00:43:01.277 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:43:01.277 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/x86/libjnidispatch.so
+12-24 00:43:01.277 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/manifest.json
+12-24 00:43:01.277 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-arm.tar.xz
+12-24 00:43:01.277 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/x86_64/libjnidispatch.so
+12-24 00:43:01.278 I/AppLog  (26009): [00:43:01.262] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-arm64.tar.xz
+12-24 00:43:01.278 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-x86.tar.xz
+12-24 00:43:01.278 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-x86_64.tar.xz
+12-24 00:43:01.278 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/universal.tar.xz
+12-24 00:43:01.278 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/version
+12-24 00:43:01.279 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-arm.tar.xz
+12-24 00:43:01.279 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-arm64.tar.xz
+12-24 00:43:01.279 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-x86_64.tar.xz
+12-24 00:43:01.279 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-x86.tar.xz
+12-24 00:43:01.279 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/universal.tar.xz
+12-24 00:43:01.280 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/version
+12-24 00:43:01.280 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/bin-arm64.tar.xz
+12-24 00:43:01.280 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/bin-arm.tar.xz
+12-24 00:43:01.280 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/bin-x86_64.tar.xz
+12-24 00:43:01.280 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/universal.tar.xz
+12-24 00:43:01.280 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/version
+12-24 00:43:01.281 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-arm.tar.xz
+12-24 00:43:01.281 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-arm64.tar.xz
+12-24 00:43:01.281 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-x86.tar.xz
+12-24 00:43:01.283 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-x86_64.tar.xz
+12-24 00:43:01.283 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/universal.tar.xz
+12-24 00:43:01.283 I/AppLog  (26009): [00:43:01.263] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/version
+12-24 00:43:01.284 I/AppLog  (26009): [00:43:01.269] [UnpackSingleTask/INFO] auth_libs: Pack passed SHA-1 verification, continuing...
+12-24 00:43:01.284 I/AppLog  (26009): [00:43:01.272] [UnpackSingleTask/INFO] caciocavallo: Pack passed SHA-1 verification, continuing...
+12-24 00:43:01.284 I/AppLog  (26009): [00:43:01.275] [UnpackSingleTask/INFO] caciocavallo17: Pack passed SHA-1 verification, continuing...
+12-24 00:43:01.284 I/AppLog  (26009): [00:43:01.283] [UnpackSingleTask/INFO] jna: Pack passed SHA-1 verification, continuing...
+12-24 00:43:01.293 I/AppLog  (26009): [00:43:01.292] [UnpackSingleTask/INFO] launcher: Pack passed SHA-1 verification, continuing...
+12-24 00:43:01.401 I/AppLog  (26009): [00:43:01.398] [UnpackSingleTask/INFO] lwjgl/3.3.3: Pack passed SHA-1 verification, continuing...
+12-24 00:43:01.509 I/AppLog  (26009): [00:43:01.508] [UnpackSingleTask/INFO] lwjgl/3.4.1: Pack passed SHA-1 verification, continuing...
+12-24 00:43:01.510 I/AppLog  (26009): [00:43:01.509] [SplashActivity/INFO] All content that needs to be extracted is already the latest version!
+12-24 00:43:01.550 I/AppLog  (26009): [00:43:01.549] [AccountManager/INFO] Loaded 0 auth servers
+12-24 00:43:01.552 I/AppLog  (26009): [00:43:01.550] [GamePathManager/INFO] Loaded 1 game paths
+12-24 00:43:01.555 I/AppLog  (26009): [00:43:01.552] [AccountManager/INFO] Loaded 1 accounts
+12-24 00:43:01.555 I/AppLog  (26009): [00:43:01.554] [LauncherUpgradeVM/INFO] App start check: Within rate limit, skipping
+12-24 00:43:01.560 I/AppLog  (26009): [00:43:01.558] [VersionsManager/INFO] Identified and added version: c0.0.17a-2014, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.17a-2014), Info: c0.0.17a-2014
+12-24 00:43:01.562 I/AppLog  (26009): [00:43:01.561] [VersionsManager/INFO] Identified and added version: c0.0.13a_03, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.13a_03), Info: c0.0.13a_03
+12-24 00:43:01.565 I/AppLog  (26009): [00:43:01.563] [VersionsManager/INFO] Identified and added version: c0.30-c-1900, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.30-c-1900), Info: c0.30-c-1900
+12-24 00:43:01.572 I/AppLog  (26009): [00:43:01.570] [VersionsManager/INFO] Identified and added version: in-20100130, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/in-20100130), Info: in-20100130
+12-24 00:43:01.574 I/AppLog  (26009): [00:43:01.574] [VersionsManager/INFO] Identified and added version: c0.0.23a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.23a_01), Info: c0.0.23a_01
+12-24 00:43:01.581 I/AppLog  (26009): [00:43:01.580] [VersionsManager/INFO] Identified and added version: c0.0.21a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a_01), Info: c0.0.21a_01
+12-24 00:43:01.585 I/AppLog  (26009): [00:43:01.583] [VersionsManager/INFO] Identified and added version: c0.0.20a_02, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.20a_02), Info: c0.0.20a_02
+12-24 00:43:01.586 I/AppLog  (26009): [00:43:01.585] [VersionsManager/INFO] Identified and added version: c0.0.21a-2008, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a-2008), Info: c0.0.21a-2008
+12-24 00:43:01.589 I/AppLog  (26009): [00:43:01.587] [VersionsManager/INFO] Identified and added version: inf-20100618, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100618), Info: inf-20100618
+12-24 00:43:01.593 I/AppLog  (26009): [00:43:01.592] [VersionsManager/INFO] Identified and added version: inf-20100630-1835, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100630-1835), Info: inf-20100630-1835
+12-24 00:43:01.596 I/AppLog  (26009): [00:43:01.594] [VersionsManager/INFO] Identified and added version: inf-20100629, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100629), Info: inf-20100629
+12-24 00:43:01.597 I/AppLog  (26009): [00:43:01.596] [VersionsManager/INFO] Identified and added version: a1.2.6, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.2.6), Info: a1.2.6
+12-24 00:43:01.599 I/AppLog  (26009): [00:43:01.597] [VersionsManager/INFO] Identified and added version: a1.1.2_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.1.2_01), Info: a1.1.2_01
+12-24 00:43:01.601 I/AppLog  (26009): [00:43:01.600] [VersionsManager/INFO] Identified and added version: a1.0.17_04, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.17_04), Info: a1.0.17_04
+12-24 00:43:01.603 I/AppLog  (26009): [00:43:01.601] [VersionsManager/INFO] Identified and added version: a1.0.1_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.1_01), Info: a1.0.1_01
+12-24 00:44:06.070 W/AppLog  (26009): [00:44:06.069] [TaskFlowExecutor/WARNING] An exception occurred while executing the task flow.
+12-24 00:44:06.075 W/AppLog  (26009): java.io.FileNotFoundException: /storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100629/inf-20100629.json: open failed: ENOENT (No such file or directory)
+12-24 00:44:06.075 W/AppLog  (26009): 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-24 00:44:06.075 W/AppLog  (26009): 	at java.io.FileInputStream.<init>(FileInputStream.java:179)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlin.io.FilesKt__FileReadWriteKt.readText(FileReadWrite.kt:135)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlin.io.FilesKt__FileReadWriteKt.readText$default(FileReadWrite.kt:135)
+12-24 00:44:06.075 W/AppLog  (26009): 	at com.seashore.launcher.game.version.installed.VersionInfoParser.build(VersionInfoParser.kt:56)
+12-24 00:44:06.075 W/AppLog  (26009): 	at com.seashore.launcher.game.launch.GameLaunchFlow$buildLaunchPhases$1$2.invokeSuspend(GameLaunchFlow.kt:199)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlinx.coroutines.UndispatchedCoroutine.afterResume(CoroutineContext.kt:278)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:101)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlinx.coroutines.UndispatchedCoroutine.afterResume(CoroutineContext.kt:278)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:101)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:47)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+12-24 00:44:06.075 W/AppLog  (26009): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+12-24 00:44:06.075 W/AppLog  (26009): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-24 00:44:06.075 W/AppLog  (26009): 	at libcore.io.Linux.open(Native Method)
+12-24 00:44:06.075 W/AppLog  (26009): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-24 00:44:06.075 W/AppLog  (26009): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-24 00:44:06.075 W/AppLog  (26009): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:568)
+12-24 00:44:06.075 W/AppLog  (26009): 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:9952)
+12-24 00:44:06.075 W/AppLog  (26009): 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-24 00:44:06.075 W/AppLog  (26009): 	... 19 more
+12-24 00:44:26.797 I/AppLog  (26009): [00:44:26.795] [VersionsManager/INFO] Identified and added version: c0.0.17a-2014, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.17a-2014), Info: c0.0.17a-2014
+12-24 00:44:26.809 I/AppLog  (26009): [00:44:26.808] [VersionsManager/INFO] Identified and added version: c0.0.13a_03, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.13a_03), Info: c0.0.13a_03
+12-24 00:44:26.819 I/AppLog  (26009): [00:44:26.814] [VersionsManager/INFO] Identified and added version: c0.30-c-1900, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.30-c-1900), Info: c0.30-c-1900
+12-24 00:44:26.823 I/AppLog  (26009): [00:44:26.820] [VersionsManager/INFO] Identified and added version: in-20100130, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/in-20100130), Info: in-20100130
+12-24 00:44:26.826 I/AppLog  (26009): [00:44:26.823] [VersionsManager/INFO] Identified and added version: c0.0.23a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.23a_01), Info: c0.0.23a_01
+12-24 00:44:26.828 I/AppLog  (26009): [00:44:26.825] [VersionsManager/INFO] Identified and added version: c0.0.21a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a_01), Info: c0.0.21a_01
+12-24 00:44:26.831 I/AppLog  (26009): [00:44:26.828] [VersionsManager/INFO] Identified and added version: c0.0.20a_02, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.20a_02), Info: c0.0.20a_02
+12-24 00:44:26.835 I/AppLog  (26009): [00:44:26.830] [VersionsManager/INFO] Identified and added version: c0.0.21a-2008, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a-2008), Info: c0.0.21a-2008
+12-24 00:44:26.839 I/AppLog  (26009): [00:44:26.831] [VersionsManager/INFO] Identified and added version: inf-20100618, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100618), Info: null
+12-24 00:44:26.843 I/AppLog  (26009): [00:44:26.839] [VersionsManager/INFO] Identified and added version: inf-20100630-1835, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100630-1835), Info: inf-20100630-1835
+12-24 00:44:26.846 I/AppLog  (26009): [00:44:26.843] [VersionsManager/INFO] Identified and added version: a1.2.6, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.2.6), Info: a1.2.6
+12-24 00:44:26.849 I/AppLog  (26009): [00:44:26.845] [VersionsManager/INFO] Identified and added version: a1.1.2_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.1.2_01), Info: a1.1.2_01
+12-24 00:44:26.851 I/AppLog  (26009): [00:44:26.848] [VersionsManager/INFO] Identified and added version: a1.0.17_04, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.17_04), Info: a1.0.17_04
+12-24 00:44:26.853 I/AppLog  (26009): [00:44:26.850] [VersionsManager/INFO] Identified and added version: a1.0.1_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.1_01), Info: a1.0.1_01
+12-24 00:44:41.066 W/AppLog  (26009): [00:44:41.063] [FabricLikeVersions/WARNING] The version inf-20100629 does not have a corresponding loader.
+12-24 00:44:42.644 I/AppLog  (26009): [00:44:42.643] [GameInstaller/INFO] Temporary game directory cleared.
+12-24 00:44:42.658 I/AppLog  (26009): [00:44:42.657] [LegacyInstall/INFO] Composed legacy version json: inf-20100629 (main=uk.betacraft.legacyfix.applet.AppletLauncher, applet=net.minecraft.client.MinecraftApplet)
+12-24 00:44:42.977 I/AppLog  (26009): [00:44:42.976] [TaskBatch/INFO] Local file check done: reusable=752 pending=1, took=245ms
+12-24 00:44:43.223 I/AppLog  (26009): [00:44:43.221] [Fetcher/INFO] Download started: http://files.betacraft.uk/launcher/assets/versions/inf-20100629.jar
+12-24 00:44:48.419 W/AppLog  (26009): [00:44:48.413] [BatchDownloader/WARNING] Completed-count mismatch: requests=1 finished=753 failures=all
+12-24 00:44:48.424 I/AppLog  (26009): [00:44:48.423] [GameInstaller/INFO] Temporary game directory cleared.
+12-24 00:44:48.443 I/AppLog  (26009): [00:44:48.440] [VersionsManager/INFO] Identified and added version: c0.0.17a-2014, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.17a-2014), Info: c0.0.17a-2014
+12-24 00:44:48.449 I/AppLog  (26009): [00:44:48.444] [VersionsManager/INFO] Identified and added version: c0.0.13a_03, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.13a_03), Info: c0.0.13a_03
+12-24 00:44:48.455 I/AppLog  (26009): [00:44:48.448] [VersionsManager/INFO] Identified and added version: c0.30-c-1900, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.30-c-1900), Info: c0.30-c-1900
+12-24 00:44:48.460 I/AppLog  (26009): [00:44:48.457] [VersionsManager/INFO] Identified and added version: in-20100130, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/in-20100130), Info: in-20100130
+12-24 00:44:48.461 I/AppLog  (26009): [00:44:48.459] [VersionsManager/INFO] Identified and added version: c0.0.23a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.23a_01), Info: c0.0.23a_01
+12-24 00:44:48.464 I/AppLog  (26009): [00:44:48.461] [VersionsManager/INFO] Identified and added version: c0.0.21a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a_01), Info: c0.0.21a_01
+12-24 00:44:48.467 I/AppLog  (26009): [00:44:48.462] [VersionsManager/INFO] Identified and added version: c0.0.20a_02, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.20a_02), Info: c0.0.20a_02
+12-24 00:44:48.470 I/AppLog  (26009): [00:44:48.464] [VersionsManager/INFO] Identified and added version: c0.0.21a-2008, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a-2008), Info: c0.0.21a-2008
+12-24 00:44:48.474 I/AppLog  (26009): [00:44:48.465] [VersionsManager/INFO] Identified and added version: inf-20100618, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100618), Info: null
+12-24 00:44:48.477 I/AppLog  (26009): [00:44:48.467] [VersionsManager/INFO] Identified and added version: inf-20100630-1835, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100630-1835), Info: inf-20100630-1835
+12-24 00:44:48.480 I/AppLog  (26009): [00:44:48.472] [VersionConfig/INFO] Saved version configuration: com.seashore.launcher.game.version.installed.VersionConfig@c9191d3
+12-24 00:44:48.483 I/AppLog  (26009): [00:44:48.472] [VersionsManager/INFO] Identified and added version: inf-20100629, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100629), Info: inf-20100629
+12-24 00:44:48.486 I/AppLog  (26009): [00:44:48.475] [VersionsManager/INFO] Identified and added version: a1.2.6, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.2.6), Info: a1.2.6
+12-24 00:44:48.489 I/AppLog  (26009): [00:44:48.478] [VersionsManager/INFO] Identified and added version: a1.1.2_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.1.2_01), Info: a1.1.2_01
+12-24 00:44:48.492 I/AppLog  (26009): [00:44:48.481] [VersionsManager/INFO] Identified and added version: a1.0.17_04, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.17_04), Info: a1.0.17_04
+12-24 00:44:48.495 I/AppLog  (26009): [00:44:48.484] [VersionsManager/INFO] Identified and added version: a1.0.1_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.1_01), Info: a1.0.1_01
+12-24 00:45:10.404 I/AppLog  (26009): [00:45:10.403] [TaskBatch/INFO] Local file check done: reusable=753 pending=0, took=244ms
+12-24 00:45:10.616 W/AppLog  (26009): [00:45:10.614] [BatchDownloader/WARNING] Completed-count mismatch: requests=0 finished=753 failures=all
+12-24 00:45:11.876 I/AppLog  (27777): [00:45:11.872] [Renderers/INFO] Renderer loaded: Seashore Renderer (opengles3 - 3f0a2b71-8c4d-4e9a-b6f2-71554ea01101)
+12-24 00:45:11.877 I/AppLog  (27777): [00:45:11.872] [Renderers/INFO] Renderer loaded: Krypton Wrapper (opengles3 - e7b90ed6-e518-4d4e-93dc-5c7133cd5b31)
+12-24 00:45:11.878 I/AppLog  (27777): [00:45:11.872] [Renderers/INFO] Renderer loaded: GL4ES (opengles2 - 8b52d82d-8f6d-4d3a-a767-dc93f8b72fc7)
+12-24 00:45:11.878 I/AppLog  (27777): [00:45:11.872] [Renderers/INFO] Renderer loaded: Kopper Zink (opengles3_desktopgl_zink_kopper - 0fa435e2-46df-45c9-906c-b29606aaef00)
+12-24 00:45:11.879 I/AppLog  (27777): [00:45:11.873] [Renderers/INFO] Renderer loaded: MobileGlues (opengles3_mobileglues - acaf8100-bbaf-4d68-b30d-38bf42fcd640)
+12-24 00:45:11.879 I/AppLog  (27777): [00:45:11.873] [Renderers/INFO] Renderer loaded: VirGLRenderer (gallium_virgl - a3ccc1fe-de3f-4a81-8c45-2485181b63b3)
+12-24 00:45:11.880 I/AppLog  (27777): [00:45:11.873] [Renderers/INFO] Renderer loaded: Freedreno (Adreno) (gallium_freedreno - 1ad7249f-5784-4f00-bc72-174b3578ee46)
+12-24 00:45:11.880 I/AppLog  (27777): [00:45:11.873] [Renderers/INFO] Renderer loaded: Panfrost (Mali) (gallium_panfrost - 9b2808c4-11af-4c72-a9c6-94c940396475)
+12-24 00:45:11.934 I/AppLog  (27777): [00:45:11.931] [Renderers/INFO] Renderer loaded: MobileGlues (OpenGL 4.0, 1.17+) (opengles3 - com.fcl.plugin.mobileglues)
+12-24 00:45:11.938 I/AppLog  (27777): [00:45:11.937] [PhysicalMouseChecker/INFO] Initialization complete, physical mouse connection status: false
+12-24 00:45:11.973 I/AppLog  (27777): [00:45:11.970] [AccountManager/INFO] Loaded 1 accounts
+12-24 00:45:11.974 I/AppLog  (27777): [00:45:11.970] [AccountManager/INFO] Loaded 0 auth servers
+12-24 00:45:11.976 I/AppLog  (27777): [00:45:11.973] [GamePathManager/INFO] Loaded 1 game paths
+12-24 00:45:11.994 I/AppLog  (27777): [00:45:11.992] [VersionsManager/INFO] Identified and added version: c0.0.17a-2014, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.17a-2014), Info: c0.0.17a-2014
+12-24 00:45:12.004 I/AppLog  (27777): [00:45:12.002] [VersionsManager/INFO] Identified and added version: c0.0.13a_03, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.13a_03), Info: c0.0.13a_03
+12-24 00:45:12.008 I/AppLog  (27777): [00:45:12.006] [VersionsManager/INFO] Identified and added version: c0.30-c-1900, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.30-c-1900), Info: c0.30-c-1900
+12-24 00:45:12.012 I/AppLog  (27777): [00:45:12.010] [VersionsManager/INFO] Identified and added version: in-20100130, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/in-20100130), Info: in-20100130
+12-24 00:45:12.019 I/AppLog  (27777): [00:45:12.017] [VersionsManager/INFO] Identified and added version: c0.0.23a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.23a_01), Info: c0.0.23a_01
+12-24 00:45:12.026 I/AppLog  (27777): [00:45:12.024] [VersionsManager/INFO] Identified and added version: c0.0.21a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a_01), Info: c0.0.21a_01
+12-24 00:45:12.032 I/AppLog  (27777): [00:45:12.030] [VersionsManager/INFO] Identified and added version: c0.0.20a_02, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.20a_02), Info: c0.0.20a_02
+12-24 00:45:12.039 I/AppLog  (27777): [00:45:12.037] [VersionsManager/INFO] Identified and added version: c0.0.21a-2008, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a-2008), Info: c0.0.21a-2008
+12-24 00:45:12.040 I/AppLog  (27777): [00:45:12.039] [VersionsManager/INFO] Identified and added version: inf-20100618, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100618), Info: null
+12-24 00:45:12.045 I/AppLog  (27777): [00:45:12.043] [VersionsManager/INFO] Identified and added version: inf-20100630-1835, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100630-1835), Info: inf-20100630-1835
+12-24 00:45:12.050 I/AppLog  (27777): [00:45:12.048] [VersionsManager/INFO] Identified and added version: inf-20100629, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100629), Info: inf-20100629
+12-24 00:45:12.061 I/AppLog  (27777): [00:45:12.059] [VersionsManager/INFO] Identified and added version: a1.2.6, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.2.6), Info: a1.2.6
+12-24 00:45:12.072 I/AppLog  (27777): [00:45:12.070] [VersionsManager/INFO] Identified and added version: a1.1.2_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.1.2_01), Info: a1.1.2_01
+12-24 00:45:12.084 I/AppLog  (27777): [00:45:12.081] [VersionsManager/INFO] Identified and added version: a1.0.17_04, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.17_04), Info: a1.0.17_04
+12-24 00:45:12.089 I/AppLog  (27777): [00:45:12.087] [VersionsManager/INFO] Identified and added version: a1.0.1_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.1_01), Info: a1.0.1_01
+12-24 00:45:13.073 I/AppLog  (27777): [00:45:13.072] [UnpackSingleTask/INFO] lwjgl/3.3.3: Pack passed SHA-1 verification, continuing...
+12-24 00:45:13.155 I/AppLog  (27777): [00:45:13.153] [Launcher/INFO] Using DNS servers for game: [172.19.0.2, 223.5.5.5, 119.29.29.29]
+12-24 00:50:40.800 I/AppLog  (26009): [00:50:40.797] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-8/bin-arm64.tar.xz, contains = true
+12-24 00:50:40.800 I/AppLog  (26009): [00:50:40.799] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-17/bin-arm64.tar.xz, contains = true
+12-24 00:50:40.803 I/AppLog  (26009): [00:50:40.800] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-21/bin-arm64.tar.xz, contains = true
+12-24 00:50:40.805 I/AppLog  (26009): [00:50:40.801] [UnpackJreTask/INFO] Device requires environment: runtimes/jre-25/bin-arm64.tar.xz, contains = true
+12-24 00:50:40.929 I/AppLog  (26009): [00:50:40.926] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:50:40.930 I/AppLog  (26009): [00:50:40.927] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:50:40.931 I/AppLog  (26009): [00:50:40.927] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/x86/libjnidispatch.so
+12-24 00:50:40.931 I/AppLog  (26009): [00:50:40.927] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.13.0/natives/x86_64/libjnidispatch.so
+12-24 00:50:40.931 I/AppLog  (26009): [00:50:40.928] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:50:40.931 I/AppLog  (26009): [00:50:40.928] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:50:40.932 I/AppLog  (26009): [00:50:40.928] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/x86/libjnidispatch.so
+12-24 00:50:40.932 I/AppLog  (26009): [00:50:40.928] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.14.0/natives/x86_64/libjnidispatch.so
+12-24 00:50:40.932 I/AppLog  (26009): [00:50:40.928] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:50:40.932 I/AppLog  (26009): [00:50:40.928] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:50:40.932 I/AppLog  (26009): [00:50:40.928] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/x86/libjnidispatch.so
+12-24 00:50:40.932 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:50:40.933 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/x86_64/libjnidispatch.so
+12-24 00:50:40.933 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:50:40.933 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.16.0/natives/x86/libjnidispatch.so
+12-24 00:50:40.933 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:50:40.933 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:50:40.936 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/x86/libjnidispatch.so
+12-24 00:50:40.936 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.17.0/natives/x86_64/libjnidispatch.so
+12-24 00:50:40.937 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/arm64-v8a/libjnidispatch.so
+12-24 00:50:40.937 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:50:40.937 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/x86/libjnidispatch.so
+12-24 00:50:40.937 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.18.0/natives/x86_64/libjnidispatch.so
+12-24 00:50:40.938 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/armeabi-v7a/libjnidispatch.so
+12-24 00:50:40.938 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/arm64-v8a/libjnidispatch.so
+12-24 00:50:40.939 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/x86/libjnidispatch.so
+12-24 00:50:40.940 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.19.1/natives/x86_64/libjnidispatch.so
+12-24 00:50:40.941 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/manifest.json
+12-24 00:50:40.941 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-arm.tar.xz
+12-24 00:50:40.942 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-arm64.tar.xz
+12-24 00:50:40.942 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-x86.tar.xz
+12-24 00:50:40.943 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/bin-x86_64.tar.xz
+12-24 00:50:40.944 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/universal.tar.xz
+12-24 00:50:40.944 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-17/version
+12-24 00:50:40.944 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-arm.tar.xz
+12-24 00:50:40.944 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-x86.tar.xz
+12-24 00:50:40.945 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-arm64.tar.xz
+12-24 00:50:40.945 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/bin-x86_64.tar.xz
+12-24 00:50:40.945 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/version
+12-24 00:50:40.945 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/bin-arm.tar.xz
+12-24 00:50:40.945 I/AppLog  (26009): [00:50:40.930] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/bin-arm64.tar.xz
+12-24 00:50:40.945 I/AppLog  (26009): [00:50:40.930] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/bin-x86_64.tar.xz
+12-24 00:50:40.946 I/AppLog  (26009): [00:50:40.930] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/universal.tar.xz
+12-24 00:50:40.946 I/AppLog  (26009): [00:50:40.930] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-arm.tar.xz
+12-24 00:50:40.946 I/AppLog  (26009): [00:50:40.930] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-arm64.tar.xz
+12-24 00:50:40.946 I/AppLog  (26009): [00:50:40.930] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-x86.tar.xz
+12-24 00:50:40.946 I/AppLog  (26009): [00:50:40.930] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/bin-x86_64.tar.xz
+12-24 00:50:40.947 I/AppLog  (26009): [00:50:40.930] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/universal.tar.xz
+12-24 00:50:40.947 I/AppLog  (26009): [00:50:40.930] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-8/version
+12-24 00:50:40.947 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-21/universal.tar.xz
+12-24 00:50:40.947 I/AppLog  (26009): [00:50:40.930] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jre-25/version
+12-24 00:50:40.947 I/AppLog  (26009): [00:50:40.929] [SplashActivity/INFO] The launcher contains the runtime environment: runtimes/jna/5.15.0/natives/x86_64/libjnidispatch.so
+12-24 00:50:40.947 I/AppLog  (26009): [00:50:40.935] [UnpackSingleTask/INFO] auth_libs: Pack passed SHA-1 verification, continuing...
+12-24 00:50:40.948 I/AppLog  (26009): [00:50:40.939] [UnpackSingleTask/INFO] caciocavallo: Pack passed SHA-1 verification, continuing...
+12-24 00:50:40.948 I/AppLog  (26009): [00:50:40.943] [UnpackSingleTask/INFO] caciocavallo17: Pack passed SHA-1 verification, continuing...
+12-24 00:50:40.952 I/AppLog  (26009): [00:50:40.950] [UnpackSingleTask/INFO] jna: Pack passed SHA-1 verification, continuing...
+12-24 00:50:40.954 I/AppLog  (26009): [00:50:40.953] [UnpackSingleTask/INFO] launcher: Pack passed SHA-1 verification, continuing...
+12-24 00:50:41.055 I/AppLog  (26009): [00:50:41.052] [UnpackSingleTask/INFO] lwjgl/3.3.3: Pack passed SHA-1 verification, continuing...
+12-24 00:50:41.161 I/AppLog  (26009): [00:50:41.160] [UnpackSingleTask/INFO] lwjgl/3.4.1: Pack passed SHA-1 verification, continuing...
+12-24 00:50:41.162 I/AppLog  (26009): [00:50:41.161] [SplashActivity/INFO] All content that needs to be extracted is already the latest version!
+12-24 00:50:41.216 I/AppLog  (26009): [00:50:41.215] [AccountManager/INFO] Loaded 1 accounts
+12-24 00:50:41.218 I/AppLog  (26009): [00:50:41.216] [AccountManager/INFO] Loaded 0 auth servers
+12-24 00:50:41.220 I/AppLog  (26009): [00:50:41.216] [GamePathManager/INFO] Loaded 1 game paths
+12-24 00:50:41.222 I/AppLog  (26009): [00:50:41.219] [VersionsManager/INFO] Identified and added version: c0.0.17a-2014, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.17a-2014), Info: c0.0.17a-2014
+12-24 00:50:41.223 I/AppLog  (26009): [00:50:41.221] [VersionsManager/INFO] Identified and added version: c0.0.13a_03, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.13a_03), Info: c0.0.13a_03
+12-24 00:50:41.226 I/AppLog  (26009): [00:50:41.226] [VersionsManager/INFO] Identified and added version: c0.30-c-1900, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.30-c-1900), Info: c0.30-c-1900
+12-24 00:50:41.231 I/AppLog  (26009): [00:50:41.230] [VersionsManager/INFO] Identified and added version: in-20100130, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/in-20100130), Info: in-20100130
+12-24 00:50:41.238 I/AppLog  (26009): [00:50:41.236] [VersionsManager/INFO] Identified and added version: c0.0.23a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.23a_01), Info: c0.0.23a_01
+12-24 00:50:41.244 I/AppLog  (26009): [00:50:41.243] [VersionsManager/INFO] Identified and added version: c0.0.21a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a_01), Info: c0.0.21a_01
+12-24 00:50:41.248 I/AppLog  (26009): [00:50:41.247] [VersionsManager/INFO] Identified and added version: c0.0.20a_02, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.20a_02), Info: c0.0.20a_02
+12-24 00:50:41.249 I/AppLog  (26009): [00:50:41.248] [VersionsManager/INFO] Identified and added version: c0.0.21a-2008, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a-2008), Info: c0.0.21a-2008
+12-24 00:50:41.251 I/AppLog  (26009): [00:50:41.249] [VersionsManager/INFO] Identified and added version: inf-20100618, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100618), Info: null
+12-24 00:50:41.253 I/AppLog  (26009): [00:50:41.252] [VersionsManager/INFO] Identified and added version: inf-20100630-1835, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100630-1835), Info: inf-20100630-1835
+12-24 00:50:41.255 I/AppLog  (26009): [00:50:41.253] [VersionsManager/INFO] Identified and added version: inf-20100629, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100629), Info: inf-20100629
+12-24 00:50:41.257 I/AppLog  (26009): [00:50:41.256] [VersionsManager/INFO] Identified and added version: a1.2.6, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.2.6), Info: a1.2.6
+12-24 00:50:41.260 I/AppLog  (26009): [00:50:41.259] [VersionsManager/INFO] Identified and added version: a1.1.2_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.1.2_01), Info: a1.1.2_01
+12-24 00:50:41.262 I/AppLog  (26009): [00:50:41.260] [VersionsManager/INFO] Identified and added version: a1.0.17_04, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.17_04), Info: a1.0.17_04
+12-24 00:50:41.263 I/AppLog  (26009): [00:50:41.262] [VersionsManager/INFO] Identified and added version: a1.0.1_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.1_01), Info: a1.0.1_01
+12-24 00:50:42.676 I/AppLog  (26009): [00:50:42.676] [LauncherUpgradeVM/INFO] Check for updates in the Chinese region.
+12-24 00:50:42.818 W/AppLog  (26009): [00:50:42.817] [LauncherUpgradeVM/WARNING] Failed to check for launcher upgrade!
+12-24 00:50:42.819 W/AppLog  (26009): io.ktor.client.plugins.ClientRequestException: Client request(GET https://api.github.com/repos/CreatorCSIE/Seashore-Launcher/contents/v2/latest_version_md.json) invalid: 404 Not Found. Text: "{"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#get-repository-content","status":"404"}"
+12-24 00:50:42.819 W/AppLog  (26009): 	at io.ktor.client.plugins.DefaultResponseValidationKt$addDefaultResponseValidation$1$1.invokeSuspend(DefaultResponseValidation.kt:53)
+12-24 00:50:42.819 W/AppLog  (26009): 	at io.ktor.client.plugins.DefaultResponseValidationKt$addDefaultResponseValidation$1$1.invoke(Unknown Source:8)
+12-24 00:50:42.819 W/AppLog  (26009): 	at io.ktor.client.plugins.DefaultResponseValidationKt$addDefaultResponseValidation$1$1.invoke(Unknown Source:4)
+12-24 00:50:42.819 W/AppLog  (26009): 	at io.ktor.client.plugins.HttpCallValidatorKt.HttpCallValidator$lambda$0$validateResponse(HttpCallValidator.kt:125)
+12-24 00:50:42.819 W/AppLog  (26009): 	at io.ktor.client.plugins.HttpCallValidatorKt.access$HttpCallValidator$lambda$0$validateResponse(HttpCallValidator.kt:1)
+12-24 00:50:42.819 W/AppLog  (26009): 	at io.ktor.client.plugins.HttpCallValidatorKt$HttpCallValidator$2$2.invokeSuspend(HttpCallValidator.kt:144)
+12-24 00:50:42.819 W/AppLog  (26009): 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+12-24 00:50:42.819 W/AppLog  (26009): 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+12-24 00:50:42.819 W/AppLog  (26009): 	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+12-24 00:50:42.819 W/AppLog  (26009): 	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+12-24 00:50:42.819 W/AppLog  (26009): 	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+12-24 00:50:42.819 W/AppLog  (26009): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+12-24 00:50:42.819 W/AppLog  (26009): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+12-24 00:50:42.819 W/AppLog  (26009): 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+12-24 00:50:57.061 W/AppLog  (26009): [00:50:57.060] [FabricLikeVersions/WARNING] The version inf-20100618 does not have a corresponding loader.
+12-24 00:50:58.136 I/AppLog  (26009): [00:50:58.135] [GameInstaller/INFO] Temporary game directory cleared.
+12-24 00:50:58.164 I/AppLog  (26009): [00:50:58.156] [LegacyInstall/INFO] Composed legacy version json: inf-20100618 (main=uk.betacraft.legacyfix.applet.AppletLauncher, applet=net.minecraft.client.MinecraftApplet)
+12-24 00:50:58.456 I/AppLog  (26009): [00:50:58.455] [TaskBatch/INFO] Local file check done: reusable=752 pending=1, took=220ms
+12-24 00:50:58.681 I/AppLog  (26009): [00:50:58.675] [Fetcher/INFO] Download started: https://bmclapi2.bangbang93.com/v1/objects/89eab2c1a353707cc00f074dffba9cb7a4f5e304/client.jar
+12-24 00:51:03.001 W/AppLog  (26009): [00:51:02.997] [BatchDownloader/WARNING] Completed-count mismatch: requests=1 finished=753 failures=all
+12-24 00:51:03.019 I/AppLog  (26009): [00:51:03.014] [GameInstaller/INFO] Temporary game directory cleared.
+12-24 00:51:03.043 I/AppLog  (26009): [00:51:03.041] [VersionsManager/INFO] Identified and added version: c0.0.17a-2014, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.17a-2014), Info: c0.0.17a-2014
+12-24 00:51:03.064 I/AppLog  (26009): [00:51:03.059] [VersionsManager/INFO] Identified and added version: c0.0.13a_03, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.13a_03), Info: c0.0.13a_03
+12-24 00:51:03.081 I/AppLog  (26009): [00:51:03.077] [VersionsManager/INFO] Identified and added version: c0.30-c-1900, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.30-c-1900), Info: c0.30-c-1900
+12-24 00:51:03.089 I/AppLog  (26009): [00:51:03.085] [VersionsManager/INFO] Identified and added version: in-20100130, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/in-20100130), Info: in-20100130
+12-24 00:51:03.095 I/AppLog  (26009): [00:51:03.089] [VersionsManager/INFO] Identified and added version: c0.0.23a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.23a_01), Info: c0.0.23a_01
+12-24 00:51:03.099 I/AppLog  (26009): [00:51:03.091] [VersionsManager/INFO] Identified and added version: c0.0.21a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a_01), Info: c0.0.21a_01
+12-24 00:51:03.104 I/AppLog  (26009): [00:51:03.094] [VersionsManager/INFO] Identified and added version: c0.0.20a_02, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.20a_02), Info: c0.0.20a_02
+12-24 00:51:03.107 I/AppLog  (26009): [00:51:03.096] [VersionsManager/INFO] Identified and added version: c0.0.21a-2008, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a-2008), Info: c0.0.21a-2008
+12-24 00:51:03.111 I/AppLog  (26009): [00:51:03.099] [VersionsManager/INFO] Identified and added version: inf-20100618, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100618), Info: inf-20100618
+12-24 00:51:03.114 I/AppLog  (26009): [00:51:03.102] [VersionsManager/INFO] Identified and added version: inf-20100630-1835, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100630-1835), Info: inf-20100630-1835
+12-24 00:51:03.118 I/AppLog  (26009): [00:51:03.105] [VersionsManager/INFO] Identified and added version: inf-20100629, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100629), Info: inf-20100629
+12-24 00:51:03.122 I/AppLog  (26009): [00:51:03.107] [VersionsManager/INFO] Identified and added version: a1.2.6, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.2.6), Info: a1.2.6
+12-24 00:51:03.125 I/AppLog  (26009): [00:51:03.110] [VersionsManager/INFO] Identified and added version: a1.1.2_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.1.2_01), Info: a1.1.2_01
+12-24 00:51:03.128 I/AppLog  (26009): [00:51:03.118] [VersionsManager/INFO] Identified and added version: a1.0.17_04, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.17_04), Info: a1.0.17_04
+12-24 00:51:03.131 I/AppLog  (26009): [00:51:03.124] [VersionsManager/INFO] Identified and added version: a1.0.1_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.1_01), Info: a1.0.1_01
+12-24 00:51:07.239 I/AppLog  (26009): [00:51:07.238] [TaskBatch/INFO] Local file check done: reusable=753 pending=0, took=235ms
+12-24 00:51:07.580 W/AppLog  (26009): [00:51:07.578] [BatchDownloader/WARNING] Completed-count mismatch: requests=0 finished=753 failures=all
+12-24 00:51:08.871 I/AppLog  (28332): [00:51:08.865] [Renderers/INFO] Renderer loaded: Seashore Renderer (opengles3 - 3f0a2b71-8c4d-4e9a-b6f2-71554ea01101)
+12-24 00:51:08.873 I/AppLog  (28332): [00:51:08.865] [Renderers/INFO] Renderer loaded: Krypton Wrapper (opengles3 - e7b90ed6-e518-4d4e-93dc-5c7133cd5b31)
+12-24 00:51:08.873 I/AppLog  (28332): [00:51:08.866] [Renderers/INFO] Renderer loaded: GL4ES (opengles2 - 8b52d82d-8f6d-4d3a-a767-dc93f8b72fc7)
+12-24 00:51:08.874 I/AppLog  (28332): [00:51:08.866] [Renderers/INFO] Renderer loaded: Kopper Zink (opengles3_desktopgl_zink_kopper - 0fa435e2-46df-45c9-906c-b29606aaef00)
+12-24 00:51:08.875 I/AppLog  (28332): [00:51:08.866] [Renderers/INFO] Renderer loaded: MobileGlues (opengles3_mobileglues - acaf8100-bbaf-4d68-b30d-38bf42fcd640)
+12-24 00:51:08.878 I/AppLog  (28332): [00:51:08.867] [Renderers/INFO] Renderer loaded: VirGLRenderer (gallium_virgl - a3ccc1fe-de3f-4a81-8c45-2485181b63b3)
+12-24 00:51:08.879 I/AppLog  (28332): [00:51:08.867] [Renderers/INFO] Renderer loaded: Freedreno (Adreno) (gallium_freedreno - 1ad7249f-5784-4f00-bc72-174b3578ee46)
+12-24 00:51:08.880 I/AppLog  (28332): [00:51:08.867] [Renderers/INFO] Renderer loaded: Panfrost (Mali) (gallium_panfrost - 9b2808c4-11af-4c72-a9c6-94c940396475)
+12-24 00:51:08.934 I/AppLog  (28332): [00:51:08.931] [Renderers/INFO] Renderer loaded: MobileGlues (OpenGL 4.0, 1.17+) (opengles3 - com.fcl.plugin.mobileglues)
+12-24 00:51:08.940 I/AppLog  (28332): [00:51:08.937] [PhysicalMouseChecker/INFO] Initialization complete, physical mouse connection status: false
+12-24 00:51:08.979 I/AppLog  (28332): [00:51:08.974] [AccountManager/INFO] Loaded 1 accounts
+12-24 00:51:08.981 I/AppLog  (28332): [00:51:08.974] [AccountManager/INFO] Loaded 0 auth servers
+12-24 00:51:08.983 I/AppLog  (28332): [00:51:08.978] [GamePathManager/INFO] Loaded 1 game paths
+12-24 00:51:09.008 I/AppLog  (28332): [00:51:09.005] [VersionsManager/INFO] Identified and added version: c0.0.17a-2014, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.17a-2014), Info: c0.0.17a-2014
+12-24 00:51:09.015 I/AppLog  (28332): [00:51:09.013] [VersionsManager/INFO] Identified and added version: c0.0.13a_03, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.13a_03), Info: c0.0.13a_03
+12-24 00:51:09.020 I/AppLog  (28332): [00:51:09.017] [VersionsManager/INFO] Identified and added version: c0.30-c-1900, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.30-c-1900), Info: c0.30-c-1900
+12-24 00:51:09.029 I/AppLog  (28332): [00:51:09.027] [VersionsManager/INFO] Identified and added version: in-20100130, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/in-20100130), Info: in-20100130
+12-24 00:51:09.034 I/AppLog  (28332): [00:51:09.032] [VersionsManager/INFO] Identified and added version: c0.0.23a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.23a_01), Info: c0.0.23a_01
+12-24 00:51:09.040 I/AppLog  (28332): [00:51:09.036] [VersionsManager/INFO] Identified and added version: c0.0.21a_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a_01), Info: c0.0.21a_01
+12-24 00:51:09.045 I/AppLog  (28332): [00:51:09.042] [VersionsManager/INFO] Identified and added version: c0.0.20a_02, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.20a_02), Info: c0.0.20a_02
+12-24 00:51:09.053 I/AppLog  (28332): [00:51:09.050] [VersionsManager/INFO] Identified and added version: c0.0.21a-2008, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/c0.0.21a-2008), Info: c0.0.21a-2008
+12-24 00:51:09.059 I/AppLog  (28332): [00:51:09.056] [VersionsManager/INFO] Identified and added version: inf-20100618, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100618), Info: inf-20100618
+12-24 00:51:09.065 I/AppLog  (28332): [00:51:09.063] [VersionsManager/INFO] Identified and added version: inf-20100630-1835, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100630-1835), Info: inf-20100630-1835
+12-24 00:51:09.070 I/AppLog  (28332): [00:51:09.067] [VersionsManager/INFO] Identified and added version: inf-20100629, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/inf-20100629), Info: inf-20100629
+12-24 00:51:09.078 I/AppLog  (28332): [00:51:09.074] [VersionsManager/INFO] Identified and added version: a1.2.6, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.2.6), Info: a1.2.6
+12-24 00:51:09.091 I/AppLog  (28332): [00:51:09.088] [VersionsManager/INFO] Identified and added version: a1.1.2_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.1.2_01), Info: a1.1.2_01
+12-24 00:51:09.098 I/AppLog  (28332): [00:51:09.095] [VersionsManager/INFO] Identified and added version: a1.0.17_04, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.17_04), Info: a1.0.17_04
+12-24 00:51:09.102 I/AppLog  (28332): [00:51:09.100] [VersionsManager/INFO] Identified and added version: a1.0.1_01, Path: (/storage/emulated/0/Android/data/com.seashore.launcher.debug/files/.minecraft/versions/a1.0.1_01), Info: a1.0.1_01
+12-24 00:51:10.154 I/AppLog  (28332): [00:51:10.151] [UnpackSingleTask/INFO] lwjgl/3.3.3: Pack passed SHA-1 verification, continuing...
+12-24 00:51:10.222 I/AppLog  (28332): [00:51:10.219] [Launcher/INFO] Using DNS servers for game: [172.19.0.2, 223.5.5.5, 119.29.29.29]

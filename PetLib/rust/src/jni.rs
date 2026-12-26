@@ -1,4 +1,4 @@
-//! Android JNI 桥，`com.movtery.petlib.PetLibNative` 的原生实现。
+//! Android JNI 桥，`com.seashore.petlib.PetLibNative` 的原生实现。
 
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
@@ -216,7 +216,7 @@ fn error_or_null<'local>(env: &mut JNIEnv<'local>, error: Option<String>) -> JSt
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeCreate<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeCreate<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     skin: JByteArray,
@@ -238,7 +238,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeCreate<'local>
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeDestroy(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeDestroy(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -252,7 +252,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeDestroy(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetSkin<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSetSkin<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     ptr: jlong,
@@ -273,7 +273,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetSkin<'local
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetCape<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSetCape<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     ptr: jlong,
@@ -291,7 +291,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetCape<'local
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetLighting(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSetLighting(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -314,7 +314,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetLighting(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetSuperSample(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSetSuperSample(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -329,7 +329,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetSuperSample
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetCameraDistance(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSetCameraDistance(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -344,7 +344,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetCameraDista
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetOuterLayer(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSetOuterLayer(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -359,7 +359,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetOuterLayer(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetTau(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSetTau(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -377,7 +377,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetTau(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetHeadRange(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSetHeadRange(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -393,7 +393,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetHeadRange(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetSquashDepth(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSetSquashDepth(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -408,7 +408,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetSquashDepth
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetGaze(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSetGaze(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -425,7 +425,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetGaze(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetYaw(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSetYaw(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -440,7 +440,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSetYaw(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeGetYaw(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeGetYaw(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -452,7 +452,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeGetYaw(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativePlayAnimation(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativePlayAnimation(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -469,7 +469,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativePlayAnimation(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeStopAnimation(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeStopAnimation(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -483,7 +483,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeStopAnimation(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSquashTap(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSquashTap(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -498,7 +498,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSquashTap(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativePlaySwing(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativePlaySwing(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -513,7 +513,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativePlaySwing(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativePlayInteract(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativePlayInteract(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -527,7 +527,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativePlayInteract(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeRender<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeRender<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     ptr: jlong,
@@ -561,7 +561,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeRender<'local>
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeGlRender<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeGlRender<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     ptr: jlong,
@@ -584,7 +584,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeGlRender<'loca
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeGlRelease(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeGlRelease(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -598,7 +598,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeGlRelease(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeHitTest(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeHitTest(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -619,7 +619,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeHitTest(
 // 此后模型由场景独占，随 nativeSceneRemoveModel 或场景销毁而释放。
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneCreate(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneCreate(
     _env: JNIEnv,
     _class: JClass,
 ) -> jlong {
@@ -627,7 +627,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneCreate(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneDestroy(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneDestroy(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -641,7 +641,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneDestroy(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeModelCreatePlayer<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeModelCreatePlayer<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     skin: JByteArray,
@@ -663,7 +663,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeModelCreatePla
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeModelCreateProp<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeModelCreateProp<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     glb: JByteArray,
@@ -684,7 +684,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeModelCreatePro
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeModelCreatePropWithSkin<
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeModelCreatePropWithSkin<
     'local,
 >(
     mut env: JNIEnv<'local>,
@@ -710,7 +710,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeModelCreatePro
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeModelDestroy(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeModelDestroy(
     _env: JNIEnv,
     _class: JClass,
     ptr: jlong,
@@ -724,7 +724,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeModelDestroy(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneAddModel(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneAddModel(
     _env: JNIEnv,
     _class: JClass,
     scene: jlong,
@@ -745,7 +745,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneAddModel(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneRemoveModel(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneRemoveModel(
     _env: JNIEnv,
     _class: JClass,
     scene: jlong,
@@ -762,7 +762,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneRemoveMod
 /// 相机模式编码：0 正交（zoom_or_fov = 屏宽覆盖的世界单位数），
 /// 1 透视（zoom_or_fov = 垂直视场角，度）。
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetCamera(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneSetCamera(
     _env: JNIEnv,
     _class: JClass,
     scene: jlong,
@@ -800,7 +800,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetCamera
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetLighting(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneSetLighting(
     _env: JNIEnv,
     _class: JClass,
     scene: jlong,
@@ -823,7 +823,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetLighti
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetSuperSample(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneSetSuperSample(
     _env: JNIEnv,
     _class: JClass,
     scene: jlong,
@@ -838,7 +838,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetSuperS
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetSkin<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneSetSkin<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     scene: jlong,
@@ -860,7 +860,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetSkin<'
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetCape<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneSetCape<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     scene: jlong,
@@ -880,7 +880,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetCape<'
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetTexture<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneSetTexture<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     scene: jlong,
@@ -905,7 +905,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetTextur
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetPosition(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneSetPosition(
     _env: JNIEnv,
     _class: JClass,
     scene: jlong,
@@ -923,7 +923,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetPositi
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetRotation(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneSetRotation(
     _env: JNIEnv,
     _class: JClass,
     scene: jlong,
@@ -941,7 +941,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetRotati
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetScale(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneSetScale(
     _env: JNIEnv,
     _class: JClass,
     scene: jlong,
@@ -957,7 +957,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetScale(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetOuterLayer(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneSetOuterLayer(
     _env: JNIEnv,
     _class: JClass,
     scene: jlong,
@@ -973,7 +973,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetOuterL
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetGazeScreen(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneSetGazeScreen(
     _env: JNIEnv,
     _class: JClass,
     scene: jlong,
@@ -991,7 +991,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetGazeSc
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetGazeScene(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneSetGazeScene(
     _env: JNIEnv,
     _class: JClass,
     scene: jlong,
@@ -1014,7 +1014,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSetGazeSc
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneClipPlay<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneClipPlay<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     scene: jlong,
@@ -1027,7 +1027,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneClipPlay<
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneClipPause<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneClipPause<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     scene: jlong,
@@ -1039,7 +1039,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneClipPause
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneClipStop<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneClipStop<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     scene: jlong,
@@ -1051,7 +1051,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneClipStop<
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneClipSetSpeed<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneClipSetSpeed<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     scene: jlong,
@@ -1064,7 +1064,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneClipSetSp
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneClipSetLoop<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneClipSetLoop<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     scene: jlong,
@@ -1077,7 +1077,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneClipSetLo
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneClipSetWeight<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneClipSetWeight<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     scene: jlong,
@@ -1090,7 +1090,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneClipSetWe
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneClipIsPlaying(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneClipIsPlaying(
     mut env: JNIEnv,
     _class: JClass,
     scene: jlong,
@@ -1110,7 +1110,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneClipIsPla
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSquashTap(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneSquashTap(
     _env: JNIEnv,
     _class: JClass,
     scene: jlong,
@@ -1126,7 +1126,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneSquashTap
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeScenePlayInteract(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeScenePlayInteract(
     _env: JNIEnv,
     _class: JClass,
     scene: jlong,
@@ -1141,7 +1141,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeScenePlayInter
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneRender<'local>(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneRender<'local>(
     mut env: JNIEnv<'local>,
     _class: JClass,
     scene: jlong,
@@ -1175,7 +1175,7 @@ pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneRender<'l
 
 /// 归一化坐标拾取，返回命中实例句柄；未命中返回 -1。
 #[no_mangle]
-pub extern "system" fn Java_com_movtery_petlib_PetLibNative_nativeSceneHitTest(
+pub extern "system" fn Java_com_seashore_petlib_PetLibNative_nativeSceneHitTest(
     _env: JNIEnv,
     _class: JClass,
     scene: jlong,

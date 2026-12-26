@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.movtery.guide"
+    namespace = "com.seashore.guide"
     compileSdk = 37
 
     defaultConfig {

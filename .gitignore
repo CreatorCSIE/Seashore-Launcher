@@ -1,14 +1,32 @@
+# 上游参考源码永久不入库（沿袭 Attic-Minecraft-Launcher 戒律 #3）
+reference/
+build/
+# ===== 以下为基座（QCL 1.5.9）随带构建面 =====
+.gradle/
+.cxx/
+.externalNativeBuild/
+captures/
 *.iml
-.gradle
-.idea
-.kotlin
-/local.properties
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+.idea/
 local.properties
+qcl.keystore
+*.jks
+*.keystore
+*.apk
+*.aab
+*.ap_
+*.dex
+runtime-source/
+*.log
+*.hprof
+build_old*/
+build_alt/
+ZipFileSystem/build/
+
+# ===== ZL2 种子随带规则（2.8.2 迁入时并入） =====
+.kotlin
+PetLib/rust/target/
+.DS_Store
 .oauth_client_id.txt
 .store_password.txt
 .key_password.txt
@@ -35,3 +53,9 @@ workspace/
 
 .vscode/
 
+# 批 C 烘焙脚本中间缓存（version_list/.info/jar 抓取件，可重跑再生）
+tools/legacy_bake/cache/
+
+# 取证/实验工作目录（大件+本机路径，永不入库）
+build-sfpew-exp/
+tools/era_icons/work/

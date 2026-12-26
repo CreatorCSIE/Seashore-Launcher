@@ -1,0 +1,134 @@
+{
+ "a1.2.0": {
+  "sha1": "43ffc4de410512c3ca10dd5cd9812ea5df5dc0ed",
+  "size": 1053286,
+  "v2match": [
+   {
+    "v2id": "a1.2.0-2057",
+    "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.2.0.jar",
+    "size": 1053286
+   }
+  ]
+ },
+ "b1.6-test_build_3": {
+  "sha1": "3eddb7fd2e960b19e70a53358d513d4d1dfc43bf",
+  "size": 1421293,
+  "v2match": [
+   {
+    "v2id": "b1.6-tb3",
+    "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.6/pre/b1.6-tb3.jar",
+    "size": 1421293
+   }
+  ]
+ },
+ "b1.3-pcgamer_demo": {
+  "sha1": "4e3f157b48102b099581c726a00ca00d0cb64301",
+  "size": 2586893,
+  "v2match": [
+   {
+    "v2id": "b1.3-demo",
+    "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.3/demo/b1.3-pcgamer.jar",
+    "size": 2586893
+   }
+  ]
+ },
+ "b1.9-pre4-1434": {
+  "sha1": "5c4831d9705f2e00e3cd993e89b822636492932a",
+  "size": 2147107,
+  "v2match": [
+   {
+    "v2id": "b1.9-pre4-1435",
+    "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.9/pre/b1.9-pre4-1434.jar",
+    "size": 2147107
+   }
+  ]
+ },
+ "12w05a-1454": {
+  "sha1": "3a86150e8e6134bc1aabad019b144038dbd946bb",
+  "size": 3931604,
+  "v2match": [
+   {
+    "v2id": "12w05a-1354",
+    "url": "https://vault.omniarchive.uk/archive/java/client-release/1.2/pre/12w05a-1354.jar",
+    "size": 3931604
+   }
+  ]
+ },
+ "12w05a-1542": {
+  "sha1": "28328e67b82564335aa8280095a0716a2eb790de",
+  "size": 3931639,
+  "v2match": [
+   {
+    "v2id": "12w05a-1442",
+    "url": "https://vault.omniarchive.uk/archive/java/client-release/1.2/pre/12w05a-1442.jar",
+    "size": 3931639
+   }
+  ]
+ },
+ "12w32a-1533": {
+  "sha1": "13183e023c8918ed08c302c2fe1438f61b53d094",
+  "size": 4628354,
+  "v2match": [
+   {
+    "v2id": "12w32a-1532",
+    "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w32a-1532.jar",
+    "size": 4628354
+   }
+  ]
+ },
+ "13w02a-101431": {
+  "sha1": "e9a57e8d5dcddcc9d919054c19b10eb71fcc304e",
+  "size": 5499864,
+  "v2match": [
+   {
+    "v2id": "13w02a",
+    "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w02a.jar",
+    "size": 5499864
+   }
+  ]
+ },
+ "13w02a-110047": {
+  "sha1": "994077736f02133d3bdd96c974924890aedf79d5",
+  "size": 5906160,
+  "v2match": [
+   {
+    "v2id": "13w02a-whitetexturefix",
+    "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w02a-whitetexturefix.jar",
+    "size": 5906160
+   }
+  ]
+ },
+ "13w04a-281033": {
+  "sha1": "3fc7f23b84751eba1847a45279c10c5cdba24d55",
+  "size": 6433245,
+  "v2match": [
+   {
+    "v2id": "13w04a-whitelinefix",
+    "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w04a-whitelinefix.jar",
+    "size": 6433245
+   }
+  ]
+ },
+ "13w04a-241349": {
+  "sha1": "dff06285694aab7771682f949d51bca98ce52359",
+  "size": 6426112,
+  "v2match": [
+   {
+    "v2id": "13w04a",
+    "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w04a.jar",
+    "size": 6426112
+   }
+  ]
+ },
+ "1.5-pre-121034": {
+  "sha1": "66a183b9ac6ec330fdb2115a1b46221be509b372",
+  "size": 5562611,
+  "v2match": [
+   {
+    "v2id": "1.5-pre-whitelinefix",
+    "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/1.5-pre-whitelinefix.jar",
+    "size": 5562611
+   }
+  ]
+ }
+}

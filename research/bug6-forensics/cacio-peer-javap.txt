@@ -1,0 +1,1689 @@
+Compiled from "CacioComponentPeer.java"
+class sun.awt.peer.cacio.CacioComponentPeer<AWTComponentType extends java.awt.Component, SwingComponentType extends javax.swing.JComponent> implements java.awt.peer.ComponentPeer, sun.awt.peer.cacio.CacioComponent {
+  private AWTComponentType awtComponent;
+
+  private SwingComponentType swingComponent;
+
+  private sun.awt.peer.cacio.ProxyWindow proxy;
+
+  sun.awt.peer.cacio.PlatformWindow platformWindow;
+
+  private sun.awt.RepaintArea paintArea;
+
+  private java.awt.Rectangle viewRect;
+
+  private boolean needsClearBackground;
+
+  static final int SNFH_FAILURE;
+
+  static final int SNFH_SUCCESS_HANDLED;
+
+  static final int SNFH_SUCCESS_PROCEED;
+
+  sun.awt.peer.cacio.CacioComponentPeer(AWTComponentType, sun.awt.peer.cacio.PlatformWindowFactory);
+    Code:
+       0: aload_0
+       1: invokespecial #2                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iconst_0
+       6: putfield      #3                  // Field needsClearBackground:Z
+       9: aload_0
+      10: aload_1
+      11: putfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      14: aload_0
+      15: aload_2
+      16: invokevirtual #5                  // Method init:(Lsun/awt/peer/cacio/PlatformWindowFactory;)V
+      19: aload_0
+      20: aload_0
+      21: invokevirtual #6                  // Method initSwingComponent:()Ljavax/swing/JComponent;
+      24: putfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+      27: aload_0
+      28: invokespecial #8                  // Method initProxy:()V
+      31: aload_0
+      32: invokevirtual #9                  // Method postInitSwingComponent:()V
+      35: aload_0
+      36: aload_1
+      37: invokevirtual #10                 // Method java/awt/Component.getX:()I
+      40: aload_1
+      41: invokevirtual #11                 // Method java/awt/Component.getY:()I
+      44: aload_1
+      45: invokevirtual #12                 // Method java/awt/Component.getWidth:()I
+      48: aload_1
+      49: invokevirtual #13                 // Method java/awt/Component.getHeight:()I
+      52: iconst_2
+      53: invokevirtual #15                 // Method setBounds:(IIIII)V
+      56: aload_0
+      57: new           #16                 // class sun/awt/peer/cacio/CacioComponentPeer$1
+      60: dup
+      61: aload_0
+      62: invokespecial #17                 // Method sun/awt/peer/cacio/CacioComponentPeer$1."<init>":(Lsun/awt/peer/cacio/CacioComponentPeer;)V
+      65: putfield      #18                 // Field paintArea:Lsun/awt/RepaintArea;
+      68: return
+    LineNumberTable:
+      line 133: 0
+      line 123: 4
+      line 134: 9
+      line 135: 14
+      line 136: 19
+      line 137: 27
+      line 138: 31
+      line 140: 35
+      line 142: 56
+      line 160: 68
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      69     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      69     1  awtC   Ljava/awt/Component;
+          0      69     2   pwf   Lsun/awt/peer/cacio/PlatformWindowFactory;
+
+  void init(sun.awt.peer.cacio.PlatformWindowFactory);
+    Code:
+       0: aconst_null
+       1: astore_2
+       2: aload_0
+       3: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+       6: invokevirtual #19                 // Method java/awt/Component.getParent:()Ljava/awt/Container;
+       9: astore_3
+      10: aload_3
+      11: ifnull        51
+      14: aload_2
+      15: ifnonnull     51
+      18: aload_3
+      19: invokevirtual #20                 // Method java/awt/Component.isLightweight:()Z
+      22: ifeq          33
+      25: aload_3
+      26: invokevirtual #19                 // Method java/awt/Component.getParent:()Ljava/awt/Container;
+      29: astore_3
+      30: goto          10
+      33: aload_3
+      34: invokestatic  #21                 // Method sun/awt/peer/cacio/GetPeer.getComponent:(Ljava/awt/Component;)Ljava/awt/peer/ComponentPeer;
+      37: checkcast     #22                 // class sun/awt/peer/cacio/CacioComponentPeer
+      40: astore        4
+      42: aload         4
+      44: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+      47: astore_2
+      48: goto          10
+      51: aload_0
+      52: aload_1
+      53: aload_0
+      54: aload_2
+      55: invokeinterface #24,  3           // InterfaceMethod sun/awt/peer/cacio/PlatformWindowFactory.createPlatformWindow:(Lsun/awt/peer/cacio/CacioComponent;Lsun/awt/peer/cacio/PlatformWindow;)Lsun/awt/peer/cacio/PlatformWindow;
+      60: putfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+      63: return
+    LineNumberTable:
+      line 172: 0
+      line 173: 2
+      line 174: 10
+      line 175: 18
+      line 176: 25
+      line 178: 33
+      line 179: 34
+      line 180: 42
+      line 181: 48
+      line 183: 51
+      line 184: 63
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         42       6     4 parentPeer   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      64     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      64     1   pwf   Lsun/awt/peer/cacio/PlatformWindowFactory;
+          2      62     2 parent   Lsun/awt/peer/cacio/PlatformWindow;
+         10      54     3 parentComp   Ljava/awt/Component;
+
+  private void initProxy();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+       4: ifnull        72
+       7: aload_0
+       8: new           #25                 // class sun/awt/peer/cacio/ProxyWindow
+      11: dup
+      12: aload_0
+      13: aload_0
+      14: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+      17: invokespecial #26                 // Method sun/awt/peer/cacio/ProxyWindow."<init>":(Lsun/awt/peer/cacio/CacioComponentPeer;Ljavax/swing/JComponent;)V
+      20: putfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+      23: aload_0
+      24: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+      27: aload_0
+      28: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      31: invokevirtual #10                 // Method java/awt/Component.getX:()I
+      34: aload_0
+      35: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      38: invokevirtual #11                 // Method java/awt/Component.getY:()I
+      41: aload_0
+      42: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      45: invokevirtual #12                 // Method java/awt/Component.getWidth:()I
+      48: aload_0
+      49: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      52: invokevirtual #13                 // Method java/awt/Component.getHeight:()I
+      55: invokevirtual #28                 // Method sun/awt/peer/cacio/ProxyWindow.setBounds:(IIII)V
+      58: aload_0
+      59: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+      62: aload_0
+      63: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      66: invokevirtual #29                 // Method java/awt/Component.isVisible:()Z
+      69: invokevirtual #30                 // Method sun/awt/peer/cacio/ProxyWindow.setVisible:(Z)V
+      72: return
+    LineNumberTable:
+      line 187: 0
+      line 189: 7
+      line 190: 23
+      line 191: 45
+      line 190: 55
+      line 192: 58
+      line 194: 72
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      73     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  void postInitSwingComponent();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+       4: iconst_1
+       5: invokevirtual #31                 // Method javax/swing/JComponent.setOpaque:(Z)V
+       8: aload_0
+       9: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      12: invokevirtual #32                 // Method java/awt/Component.getBackground:()Ljava/awt/Color;
+      15: astore_1
+      16: aload_1
+      17: ifnull        25
+      20: aload_0
+      21: aload_1
+      22: invokevirtual #33                 // Method setBackground:(Ljava/awt/Color;)V
+      25: aload_0
+      26: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      29: invokevirtual #34                 // Method java/awt/Component.getForeground:()Ljava/awt/Color;
+      32: astore_2
+      33: aload_2
+      34: ifnull        42
+      37: aload_0
+      38: aload_2
+      39: invokevirtual #35                 // Method setForeground:(Ljava/awt/Color;)V
+      42: aload_0
+      43: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      46: invokevirtual #36                 // Method java/awt/Component.getFont:()Ljava/awt/Font;
+      49: astore_3
+      50: aload_3
+      51: ifnull        59
+      54: aload_0
+      55: aload_3
+      56: invokevirtual #37                 // Method setFont:(Ljava/awt/Font;)V
+      59: invokestatic  #38                 // Method sun/awt/AWTAccessor.getComponentAccessor:()Lsun/awt/AWTAccessor$ComponentAccessor;
+      62: aload_0
+      63: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      66: invokeinterface #39,  2           // InterfaceMethod sun/awt/AWTAccessor$ComponentAccessor.isEnabled:(Ljava/awt/Component;)Z
+      71: istore        4
+      73: aload_0
+      74: iload         4
+      76: invokevirtual #40                 // Method setEnabled:(Z)V
+      79: return
+    LineNumberTable:
+      line 199: 0
+      line 202: 8
+      line 203: 16
+      line 204: 20
+      line 206: 25
+      line 207: 33
+      line 208: 37
+      line 210: 42
+      line 211: 50
+      line 212: 54
+      line 214: 59
+      line 215: 73
+      line 216: 79
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      80     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+         16      64     1    bg   Ljava/awt/Color;
+         33      47     2    fg   Ljava/awt/Color;
+         50      30     3  font   Ljava/awt/Font;
+         73       7     4 enabled   Z
+
+  SwingComponentType initSwingComponent();
+    Code:
+       0: new           #41                 // class sun/awt/peer/cacio/CacioComponentPeer$2
+       3: dup
+       4: aload_0
+       5: invokespecial #42                 // Method sun/awt/peer/cacio/CacioComponentPeer$2."<init>":(Lsun/awt/peer/cacio/CacioComponentPeer;)V
+       8: areturn
+    LineNumberTable:
+      line 220: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       9     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public void dispose();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: invokeinterface #43,  1           // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.dispose:()V
+       9: aload_0
+      10: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+      13: ifnull        23
+      16: aload_0
+      17: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+      20: invokevirtual #44                 // Method sun/awt/peer/cacio/ProxyWindow.dispose:()V
+      23: aload_0
+      24: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      27: aload_0
+      28: invokestatic  #45                 // Method sun/awt/peer/cacio/CacioToolkit.disposePeer:(Ljava/lang/Object;Ljava/lang/Object;)V
+      31: return
+    LineNumberTable:
+      line 229: 0
+      line 230: 9
+      line 231: 16
+      line 233: 23
+      line 234: 31
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      32     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public java.awt.image.ColorModel getColorModel();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: invokeinterface #46,  1           // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.getColorModel:()Ljava/awt/image/ColorModel;
+       9: areturn
+    LineNumberTable:
+      line 239: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      10     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  private java.awt.Graphics2D getGraphicsImpl();
+    Code:
+       0: aload_0
+       1: invokevirtual #47                 // Method getBackground:()Ljava/awt/Color;
+       4: astore_1
+       5: aload_0
+       6: invokevirtual #48                 // Method getForeground:()Ljava/awt/Color;
+       9: astore_2
+      10: aload_0
+      11: invokevirtual #49                 // Method getFont:()Ljava/awt/Font;
+      14: astore_3
+      15: aload_0
+      16: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+      19: aload_2
+      20: aload_1
+      21: aload_3
+      22: invokeinterface #50,  4           // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.getGraphics:(Ljava/awt/Color;Ljava/awt/Color;Ljava/awt/Font;)Ljava/awt/Graphics2D;
+      27: astore        4
+      29: aload_0
+      30: getfield      #51                 // Field viewRect:Ljava/awt/Rectangle;
+      33: ifnull        88
+      36: aload         4
+      38: aload_0
+      39: getfield      #51                 // Field viewRect:Ljava/awt/Rectangle;
+      42: getfield      #52                 // Field java/awt/Rectangle.x:I
+      45: aload_0
+      46: getfield      #51                 // Field viewRect:Ljava/awt/Rectangle;
+      49: getfield      #53                 // Field java/awt/Rectangle.y:I
+      52: aload_0
+      53: getfield      #51                 // Field viewRect:Ljava/awt/Rectangle;
+      56: getfield      #54                 // Field java/awt/Rectangle.width:I
+      59: aload_0
+      60: getfield      #51                 // Field viewRect:Ljava/awt/Rectangle;
+      63: getfield      #55                 // Field java/awt/Rectangle.height:I
+      66: invokevirtual #56                 // Method java/awt/Graphics2D.clipRect:(IIII)V
+      69: aload         4
+      71: aload_0
+      72: getfield      #51                 // Field viewRect:Ljava/awt/Rectangle;
+      75: getfield      #52                 // Field java/awt/Rectangle.x:I
+      78: aload_0
+      79: getfield      #51                 // Field viewRect:Ljava/awt/Rectangle;
+      82: getfield      #53                 // Field java/awt/Rectangle.y:I
+      85: invokevirtual #57                 // Method java/awt/Graphics2D.translate:(II)V
+      88: aload         4
+      90: areturn
+    LineNumberTable:
+      line 254: 0
+      line 255: 5
+      line 256: 10
+      line 257: 15
+      line 258: 29
+      line 259: 36
+      line 260: 69
+      line 263: 88
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      91     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          5      86     1    bg   Ljava/awt/Color;
+         10      81     2    fg   Ljava/awt/Color;
+         15      76     3  font   Ljava/awt/Font;
+         29      62     4     g   Ljava/awt/Graphics2D;
+
+  public java.awt.Graphics getGraphics();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method getGraphicsImpl:()Ljava/awt/Graphics2D;
+       4: astore_1
+       5: aload_0
+       6: invokevirtual #58                 // Method hasInsets:()Z
+       9: ifeq          89
+      12: aload_0
+      13: invokevirtual #59                 // Method getInsets:()Ljava/awt/Insets;
+      16: astore_2
+      17: aload_0
+      18: invokevirtual #60                 // Method getAWTComponent:()Ljava/awt/Component;
+      21: astore_3
+      22: aload_3
+      23: invokevirtual #12                 // Method java/awt/Component.getWidth:()I
+      26: istore        4
+      28: aload_3
+      29: invokevirtual #13                 // Method java/awt/Component.getHeight:()I
+      32: istore        5
+      34: aload_1
+      35: checkcast     #61                 // class sun/awt/ConstrainableGraphics
+      38: aload_2
+      39: getfield      #62                 // Field java/awt/Insets.left:I
+      42: aload_2
+      43: getfield      #63                 // Field java/awt/Insets.top:I
+      46: iload         4
+      48: aload_2
+      49: getfield      #62                 // Field java/awt/Insets.left:I
+      52: isub
+      53: aload_2
+      54: getfield      #64                 // Field java/awt/Insets.right:I
+      57: isub
+      58: iload         5
+      60: aload_2
+      61: getfield      #63                 // Field java/awt/Insets.top:I
+      64: isub
+      65: aload_2
+      66: getfield      #65                 // Field java/awt/Insets.bottom:I
+      69: isub
+      70: invokeinterface #66,  5           // InterfaceMethod sun/awt/ConstrainableGraphics.constrain:(IIII)V
+      75: aload_1
+      76: aload_2
+      77: getfield      #62                 // Field java/awt/Insets.left:I
+      80: ineg
+      81: aload_2
+      82: getfield      #63                 // Field java/awt/Insets.top:I
+      85: ineg
+      86: invokevirtual #57                 // Method java/awt/Graphics2D.translate:(II)V
+      89: aload_1
+      90: areturn
+    LineNumberTable:
+      line 268: 0
+      line 269: 5
+      line 270: 12
+      line 271: 17
+      line 272: 22
+      line 273: 28
+      line 276: 34
+      line 279: 75
+      line 281: 89
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         17      72     2     i   Ljava/awt/Insets;
+         22      67     3     c   Ljava/awt/Component;
+         28      61     4     w   I
+         34      55     5     h   I
+          0      91     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          5      86     1     g   Ljava/awt/Graphics2D;
+
+  boolean hasInsets();
+    Code:
+       0: iconst_0
+       1: ireturn
+    LineNumberTable:
+      line 292: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       2     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public java.awt.GraphicsConfiguration getGraphicsConfiguration();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: invokeinterface #67,  1           // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.getGraphicsConfiguration:()Ljava/awt/GraphicsConfiguration;
+       9: areturn
+    LineNumberTable:
+      line 298: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      10     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public java.awt.FontMetrics getFontMetrics(java.awt.Font);
+    Code:
+       0: aload_1
+       1: invokestatic  #68                 // Method sun/font/FontDesignMetrics.getMetrics:(Ljava/awt/Font;)Lsun/font/FontDesignMetrics;
+       4: areturn
+    LineNumberTable:
+      line 304: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0       5     1  font   Ljava/awt/Font;
+
+  public java.awt.Point getLocationOnScreen();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: invokeinterface #69,  1           // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.getLocationOnScreen:()Ljava/awt/Point;
+       9: areturn
+    LineNumberTable:
+      line 310: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      10     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public java.awt.Dimension getMinimumSize();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+       4: ifnull        18
+       7: aload_0
+       8: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+      11: invokevirtual #70                 // Method javax/swing/JComponent.getMinimumSize:()Ljava/awt/Dimension;
+      14: astore_1
+      15: goto          28
+      18: new           #71                 // class java/awt/Dimension
+      21: dup
+      22: iconst_0
+      23: iconst_0
+      24: invokespecial #72                 // Method java/awt/Dimension."<init>":(II)V
+      27: astore_1
+      28: aload_1
+      29: areturn
+    LineNumberTable:
+      line 317: 0
+      line 318: 7
+      line 320: 18
+      line 322: 28
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         15       3     1   min   Ljava/awt/Dimension;
+          0      30     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+         28       2     1   min   Ljava/awt/Dimension;
+
+  public java.awt.Dimension getPreferredSize();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+       4: ifnull        18
+       7: aload_0
+       8: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+      11: invokevirtual #73                 // Method javax/swing/JComponent.getPreferredSize:()Ljava/awt/Dimension;
+      14: astore_1
+      15: goto          28
+      18: new           #71                 // class java/awt/Dimension
+      21: dup
+      22: iconst_0
+      23: iconst_0
+      24: invokespecial #72                 // Method java/awt/Dimension."<init>":(II)V
+      27: astore_1
+      28: aload_1
+      29: areturn
+    LineNumberTable:
+      line 329: 0
+      line 330: 7
+      line 332: 18
+      line 334: 28
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         15       3     1  pref   Ljava/awt/Dimension;
+          0      30     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+         28       2     1  pref   Ljava/awt/Dimension;
+
+  public java.awt.Toolkit getToolkit();
+    Code:
+       0: invokestatic  #74                 // Method java/awt/Toolkit.getDefaultToolkit:()Ljava/awt/Toolkit;
+       3: areturn
+    LineNumberTable:
+      line 339: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       4     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public void handleEvent(java.awt.AWTEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #75                 // Method java/awt/AWTEvent.getID:()I
+       4: lookupswitch  { // 14
+                   400: 182
+                   401: 182
+                   402: 182
+                   500: 160
+                   501: 160
+                   502: 160
+                   503: 171
+                   504: 160
+                   505: 160
+                   506: 171
+                   800: 128
+                   801: 128
+                  1004: 193
+                  1005: 193
+               default: 204
+          }
+     128: aload_0
+     129: invokevirtual #76                 // Method isLayouting:()Z
+     132: ifne          204
+     135: aload_0
+     136: getfield      #3                  // Field needsClearBackground:Z
+     139: istore_2
+     140: aload_0
+     141: iconst_0
+     142: putfield      #3                  // Field needsClearBackground:Z
+     145: aload_0
+     146: getfield      #18                 // Field paintArea:Lsun/awt/RepaintArea;
+     149: aload_0
+     150: invokevirtual #60                 // Method getAWTComponent:()Ljava/awt/Component;
+     153: iload_2
+     154: invokevirtual #77                 // Method sun/awt/RepaintArea.paint:(Ljava/lang/Object;Z)V
+     157: goto          204
+     160: aload_0
+     161: aload_1
+     162: checkcast     #78                 // class java/awt/event/MouseEvent
+     165: invokevirtual #79                 // Method handleMouseEvent:(Ljava/awt/event/MouseEvent;)V
+     168: goto          204
+     171: aload_0
+     172: aload_1
+     173: checkcast     #78                 // class java/awt/event/MouseEvent
+     176: invokevirtual #80                 // Method handleMouseMotionEvent:(Ljava/awt/event/MouseEvent;)V
+     179: goto          204
+     182: aload_0
+     183: aload_1
+     184: checkcast     #81                 // class java/awt/event/KeyEvent
+     187: invokevirtual #82                 // Method handleKeyEvent:(Ljava/awt/event/KeyEvent;)V
+     190: goto          204
+     193: aload_0
+     194: aload_1
+     195: checkcast     #83                 // class java/awt/event/FocusEvent
+     198: invokevirtual #84                 // Method handleFocusEvent:(Ljava/awt/event/FocusEvent;)V
+     201: goto          204
+     204: return
+    LineNumberTable:
+      line 345: 0
+      line 349: 128
+      line 350: 135
+      line 351: 140
+      line 352: 145
+      line 353: 157
+      line 360: 160
+      line 361: 168
+      line 364: 171
+      line 365: 179
+      line 369: 182
+      line 370: 190
+      line 373: 193
+      line 374: 201
+      line 380: 204
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+        140      17     2   tmp   Z
+          0     205     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0     205     1     e   Ljava/awt/AWTEvent;
+
+  protected void handleMouseEvent(java.awt.event.MouseEvent);
+    Code:
+       0: aload_0
+       1: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+       4: ifnull        15
+       7: aload_0
+       8: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+      11: aload_1
+      12: invokevirtual #85                 // Method sun/awt/peer/cacio/ProxyWindow.handleMouseEvent:(Ljava/awt/event/MouseEvent;)V
+      15: return
+    LineNumberTable:
+      line 390: 0
+      line 391: 7
+      line 392: 15
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      16     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      16     1     e   Ljava/awt/event/MouseEvent;
+
+  protected void handleMouseMotionEvent(java.awt.event.MouseEvent);
+    Code:
+       0: aload_0
+       1: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+       4: ifnull        15
+       7: aload_0
+       8: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+      11: aload_1
+      12: invokevirtual #86                 // Method sun/awt/peer/cacio/ProxyWindow.handleMouseMotionEvent:(Ljava/awt/event/MouseEvent;)V
+      15: return
+    LineNumberTable:
+      line 402: 0
+      line 403: 7
+      line 404: 15
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      16     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      16     1     e   Ljava/awt/event/MouseEvent;
+
+  protected void handleKeyEvent(java.awt.event.KeyEvent);
+    Code:
+       0: aload_0
+       1: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+       4: ifnull        15
+       7: aload_0
+       8: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+      11: aload_1
+      12: invokevirtual #87                 // Method sun/awt/peer/cacio/ProxyWindow.handleKeyEvent:(Ljava/awt/event/KeyEvent;)V
+      15: return
+    LineNumberTable:
+      line 414: 0
+      line 415: 7
+      line 416: 15
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      16     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      16     1     e   Ljava/awt/event/KeyEvent;
+
+  protected void handleFocusEvent(java.awt.event.FocusEvent);
+    Code:
+       0: aload_0
+       1: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+       4: ifnull        15
+       7: aload_0
+       8: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+      11: aload_1
+      12: invokevirtual #88                 // Method sun/awt/peer/cacio/ProxyWindow.handleFocusEvent:(Ljava/awt/event/FocusEvent;)V
+      15: return
+    LineNumberTable:
+      line 426: 0
+      line 427: 7
+      line 428: 15
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      16     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      16     1     e   Ljava/awt/event/FocusEvent;
+
+  protected void peerPaint(java.awt.Graphics, boolean);
+    Code:
+       0: aload_1
+       1: invokevirtual #89                 // Method java/awt/Graphics.create:()Ljava/awt/Graphics;
+       4: astore_3
+       5: aload_0
+       6: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+       9: ifnull        24
+      12: aload_0
+      13: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+      16: astore        4
+      18: aload         4
+      20: aload_3
+      21: invokevirtual #90                 // Method javax/swing/JComponent.paint:(Ljava/awt/Graphics;)V
+      24: aload_3
+      25: invokevirtual #91                 // Method java/awt/Graphics.dispose:()V
+      28: goto          40
+      31: astore        5
+      33: aload_3
+      34: invokevirtual #91                 // Method java/awt/Graphics.dispose:()V
+      37: aload         5
+      39: athrow
+      40: return
+    Exception table:
+       from    to  target type
+           5    24    31   any
+          31    33    31   any
+    LineNumberTable:
+      line 432: 0
+      line 434: 5
+      line 435: 12
+      line 436: 18
+      line 439: 24
+      line 440: 28
+      line 439: 31
+      line 440: 37
+      line 442: 40
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         18       6     4     c   Ljavax/swing/JComponent;
+          0      41     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      41     1     g   Ljava/awt/Graphics;
+          0      41     2 update   Z
+          5      36     3 peerG   Ljava/awt/Graphics;
+
+  protected void peerRepaint(int, int, int, int);
+    Code:
+       0: invokestatic  #92                 // Method java/awt/EventQueue.isDispatchThread:()Z
+       3: ifeq          53
+       6: aload_0
+       7: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      10: invokevirtual #93                 // Method java/awt/Component.getGraphics:()Ljava/awt/Graphics;
+      13: astore        5
+      15: aload         5
+      17: iload_1
+      18: iload_2
+      19: iload_3
+      20: iload         4
+      22: invokevirtual #94                 // Method java/awt/Graphics.clipRect:(IIII)V
+      25: aload_0
+      26: aload         5
+      28: iconst_0
+      29: invokevirtual #95                 // Method peerPaint:(Ljava/awt/Graphics;Z)V
+      32: aload         5
+      34: invokevirtual #91                 // Method java/awt/Graphics.dispose:()V
+      37: goto          50
+      40: astore        6
+      42: aload         5
+      44: invokevirtual #91                 // Method java/awt/Graphics.dispose:()V
+      47: aload         6
+      49: athrow
+      50: goto          96
+      53: invokestatic  #96                 // Method sun/awt/PaintEventDispatcher.getPaintEventDispatcher:()Lsun/awt/PaintEventDispatcher;
+      56: aload_0
+      57: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      60: iconst_0
+      61: iconst_0
+      62: aload_0
+      63: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      66: invokevirtual #12                 // Method java/awt/Component.getWidth:()I
+      69: aload_0
+      70: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      73: invokevirtual #13                 // Method java/awt/Component.getHeight:()I
+      76: invokevirtual #97                 // Method sun/awt/PaintEventDispatcher.createPaintEvent:(Ljava/awt/Component;IIII)Ljava/awt/event/PaintEvent;
+      79: astore        5
+      81: aload_0
+      82: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      85: invokevirtual #98                 // Method java/awt/Component.getToolkit:()Ljava/awt/Toolkit;
+      88: invokevirtual #99                 // Method java/awt/Toolkit.getSystemEventQueue:()Ljava/awt/EventQueue;
+      91: aload         5
+      93: invokevirtual #100                // Method java/awt/EventQueue.postEvent:(Ljava/awt/AWTEvent;)V
+      96: return
+    Exception table:
+       from    to  target type
+          15    32    40   any
+          40    42    40   any
+    LineNumberTable:
+      line 445: 0
+      line 446: 6
+      line 448: 15
+      line 449: 25
+      line 451: 32
+      line 452: 37
+      line 451: 40
+      line 452: 47
+      line 453: 50
+      line 454: 53
+      line 455: 81
+      line 458: 96
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         15      35     5     g   Ljava/awt/Graphics;
+         81      15     5 event   Ljava/awt/event/PaintEvent;
+          0      97     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      97     1     x   I
+          0      97     2     y   I
+          0      97     3 width   I
+          0      97     4 height   I
+
+  public boolean handlesWheelScrolling();
+    Code:
+       0: iconst_0
+       1: ireturn
+    LineNumberTable:
+      line 466: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       2     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public boolean isFocusable();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+       4: ifnull        18
+       7: aload_0
+       8: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+      11: invokevirtual #101                // Method javax/swing/JComponent.isFocusable:()Z
+      14: istore_1
+      15: goto          20
+      18: iconst_0
+      19: istore_1
+      20: iload_1
+      21: ireturn
+    LineNumberTable:
+      line 474: 0
+      line 475: 7
+      line 477: 18
+      line 479: 20
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         15       3     1   ret   Z
+          0      22     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+         20       2     1   ret   Z
+
+  public boolean isReparentSupported();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: invokeinterface #102,  1          // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.isReparentSuppored:()Z
+       9: ireturn
+    LineNumberTable:
+      line 485: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      10     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public void reparent(java.awt.peer.ContainerPeer);
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: aload_1
+       5: invokeinterface #103,  2          // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.reparent:(Ljava/awt/peer/ContainerPeer;)V
+      10: return
+    LineNumberTable:
+      line 491: 0
+      line 492: 10
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      11     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      11     1 newContainer   Ljava/awt/peer/ContainerPeer;
+
+  public void layout();
+    Code:
+       0: return
+    LineNumberTable:
+      line 499: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       1     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public void paint(java.awt.Graphics);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iconst_1
+       3: invokevirtual #95                 // Method peerPaint:(Ljava/awt/Graphics;Z)V
+       6: return
+    LineNumberTable:
+      line 504: 0
+      line 505: 6
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       7     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0       7     1     g   Ljava/awt/Graphics;
+
+  public void print(java.awt.Graphics);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: iconst_1
+       3: invokevirtual #95                 // Method peerPaint:(Ljava/awt/Graphics;Z)V
+       6: return
+    LineNumberTable:
+      line 510: 0
+      line 511: 6
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       7     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0       7     1     g   Ljava/awt/Graphics;
+
+  public boolean requestFocus(java.awt.Component, boolean, boolean, long, sun.awt.CausedFocusEvent$Cause);
+    Code:
+       0: aload_0
+       1: invokevirtual #60                 // Method getAWTComponent:()Ljava/awt/Component;
+       4: aload_1
+       5: iload_2
+       6: iload_3
+       7: lload         4
+       9: invokestatic  #104                // Method sun/awt/peer/cacio/KFMHelper.processSynchronousLightweightTransfer:(Ljava/awt/Component;Ljava/awt/Component;ZZJ)Z
+      12: ifeq          17
+      15: iconst_1
+      16: ireturn
+      17: aload_0
+      18: invokevirtual #60                 // Method getAWTComponent:()Ljava/awt/Component;
+      21: aload_1
+      22: iload_2
+      23: iload_3
+      24: lload         4
+      26: aload         6
+      28: invokestatic  #105                // Method sun/awt/peer/cacio/KFMHelper.shouldNativelyFocusHeavyweight:(Ljava/awt/Component;Ljava/awt/Component;ZZJLsun/awt/CausedFocusEvent$Cause;)I
+      31: istore        7
+      33: iload         7
+      35: tableswitch   { // 0 to 2
+                     0: 60
+                     1: 93
+                     2: 62
+               default: 95
+          }
+      60: iconst_0
+      61: ireturn
+      62: aload_0
+      63: invokevirtual #106                // Method getPlatformWindow:()Lsun/awt/peer/cacio/PlatformWindow;
+      66: astore        8
+      68: aload         8
+      70: invokeinterface #107,  1          // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.requestFocus:()V
+      75: invokestatic  #108                // Method sun/awt/peer/cacio/CacioKeyboardFocusManagerPeer.getInstance:()Lsun/awt/peer/cacio/CacioKeyboardFocusManagerPeer;
+      78: aload_0
+      79: invokevirtual #60                 // Method getAWTComponent:()Ljava/awt/Component;
+      82: aload_1
+      83: iload_2
+      84: iload_3
+      85: lload         4
+      87: aload         6
+      89: invokevirtual #109                // Method sun/awt/peer/cacio/CacioKeyboardFocusManagerPeer.requestFocus:(Ljava/awt/Component;Ljava/awt/Component;ZZJLsun/awt/CausedFocusEvent$Cause;)Z
+      92: ireturn
+      93: iconst_1
+      94: ireturn
+      95: iconst_0
+      96: ireturn
+    LineNumberTable:
+      line 521: 0
+      line 526: 15
+      line 529: 17
+      line 530: 18
+      line 529: 28
+      line 536: 33
+      line 538: 60
+      line 540: 62
+      line 541: 68
+      line 542: 75
+      line 549: 93
+      line 551: 95
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         68      25     8    pw   Lsun/awt/peer/cacio/PlatformWindow;
+          0      97     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      97     1 lightweightChild   Ljava/awt/Component;
+          0      97     2 temporary   Z
+          0      97     3 focusedWindowChangeAllowed   Z
+          0      97     4  time   J
+          0      97     6 cause   Lsun/awt/CausedFocusEvent$Cause;
+         33      64     7 result   I
+
+  public void setBackground(java.awt.Color);
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+       4: aload_1
+       5: invokevirtual #110                // Method javax/swing/JComponent.setBackground:(Ljava/awt/Color;)V
+       8: return
+    LineNumberTable:
+      line 557: 0
+      line 559: 8
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       9     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0       9     1     c   Ljava/awt/Color;
+
+  java.awt.Color getBackground();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+       4: invokevirtual #111                // Method javax/swing/JComponent.getBackground:()Ljava/awt/Color;
+       7: areturn
+    LineNumberTable:
+      line 562: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       8     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public void setFont(java.awt.Font);
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+       4: aload_1
+       5: invokevirtual #112                // Method javax/swing/JComponent.setFont:(Ljava/awt/Font;)V
+       8: return
+    LineNumberTable:
+      line 568: 0
+      line 570: 8
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       9     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0       9     1     f   Ljava/awt/Font;
+
+  java.awt.Font getFont();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+       4: invokevirtual #113                // Method javax/swing/JComponent.getFont:()Ljava/awt/Font;
+       7: areturn
+    LineNumberTable:
+      line 573: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       8     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public void setForeground(java.awt.Color);
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+       4: aload_1
+       5: invokevirtual #114                // Method javax/swing/JComponent.setForeground:(Ljava/awt/Color;)V
+       8: return
+    LineNumberTable:
+      line 578: 0
+      line 580: 8
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       9     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0       9     1     c   Ljava/awt/Color;
+
+  java.awt.Color getForeground();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+       4: invokevirtual #115                // Method javax/swing/JComponent.getForeground:()Ljava/awt/Color;
+       7: areturn
+    LineNumberTable:
+      line 583: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       8     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  private void setBoundsImpl(int, int, int, int, int);
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: iload_1
+       5: iload_2
+       6: iload_3
+       7: iload         4
+       9: iload         5
+      11: invokeinterface #116,  6          // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.setBounds:(IIIII)V
+      16: return
+    LineNumberTable:
+      line 588: 0
+      line 590: 16
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      17     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      17     1     x   I
+          0      17     2     y   I
+          0      17     3 width   I
+          0      17     4 height   I
+          0      17     5    op   I
+
+  void setViewport(int, int, int, int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: iload_2
+       3: iload_3
+       4: iload         4
+       6: iconst_3
+       7: invokespecial #117                // Method setBoundsImpl:(IIIII)V
+      10: aload_0
+      11: new           #118                // class java/awt/Rectangle
+      14: dup
+      15: iload_1
+      16: iload_2
+      17: iload_3
+      18: iload         4
+      20: invokespecial #119                // Method java/awt/Rectangle."<init>":(IIII)V
+      23: putfield      #51                 // Field viewRect:Ljava/awt/Rectangle;
+      26: return
+    LineNumberTable:
+      line 593: 0
+      line 594: 10
+      line 595: 26
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      27     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      27     1    vx   I
+          0      27     2    vy   I
+          0      27     3    vw   I
+          0      27     4    vh   I
+
+  public void setBounds(int, int, int, int, int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: iload_2
+       3: iload_3
+       4: iload         4
+       6: iload         5
+       8: invokespecial #117                // Method setBoundsImpl:(IIIII)V
+      11: aload_0
+      12: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+      15: ifnull        53
+      18: aload_0
+      19: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+      22: aload_0
+      23: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      26: invokevirtual #10                 // Method java/awt/Component.getX:()I
+      29: aload_0
+      30: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      33: invokevirtual #11                 // Method java/awt/Component.getY:()I
+      36: aload_0
+      37: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      40: invokevirtual #12                 // Method java/awt/Component.getWidth:()I
+      43: aload_0
+      44: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      47: invokevirtual #13                 // Method java/awt/Component.getHeight:()I
+      50: invokevirtual #28                 // Method sun/awt/peer/cacio/ProxyWindow.setBounds:(IIII)V
+      53: aload_0
+      54: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+      57: ifnull        79
+      60: aload_0
+      61: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+      64: iconst_0
+      65: iconst_0
+      66: iload_3
+      67: iload         4
+      69: invokevirtual #120                // Method javax/swing/JComponent.setBounds:(IIII)V
+      72: aload_0
+      73: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+      76: invokevirtual #121                // Method javax/swing/JComponent.validate:()V
+      79: return
+    LineNumberTable:
+      line 599: 0
+      line 601: 11
+      line 606: 18
+      line 607: 40
+      line 606: 50
+      line 609: 53
+      line 612: 60
+      line 616: 72
+      line 618: 79
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      80     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      80     1     x   I
+          0      80     2     y   I
+          0      80     3 width   I
+          0      80     4 height   I
+          0      80     5    op   I
+
+  public void setEnabled(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: invokevirtual #122                // Method setEnabledImpl:(Z)V
+       5: return
+    LineNumberTable:
+      line 622: 0
+      line 623: 5
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       6     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0       6     1 enable   Z
+
+  void setEnabledImpl(boolean);
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+       4: ifnull        15
+       7: aload_0
+       8: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+      11: iload_1
+      12: invokevirtual #123                // Method javax/swing/JComponent.setEnabled:(Z)V
+      15: return
+    LineNumberTable:
+      line 627: 0
+      line 628: 7
+      line 630: 15
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      16     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      16     1 enable   Z
+
+  boolean isEnabled();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+       4: invokevirtual #124                // Method javax/swing/JComponent.isEnabled:()Z
+       7: ireturn
+    LineNumberTable:
+      line 634: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       8     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  boolean isParentsEnabled();
+    Code:
+       0: aload_0
+       1: invokevirtual #60                 // Method getAWTComponent:()Ljava/awt/Component;
+       4: astore_1
+       5: aload_1
+       6: invokevirtual #125                // Method java/awt/Component.isEnabled:()Z
+       9: istore_2
+      10: iload_2
+      11: ifeq          46
+      14: aload_1
+      15: invokevirtual #19                 // Method java/awt/Component.getParent:()Ljava/awt/Container;
+      18: astore_3
+      19: aload_3
+      20: ifnull        46
+      23: aload_3
+      24: invokestatic  #21                 // Method sun/awt/peer/cacio/GetPeer.getComponent:(Ljava/awt/Component;)Ljava/awt/peer/ComponentPeer;
+      27: astore        4
+      29: aload         4
+      31: instanceof    #22                 // class sun/awt/peer/cacio/CacioComponentPeer
+      34: ifeq          46
+      37: aload         4
+      39: checkcast     #22                 // class sun/awt/peer/cacio/CacioComponentPeer
+      42: invokevirtual #126                // Method isParentsEnabled:()Z
+      45: istore_2
+      46: iload_2
+      47: ireturn
+    LineNumberTable:
+      line 638: 0
+      line 639: 5
+      line 640: 10
+      line 641: 14
+      line 642: 19
+      line 643: 23
+      line 644: 29
+      line 645: 37
+      line 646: 42
+      line 650: 46
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+         29      17     4  peer   Ljava/awt/peer/ComponentPeer;
+         19      27     3 parent   Ljava/awt/Container;
+          0      48     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          5      43     1     c   Ljava/awt/Component;
+         10      38     2 parentsEnabled   Z
+
+  public void setVisible(boolean);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #3                  // Field needsClearBackground:Z
+       5: aload_0
+       6: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+       9: ifnull        20
+      12: aload_0
+      13: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+      16: iload_1
+      17: invokevirtual #30                 // Method sun/awt/peer/cacio/ProxyWindow.setVisible:(Z)V
+      20: aload_0
+      21: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+      24: iload_1
+      25: invokeinterface #127,  2          // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.setVisible:(Z)V
+      30: return
+    LineNumberTable:
+      line 654: 0
+      line 655: 5
+      line 656: 12
+      line 658: 20
+      line 659: 30
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      31     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      31     1     b   Z
+
+  public void updateCursorImmediately();
+    Code:
+       0: return
+    LineNumberTable:
+      line 665: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       1     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public int checkImage(java.awt.Image, int, int, java.awt.image.ImageObserver);
+    Code:
+       0: invokestatic  #74                 // Method java/awt/Toolkit.getDefaultToolkit:()Ljava/awt/Toolkit;
+       3: aload_1
+       4: iload_2
+       5: iload_3
+       6: aload         4
+       8: invokevirtual #128                // Method java/awt/Toolkit.checkImage:(Ljava/awt/Image;IILjava/awt/image/ImageObserver;)I
+      11: ireturn
+    LineNumberTable:
+      line 669: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      12     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      12     1   img   Ljava/awt/Image;
+          0      12     2     w   I
+          0      12     3     h   I
+          0      12     4     o   Ljava/awt/image/ImageObserver;
+
+  public boolean prepareImage(java.awt.Image, int, int, java.awt.image.ImageObserver);
+    Code:
+       0: invokestatic  #74                 // Method java/awt/Toolkit.getDefaultToolkit:()Ljava/awt/Toolkit;
+       3: aload_1
+       4: iload_2
+       5: iload_3
+       6: aload         4
+       8: invokevirtual #129                // Method java/awt/Toolkit.prepareImage:(Ljava/awt/Image;IILjava/awt/image/ImageObserver;)Z
+      11: ireturn
+    LineNumberTable:
+      line 675: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      12     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      12     1   img   Ljava/awt/Image;
+          0      12     2     w   I
+          0      12     3     h   I
+          0      12     4     o   Ljava/awt/image/ImageObserver;
+
+  public java.awt.Image createImage(java.awt.image.ImageProducer);
+    Code:
+       0: invokestatic  #74                 // Method java/awt/Toolkit.getDefaultToolkit:()Ljava/awt/Toolkit;
+       3: aload_1
+       4: invokevirtual #130                // Method java/awt/Toolkit.createImage:(Ljava/awt/image/ImageProducer;)Ljava/awt/Image;
+       7: areturn
+    LineNumberTable:
+      line 681: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       8     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0       8     1 producer   Ljava/awt/image/ImageProducer;
+
+  public java.awt.Image createImage(int, int);
+    Code:
+       0: invokestatic  #74                 // Method java/awt/Toolkit.getDefaultToolkit:()Ljava/awt/Toolkit;
+       3: checkcast     #131                // class sun/awt/peer/cacio/CacioToolkit
+       6: aload_0
+       7: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+      10: iload_1
+      11: iload_2
+      12: invokevirtual #132                // Method sun/awt/peer/cacio/CacioToolkit.createOffScreenImage:(Ljava/awt/Component;II)Ljava/awt/Image;
+      15: areturn
+    LineNumberTable:
+      line 687: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      16     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      16     1 width   I
+          0      16     2 height   I
+
+  public java.awt.image.VolatileImage createVolatileImage(int, int);
+    Code:
+       0: aload_0
+       1: invokevirtual #133                // Method getGraphicsConfiguration:()Ljava/awt/GraphicsConfiguration;
+       4: astore_3
+       5: aload_3
+       6: iload_1
+       7: iload_2
+       8: invokevirtual #134                // Method java/awt/GraphicsConfiguration.createCompatibleVolatileImage:(II)Ljava/awt/image/VolatileImage;
+      11: areturn
+    LineNumberTable:
+      line 692: 0
+      line 693: 5
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      12     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      12     1 width   I
+          0      12     2 height   I
+          5       7     3    gc   Ljava/awt/GraphicsConfiguration;
+
+  public void createBuffers(int, java.awt.BufferCapabilities) throws java.awt.AWTException;
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: iload_1
+       5: aload_2
+       6: invokeinterface #135,  3          // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.createBuffers:(ILjava/awt/BufferCapabilities;)V
+      11: return
+    LineNumberTable:
+      line 700: 0
+      line 701: 11
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      12     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      12     1 numBuffers   I
+          0      12     2  caps   Ljava/awt/BufferCapabilities;
+
+  public void destroyBuffers();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: invokeinterface #136,  1          // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.destroyBuffers:()V
+       9: return
+    LineNumberTable:
+      line 705: 0
+      line 707: 9
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      10     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public void flip(int, int, int, int, java.awt.BufferCapabilities$FlipContents);
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: iload_1
+       5: iload_2
+       6: iload_3
+       7: iload         4
+       9: aload         5
+      11: invokeinterface #137,  6          // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.flip:(IIIILjava/awt/BufferCapabilities$FlipContents;)V
+      16: return
+    LineNumberTable:
+      line 712: 0
+      line 714: 16
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      17     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      17     1    x1   I
+          0      17     2    y1   I
+          0      17     3    x2   I
+          0      17     4    y2   I
+          0      17     5 flipAction   Ljava/awt/BufferCapabilities$FlipContents;
+
+  public java.awt.Image getBackBuffer();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: invokeinterface #138,  1          // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.getBackBuffer:()Ljava/awt/Image;
+       9: areturn
+    LineNumberTable:
+      line 718: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      10     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public void coalescePaintEvent(java.awt.event.PaintEvent);
+    Code:
+       0: aload_1
+       1: instanceof    #139                // class sun/awt/event/IgnorePaintEvent
+       4: ifne          22
+       7: aload_0
+       8: getfield      #18                 // Field paintArea:Lsun/awt/RepaintArea;
+      11: aload_1
+      12: invokevirtual #140                // Method java/awt/event/PaintEvent.getUpdateRect:()Ljava/awt/Rectangle;
+      15: aload_1
+      16: invokevirtual #141                // Method java/awt/event/PaintEvent.getID:()I
+      19: invokevirtual #142                // Method sun/awt/RepaintArea.add:(Ljava/awt/Rectangle;I)V
+      22: return
+    LineNumberTable:
+      line 724: 0
+      line 725: 7
+      line 727: 22
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      23     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      23     1     e   Ljava/awt/event/PaintEvent;
+
+  public void applyShape(sun.java2d.pipe.Region);
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: aload_1
+       5: invokeinterface #143,  2          // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.applyShape:(Lsun/java2d/pipe/Region;)V
+      10: return
+    LineNumberTable:
+      line 731: 0
+      line 733: 10
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      11     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      11     1 shape   Lsun/java2d/pipe/Region;
+
+  public boolean canDetermineObscurity();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: invokeinterface #144,  1          // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.canDetermineObscurity:()Z
+       9: ireturn
+    LineNumberTable:
+      line 737: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      10     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public boolean isObscured();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: invokeinterface #145,  1          // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.isObscured:()Z
+       9: ireturn
+    LineNumberTable:
+      line 743: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      10     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public sun.awt.peer.cacio.PlatformWindow getPlatformWindow();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: areturn
+    LineNumberTable:
+      line 748: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public AWTComponentType getAWTComponent();
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field awtComponent:Ljava/awt/Component;
+       4: areturn
+    LineNumberTable:
+      line 752: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public void handlePeerEvent(java.awt.AWTEvent);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #146                // Method postEvent:(Ljava/awt/AWTEvent;)V
+       5: return
+    LineNumberTable:
+      line 756: 0
+      line 757: 5
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       6     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0       6     1 event   Ljava/awt/AWTEvent;
+
+  private void postEvent(java.awt.AWTEvent);
+    Code:
+       0: aload_1
+       1: invokevirtual #147                // Method java/awt/AWTEvent.getSource:()Ljava/lang/Object;
+       4: invokestatic  #148                // Method sun/awt/SunToolkit.targetToAppContext:(Ljava/lang/Object;)Lsun/awt/AppContext;
+       7: aload_1
+       8: invokestatic  #149                // Method sun/awt/SunToolkit.postEvent:(Lsun/awt/AppContext;Ljava/awt/AWTEvent;)V
+      11: return
+    LineNumberTable:
+      line 760: 0
+      line 762: 11
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      12     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      12     1 event   Ljava/awt/AWTEvent;
+
+  public java.awt.Insets getInsets();
+    Code:
+       0: aload_0
+       1: getfield      #23                 // Field platformWindow:Lsun/awt/peer/cacio/PlatformWindow;
+       4: invokeinterface #150,  1          // InterfaceMethod sun/awt/peer/cacio/PlatformWindow.getInsets:()Ljava/awt/Insets;
+       9: invokevirtual #151                // Method java/awt/Insets.clone:()Ljava/lang/Object;
+      12: checkcast     #152                // class java/awt/Insets
+      15: areturn
+    LineNumberTable:
+      line 765: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      16     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  SwingComponentType getSwingComponent();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field swingComponent:Ljavax/swing/JComponent;
+       4: areturn
+    LineNumberTable:
+      line 769: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  sun.awt.peer.cacio.ProxyWindow getProxyWindow();
+    Code:
+       0: aload_0
+       1: getfield      #27                 // Field proxy:Lsun/awt/peer/cacio/ProxyWindow;
+       4: areturn
+    LineNumberTable:
+      line 773: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public void setZOrder(java.awt.peer.ComponentPeer);
+    Code:
+       0: getstatic     #153                // Field java/lang/System.err:Ljava/io/PrintStream;
+       3: ldc           #154                // String CacioComponentPeer::setZOrder: NOT YET IMPLEMENTED
+       5: invokevirtual #155                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       8: return
+    LineNumberTable:
+      line 779: 0
+      line 780: 8
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       9     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0       9     1 above   Ljava/awt/peer/ComponentPeer;
+
+  public boolean updateGraphicsData(java.awt.GraphicsConfiguration);
+    Code:
+       0: getstatic     #153                // Field java/lang/System.err:Ljava/io/PrintStream;
+       3: ldc           #156                // String CacioComponentPeer::updateGraphicsData: NOT YET IMPLEMENTED
+       5: invokevirtual #155                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       8: iconst_0
+       9: ireturn
+    LineNumberTable:
+      line 784: 0
+      line 785: 8
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0      10     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+          0      10     1    gc   Ljava/awt/GraphicsConfiguration;
+
+  sun.awt.RepaintArea getPaintArea();
+    Code:
+       0: aload_0
+       1: getfield      #18                 // Field paintArea:Lsun/awt/RepaintArea;
+       4: areturn
+    LineNumberTable:
+      line 789: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  boolean isLayouting();
+    Code:
+       0: iconst_0
+       1: ireturn
+    LineNumberTable:
+      line 793: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       2     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  public void clearBackground();
+    Code:
+       0: aload_0
+       1: iconst_1
+       2: putfield      #3                  // Field needsClearBackground:Z
+       5: return
+    LineNumberTable:
+      line 801: 0
+      line 802: 5
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       6     0  this   Lsun/awt/peer/cacio/CacioComponentPeer;
+
+  static java.awt.Graphics2D access$000(sun.awt.peer.cacio.CacioComponentPeer);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method getGraphicsImpl:()Ljava/awt/Graphics2D;
+       4: areturn
+    LineNumberTable:
+      line 87: 0
+    LocalVariableTable:
+      Start  Length  Slot  Name   Signature
+          0       5     0    x0   Lsun/awt/peer/cacio/CacioComponentPeer;
+}

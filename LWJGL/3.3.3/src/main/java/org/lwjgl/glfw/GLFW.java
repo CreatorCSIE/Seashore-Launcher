@@ -4,7 +4,7 @@
  */
 package org.lwjgl.glfw;
 
-import com.movtery.zalithlauncher.CursorRegistry;
+import com.seashore.launcher.CursorRegistry;
 
 import android.util.*;
 
@@ -732,6 +732,11 @@ public class GLFW
             previousCallback = GLFWFramebufferSizeCallback.create(mGLFWFramebufferSizeCallbackI);
         }
         mGLFWFramebufferSizeCallbackI = cbfun;
+        // ★Seashore 竞态修复A（注册即重放）：native 尺寸推送若先于回调注册到达（classic 象限渲染根因），
+        // 晚订阅者会错过已发事件；这里在挂上回调的瞬间用当前权威尺寸补发一次。
+        if (cbfun != null && mGLFWWindowWidth != 0 && mGLFWWindowMap.containsKey(window)) {
+            cbfun.invoke(window, mGLFWWindowWidth, mGLFWWindowHeight);
+        }
         return previousCallback;
     }
 
@@ -836,6 +841,10 @@ public class GLFW
             previousCallback = GLFWWindowSizeCallback.create(mGLFWWindowSizeCallbackI);
         }
         mGLFWWindowSizeCallbackI = cbfun;
+        // ★Seashore 竞态修复A（注册即重放）：同 glfwSetFramebufferSizeCallback 处注释。
+        if (cbfun != null && mGLFWWindowWidth != 0 && mGLFWWindowMap.containsKey(window)) {
+            cbfun.invoke(window, mGLFWWindowWidth, mGLFWWindowHeight);
+        }
         return previousCallback;
     }
 
@@ -1338,6 +1347,16 @@ public class GLFW
         if (!mGLFWIsInputReady) {
             mGLFWIsInputReady = true;
             CallbackBridge.nativeSetInputReady(true);
+        }
+        // ★Seashore 竞态修复B（电平触发对账）：尺寸事件是边沿触发推送，错过即永久丢（象限渲染的另一半根因）；
+        // 每帧比对派发水位，不一致即经派发器补投（自带 dedup），把语义从「错过即失效」升级为「最终一致」。
+        if (mGLFWWindowWidth != 0) {
+            for (int i = 0; i < mGLFWWindowMap.size(); i++) {
+                GLFWWindowProperties props = mGLFWWindowMap.valueAt(i);
+                if (props.lastDispatchedWidth != mGLFWWindowWidth || props.lastDispatchedHeight != mGLFWWindowHeight) {
+                    internalWindowSizeChanged(mGLFWWindowMap.keyAt(i));
+                }
+            }
         }
         // During interactions with UI elements, Minecraft likes to update the screen as events related to those inputs arrive.
         // This leads to calls to glfwPollEvents within glfwPollEvents, which is not good for our queue system.

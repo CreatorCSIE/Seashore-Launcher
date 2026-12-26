@@ -338,6 +338,16 @@
     <string name="download_game_type_old_alpha">Alpha</string>
     <!-- Subsection label for Beta versions on the game version selection screen -->
     <string name="download_game_type_old_beta">Beta</string>
+    <!-- ★Seashore: era badge for pre-classic (rd) builds on the game version selection screen -->
+    <string name="download_game_type_pre_classic">Pre-Classic</string>
+    <!-- ★Seashore: era badge for classic builds on the game version selection screen -->
+    <string name="download_game_type_classic">Classic</string>
+    <!-- ★Seashore: era badge for indev builds on the game version selection screen -->
+    <string name="download_game_type_indev">Indev</string>
+    <!-- ★Seashore: era badge for infdev builds on the game version selection screen -->
+    <string name="download_game_type_infdev">Infdev</string>
+    <!-- ★Seashore: era badge for 1.0-1.5.2 variants (rc/pre/weekly not in official manifest) -->
+    <string name="download_game_type_rc">RC</string>
     <!-- Hint of the version name input field when installing a game version -->
     <string name="download_game_version_name">Version Name</string>
     <!-- Error shown when a mod loader version list fails to load; %s is the error -->

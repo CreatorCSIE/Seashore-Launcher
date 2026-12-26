@@ -1,0 +1,348 @@
+  public void run();
+    Code:
+       0: aload_0
+       1: iconst_1
+       2: putfield      #159                // Field F:Z
+       5: aload_0
+       6: invokevirtual #275                // Method a:()V
+       9: goto          32
+      12: astore_1
+      13: aload_1
+      14: invokevirtual #400                // Method java/lang/Exception.printStackTrace:()V
+      17: aload_0
+      18: new           #90                 // class g
+      21: dup
+      22: ldc           #27                 // String Failed to start game
+      24: aload_1
+      25: invokespecial #360                // Method g."<init>":(Ljava/lang/String;Ljava/lang/Exception;)V
+      28: invokevirtual #282                // Method a:(Lg;)V
+      31: return
+      32: invokestatic  #415                // Method java/lang/System.currentTimeMillis:()J
+      35: lstore_1
+      36: iconst_0
+      37: istore_3
+      38: aload_0
+      39: getfield      #159                // Field F:Z
+      42: ifeq          529
+      45: aload_0
+      46: getfield      #200                // Field z:Lnet/minecraft/client/MinecraftApplet;
+      49: ifnull        65
+      52: aload_0
+      53: getfield      #200                // Field z:Lnet/minecraft/client/MinecraftApplet;
+      56: invokevirtual #438                // Method net/minecraft/client/MinecraftApplet.isActive:()Z
+      59: ifne          65
+      62: goto          529
+      65: invokestatic  #342                // Method en.a:()V
+      68: invokestatic  #301                // Method bo.a:()V
+      71: aload_0
+      72: getfield      #185                // Field k:Ljava/awt/Canvas;
+      75: ifnonnull     88
+      78: invokestatic  #459                // Method org/lwjgl/opengl/Display.isCloseRequested:()Z
+      81: ifeq          88
+      84: aload_0
+      85: invokevirtual #287                // Method d:()V
+      88: aload_0
+      89: getfield      #187                // Field m:Z
+      92: ifeq          123
+      95: aload_0
+      96: getfield      #166                // Field M:Lcc;
+      99: getfield      #209                // Field cc.c:F
+     102: fstore        4
+     104: aload_0
+     105: getfield      #166                // Field M:Lcc;
+     108: invokevirtual #308                // Method cc.a:()V
+     111: aload_0
+     112: getfield      #166                // Field M:Lcc;
+     115: fload         4
+     117: putfield      #209                // Field cc.c:F
+     120: goto          130
+     123: aload_0
+     124: getfield      #166                // Field M:Lcc;
+     127: invokevirtual #308                // Method cc.a:()V
+     130: iconst_0
+     131: istore        4
+     133: iload         4
+     135: aload_0
+     136: getfield      #166                // Field M:Lcc;
+     139: getfield      #208                // Field cc.b:I
+     142: if_icmpge     165
+     145: aload_0
+     146: dup
+     147: getfield      #168                // Field O:I
+     150: iconst_1
+     151: iadd
+     152: putfield      #168                // Field O:I
+     155: aload_0
+     156: invokevirtual #293                // Method i:()V
+     159: iinc          4, 1
+     162: goto          133
+     165: aload_0
+     166: ldc           #36                 // String Pre render
+     168: invokespecial #286                // Method c:(Ljava/lang/String;)V
+     171: aload_0
+     172: getfield      #187                // Field m:Z
+     175: ifeq          186
+     178: aload_0
+     179: getfield      #166                // Field M:Lcc;
+     182: fconst_1
+     183: putfield      #209                // Field cc.c:F
+     186: aload_0
+     187: getfield      #154                // Field A:Lju;
+     190: aload_0
+     191: getfield      #182                // Field g:Ldd;
+     194: aload_0
+     195: getfield      #166                // Field M:Lcc;
+     198: getfield      #209                // Field cc.c:F
+     201: invokevirtual #427                // Method ju.a:(Lka;F)V
+     204: sipush        3553
+     207: invokestatic  #478                // Method org/lwjgl/opengl/GL11.glEnable:(I)V
+     210: aload_0
+     211: getfield      #180                // Field e:Lfe;
+     214: ifnull        230
+     217: aload_0
+     218: getfield      #180                // Field e:Lfe;
+     221: invokevirtual #354                // Method fe.g:()Z
+     224: ifeq          230
+     227: goto          217
+     230: aload_0
+     231: getfield      #196                // Field v:Z
+     234: ifne          265
+     237: aload_0
+     238: getfield      #177                // Field b:Laj;
+     241: aload_0
+     242: getfield      #166                // Field M:Lcc;
+     245: getfield      #209                // Field cc.c:F
+     248: invokevirtual #265                // Method aj.a:(F)V
+     251: aload_0
+     252: getfield      #192                // Field r:Lcb;
+     255: aload_0
+     256: getfield      #166                // Field M:Lcc;
+     259: getfield      #209                // Field cc.c:F
+     262: invokevirtual #306                // Method cb.a:(F)V
+     265: invokestatic  #458                // Method org/lwjgl/opengl/Display.isActive:()Z
+     268: ifne          282
+     271: aload_0
+     272: getfield      #176                // Field a:Z
+     275: ifeq          282
+     278: aload_0
+     279: invokevirtual #292                // Method h:()V
+     282: bipush        64
+     284: invokestatic  #445                // Method org/lwjgl/input/Keyboard.isKeyDown:(I)Z
+     287: ifeq          297
+     290: aload_0
+     291: invokespecial #297                // Method r:()V
+     294: goto          304
+     297: aload_0
+     298: invokestatic  #421                // Method java/lang/System.nanoTime:()J
+     301: putfield      #161                // Field H:J
+     304: invokestatic  #423                // Method java/lang/Thread.yield:()V
+     307: invokestatic  #465                // Method org/lwjgl/opengl/Display.update:()V
+     310: aload_0
+     311: getfield      #185                // Field k:Ljava/awt/Canvas;
+     314: ifnull        410
+     317: aload_0
+     318: getfield      #176                // Field a:Z
+     321: ifne          410
+     324: aload_0
+     325: getfield      #185                // Field k:Ljava/awt/Canvas;
+     328: invokevirtual #391                // Method java/awt/Canvas.getWidth:()I
+     331: aload_0
+     332: getfield      #178                // Field c:I
+     335: if_icmpne     352
+     338: aload_0
+     339: getfield      #185                // Field k:Ljava/awt/Canvas;
+     342: invokevirtual #390                // Method java/awt/Canvas.getHeight:()I
+     345: aload_0
+     346: getfield      #179                // Field d:I
+     349: if_icmpeq     410
+     352: aload_0
+     353: aload_0
+     354: getfield      #185                // Field k:Ljava/awt/Canvas;
+     357: invokevirtual #391                // Method java/awt/Canvas.getWidth:()I
+     360: putfield      #178                // Field c:I
+     363: aload_0
+     364: aload_0
+     365: getfield      #185                // Field k:Ljava/awt/Canvas;
+     368: invokevirtual #390                // Method java/awt/Canvas.getHeight:()I
+     371: putfield      #179                // Field d:I
+     374: aload_0
+     375: getfield      #178                // Field c:I
+     378: ifgt          386
+     381: aload_0
+     382: iconst_1
+     383: putfield      #178                // Field c:I
+     386: aload_0
+     387: getfield      #179                // Field d:I
+     390: ifgt          398
+     393: aload_0
+     394: iconst_1
+     395: putfield      #179                // Field d:I
+     398: aload_0
+     399: aload_0
+     400: getfield      #178                // Field c:I
+     403: aload_0
+     404: getfield      #179                // Field d:I
+     407: invokespecial #277                // Method a:(II)V
+     410: aload_0
+     411: getfield      #199                // Field y:Lja;
+     414: getfield      #248                // Field ja.h:Z
+     417: ifeq          426
+     420: ldc2_w        #140                // long 5l
+     423: invokestatic  #422                // Method java/lang/Thread.sleep:(J)V
+     426: aload_0
+     427: ldc           #34                 // String Post render
+     429: invokespecial #286                // Method c:(Ljava/lang/String;)V
+     432: iinc          3, 1
+     435: aload_0
+     436: aload_0
+     437: invokevirtual #294                // Method j:()Z
+     440: ifne          464
+     443: aload_0
+     444: getfield      #190                // Field p:Ldc;
+     447: ifnull        464
+     450: aload_0
+     451: getfield      #190                // Field p:Ldc;
+     454: invokevirtual #320                // Method dc.d:()Z
+     457: ifeq          464
+     460: iconst_1
+     461: goto          465
+     464: iconst_0
+     465: putfield      #187                // Field m:Z
+     468: invokestatic  #415                // Method java/lang/System.currentTimeMillis:()J
+     471: lload_1
+     472: ldc2_w        #144                // long 1000l
+     475: ladd
+     476: lcmp
+     477: iflt          38
+     480: aload_0
+     481: new           #122                // class java/lang/StringBuilder
+     484: dup
+     485: invokespecial #409                // Method java/lang/StringBuilder."<init>":()V
+     488: iload_3
+     489: invokevirtual #411                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     492: ldc           #14                 // String  fps,
+     494: invokevirtual #413                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     497: getstatic     #219                // Field dl.b:I
+     500: invokevirtual #411                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     503: ldc           #13                 // String  chunk updates
+     505: invokevirtual #413                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     508: invokevirtual #414                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     511: putfield      #160                // Field G:Ljava/lang/String;
+     514: iconst_0
+     515: putstatic     #219                // Field dl.b:I
+     518: lload_1
+     519: ldc2_w        #144                // long 1000l
+     522: ladd
+     523: lstore_1
+     524: iconst_0
+     525: istore_3
+     526: goto          468
+     529: aload_0
+     530: invokevirtual #285                // Method c:()V
+     533: goto          579
+     536: astore_1
+     537: aload_0
+     538: invokevirtual #285                // Method c:()V
+     541: goto          579
+     544: astore_1
+     545: aload_1
+     546: invokevirtual #400                // Method java/lang/Exception.printStackTrace:()V
+     549: aload_0
+     550: new           #90                 // class g
+     553: dup
+     554: ldc           #46                 // String Unexpected error
+     556: aload_1
+     557: invokespecial #360                // Method g."<init>":(Ljava/lang/String;Ljava/lang/Exception;)V
+     560: invokevirtual #282                // Method a:(Lg;)V
+     563: aload_0
+     564: invokevirtual #285                // Method c:()V
+     567: goto          579
+     570: astore        5
+     572: aload_0
+     573: invokevirtual #285                // Method c:()V
+     576: aload         5
+     578: athrow
+     579: return
+    Exception table:
+       from    to  target type
+           5     9    12   Class java/lang/Exception
+          32   529   536   Class iy
+          32   529   544   Class java/lang/Exception
+          32   529   570   any
+         536   537   570   any
+         544   563   570   any
+         570   572   570   any
+    LineNumberTable:
+      line 522: 0
+      line 524: 5
+      line 529: 9
+      line 525: 12
+      line 526: 13
+      line 527: 17
+      line 528: 31
+      line 536: 32
+      line 537: 36
+      line 539: 38
+      line 540: 45
+      line 541: 65
+      line 542: 68
+      line 544: 71
+      line 545: 84
+      line 548: 88
+      line 549: 95
+      line 550: 104
+      line 551: 111
+      line 552: 120
+      line 553: 123
+      line 556: 130
+      line 557: 145
+      line 558: 155
+      line 556: 159
+      line 560: 165
+      line 562: 171
+      line 564: 186
+      line 566: 204
+      line 567: 210
+      line 568: 227
+      line 569: 230
+      line 570: 237
+      line 571: 251
+      line 574: 265
+      line 575: 271
+      line 576: 278
+      line 581: 282
+      line 582: 290
+      line 584: 297
+      line 587: 304
+      line 588: 307
+      line 590: 310
+      line 591: 324
+      line 592: 352
+      line 593: 363
+      line 594: 374
+      line 595: 386
+      line 597: 398
+      line 601: 410
+      line 602: 420
+      line 604: 426
+      line 605: 432
+      line 606: 435
+      line 608: 468
+      line 609: 480
+      line 610: 514
+      line 611: 518
+      line 612: 524
+      line 620: 529
+      line 621: 533
+      line 615: 536
+      line 620: 537
+      line 621: 541
+      line 616: 544
+      line 617: 545
+      line 618: 549
+      line 620: 563
+      line 621: 567
+      line 620: 570
+      line 622: 579
+
+  private void r();

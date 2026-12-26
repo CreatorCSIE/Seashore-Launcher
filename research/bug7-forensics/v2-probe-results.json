@@ -1,0 +1,824 @@
+{
+ "a1.0.6": {
+  "status": 200,
+  "sha1": "5f26478ce68ead9fc1e3557645ebbd4ce15434a6",
+  "size": 809457,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.6.jar"
+ },
+ "a1.0.1_01": {
+  "status": 200,
+  "sha1": "02c57723da508aab36455782904bfd6e3e1023e6",
+  "size": 739711,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.1_01.jar"
+ },
+ "a1.0.2_01": {
+  "status": 200,
+  "sha1": "7457e763ad81eee1e63628d628647f53806dab7c",
+  "size": 741502,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.2_01.jar"
+ },
+ "a1.0.4": {
+  "status": 200,
+  "sha1": "c4a1074d4b82b4409cd58c7f9eab2023740c4488",
+  "size": 755560,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.4.jar"
+ },
+ "a1.0.6_03": {
+  "status": 200,
+  "sha1": "a7cff59dff577866bda2855a88381c9fb6167b50",
+  "size": 810537,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.6_03.jar"
+ },
+ "a1.0.6_01": {
+  "status": 200,
+  "sha1": "39b27a069c84f7cc9ec51016b04606287abe4510",
+  "size": 810490,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.6_01.jar"
+ },
+ "a1.0.7": {
+  "status": 200,
+  "sha1": "4432fd447b644b033499bd32f2c8441753ade34a",
+  "size": 814463,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.7.jar"
+ },
+ "a1.0.3": {
+  "status": 200,
+  "sha1": "31e9736457ef3e0bfea69c720137a1bd8ba7caae",
+  "size": 743840,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.3.jar"
+ },
+ "a1.0.8_01": {
+  "status": 200,
+  "sha1": "d8cf8d4bb7ef7e244c367966e859f9d5e4a3839d",
+  "size": 817777,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.8_01.jar"
+ },
+ "a1.0.5-2149": {
+  "status": 200,
+  "sha1": "fe189e91a3e7166d46fad8ce53ba0ce34b4c5f97",
+  "size": 780225,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.5-2149.jar"
+ },
+ "a1.0.2_02": {
+  "status": 200,
+  "sha1": "4f9ce27cfc6394af533fde11a90b6a233dd908bf",
+  "size": 741753,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.2_02.jar"
+ },
+ "a1.0.9": {
+  "status": 200,
+  "sha1": "282a23b83310c1e56b46c6e7362dad6a1f448ca0",
+  "size": 821374,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.9.jar"
+ },
+ "a1.0.10": {
+  "status": 200,
+  "sha1": "f3ce3c8dade481981114ac0a59fe0b554504cd9a",
+  "size": 828710,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.10.jar"
+ },
+ "a1.0.12": {
+  "status": 200,
+  "sha1": "7e66f054416d2a103417abab6fe1f426c9551e0e",
+  "size": 837694,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.12.jar"
+ },
+ "a1.0.14-1603": {
+  "status": 200,
+  "sha1": "439be76e595fa0850636bd2a2ba991b30c651c7f",
+  "size": 852817,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.14-1603.jar"
+ },
+ "a1.0.13": {
+  "status": 200,
+  "sha1": "3ed66eb6ab40d3b71235c7fc1064575821ce1830",
+  "size": 843350,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.13.jar"
+ },
+ "a1.0.14-1659": {
+  "status": 200,
+  "sha1": "5f2965a915fa9f040e6f908cf64e1ee5ba1db44e",
+  "size": 852834,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.14-1659.jar"
+ },
+ "a1.0.16_01": {
+  "status": 200,
+  "sha1": "dafa923dfc1034c995380ff958dc4e3745001998",
+  "size": 860314,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.16_01.jar"
+ },
+ "a1.0.13_01-1038": {
+  "status": 200,
+  "sha1": "bb680bcaa6334c73d10bba7c7a29b4c112d4cdce",
+  "size": 843401,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.13_01-1038.jar"
+ },
+ "a1.0.16_02": {
+  "status": 200,
+  "sha1": "b45ada7f4f421298be217e805d2ccd41e3421c6a",
+  "size": 860260,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.16_02.jar"
+ },
+ "a1.0.13_01-1444": {
+  "status": 200,
+  "sha1": "7d6efcd302b730c834a9d8040584bf71a7f97d02",
+  "size": 843414,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.13_01-1444.jar"
+ },
+ "a1.0.17_03": {
+  "status": 200,
+  "sha1": "d0bfecc9966d6106b304dd219cf73f5e6670203b",
+  "size": 867329,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.0.17_03.jar"
+ },
+ "a1.1.0-101847": {
+  "status": 200,
+  "sha1": "ea8db151ce4d1b2d4c60beb6ebc0abb65e8d7444",
+  "size": 872811,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.1.0-101847.jar"
+ },
+ "a1.1.1": {
+  "status": 200,
+  "sha1": "6a7c34f0cfc8607fa6ecf171df33a316ab927ced",
+  "size": 897098,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.1.1.jar"
+ },
+ "a1.2.3_05": {
+  "status": 200,
+  "sha1": "cce2759614f05c7dd46670a536c006056b779a8f",
+  "size": 1104176,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.2.3_05.jar"
+ },
+ "a1.2.3_01-0956": {
+  "status": 200,
+  "sha1": "63b19d725f041910d3adf7c9bbbc5f0e433e2b40",
+  "size": 1101133,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.2.3_01-0956.jar"
+ },
+ "a1.1.0-131933": {
+  "status": 200,
+  "sha1": "66e8319d9b34662cdaf985ec3c1e0e926fcad46e",
+  "size": 873031,
+  "url": "https://vault.omniarchive.uk/archive/java/client-alpha/a1.1.0-131933.jar"
+ },
+ "b1.1-1255": {
+  "status": 200,
+  "sha1": "e6499cd774ebc3f0b633d6fdd8c5a84149ad0aad",
+  "size": 1129359,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.1/b1.1-1255.jar"
+ },
+ "b1.2_02": {
+  "status": 200,
+  "sha1": "551be32655e81a410d81e76259502dde83ebe525",
+  "size": 1182073,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.2/b1.2_02.jar"
+ },
+ "a1.2.0": {
+  "status": 404,
+  "sha1": null,
+  "size": null,
+  "url": null
+ },
+ "b1.1-1245": {
+  "status": 200,
+  "sha1": "366af727742cff91e37af5cb3155927dfe44fc66",
+  "size": 1129358,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.1/b1.1-1245.jar"
+ },
+ "b1.6-test_build_3": {
+  "status": 404,
+  "sha1": null,
+  "size": null,
+  "url": null
+ },
+ "b1.3-1733": {
+  "status": 200,
+  "sha1": "4d035afafb03b8ed7dc3861fca054f44bb79cd6f",
+  "size": 1250427,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.3/b1.3-1733.jar"
+ },
+ "b1.3-pcgamer_demo": {
+  "status": 404,
+  "sha1": null,
+  "size": null,
+  "url": null
+ },
+ "b1.7_01": {
+  "status": 200,
+  "sha1": "b0f67f3105e32b1a905d934f1e56117ef45d7148",
+  "size": 1464960,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.7/b1.7_01.jar"
+ },
+ "b1.3-1713": {
+  "status": 200,
+  "sha1": "a0f70bcb29666cd4d43a7782bd03ee187772093c",
+  "size": 1250510,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.3/b1.3-1713.jar"
+ },
+ "b1.8-pre1-091357": {
+  "status": 200,
+  "sha1": "6789c69ede3aedf83b800c76bea56855d38a0afc",
+  "size": 1893151,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.8/pre/b1.8-pre1-091357.jar"
+ },
+ "b1.4-1507": {
+  "status": 200,
+  "sha1": "9a6dca2dde3291320aaef0d80146b5a8a218f074",
+  "size": 1309336,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.4/b1.4-1507.jar"
+ },
+ "b1.2_02-dev-20110517": {
+  "status": 200,
+  "sha1": "a9b9522e7b4c1738209694e0546cb9f980401804",
+  "size": 1504433,
+  "url": "https://vault.omniarchive.uk/archive/java/misc/b1.2_02-20110517.jar"
+ },
+ "b1.8-pre2-121559": {
+  "status": 200,
+  "sha1": "c58de2b57cd35e84724017cc06ec7391a35654d4",
+  "size": 1896840,
+  "url": "http://files.betacraft.uk/launcher/assets/versions/b1.8-pre2-121559.jar"
+ },
+ "b1.8-pre2-131225": {
+  "status": 200,
+  "sha1": "44191f2895bf1e064269c9279778f2e3e9c3c9c7",
+  "size": 1897780,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.8/pre/b1.8-pre2.jar"
+ },
+ "b1.9-pre": {
+  "status": 200,
+  "sha1": "fdeef0129af130aa00702e53c37c5c4029b7d50e",
+  "size": 1966908,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.9/pre/b1.9-pre1.jar"
+ },
+ "b1.9-pre3-1402": {
+  "status": 200,
+  "sha1": "5b7fe76a602b7511c97740e36dc25040ccb6e76b",
+  "size": 2087104,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.9/pre/b1.9-pre3-1402.jar"
+ },
+ "b1.9-pre4-1415": {
+  "status": 200,
+  "sha1": "17a51d97f30dbe83d182a294aee4702ff7796c68",
+  "size": 2147107,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.9/pre/b1.9-pre4-1415.jar"
+ },
+ "b1.9-pre2": {
+  "status": 200,
+  "sha1": "b0d40cf43b625631af65e2a645c34b533251da0e",
+  "size": 1988123,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.9/pre/b1.9-pre2.jar"
+ },
+ "b1.9-pre3-1350": {
+  "status": 200,
+  "sha1": "21d02c8bbf3bc35e7dc7909808147f8a01126811",
+  "size": 2087212,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.9/pre/b1.9-pre3-1350.jar"
+ },
+ "b1.9-pre4-1434": {
+  "status": 404,
+  "sha1": null,
+  "size": null,
+  "url": null
+ },
+ "b1.9-pre6": {
+  "status": 200,
+  "sha1": "f0983e65cd1c0768b0d1fec471ce4f69173b8126",
+  "size": 2239270,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.9/pre/b1.9-pre6.jar"
+ },
+ "1.0.0-rc2-1633": {
+  "status": 200,
+  "sha1": "9e04e60eef3fb4657b406dcb3ad5e3a675ecf6af",
+  "size": 2242191,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.0.0/pre/1.0.0-rc2-1633.jar"
+ },
+ "1.0.0-rc1": {
+  "status": 200,
+  "sha1": "4df7880d26414b400640f0b8e54344df2b66c51a",
+  "size": 2242107,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.0.0/pre/1.0.0-rc1.jar"
+ },
+ "b1.9-pre5": {
+  "status": 200,
+  "sha1": "e109b297d2c4ee7a0bd6aed72f38f7e3185654cf",
+  "size": 2211261,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.9/pre/b1.9-pre5.jar"
+ },
+ "b1.8-pre1-081459": {
+  "status": 200,
+  "sha1": "81fe0f9ec4b1d9f861482e4bad2a076dd4ed3e44",
+  "size": 1890166,
+  "url": "https://vault.omniarchive.uk/archive/java/client-beta/b1.8/pre/b1.8-pre1-081459.jar"
+ },
+ "1.0.0-rc2-1656": {
+  "status": 200,
+  "sha1": "6e54fbe19b7797f3e3a2cb9feb5da41a40926db8",
+  "size": 2242211,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.0.0/pre/1.0.0-rc2-1656.jar"
+ },
+ "1.0.0-rc2-1649": {
+  "status": 200,
+  "sha1": "6a6b67d34149afc47cf9608b3967582639097df9",
+  "size": 2242209,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.0.0/pre/1.0.0-rc2-1649.jar"
+ },
+ "11w47a": {
+  "status": 200,
+  "sha1": "4e327918708d22e7443fbadefb9831ca04af4b90",
+  "size": 2242242,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.1/pre/11w47a.jar"
+ },
+ "1.0.0-tominecon": {
+  "status": 200,
+  "sha1": "9ae183bbdf659ac7186fcb25510e1eb9be70e8d8",
+  "size": 2362834,
+  "url": "https://vault.omniarchive.uk/archive/java/misc/1.0.0-tominecon.jar"
+ },
+ "11w49a": {
+  "status": 200,
+  "sha1": "6f92a726e6b8b64f66c7e4d236f983c278d5af54",
+  "size": 3510866,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.1/pre/11w49a.jar"
+ },
+ "12w05a-1454": {
+  "status": 404,
+  "sha1": null,
+  "size": null,
+  "url": null
+ },
+ "12w03a": {
+  "status": 200,
+  "sha1": "e581c7c9dd57cbf73f72b833be5eff6109187df0",
+  "size": 3875210,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.2/pre/12w03a.jar"
+ },
+ "12w04a": {
+  "status": 200,
+  "sha1": "4911c473e856ec8102b8419eb36d0f54dad029a0",
+  "size": 3911974,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.2/pre/12w04a.jar"
+ },
+ "11w48a": {
+  "status": 200,
+  "sha1": "fede770abe88a19e844d99dda611a7d18184155a",
+  "size": 2242604,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.1/pre/11w48a.jar"
+ },
+ "12w01a": {
+  "status": 200,
+  "sha1": "653a9cf55884b6bc4dcf3c574331e04bd5ad1032",
+  "size": 3839447,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.1/pre/12w01a.jar"
+ },
+ "11w50a": {
+  "status": 200,
+  "sha1": "f4981ba0fee00a16d8dc9ec87bf2c4fdb51e4b7c",
+  "size": 3509701,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.1/pre/11w50a.jar"
+ },
+ "12w05a-1542": {
+  "status": 404,
+  "sha1": null,
+  "size": null,
+  "url": null
+ },
+ "12w07a": {
+  "status": 200,
+  "sha1": "e7ad115b29612b893972f0817030d993bc56fb7e",
+  "size": 3956252,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.2/pre/12w07a.jar"
+ },
+ "12w06a": {
+  "status": 200,
+  "sha1": "a8403c0d4c0cdb65722d864d9cf42663b8aab08b",
+  "size": 3934973,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.2/pre/12w06a.jar"
+ },
+ "12w08a": {
+  "status": 200,
+  "sha1": "db2fcfdd23526b0f381ef2f3f2fd049d36227230",
+  "size": 3981486,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.2/pre/12w08a.jar"
+ },
+ "12w07b": {
+  "status": 200,
+  "sha1": "0eea35d588fc2cee5d397472aa3565f48c220217",
+  "size": 3956323,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.2/pre/12w07b.jar"
+ },
+ "12w17a-1424": {
+  "status": 200,
+  "sha1": "17d41f8a07e054040ba34e523593bdea7f0fb6ba",
+  "size": 4114768,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w17a.jar"
+ },
+ "1.2-pre": {
+  "status": 200,
+  "sha1": "a2064011425a5e5befd9dee5eeb4f968ddf5ac77",
+  "size": 3988919,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.2/pre/1.2-pre.jar"
+ },
+ "12w15a": {
+  "status": 200,
+  "sha1": "c02a4a6ff3fb8079673c824d17bc8e579b5e4b77",
+  "size": 4038688,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w15a.jar"
+ },
+ "12w22a": {
+  "status": 200,
+  "sha1": "3631a714cb465d39f5cb5c18aa23abf38031b359",
+  "size": 4542344,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w22a.jar"
+ },
+ "12w05b": {
+  "status": 200,
+  "sha1": "75fbc4a39a244d0f1eb842ff8385e992e2b47dd5",
+  "size": 3931694,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.2/pre/12w05b.jar"
+ },
+ "12w23a": {
+  "status": 200,
+  "sha1": "4a5a8e3349ea2e9d67fa4dde6ec68d385bff46f0",
+  "size": 4543912,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w23a.jar"
+ },
+ "12w16a": {
+  "status": 200,
+  "sha1": "6b0a9fe3ac275f79ac6d259f4279752274ec05f8",
+  "size": 4080437,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w16a.jar"
+ },
+ "12w25a": {
+  "status": 200,
+  "sha1": "eddf53994e40ecc44f582d4b47b9a441844909b6",
+  "size": 4556548,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w25a.jar"
+ },
+ "12w23b": {
+  "status": 200,
+  "sha1": "e107667bcbb4443afc160a7eeb8f347acc9826f8",
+  "size": 4543928,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w23b.jar"
+ },
+ "12w24a": {
+  "status": 200,
+  "sha1": "e479c425ffe6ca3512d97ad0e02a8cd85356bf83",
+  "size": 4540049,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w24a.jar"
+ },
+ "12w26a": {
+  "status": 200,
+  "sha1": "2d1e782a4c4435fe921027ae464a272945cca925",
+  "size": 4573075,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w26a.jar"
+ },
+ "12w30a": {
+  "status": 200,
+  "sha1": "368215d7fd38ee3e829725e11b3f193d45801128",
+  "size": 4584574,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w30a.jar"
+ },
+ "12w21b": {
+  "status": 200,
+  "sha1": "84437ded4839b29d34f83e9f3bab07cc48980faf",
+  "size": 4499708,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w21b.jar"
+ },
+ "12w32a-1533": {
+  "status": 404,
+  "sha1": null,
+  "size": null,
+  "url": null
+ },
+ "12w30b": {
+  "status": 200,
+  "sha1": "9d1e450cdb300ec426b50762e031796a8349aa1c",
+  "size": 4584593,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w30b.jar"
+ },
+ "12w34a": {
+  "status": 200,
+  "sha1": "41769085c020f4651b5b5dd50a6f83be2b000b29",
+  "size": 4676139,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w34a.jar"
+ },
+ "12w36a": {
+  "status": 200,
+  "sha1": "914bd89686c4621da327d50375a1edbdd9c177da",
+  "size": 4682004,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w36a.jar"
+ },
+ "12w27a": {
+  "status": 200,
+  "sha1": "5e69b80f9c757bdc8275c1f6ce7e71820fe6d79a",
+  "size": 4584956,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w27a.jar"
+ },
+ "12w37a": {
+  "status": 200,
+  "sha1": "50ea0bac2c91b13c0881bbf99aad66a046533781",
+  "size": 4727781,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w37a.jar"
+ },
+ "12w30d": {
+  "status": 200,
+  "sha1": "a5e7508de2d3993cb5222d8e4f8415226745d6ff",
+  "size": 4585459,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w30d.jar"
+ },
+ "12w30c": {
+  "status": 200,
+  "sha1": "92817a0c3f3c913ad68bdb082ac1f147db986282",
+  "size": 4584617,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w30c.jar"
+ },
+ "12w38a": {
+  "status": 200,
+  "sha1": "69e5a531fa615eb870345feb25f26126fe95586b",
+  "size": 4752649,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w38a.jar"
+ },
+ "12w34b": {
+  "status": 200,
+  "sha1": "5fb51efc8f07ea57ffc2a02a7dac8a2835651b61",
+  "size": 4682004,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w34b.jar"
+ },
+ "12w30e": {
+  "status": 200,
+  "sha1": "1a37562cda14028dae15b331bfd36108e617a477",
+  "size": 4585506,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.3/pre/12w30e.jar"
+ },
+ "12w38b": {
+  "status": 200,
+  "sha1": "867505cb4934016bf46cb8c7833ef0eaef8d39d9",
+  "size": 4767044,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w38b.jar"
+ },
+ "12w39b": {
+  "status": 200,
+  "sha1": "620d02bfd74204462a810874f83929d0b8b0b936",
+  "size": 4766448,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w39b.jar"
+ },
+ "12w40b": {
+  "status": 200,
+  "sha1": "1612e0fa6062f764844c5a71ff89660c311f38ae",
+  "size": 4884732,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w40b.jar"
+ },
+ "12w41a": {
+  "status": 200,
+  "sha1": "7327bcd4da0d194565d6ee732b1fa48e8b14b347",
+  "size": 4900512,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w41a.jar"
+ },
+ "12w40a": {
+  "status": 200,
+  "sha1": "434652551e93fdfb4de30cbe64310037777f7eff",
+  "size": 4884173,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w40a.jar"
+ },
+ "12w42b": {
+  "status": 200,
+  "sha1": "74024eab7588bd33dd53baa756fd4deb92557b0a",
+  "size": 4921744,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w42b.jar"
+ },
+ "12w42a": {
+  "status": 200,
+  "sha1": "0b10f7afbd54392b387a23c34547cb0f30d48998",
+  "size": 4919860,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w42a.jar"
+ },
+ "12w41b": {
+  "status": 200,
+  "sha1": "d73a5b6919d10689811c11d1c3debcd817050039",
+  "size": 4900976,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w41b.jar"
+ },
+ "12w39a-1243": {
+  "status": 200,
+  "sha1": "65247c02036156b9f34c17f7d8bb053641afd0e7",
+  "size": 4768937,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w39a-1243.jar"
+ },
+ "12w50a": {
+  "status": 200,
+  "sha1": "96a6427720aef608a594ed1e0291e77cba398155",
+  "size": 5004175,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w50a.jar"
+ },
+ "12w49a": {
+  "status": 200,
+  "sha1": "a5a4cf65cf89207eb6ad7371c9237973865eba81",
+  "size": 4990865,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w49a.jar"
+ },
+ "1.4.6-pre-1428": {
+  "status": 200,
+  "sha1": "eb0bf46c454a581ee1afe17d4b6c092eb5795d9c",
+  "size": 5005686,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/1.4.6-pre-1428.jar"
+ },
+ "12w50b": {
+  "status": 200,
+  "sha1": "73dc6efe46fef478cc5ed123e711872450e193fd",
+  "size": 5005360,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/12w50b.jar"
+ },
+ "13w02a-101431": {
+  "status": 404,
+  "sha1": null,
+  "size": null,
+  "url": null
+ },
+ "1.4.6-pre-1521": {
+  "status": 200,
+  "sha1": "aca9cd5ec064066e843dc17b7b75d721ad10a482",
+  "size": 5005689,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/1.4.6-pre-1521.jar"
+ },
+ "13w01a": {
+  "status": 200,
+  "sha1": "e3256fe44cd7c6a1bf45570337e634b030589878",
+  "size": 5033591,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w01a.jar"
+ },
+ "13w02a-110047": {
+  "status": 404,
+  "sha1": null,
+  "size": null,
+  "url": null
+ },
+ "1.4.5-pre-160924": {
+  "status": 200,
+  "sha1": "e4d783004a34d970bb8ffcf18ae696b5ce6da1d4",
+  "size": 4968042,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.4/pre/1.4.5-pre-160924.jar"
+ },
+ "13w01b": {
+  "status": 200,
+  "sha1": "87f9f88eb3dcc80dcf818e44af774ab7ff63eb66",
+  "size": 5035543,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w01b.jar"
+ },
+ "13w03a-1613": {
+  "status": 200,
+  "sha1": "1be6ccb2cb2078a9593be2b7027db00ad6f58ee6",
+  "size": 6401652,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w03a-1613.jar"
+ },
+ "13w04a-281033": {
+  "status": 404,
+  "sha1": null,
+  "size": null,
+  "url": null
+ },
+ "13w02b": {
+  "status": 200,
+  "sha1": "9289953c82ce69ec3d2e59a6044a9c900a99478f",
+  "size": 5363159,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w02b.jar"
+ },
+ "13w03a-1647": {
+  "status": 200,
+  "sha1": "6a2d3ffa88b7f5e0949f041193c6525d1c4cc22e",
+  "size": 6401672,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w03a-1647.jar"
+ },
+ "13w05a-1504": {
+  "status": 200,
+  "sha1": "5a74f0e56e0be1313d730fe0e9339b0eac858589",
+  "size": 6442310,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w05a-1504.jar"
+ },
+ "13w05a-1538": {
+  "status": 200,
+  "sha1": "7808f090cb92afc8084545dd2ea305773bbd5e6e",
+  "size": 6442319,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w05a-1538.jar"
+ },
+ "13w06a-1559": {
+  "status": 200,
+  "sha1": "029481764346e49664a4534d0a31f0b36e8496e8",
+  "size": 6445891,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w06a-1559.jar"
+ },
+ "13w07a": {
+  "status": 200,
+  "sha1": "61f7dad52c34838be7a1e7d37a2370ac847ab87a",
+  "size": 6510193,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w07a.jar"
+ },
+ "13w04a-241349": {
+  "status": 404,
+  "sha1": null,
+  "size": null,
+  "url": null
+ },
+ "13w06a-1636": {
+  "status": 200,
+  "sha1": "da409ce9f9c910c08cc729aadc6f592b8ff813cb",
+  "size": 6445893,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w06a-1636.jar"
+ },
+ "13w05b": {
+  "status": 200,
+  "sha1": "72074d7cb843229292f71ae917dcefbc0f01461d",
+  "size": 6442459,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w05b.jar"
+ },
+ "13w09a": {
+  "status": 200,
+  "sha1": "9ac49c55ca76eedfc985fa245dd0682e08b34982",
+  "size": 5574252,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w09a.jar"
+ },
+ "13w09b": {
+  "status": 200,
+  "sha1": "635161d84725b1988f814c890fe5841ad99121e1",
+  "size": 5578604,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w09b.jar"
+ },
+ "13w10b": {
+  "status": 200,
+  "sha1": "21e35ffe1772d1cf89aea653c7a883acb54b13a3",
+  "size": 5555235,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w10b.jar"
+ },
+ "13w10a": {
+  "status": 200,
+  "sha1": "9162bca3ba8a77da2cd26cda1e46ca89a44bac4a",
+  "size": 5534991,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w10a.jar"
+ },
+ "1.5-pre-121034": {
+  "status": 404,
+  "sha1": null,
+  "size": null,
+  "url": null
+ },
+ "1.5-pre-071309": {
+  "status": 200,
+  "sha1": "aa3ad841108d10b92a200206d6c89af824d6feb3",
+  "size": 5555012,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/1.5-pre-071309.jar"
+ },
+ "13w09c": {
+  "status": 200,
+  "sha1": "1367ef1410c2ce7ac0f1c58727aa4883c8677469",
+  "size": 5533426,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w09c.jar"
+ },
+ "13w12~-1439": {
+  "status": 200,
+  "sha1": "66d6c6b5205ae1e8f0ad3eb78ccf66500f39c0c7",
+  "size": 5561634,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w12~-1439.jar"
+ },
+ "13w11a": {
+  "status": 200,
+  "sha1": "bec6c96bc4413ea3092428aba93d7425fe6a4ea9",
+  "size": 5556608,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/13w11a.jar"
+ },
+ "1.5.1-pre-191519": {
+  "status": 200,
+  "sha1": "051b1a551ed4276acabb0e0d372aca958193906d",
+  "size": 5561274,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/1.5.1-pre-191519.jar"
+ },
+ "2.0-preview": {
+  "status": 200,
+  "sha1": "55a8b15c11846eb11dfe5b2e9c776998d539b3f0",
+  "size": 5604736,
+  "url": "https://vault.omniarchive.uk/archive/java/client-april-fools/2.0-preview.jar"
+ },
+ "2.0-red": {
+  "status": 200,
+  "sha1": "8da6087efaed9e2397d76e74dd558337cc47538f",
+  "size": 5570878,
+  "url": "https://vault.omniarchive.uk/archive/java/client-april-fools/2.0-red.jar"
+ },
+ "2.0-blue": {
+  "status": 200,
+  "sha1": "a9add3b4aca10f190fec4dd460ccb4f0f9115d5f",
+  "size": 5614735,
+  "url": "https://vault.omniarchive.uk/archive/java/client-april-fools/2.0-blue.jar"
+ },
+ "2.0-purple": {
+  "status": 200,
+  "sha1": "ab9e35004d8dfa8f87419876cd9e0c0df9d2d949",
+  "size": 5616654,
+  "url": "https://vault.omniarchive.uk/archive/java/client-april-fools/2.0-purple.jar"
+ },
+ "1.5.2-pre-250903": {
+  "status": 200,
+  "sha1": "ca3b2e326f463a55895e5bbe993c64d6d4149dd2",
+  "size": 5564656,
+  "url": "https://vault.omniarchive.uk/archive/java/client-release/1.5/pre/1.5.2-pre-250903.jar"
+ }
+}

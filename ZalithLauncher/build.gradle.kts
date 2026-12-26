@@ -15,10 +15,10 @@ plugins {
     id("com.google.devtools.ksp")
     id("kotlinx-serialization")
     id("kotlin-parcelize")
-    id("com.movtery.buildkeys")
+    id("com.movtery.buildkeys") // ★ 外部 jitpack 插件 ID（com.github.MovTery.BuildKeys），非本仓包面不可随迁
 }
 
-val zalithPackageName = "com.movtery.zalithlauncher"
+val zalithPackageName = "com.seashore.launcher"
 val launcherAPPName = project.findProperty("launcher_app_name") as? String ?: error("The \"launcher_app_name\" property is not set in gradle.properties.")
 val launcherName = project.findProperty("launcher_name") as? String ?: error("The \"launcher_name\" property is not set in gradle.properties.")
 val launcherShortName = project.findProperty("launcher_short_name") as? String ?: error("The \"launcher_short_name\" property is not set in gradle.properties.")
@@ -234,7 +234,7 @@ android {
 
     defaultConfig {
         applicationId = zalithPackageName
-        applicationIdSuffix = ".v2"
+        // ★ 品牌剥离：摘除上游 ".v2" 后缀（其为与 ZL1 并存而生，Seashore 无此约束）→ applicationId=com.seashore.launcher(.debug)
         minSdk = 26
         targetSdk = 34
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

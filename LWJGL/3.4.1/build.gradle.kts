@@ -74,7 +74,10 @@ tasks.jar {
 
     doLast {
         val excludedModulesFileList = excludedModules.flatMap { fileName ->
-            configurations["lwjglModules"].filter { it.name == fileName }
+            // ★Seashore C 路线：lwjgl-lwjglx.jar 原件不再原样拷贝，
+            // 由 lwjglxPatched 任务输出重打版（剔 Display*.class + 注入源码覆写编译版）
+            if (fileName == "lwjgl-lwjglx.jar") emptyList()
+            else configurations["lwjglModules"].filter { it.name == fileName }
         }
         copy {
             // Copy excluded modules to the lwjgl classes dir
@@ -84,6 +87,38 @@ tasks.jar {
     }
     outputs.files(excludedModules.map { path -> File(destinationDirectory.get().asFile, path) })
     exclude("net/java/openjdk/cacio/ctc/**")
+    // ★Seashore C 路线：Display/Keyboard/Mouse 覆写编译版不进 merged jar（与 LWJGL2 同类保持同 jar，见 lwjglxPatched）
+    exclude("org/lwjgl/opengl/Display.class", "org/lwjgl/opengl/Display\$*.class")
+    exclude("org/lwjgl/input/Keyboard.class", "org/lwjgl/input/Keyboard\$*.class")
+    exclude("org/lwjgl/input/Mouse.class", "org/lwjgl/input/Mouse\$*.class")
+    exclude("org/lwjgl/input/GLFWInputImplementation.class", "org/lwjgl/input/GLFWInputImplementation\$*.class")
+    finalizedBy("lwjglxPatched")
+}
+
+// ★Seashore C 路线（最小覆写，B 形态）：仓内源码级覆写 Display.java（钉 ZalithLauncher/lwjgl3
+// wip/rebase_3.4.1 + ★竞态修复C 补丁），编译后注入重打的 lwjgl-lwjglx.jar 回写 assets。
+tasks.register<Jar>("lwjglxPatched") {
+    archiveFileName.set("lwjgl-lwjglx.jar")
+    destinationDirectory.set(file("$rootDir/ZalithLauncher/src/main/assets/app_runtime/lwjgl/${lwjglVersion}"))
+    from(zipTree(file("libs/$lwjglVersion/lwjgl-lwjglx.jar"))) {
+        exclude("org/lwjgl/opengl/Display.class", "org/lwjgl/opengl/Display\$*.class")
+        // ★Seashore：Keyboard/Mouse.create 放宽检查覆写（Applet 形态宿主窗口在即放行，c0.30 早期 classic 修复）
+        exclude("org/lwjgl/input/Keyboard.class", "org/lwjgl/input/Keyboard\$*.class")
+        exclude("org/lwjgl/input/Mouse.class", "org/lwjgl/input/Mouse\$*.class")
+        exclude("org/lwjgl/input/GLFWInputImplementation.class", "org/lwjgl/input/GLFWInputImplementation\$*.class")
+        // ★Seashore：Project 仓内覆写（与基础 jar 保持同步）
+        exclude("org/lwjgl/util/glu/Project.class", "org/lwjgl/util/glu/Project\$*.class")
+        exclude("META-INF/MANIFEST.MF")
+    }
+    from(tasks.named("compileJava")) {
+        include("org/lwjgl/opengl/Display.class", "org/lwjgl/opengl/Display\$*.class")
+        include("org/lwjgl/input/Keyboard.class", "org/lwjgl/input/Keyboard\$*.class")
+        include("org/lwjgl/input/Mouse.class", "org/lwjgl/input/Mouse\$*.class")
+        include("org/lwjgl/input/GLFWInputImplementation.class", "org/lwjgl/input/GLFWInputImplementation\$*.class")
+        include("org/lwjgl/util/glu/Project.class", "org/lwjgl/util/glu/Project\$*.class")
+    }
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
 }
 
 java {
