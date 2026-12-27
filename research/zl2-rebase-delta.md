@@ -562,12 +562,12 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
   - 跳跃：SPACE(57) 或 LBRACKET(219)（同 Player 锚）；**无飞行/潜行/疾跑**（canLock=false 依据）；
   - 存档：ENTER(28) 四版全有（pc-132011 `RubyDung.java` L239-242 等）；回生：R(19)=resetPos 四版全有；
   - 纹理选择（=唯一切换入口，§10 带内注吻合）：pc-152252 `RubyDung.java` L158-169 数字键 **1-4**（码 2/3/4/5→纹理 1/3/4/5）；pc-161148 L161-175 **+6**（码 7→纹理 6）；pc-132011/132128 无（固定 tile 1）——带并集=**1/2/3/4/6**，前二版为死键（可接受，带布局取并集）；
-  - 鼠标：四版一致 **左键(0)=放置、右键(1)=破坏**（与现代相反，按钮语义标签按此定）；
+  - 鼠标：**左键(0)=放置、右键(1)=破坏**（四版一致，与现代相反）；**★断代修正（2026-12-27 用户指认+复核）**：该语义**仅 pc- 四版独有**——c0.0.11a 起模型翻转：左键=执行当前 `editMode`（0=破坏/1=放置，`handleMouseClick` L257-298），右键=**切换破坏/放置模式**（L311-312），未抓取态首击=grabMouse（L304-305）；editMode 制贯穿 0.0.12a_03 L284/357、0.0.13a_03 L335/408、0.0.20a_01、0.30 L1541/1546。→ 布局鼠标键标签最终定为 **FCL/ZL2 符号 ×/○/■（中性，不做功能文字）**使全带通用（用户拍板：鼠标键位从不需要动或改接线），语义差异写入布局 description；
   - **不存在面**：聊天 T/背包 E/F3/F5 雨/TAB/Shift——均不入布局；G(34) 生僵尸=调试键，按 §10 剔除口径不入；无聊天→IME 按钮亦不放。
   - **★ESC 警示（用户指认+源码复核，2026-12-27）**：pre-classic **ESC=纯退出游戏**——主循环 `run()` 每帧 `Keyboard.isKeyDown(1)→return` 直接终止（pc-161148 `RubyDung.java` L121/L139；pc-132128 L105/L123 同型；早前「载图跳过」读法作废）。无暂停菜单可退，**布局绝不放 ESC 键**（误触=闪退且丢未存档进度），退出统一走 ≡ 菜单。**启动器侧既有 ESC 注入路盘点（本带全等同杀进程，批 I 后续须逐路裁决）**：①系统返回键——菜单球显示态 back→ESC 注入（GameScreen L881-892；菜单球隐藏态=back 开菜单，安全）；②物理/虚拟键盘 KEYCODE_BACK→GLFW_ESCAPE 映射（EfficientAndroidLWJGLKeycode L52/L135）；③手柄 B/Start 默认映射含 ESC（GamepadMap L48/L57——本带接手柄即一按退游戏）；④虚拟键盘面板 Esc 键（Keyboard L91，用户主动按，语义上=桌面等效，可留）。真机冒烟先验 ①② 实际行为（返回键退游戏后进程收尾/launcher 回场是否干净）。
 - **位置参照**：ZL2 默认（=我方 `default_layout.json`）右簇 PRI/SEC(7614/8690×5480)+跳(8690×7080)、摇杆(1121×7953, size 3417)、顶行 2289×1100 簇、GUI(10000,0)；FCL 默认=`FCL/src/main/assets/controllers/00000000.json`（0–1000 系：顶行工具排 Esc/F3/T/Input/Enter/BackSp y=0、右侧动作簇、左下方向件）——两参照的「顶行功能排+右侧动作簇+左下移动件」骨架一致，本布局从之。
-- **产出**：`ZalithLauncher/src/main/assets/pre_classic_layout.json`（editorVersion 12）：gui 层（GUI 切层球）+ func 层（Save=ENTER、R 回生顶行；数字 1/2/3/4/6 第二行左上显眼位）+ act 层（放置/穿透、破坏/穿透、跳跃）+ move 层（摇杆 WASD、canLock=false）。分发接线：`ControlManager.unpackBundledControls`（`bundledLayouts` 清单，`checkDefaultAndRefresh` 缺文件补发，overwrite=false 不覆盖用户编辑）；按版本选用走现成 VersionConfigScreen 布局绑定。**按带自动切换（bandTags，§10 施工面②）未做**——当前为手动选用预设。
-- **状态**：编译绿；APK+布局已推真机（control_layouts/pre_classic_layout.json），待 pc-161148 实跑冒烟（左放右破/数字换纹理/ENTER 存档/R 回生/摇杆移动）。
+- **产出**：`ZalithLauncher/src/main/assets/pre_classic_layout.json`（editorVersion 12）：gui 层（GUI 切层球）+ func 层（顶行 Save=ENTER/R 回生，`start`/`end` 拼接式外侧全圆中缝直线；数字 1/2/3/4/6 改**底部居中一排** 1500 正方形 `rounded`——用户判顶行版撕裂后改案，仍合「显眼位」注）+ act 层（FCL 斜列：○(右键)上悬、×(左键)+■(跳跃)并排在下，位置与 ZL2 默认簇大体平齐；**标签用 FCL/ZL2 符号 ×/○/■ 不做功能文字**——鼠标键位全带接线不变，语义按版本翻转（pc- 左放右破 / c0.0.11a+ 左执行右切换）写进布局 description 而非按钮）+ move 层（摇杆 WASD、canLock=false）。分发接线：`ControlManager.unpackBundledControls`（`bundledLayouts` 清单，`checkDefaultAndRefresh` 缺文件补发，overwrite=false 不覆盖用户编辑）；按版本选用走现成 VersionConfigScreen 布局绑定。**按带自动切换（bandTags，§10 施工面②）未做**——当前为手动选用预设。
+- **状态**：布局编辑器多轮观感校验收口（顶行拼接/数字簇下移/FCL 斜列/符号标签），APK+布局已推 AVD+真机；待 pc-161148 实跑冒烟（数字换纹理/ENTER 存档/R 回生/摇杆移动/×○ 语义按版）。
 
 ## 11. 版本带欠账盘查：2.8.2 → 2.9.3（2026-12-24 立案）
 
