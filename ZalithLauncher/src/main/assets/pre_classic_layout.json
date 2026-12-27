@@ -89,7 +89,7 @@
             "normalButtons": [
                 {
                     "text": {
-                        "default": "Esc",
+                        "default": "Enter",
                         "matchQueue": []
                     },
                     "uuid": "a1c0011a010200000001",
