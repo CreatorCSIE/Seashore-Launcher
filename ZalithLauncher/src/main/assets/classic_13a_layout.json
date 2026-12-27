@@ -323,7 +323,7 @@
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
-                    "buttonStyle": "ea3ab7bc621f",
+                    "buttonStyle": "43f4fb63f80a",
                     "visibilityType": "always",
                     "clickEvents": [
                         {
@@ -354,7 +354,7 @@
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
-                    "buttonStyle": "cac8c754ffa0",
+                    "buttonStyle": "a5824dc0029d",
                     "visibilityType": "always",
                     "clickEvents": [
                         {
