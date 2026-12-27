@@ -555,6 +555,19 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 
 **施工面（挂账，开工各待用户令；2026-12-26 按上方修正改写）**：① 提取脚本 + JSON schema 原型（0.30/0618/a1.0.5/b1.7.3 四棵树验证；产出须逐行复现键位年代表，F11 类剔除、鼠标伪码单列）；② **默认布局现代化：单布局+带增量层**（基座层全带常驻，增量层挂 `bandTags` 按带激活；替代原「分带 4 套模板」与更早的「单布局+可用集隐藏」两版）；③ 布局文件 action ID 审计/迁移；④ `VisibilityType` 扩 IN_MP/IN_SP + 启动初值注入 + MP 层手动开关（② 钩子与 ③ 轮询缓议，随带模板落地后再排）。与批 H（实体键鼠）同域不同面，互不阻塞。
 
+**批 I 初步（2026-12-27）：pre-0.0.11a 键位布局落地**：
+
+- **键位取证（`minecraft-verification-analysis` 四棵 pre-classic 可读树，LWJGL2 裸数字码）**：
+  - 移动：pc-132011 `Player.java` L65-79——**WASD(17/31/30/32) 与方向键(200/208/203/205) 双路**（pc-132128/152252/161148 同型，pc-161148 `Player.java` L24-39）→ 摇杆默认 `directionEvents`（WASD）直接可用；
+  - 跳跃：SPACE(57) 或 LBRACKET(219)（同 Player 锚）；**无飞行/潜行/疾跑**（canLock=false 依据）；
+  - 存档：ENTER(28) 四版全有（pc-132011 `RubyDung.java` L239-242 等）；回生：R(19)=resetPos 四版全有；
+  - 纹理选择（=唯一切换入口，§10 带内注吻合）：pc-152252 `RubyDung.java` L158-169 数字键 **1-4**（码 2/3/4/5→纹理 1/3/4/5）；pc-161148 L161-175 **+6**（码 7→纹理 6）；pc-132011/132128 无（固定 tile 1）——带并集=**1/2/3/4/6**，前二版为死键（可接受，带布局取并集）；
+  - 鼠标：四版一致 **左键(0)=放置、右键(1)=破坏**（与现代相反，按钮语义标签按此定）；
+  - **不存在面**：聊天 T/背包 E/ESC 暂停（ESC 仅载图跳过）/F3/F5 雨/TAB/Shift——均不入布局；G(34) 生僵尸=调试键，按 §10 剔除口径不入；无聊天→IME 按钮亦不放。
+- **位置参照**：ZL2 默认（=我方 `default_layout.json`）右簇 PRI/SEC(7614/8690×5480)+跳(8690×7080)、摇杆(1121×7953, size 3417)、顶行 2289×1100 簇、GUI(10000,0)；FCL 默认=`FCL/src/main/assets/controllers/00000000.json`（0–1000 系：顶行工具排 Esc/F3/T/Input/Enter/BackSp y=0、右侧动作簇、左下方向件）——两参照的「顶行功能排+右侧动作簇+左下移动件」骨架一致，本布局从之。
+- **产出**：`ZalithLauncher/src/main/assets/pre_classic_layout.json`（editorVersion 12）：gui 层（GUI 切层球）+ func 层（Save=ENTER、R 回生顶行；数字 1/2/3/4/6 第二行左上显眼位）+ act 层（放置/穿透、破坏/穿透、跳跃）+ move 层（摇杆 WASD、canLock=false）。分发接线：`ControlManager.unpackBundledControls`（`bundledLayouts` 清单，`checkDefaultAndRefresh` 缺文件补发，overwrite=false 不覆盖用户编辑）；按版本选用走现成 VersionConfigScreen 布局绑定。**按带自动切换（bandTags，§10 施工面②）未做**——当前为手动选用预设。
+- **状态**：编译绿；APK+布局已推真机（control_layouts/pre_classic_layout.json），待 pc-161148 实跑冒烟（左放右破/数字换纹理/ENTER 存档/R 回生/摇杆移动）。
+
 ## 11. 版本带欠账盘查：2.8.2 → 2.9.3（2026-12-24 立案）
 
 **背景**：种子迁入钉 **ZL2 2.8.2**（11-06 发布，`edfbb30`）；上游 5 周内连发 **2.9（11-29）/ 2.9.1（12-05）/ 2.9.2（12-06）/ 2.9.3（12-12）** 四档，compare 实数 **251 commits / 300+ 文件（API 截断，实际更多）**——本文全部差集研究口径停留在 2.8.2，已构成系统性欠账。batch5 轮仅装过 2.9.3 APK 当视觉参照，工程盘查未做。

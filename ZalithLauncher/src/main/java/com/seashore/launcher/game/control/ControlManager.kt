@@ -83,6 +83,8 @@ object ControlManager {
             if (files.isEmpty()) {
                 unpackDefaultControl(context)
             }
+            // ★批 I：内置版本带布局（如前经典键位），缺文件时补发（overwrite=false 不覆盖用户修改）
+            unpackBundledControls(context)
             refresh()
         }
     }
@@ -145,6 +147,28 @@ object ControlManager {
         }
 
         _selectedLayout.update { layout }
+    }
+
+    /**
+     * 内置的版本带布局文件名列表（assets 根目录）
+     */
+    private val bundledLayouts = listOf("pre_classic_layout.json")
+
+    /**
+     * 补发内置版本带布局：目标文件已存在时跳过，用户编辑不被覆盖
+     */
+    private suspend fun unpackBundledControls(context: Context) = withContext(Dispatchers.IO) {
+        bundledLayouts.forEach { name ->
+            runCatching {
+                context.copyAssetFile(
+                    fileName = name,
+                    output = File(PathManager.DIR_CONTROL_LAYOUTS, name),
+                    overwrite = false
+                )
+            }.onFailure { e ->
+                Logger.warning(TAG, "Failed to unpack bundled control layout: $name", e)
+            }
+        }
     }
 
     /**
