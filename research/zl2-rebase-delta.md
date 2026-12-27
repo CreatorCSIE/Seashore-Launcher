@@ -144,6 +144,7 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 - 合成版本 json：mainClass=AppletLauncher/Minecraft；库池 = 官方 b1.7.3 骨架**去 launchwrapper**，加 legacyfix jar 库条目（本地/直链 url，ZL2 libraries 下载面天然把 jar 送上 classpath，替代 Attic 手工双上）；minecraftArguments = `${auth_player_name} ${auth_session} --gameDir ${game_directory} --assetsDir ${game_assets}`（+合成期一次性判定的 `--appletClass`）。
 - JVM 参数面（ZL2 javaArguments 配置，转线一期验证）：`-javaagent:<lf.jar>=<gameDir>`、`-Dlf.assetsDir`、`-Dlf.version`、`-Dlf.deawt.disable`（默认）、`-Dlf.iconnoop`、`-Dlf.gl4esquad`、<b1.6 加 `-Djava.util.Arrays.useLegacyMergeSort=true`；addon 面 `-Dlf.addons=`（gamemodeswitch/quitgame/fullscreen 按形态选挂）。
 - 待验证：早期 indev 无 main 的 jar 探测（probeIndevEntry 等价物，放合成期）、classic 多人 proxy-args（betacraft.uk:11702）在 Android 网络面、ZL2 对本地库 url/文件协议的下载器兼容性。
+- **★批 F 收口记录（2026-12-27）**：① indev 无 main 探测——**随批 C 已闭**（烘焙期 appletClass 物化+AppletLauncher 不读 Main-Class，[AppletLauncher.java L19/L58]；本条此前系重复挂账，正式标注）。② proxyArgs——**死字段转正已施工**：LegacyInstall.buildProxyArgs 合成期注入 jvm 面（Attic launch.ts L301/L305 语义对齐）——host-only 补 `-Dhttp.proxyPort=11702`（烘焙表 284 条全 host-only=v1 缺陷形状，Attic info.ts L9-12 定罪）、无 proxyArgs 条目回落 DEFAULT 两件套、恒附 nonProxyHosts 白名单（textures.minecraft.net 走代理=404 皮肤缺失，Attic L96-101）；模板加 `__PROXY__` 占位+注释④；静态重放 JSON 合法+编译绿。**活体验收挂真机轮**（代理生效/登录不秒退/皮肤直连——即「Android 网络面」终判）。注意：**classic 多人联机（连服务器）另账**——Attic 做法=启动前询问连服，与本 proxyArgs HTTP 代理面无关，勿混销。③ 本地库 url/文件协议兼容——未动，挂批 F 余量。
 
 ### 8.5 ZL2 版本层实证（③ 复验，2026-12-19，zl2-poc 源码取证）
 

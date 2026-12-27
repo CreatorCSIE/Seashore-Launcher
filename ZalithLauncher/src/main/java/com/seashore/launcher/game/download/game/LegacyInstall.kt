@@ -36,6 +36,16 @@ private const val TAG = "LegacyInstall"
 private const val B16_COMPILE_MS = 1306400258000L
 
 /**
+ * ★Seashore 批 F 件 2：BC 代理非直通白名单（数据对齐 Attic launch.ts L101，★注偏离上游模板=我方数据化）。
+ * textures.minecraft.net 走 BC 代理返回 404（直连 200），皮肤主机必须直通；
+ * api/files.betacraft.uk、checkip 亦须绕代理。
+ */
+private const val NON_PROXY_HOSTS = "api.betacraft.uk|files.betacraft.uk|checkip.amazonaws.com|textures.minecraft.net"
+
+/** BC 代理监听端口（Attic info.ts L10-12 定罪：host-only 会落 :80 登录秒退，v1 遗留缺陷须补端口） */
+private const val BC_PROXY_PORT_ARG = "-Dhttp.proxyPort=11702"
+
+/**
  * ★Seashore 批 C：老版本安装通道合成器（案卷 §8.11-4）。
  * 模板 `assets/game/legacy_launch_template.json`（纯 legacyfix 变体）+ 烘焙表条目 →
  * 合成 `versions/<id>/<id>.json`，随后交给 [com.seashore.launcher.game.version.download.MinecraftDownloader]
@@ -86,6 +96,8 @@ object LegacyInstall {
         } else {
             ""
         }
+        // ★批 F 件 2：proxyArgs 消费（死字段转正，案卷 §8.4 残账收口）
+        val proxy = buildProxyArgs(entry.proxyArgs)
         // ★era 细分档（2026-12-26 修「装机版 alpha 以下全地狱岩」）：
         //   旧口径把 beta 以下全压 old_alpha，装机侧徽标失焦；现与下载页同源。
         val manifestType = LegacyArchive.manifestTypeFor(entry)
@@ -99,6 +111,7 @@ object LegacyInstall {
             .replace("__APPLET__", applet)
             .replace("__DEAWT__", deawtDisable)
             .replace("__MERGESORT__", mergeSort)
+            .replace("__PROXY__", proxy)
             .replace("__CLIENT_SHA1__", entry.jar.sha1.orEmpty())
             .replace("__CLIENT_SIZE__", (entry.jar.size ?: -1L).toString())
             .replace("__CLIENT_URL__", entry.jar.url)
@@ -125,5 +138,24 @@ object LegacyInstall {
         val date = entry.compileDate ?: entry.releaseDate
         if (date != null) return date < B16_COMPILE_MS
         return entry.era !in setOf("beta", "release")
+    }
+
+    /**
+     * ★批 F 件 2：合成 jvm 面代理参数串（Attic launch.ts L301/L305 语义对齐）。
+     * ① 烘焙表 284 条 proxyArgs 全为 host-only（v1 同款缺陷形状），缺端口补 11702；
+     * ② 无 proxyArgs 条目（custom 系）回落 Attic DEFAULT_PROXY_ARGS 两件套（info.ts L12）；
+     * ③ 恒附 nonProxyHosts 白名单（皮肤等主机直通）。
+     * 返回带 `,` 前导的 jvm 数组片段（对齐 __DEAWT__/__MERGESORT__ 形状）。
+     */
+    private fun buildProxyArgs(proxyArgs: List<String>?): String {
+        val args = proxyArgs?.filter { it.isNotBlank() }?.toMutableList() ?: mutableListOf()
+        if (args.none { it.startsWith("-Dhttp.proxyHost") }) {
+            args.add(0, "-Dhttp.proxyHost=betacraft.uk")
+        }
+        if (args.none { it.startsWith("-Dhttp.proxyPort") }) {
+            args += BC_PROXY_PORT_ARG
+        }
+        args += "-Dhttp.nonProxyHosts=$NON_PROXY_HOSTS"
+        return args.joinToString("") { ",\n      \"$it\"" }
     }
 }
