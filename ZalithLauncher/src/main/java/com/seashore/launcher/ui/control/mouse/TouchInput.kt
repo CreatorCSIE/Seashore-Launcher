@@ -29,6 +29,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -168,6 +169,7 @@ fun TouchpadLayout(
     requestFocusKey: Any? = null
 ) {
     val interactionSource = remember { MutableInteractionSource() }
+    val rootView = LocalView.current
 
     val composeFocusCount by SdlBridge.composeFocus.collectAsStateWithLifecycle()
 
@@ -481,7 +483,11 @@ fun TouchpadLayout(
             }
             .then(
                 Modifier.mouseEventModifier(
-                    disabled = requestPointerCapture,
+                    // ★②级降级链闸门（案卷 §9-1）：抓取真正生效才关常规路；
+                    // 请求了但未授予（AVD/不支持抓取设备）保留 hover 路，
+                    // 由 modifier 内部把绝对坐标差分转位移
+                    disabled = { requestPointerCapture && rootView.hasPointerCapture() },
+                    captureRequested = { requestPointerCapture },
                     inputChange = inputChange,
                     onMouse = onMouse,
                     onMouseMove = onMouseMove,
@@ -560,6 +566,8 @@ private fun SimpleMouseCapture(
             //触控板事件的 x/y 是手指在触控板表面的绝对坐标，不能直接当作位移；
             //未提供相对位移轴时，改用相邻两次位置的差值来计算位移
             var touchpadLastPos: Offset? = null
+            //绝对源误入抓取路时的坐标差分基准（抓取生效后理论罕见，判源修雷兜底）
+            var mouseCaptureLastPos: Offset? = null
             val twoFingerGesture = TouchpadTwoFingerGesture()
             //触摸流式触控板以 DOWN/UP 报告板面接触，接触期间视同左键按下
             var touchpadLeftPressed = false
@@ -658,9 +666,22 @@ private fun SimpleMouseCapture(
                                 }
                                 touchpadLastPos = Offset(event.x, event.y)
                             }
+                        } else if (relX != 0f || relY != 0f) {
+                            deltaX += relX
+                            deltaY += relY
+                        } else if (event.isFromSource(InputDevice.SOURCE_MOUSE_RELATIVE)) {
+                            //相对源的 x/y 即位移，合法直取
+                            deltaX += event.x
+                            deltaY += event.y
                         } else {
-                            deltaX += if (relX != 0f) relX else event.x
-                            deltaY += if (relY != 0f) relY else event.y
+                            //★判源修雷（案卷 §9-1）：旧码把绝对源 event.x 直接当位移=视角跳飞根因。
+                            //绝对源误入抓取路时改相邻坐标差分
+                            val pos = Offset(event.x, event.y)
+                            mouseCaptureLastPos?.let {
+                                deltaX += pos.x - it.x
+                                deltaY += pos.y - it.y
+                            }
+                            mouseCaptureLastPos = pos
                         }
 
                         val historySize = event.historySize
@@ -866,7 +887,8 @@ private class TouchpadTwoFingerGesture {
  * @param disabled 是否禁用
  */
 private fun Modifier.mouseEventModifier(
-    disabled: Boolean,
+    disabled: () -> Boolean,
+    captureRequested: () -> Boolean,
     inputChange: Array<out Any> = arrayOf(Unit),
     onMouse: () -> Unit = {},
     onMouseMove: (Offset) -> Unit = {},
@@ -888,9 +910,11 @@ private fun Modifier.mouseEventModifier(
         //位掩码存储鼠标按键按下状态
         mutableIntStateOf(0)
     }
+    //②级 hover 差分兜底的相邻坐标基准（仅抓取已请求未授予时使用）
+    var hoverLastPos by remember(*inputChange) { mutableStateOf<Offset?>(null) }
 
     pointerInteropFilter { event ->
-        if (currentDisabled) {
+        if (currentDisabled()) {
             return@pointerInteropFilter false
         }
 
@@ -926,10 +950,40 @@ private fun Modifier.mouseEventModifier(
         when (event.actionMasked) {
             MotionEvent.ACTION_HOVER_MOVE,
             MotionEvent.ACTION_MOVE -> {
-                currentOnMouseMove(
-                    Offset(x = event.x, y = event.y)
-                )
+                if (captureRequested()) {
+                    //②级兜底路：消费端处于抓取态、期望位移。
+                    //优先取相对轴/相对源，否则对连续 hover 绝对坐标做差分
+                    val relX = event.getAxisValue(MotionEvent.AXIS_RELATIVE_X)
+                    val relY = event.getAxisValue(MotionEvent.AXIS_RELATIVE_Y)
+                    when {
+                        relX != 0f || relY != 0f ->
+                            currentOnMouseMove(Offset(relX, relY))
+
+                        event.isFromSource(InputDevice.SOURCE_MOUSE_RELATIVE) ->
+                            currentOnMouseMove(Offset(event.x, event.y))
+
+                        else -> {
+                            val pos = Offset(event.x, event.y)
+                            hoverLastPos?.let {
+                                currentOnMouseMove(Offset(pos.x - it.x, pos.y - it.y))
+                            }
+                            hoverLastPos = pos
+                        }
+                    }
+                } else {
+                    hoverLastPos = null
+                    currentOnMouseMove(
+                        Offset(x = event.x, y = event.y)
+                    )
+                }
             }
+
+            MotionEvent.ACTION_HOVER_ENTER -> {
+                //差分基准重建，避免进窗首帧坐标跳变折算成一次大位移
+                hoverLastPos = if (captureRequested()) Offset(event.x, event.y) else null
+            }
+
+            MotionEvent.ACTION_HOVER_EXIT -> hoverLastPos = null
 
             //检查并处理触控笔按下
             MotionEvent.ACTION_DOWN,
