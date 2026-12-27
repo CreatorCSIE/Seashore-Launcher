@@ -2058,6 +2058,8 @@
     <string name="settings_control_mouse_capture_sensitivity_title">Captured Mouse Movement Sensitivity</string>
     <!-- Summary of the captured mouse sensitivity slider in the Controls settings tab -->
     <string name="settings_control_mouse_capture_sensitivity_summary">Adjust the sensitivity of mouse movement when captured, such as sensitivity for moving the game view</string>
+    <!-- Switch title in the in-game menu to disable pointer capture entirely as an escape hatch -->
+    <string name="settings_control_mouse_disable_capture_title">Disable Mouse Capture</string>
     <!-- Settings item title in the Controls tab and in-game menu for the virtual mouse control mode -->
     <string name="settings_control_mouse_control_mode_title">Mouse Control Mode</string>
     <!-- Summary of the mouse control mode item in the Controls settings tab -->

@@ -53,6 +53,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.seashore.launcher.bridge.CURSOR_DISABLED
 import com.seashore.launcher.bridge.CURSOR_ENABLED
 import com.seashore.launcher.game.sdl.SdlBridge
+import com.seashore.launcher.setting.ControlSettings
 import com.seashore.launcher.setting.enums.MouseControlMode
 import com.seashore.launcher.setting.enums.MouseTouchBlockMode
 import com.seashore.launcher.ui.components.FocusableBox
@@ -499,8 +500,11 @@ fun TouchpadLayout(
         canRequestFocus = { !SDLActivity.isUsingSDLTextEdit() && !TouchCharInput.isActive() }
     )
 
+    // ★h-5 逃生门（案卷 §9-3）：开启「禁用鼠标抓取」后永不请求指针捕获，
+    // hasPointerCapture() 恒为假 → hover 差分/绝对路承接游戏请求的相对位移；
+    // 中途切换时 SimpleMouseCapture 内部随 enabled 变化自动 releasePointerCapture
     SimpleMouseCapture(
-        enabled = requestPointerCapture,
+        enabled = requestPointerCapture && !ControlSettings.disableMouseCapture.state,
         onMouse = onMouse,
         onMouseMove = onMouseMove,
         onMouseScroll = onMouseScroll,

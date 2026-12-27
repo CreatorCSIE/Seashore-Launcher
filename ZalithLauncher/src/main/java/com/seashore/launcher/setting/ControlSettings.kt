@@ -99,6 +99,12 @@ object ControlSettings : SettingsRegistry() {
     val mouseCaptureSensitivity = intSetting("mouseCaptureSensitivity", 100, 25..300)
 
     /**
+     * 禁用鼠标抓取（逃生门）：开启后启动器永不请求指针捕获，
+     * 指针始终可见可用，游戏请求的相对位移由差分/绝对路承接
+     */
+    val disableMouseCapture = boolSetting("disableMouseCapture", false)
+
+    /**
      * 虚拟鼠标控制模式
      */
     val mouseControlMode = enumSetting("mouseControlMode", MouseControlMode.SLIDE)

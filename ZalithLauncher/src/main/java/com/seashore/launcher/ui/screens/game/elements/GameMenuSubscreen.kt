@@ -664,6 +664,17 @@ private fun ControlMouse(
                 enabled = ControlSettings.mouseControlMode.state == MouseControlMode.SLIDE
             )
         }
+        //禁用鼠标抓取（逃生门）
+        item {
+            MenuSwitchButton(
+                modifier = Modifier.fillMaxWidth(),
+                text = stringResource(R.string.settings_control_mouse_disable_capture_title),
+                switch = ControlSettings.disableMouseCapture.state,
+                onSwitch = { ControlSettings.disableMouseCapture.save(it) },
+                color = color,
+                contentColor = contentColor,
+            )
+        }
         //鼠标控制模式
         item {
             MenuListLayout(
