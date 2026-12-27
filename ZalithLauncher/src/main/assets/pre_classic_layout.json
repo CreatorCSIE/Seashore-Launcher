@@ -18,15 +18,15 @@
             "matchQueue": []
         },
         "description": {
-            "default": "Layout for pre-classic & early classic (pc-132011~c0.0.13a_03). Mouse semantics per version: pc-132011~pc-161148 left=place right=break; c0.0.11a+ left=act in current edit mode, right=toggle break/place mode. Number keys dead in pc-132011/132128; R dead in pc-* versions, works from c0.0.11a+",
+            "default": "Layout for pre-classic & early classic (pc-132011~c0.0.12a_03, upper bound: c0.0.13a+ has ESC pause menu = next band). Mouse semantics per version: pc-132011~pc-161148 left=place right=break; c0.0.11a+ left=act in current edit mode, right=toggle break/place mode. Number keys dead in pc-132011/132128; R dead in pc-* versions, works from c0.0.11a+. ESC never wired (pc-* = hard quit)",
             "matchQueue": [
                 {
                     "language_tag": "zh",
-                    "value": "pre-classic～早期 classic 通用（pc-132011～c0.0.13a_03）。滑鼠語義按版本：pc-132011～pc-161148 左=放置 右=破壞；c0.0.11a 起 左=按當前模式執行、右=切換破壞/放置模式。數字鍵在 pc-132011/132128 為死鍵；R 回出生點在 pc- 四版為死鍵、c0.0.11a 起可用"
+                    "value": "pre-classic～早期 classic 通用（pc-132011～c0.0.13a_03）。滑鼠語義按版本：pc-132011～pc-161148 左=放置 右=破壞；c0.0.11a 起 左=按當前模式執行、右=切換破壞/放置模式。數字鍵在 pc-132011/132128 為死鍵；R 回出生點在 pc- 四版為死鍵、c0.0.11a 起可用。帶界上界=c0.0.12a_03（c0.0.13a 起 ESC=暫停選單，屬下一帶）；ESC 永不相接（pc- 版=直接退遊）"
                 },
                 {
                     "language_tag": "zh-CN",
-                    "value": "pre-classic～早期 classic 通用（pc-132011～c0.0.13a_03）。鼠标语义按版本：pc-132011～pc-161148 左=放置 右=破坏；c0.0.11a 起 左=按当前模式执行、右=切换破坏/放置模式。数字键在 pc-132011/132128 为死键；R 回出生点在 pc- 四版为死键、c0.0.11a 起可用"
+                    "value": "pre-classic～早期 classic 通用（pc-132011～c0.0.13a_03）。鼠标语义按版本：pc-132011～pc-161148 左=放置 右=破坏；c0.0.11a 起 左=按当前模式执行、右=切换破坏/放置模式。数字键在 pc-132011/132128 为死键；R 回出生点在 pc- 四版为死键、c0.0.11a 起可用。带界上界=c0.0.12a_03（c0.0.13a 起 ESC=暂停菜单，属下一带）；ESC 永不相接（pc- 版=直接退游）"
                 }
             ]
         },
