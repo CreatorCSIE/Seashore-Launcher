@@ -34,6 +34,20 @@ epoch-nanoTime 是 Internal-8 构建的时钟源选择，无运行时 flag 可�
 - **乙·游戏侧 class patch**：受影响面=pc-132011~0.0.23a_01 的 `Zombie` 一族——**作废**（甲案零改动即好）；
 - **丙·接受 quirk**：**作废**（Internal-8 是开机即冻，非桌面「长跑才退化」）。
 - **★遗留决策（待拍板）**：legacy 安装的**默认运行时**是否从 Internal-8 改指 17+（版本 json `javaVersion.majorVersion=8` 的过滤面要不要放宽）。改则全体 legacy 用户免坑；不改则本案以「设置页手动换 runtime」为解，需在使用文档/FAQ 记一笔。
+
+## Bug11b 上游根因终钉（2026-12-27 深夜，运行时源码考古线）
+
+**运行时谱系**：Internal-8 = `openjdk/jdk8u` @ tag **`jdk8u482-ga`**（release 文件 `SOURCE=".:git:cea3cd4c1d7a+"` 与 tag commit `cea3cd4c1d7aa70e…` 逐字对榫，Andrew Hughes 签名）→ 经 `AngelAuraMC/angelauramc-openjdk-build`（Pojav android-openjdk-build-multiarch 的现役 fork，默认分支 buildjre8；aarch64 线因上游 `ffdc8d89` 破坏构建而钉 482 GA）NDK 交叉编译。17/21/25 同源分支线。
+
+**根因**（jdk8u482 `os_linux.cpp` L1383-1420 `clock_init()` + 构建仓 `patches/jdk8u_android.diff` L2242-2264）：
+1. JDK8 探测 monotonic 唯一路径= dlopen `librt.so.1`/`librt.so` → dlsym `clock_getres/clock_gettime` → CLOCK_MONOTONIC 试调用；
+2. Android 的 `librt.so` 是**空壳 stub**：dlopen **成功**但 dlsym 拿不到符号；
+3. 上游补丁的 `RTLD_DEFAULT` 兜底**只挂在 `handle==NULL` 分支**——假 stub 恰好绕过兜底直落 warning；
+4. `supports_monotonic_clock()` 永假 → `os::javaTimeNanos()` 走 `gettimeofday`（**epoch 基数**）→ 绝对值入 float 的动画（Zombie 一族）开机即冻。
+
+**铁证**：Internal-8 历次启动日志均有 `OpenJDK 64-Bit Server VM warning: No monotonic clock was available`（latest_game/2/3.log L232）。
+
+**上游修法**（一分支补丁，可提 PR）：`jdk8u_android.diff` 把兜底条件从 `handle==NULL` 扩为「dlsym 失败亦回落 RTLD_DEFAULT（bionic libc 原生有 clock_getres/clock_gettime）」，注意配套 `dlclose` 守卫已有 `#ifndef __ANDROID__`。修好后 8 与 17 时钟源一致，Internal-8 恢复考古价值。
 - 量化残留（boot 基数下 uptime 数天后 ulp 涨到 0.125+ 呈跳动）=桌面同款，不修。
 
 ## 回收
