@@ -152,7 +152,7 @@ object ControlManager {
     /**
      * 内置的版本带布局文件名列表（assets 根目录）
      */
-    private val bundledLayouts = listOf("pre_classic_layout.json")
+    private val bundledLayouts = listOf("pre_classic_layout.json", "classic_13a_layout.json")
 
     /**
      * 补发内置版本带布局：目标文件已存在时跳过，用户编辑不被覆盖

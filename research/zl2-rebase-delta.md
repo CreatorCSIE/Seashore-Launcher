@@ -571,6 +571,9 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 - **~~覆盖扩展至 c0.0.13a_03~~ → ★带界修正（2026-12-27 用户指认 0.0.13a 有 ESC 菜单+三树复核）**：数字键集合 0.0.11a（`Minecraft.java` L343-360）/0.0.12a_03（L415-431）/0.0.13a_03（L462-479）与 pc-161148 完全同集（键 1/2/3/4/6→纹理 1/3/4/5/6）——键位面确实到 13a_03 不变，**但带界应止于 c0.0.12a_03**：c0.0.13a_03 起 ESC 语义换代（见下 ESC 分带图），暂停菜单首现=下一带设计对象（其布局应上 ESC/暂停键）。本布局按钮在 0.0.13a_03 仍全活（真机截图实证 `research/evidence/pre-classic-0.0.13a_03-realdevice.png`：Enter 存档/R 回生/数字/×○ 键面俱在），只是非本带设计边界。0.0.13a_03 新现 **KEY_F=循环视距**（`(drawDistance+1)%4`，L490-493）——留给下一带布局考虑；Y/G 照旧调试剔除。死键矩阵更新：数字簇=pc-132011/132128 死；R=c0.0.11a 前（pc- 四版）死。
 - **状态**：**收口（2026-12-27）**——布局编辑器多轮观感校验+真机手感轮全通过（终版：顶行 [R][Enter] start/end 拼接、数字簇底部居中 1500 正方形、×○■ FCL 斜列右移 400 定位 (7850/8650×4900/7050)、■=跳跃 ZL2 位、符号标签中性化）；APK+布局已推 AVD+真机；待 pc-161148 实跑冒烟（数字换纹理/ENTER 存档/R 回生/摇杆移动/×○ 语义按版）。
 
+- **0.0.13a 带变体落地（2026-12-27）**：`ZalithLauncher/src/main/assets/classic_13a_layout.json`=pre_classic 布局其余不动+顶行扩三连——**Esc 键新增**（`GLFW_KEY_ESCAPE`，(2308,0)，`end` 样式；Enter 改 `default` 中缝件）。依据：0.0.13a_03 ESC=releaseMouse→`setScreen(new PauseScreen())`（L450→L318），安全且为唯一暂停入口。`ControlManager.bundledLayouts` 已登记，APK+布局已推两台。
+- **0.0.14a+ 带取证（0.0.14a_08 树，2026-12-27）**：数字键扩 **1-9**（`Minecraft.java` L493-497 循环 `i1 + KEY_1`→`creativeTiles[i1]`，九种：rock/dirt/stoneBrick/wood/bush/log/leaf/sand/gravel，L78）——1/2/3/4/6 不够；**★RETURN 语义再变**：`setSpawnPos+resetPos`（L488-490=定点重生），且全树无 `attemptSaveLevel`/`level.save`/`SaveLevelScreen`=**0.0.14a_08 无存档功能**——14a+ 变体需数字簇扩 9 键+Enter 位含义改写，留待下轮设计。
+
 ## 11. 版本带欠账盘查：2.8.2 → 2.9.3（2026-12-24 立案）
 
 **背景**：种子迁入钉 **ZL2 2.8.2**（11-06 发布，`edfbb30`）；上游 5 周内连发 **2.9（11-29）/ 2.9.1（12-05）/ 2.9.2（12-06）/ 2.9.3（12-12）** 四档，compare 实数 **251 commits / 300+ 文件（API 截断，实际更多）**——本文全部差集研究口径停留在 2.8.2，已构成系统性欠账。batch5 轮仅装过 2.9.3 APK 当视觉参照，工程盘查未做。
