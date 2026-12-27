@@ -89,17 +89,8 @@
             "normalButtons": [
                 {
                     "text": {
-                        "default": "Save",
-                        "matchQueue": [
-                            {
-                                "language_tag": "zh",
-                                "value": "存檔"
-                            },
-                            {
-                                "language_tag": "zh-CN",
-                                "value": "存档"
-                            }
-                        ]
+                        "default": "Esc",
+                        "matchQueue": []
                     },
                     "uuid": "a1c0011a010200000001",
                     "position": {
@@ -130,16 +121,7 @@
                 {
                     "text": {
                         "default": "R",
-                        "matchQueue": [
-                            {
-                                "language_tag": "zh",
-                                "value": "回出生點"
-                            },
-                            {
-                                "language_tag": "zh-CN",
-                                "value": "回出生点"
-                            }
-                        ]
+                        "matchQueue": []
                     },
                     "uuid": "a1c0011a010200000002",
                     "position": {
