@@ -531,6 +531,12 @@ abstract class Launcher(
         ZLBridge.dlopen("$javaLibDir/libawt.so")
         ZLBridge.dlopen("$javaLibDir/libawt_headless.so")
         ZLBridge.dlopen("$javaLibDir/libfontmanager.so")
+        // libnpt/libinstrument 以 libtinyiconv 为 DT_NEEDED 依赖，locateLibs 字母序会把
+        // 依赖方排在前面导致 dlopen 失败（nanoTime 修补与 l10n agent 双双哑火），先显式预加载
+        val tinyIconv = File("$javaLibDir/libtinyiconv.so")
+        if (tinyIconv.exists()) {
+            ZLBridge.dlopen(tinyIconv.absolutePath)
+        }
         locateLibs(File(runtimeHome)).forEach { file ->
             ZLBridge.dlopen(file.absolutePath)
         }
