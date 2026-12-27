@@ -48,6 +48,14 @@ epoch-nanoTime 是 Internal-8 构建的时钟源选择，无运行时 flag 可�
 **铁证**：Internal-8 历次启动日志均有 `OpenJDK 64-Bit Server VM warning: No monotonic clock was available`（latest_game/2/3.log L232）。
 
 **上游修法**（一分支补丁，可提 PR）：`jdk8u_android.diff` 把兜底条件从 `handle==NULL` 扩为「dlsym 失败亦回落 RTLD_DEFAULT（bionic libc 原生有 clock_getres/clock_gettime）」，注意配套 `dlclose` 守卫已有 `#ifndef __ANDROID__`。修好后 8 与 17 时钟源一致，Internal-8 恢复考古价值。
+
+## Bug11b 甲案 shim 落地（2026-12-27 18:56 实测结案）
+
+- **实现**：`native/librt_shim.c`（NDK r27 编 aarch64，6.5KB）导出 `clock_gettime/clock_getres/clock_nanosleep`，constructor 期 `dlsym(RTLD_NEXT)` 转发 bionic 真身，失败回 ENOSYS；产物入 `jniLibs/arm64-v8a/librt.so` 随 APK 打包。
+- **生效原理**：游戏同进程 dlopen libjvm，app 进程 `LD_LIBRARY_PATH` 指向自带 native lib 目录，`dlopen("librt.so")` 先命中 shim（优先于 /system 空壳 stub）→ JDK8 `clock_init()` dlsym 拿得到符号 → monotonic 恢复。
+- **实测（真机 Internal-8 切回复跑）**：僵尸动画正常（用户肉眼）+ `latest_game6.log` `No monotonic clock` 警告 **0 次**（此前 latest_game/2/3.log L232 每次必打）+ `jvm=1.8.0_482-internal` + l10n 照挂——**四重闭环结案**。
+- **遗留决策更新**：Internal-8 已被治活，「默认运行时改指 17+」从免坑刚需降级为可选优化（考古档 8 现在与桌面 Java 8 行为一致=boot 基数），是否仍改待拍板。
+- **上游 PR 仍值得提**：shim 只救本启动器进程（LD_LIBRARY_PATH 域内）；`jdk8u_android.diff` 的漏分支修复合入后所有消费该构建的场合受益。
 - 量化残留（boot 基数下 uptime 数天后 ulp 涨到 0.125+ 呈跳动）=桌面同款，不修。
 
 ## 回收
