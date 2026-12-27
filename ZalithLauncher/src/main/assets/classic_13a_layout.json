@@ -334,6 +334,37 @@
                     "isSwipple": false,
                     "isPenetrable": false,
                     "isToggleable": false
+                },
+                {
+                    "text": {
+                        "default": "G",
+                        "matchQueue": []
+                    },
+                    "uuid": "a1c0011a010200000004",
+                    "position": {
+                        "x": 0,
+                        "y": 1100
+                    },
+                    "buttonSize": {
+                        "type": "percentage",
+                        "widthDp": 50.0,
+                        "heightDp": 50.0,
+                        "widthPercentage": 2289,
+                        "heightPercentage": 1100,
+                        "widthReference": "screen_height",
+                        "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "cac8c754ffa0",
+                    "visibilityType": "always",
+                    "clickEvents": [
+                        {
+                            "type": "key",
+                            "key": "GLFW_KEY_G"
+                        }
+                    ],
+                    "isSwipple": false,
+                    "isPenetrable": false,
+                    "isToggleable": false
                 }
             ]
         },
