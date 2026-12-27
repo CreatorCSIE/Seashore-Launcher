@@ -572,7 +572,7 @@ AGP 9.3/Kotlin 2.4 构建通过，前置：ANDROID_NDK_HOME=ndk/25.2.9519653、c
 - **状态**：**收口（2026-12-27）**——布局编辑器多轮观感校验+真机手感轮全通过（终版：顶行 [R][Enter] start/end 拼接、数字簇底部居中 1500 正方形、×○■ FCL 斜列右移 400 定位 (7850/8650×4900/7050)、■=跳跃 ZL2 位、符号标签中性化）；APK+布局已推 AVD+真机；待 pc-161148 实跑冒烟（数字换纹理/ENTER 存档/R 回生/摇杆移动/×○ 语义按版）。
 
 - **0.0.13a 带变体落地（2026-12-27）**：`ZalithLauncher/src/main/assets/classic_13a_layout.json`=pre_classic 布局其余不动+顶行扩三连——**Esc 键新增**（`GLFW_KEY_ESCAPE`，(2308,0)，`end` 样式；Enter 改 `default` 中缝件）。依据：0.0.13a_03 ESC=releaseMouse→`setScreen(new PauseScreen())`（L450→L318），安全且为唯一暂停入口。`ControlManager.bundledLayouts` 已登记，APK+布局已推两台。
-- **0.0.14a+ 带取证（0.0.14a_08 树，2026-12-27）**：数字键扩 **1-9**（`Minecraft.java` L493-497 循环 `i1 + KEY_1`→`creativeTiles[i1]`，九种：rock/dirt/stoneBrick/wood/bush/log/leaf/sand/gravel，L78）——1/2/3/4/6 不够；**★RETURN 语义再变**：`setSpawnPos+resetPos`（L488-490=定点重生），且全树无 `attemptSaveLevel`/`level.save`/`SaveLevelScreen`=**0.0.14a_08 无存档功能**——14a+ 变体需数字簇扩 9 键+Enter 位含义改写，留待下轮设计。
+- **0.0.14a+ 带取证（0.0.14a_08 树，2026-12-27）**：数字键扩 **1-9**（`Minecraft.java` L493-497 循环 `i1 + KEY_1`→`creativeTiles[i1]`，九种：rock/dirt/stoneBrick/wood/bush/log/leaf/sand/gravel，L78）——1/2/3/4/6 不够；**★RETURN 语义再变**：`setSpawnPos+resetPos`（L488-490=定点重生），且全树无 `attemptSaveLevel`/`level.save`/`SaveLevelScreen`=**0.0.14a_08 无存档功能**——14a+ 变体需数字簇扩 9 键+**Enter 位标签维持「Enter」不改名**（用户拍板 2026-12-27：名键一致优先，语义差异（存档→定点重生）玩家自知，与 ×○ 符号中性化同理），留待下轮设计。
 
 ## 11. 版本带欠账盘查：2.8.2 → 2.9.3（2026-12-24 立案）
 
