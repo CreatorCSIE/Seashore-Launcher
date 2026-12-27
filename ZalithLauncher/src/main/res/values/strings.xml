@@ -2796,6 +2796,12 @@
 
     <!-- Name of the standalone file manager, shown as its title in the recent apps overview -->
     <string name="fm_activity_name">File Manager</string>
+    <string name="fm_pick_title_load">Load world</string>
+    <string name="fm_pick_title_save">Save world</string>
+    <string name="fm_pick_name_label">World name (without extension)</string>
+    <string name="fm_pick_confirm_load">Load</string>
+    <string name="fm_pick_confirm_save">Save here</string>
+    <string name="fm_pick_empty">No matching files</string>
     <!-- Status shown on a full screen while the file manager is initializing -->
     <string name="fm_initializing">Initializing…</string>
     <!-- Shown when the file manager fails to initialize; %s is the error message -->

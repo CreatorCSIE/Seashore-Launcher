@@ -1496,6 +1496,12 @@
     <string name="fm_import_file">匯入檔案</string>
     <string name="fm_init_failed">初始化失敗：%s</string>
     <string name="fm_activity_name">檔案管理員</string>
+    <string name="fm_pick_title_load">載入世界</string>
+    <string name="fm_pick_title_save">儲存世界</string>
+    <string name="fm_pick_name_label">世界名稱（不含副檔名）</string>
+    <string name="fm_pick_confirm_load">載入</string>
+    <string name="fm_pick_confirm_save">儲存到此目錄</string>
+    <string name="fm_pick_empty">沒有符合的檔案</string>
     <string name="fm_initializing">初始化中…</string>
     <string name="fm_jump_hint">目標目錄路徑</string>
     <string name="fm_jump_invalid">超出範圍或目標不存在</string>

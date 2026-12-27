@@ -1446,6 +1446,12 @@
     <string name="festivals_christmas">圣诞节快乐！</string>
     <!-- 文件管理器 -->
     <string name="fm_activity_name">文件管理器</string>
+    <string name="fm_pick_title_load">加载世界</string>
+    <string name="fm_pick_title_save">保存世界</string>
+    <string name="fm_pick_name_label">世界名称（不含后缀）</string>
+    <string name="fm_pick_confirm_load">加载</string>
+    <string name="fm_pick_confirm_save">保存到此目录</string>
+    <string name="fm_pick_empty">没有匹配的文件</string>
     <string name="fm_initializing">初始化中…</string>
     <string name="fm_init_failed">初始化失败：%s</string>
     <string name="fm_empty_dir">空目录</string>

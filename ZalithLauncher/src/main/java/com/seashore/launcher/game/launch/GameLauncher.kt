@@ -95,6 +95,9 @@ class GameLauncher(
     private var configuredRenderer: RendererLaunchConfig? = null
     private val offlineServer = OfflineYggdrasilServer(0)
 
+    /** ★批 D：存读档对话框信箱 watcher（案卷 §8.9），生命周期随游戏会话 */
+    private var pickWatcher: PickWatcher? = null
+
     private val version = config.version
     private val usingAccount = if (version.offlineAccountLogin) {
         //使用临时离线账号启动游戏
@@ -122,6 +125,8 @@ class GameLauncher(
     }
 
     override fun exit() {
+        pickWatcher?.stop()
+        pickWatcher = null
         offlineServer.stop()
     }
 
@@ -306,13 +311,20 @@ class GameLauncher(
 
         tryStartTouchProxy()
 
-        return launchJvm(
+        // ★批 D：邮箱 watcher 随游戏会话启停（fail-open：死了 peer 也只是回退自动作答）
+        val pickBox = File(PathManager.DIR_FILES_PRIVATE, "pick")
+        if (!pickBox.isDirectory) pickBox.mkdirs()
+        pickWatcher = PickWatcher(activity, pickBox, gameDirPath).also { it.start() }
+        val exitCode = launchJvm(
             context = activity,
             jvmArgs = launchArgs,
             userHome = version.getGameHome(),
             userArgs = customArgs,
             screenSize = screenSize
         )
+        pickWatcher?.stop()
+        pickWatcher = null
+        return exitCode
     }
 
     override fun getRuntimeLibraryPath(): String {

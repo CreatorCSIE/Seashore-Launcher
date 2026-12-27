@@ -585,9 +585,11 @@ fun getCacioJavaArgs(
     val cacioClassPath = StringBuilder()
     cacioClassPath.append("-Xbootclasspath/").append(if (isJava8) "p" else "a")
     val cacioFiles = if (isJava8) LibPath.CACIO_8 else LibPath.CACIO_17
-    cacioFiles.listFiles()?.onEach {
-        if (it.name.endsWith(".jar")) cacioClassPath.append(":").append(it.absolutePath)
-    }
+    // ★批 D：补丁 jar 钉在 bootclasspath 首位（listFiles 顺序不可靠，
+    // 同名类 sun.awt.peer.cacio.CacioFileDialogPeer 按枚举序解析，排前才能覆盖 cacio-shared）
+    cacioFiles.listFiles()?.filter { it.name.endsWith(".jar") }
+        ?.sortedByDescending { it.name == "seashore-saveload-fix.jar" }
+        ?.forEach { cacioClassPath.append(":").append(it.absolutePath) }
 
     argsList.add(cacioClassPath.toString())
 

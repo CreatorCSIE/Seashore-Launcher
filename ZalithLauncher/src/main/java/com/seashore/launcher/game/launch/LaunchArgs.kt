@@ -222,6 +222,17 @@ class LaunchArgs(
 
         argsList.addAll(getCacioJavaArgs(runtime.javaVersion == 8))
 
+        // ★Seashore 批 D：存读档对话框文件信箱（案卷 §8.9）——cacio peer（游戏 JVM）与
+        // filemanager 挑选面跨进程联动：peer 写 req → 游戏进程 watcher 拉起挑选面 → 写 resp。
+        // exts 仅作 era 兜底（peer 优先从 FilenameFilter 探测）；信箱失联=自动作答，fail-open。
+        val pickBox = File(PathManager.DIR_FILES_PRIVATE, "pick")
+        if (!pickBox.isDirectory) pickBox.mkdirs()
+        argsList.add("-Dseashore.pickbox=${pickBox.absolutePath}")
+        // ★实例隔离：替身兜底目录必须锚定本实例 gameDir（user.home 是全局 .minecraft，
+        // 会把远古版存档漏到全局 saves/，跨实例串台）。
+        argsList.add("-Dseashore.gamedir=${gameDirPath.absolutePath}")
+        pickDefaultExts(gameManifest.id)?.let { argsList.add("-Dseashore.pick.exts=$it") }
+
         //MioLibPatcher 需作为 JVM 选项注册在 cacio agent 之后、-cp 之前
         argsList.add("-javaagent:${LibPath.MIO_LIB_PATCHER.absolutePath}")
 
@@ -490,4 +501,11 @@ fun Runtime.shouldDisableBase64Intrinsics(): Boolean {
         27 -> versionString != null && versionString.isLowerTo("27.0.1.1")
         else -> false
     }
+}
+
+/** 批 D era 兜底存档后缀：classic→mine，indev/infdev→mclevel；其他返回 null（peer 自探） */
+private fun pickDefaultExts(versionId: String): String? = when {
+    versionId.startsWith("c0.") -> "mine"
+    versionId.startsWith("in-") || versionId.startsWith("inf-") -> "mclevel"
+    else -> null
 }

@@ -39,6 +39,16 @@ object FileManagerLauncher {
      */
     const val EXTRA_LOGS_DIR = "fm.extra.LOGS_DIR"
 
+    /* ★批 D：存读档挑选模式（信箱协议，见 PickWatcher / FmPickScreen） */
+    /** 请求 id（对应信箱 req-<id>.properties）；存在即进入挑选模式 */
+    const val EXTRA_PICK_REQ_ID = "fm.extra.PICK_REQ_ID"
+    /** 信箱目录绝对路径 */
+    const val EXTRA_PICK_BOX = "fm.extra.PICK_BOX"
+    /** 是否保存模式（"1"=保存，"0"=读取） */
+    const val EXTRA_PICK_SAVE = "fm.extra.PICK_SAVE"
+    /** 匹配后缀，逗号分隔（不含点） */
+    const val EXTRA_PICK_EXTS = "fm.extra.PICK_EXTS"
+
     /**
      * 启动文件管理器
      * @param rootPath “可访问范围目录”绝对路径
@@ -59,6 +69,38 @@ object FileManagerLauncher {
             putExtra(EXTRA_ROOT_PATH, rootPath)
             currentPath?.let { putExtra(EXTRA_CURRENT_PATH, it) }
             logsDir?.let { putExtra(EXTRA_LOGS_DIR, it) }
+        }
+        context.startActivity(intent)
+    }
+
+    /**
+     * ★批 D：以存读档挑选模式启动文件管理器
+     * @param rootPath 可浏览上限目录（游戏目录）
+     * @param currentPath 起始目录（游戏 FileDialog 的目录）
+     * @param boxPath 信箱目录绝对路径
+     * @param reqId 本次请求 id
+     * @param save true=保存（选目录+主名）；false=读取（选存档文件）
+     * @param exts 匹配后缀，逗号分隔（不含点），空=不过滤
+     */
+    fun launchPick(
+        context: Context,
+        rootPath: String,
+        currentPath: String,
+        boxPath: String,
+        reqId: String,
+        save: Boolean,
+        exts: String
+    ) {
+        val intent = Intent(context, FileManagerActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            putExtra(EXTRA_ROOT_PATH, rootPath)
+            putExtra(EXTRA_CURRENT_PATH, currentPath)
+            putExtra(EXTRA_PICK_REQ_ID, reqId)
+            putExtra(EXTRA_PICK_BOX, boxPath)
+            putExtra(EXTRA_PICK_SAVE, if (save) "1" else "0")
+            putExtra(EXTRA_PICK_EXTS, exts)
         }
         context.startActivity(intent)
     }

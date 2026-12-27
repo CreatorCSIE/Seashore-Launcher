@@ -44,6 +44,7 @@ import com.seashore.launcher.filemanager.viewmodel.FileManagerViewModel
 import com.seashore.launcher.setting.loadAllSettings
 import com.seashore.launcher.ui.theme.ZalithLauncherTheme
 import dagger.hilt.android.AndroidEntryPoint
+import java.io.File
 import java.nio.file.Paths
 
 /**
@@ -68,6 +69,9 @@ class FileManagerActivity : ComponentActivity() {
     /** Intent 中的可选初始当前目录（仅字符串） */
     private var currentPathStr: String? = null
 
+    /** ★批 D：存读档挑选请求；非空时整屏走挑选面而非主文件管理面 */
+    private var pickReq by mutableStateOf<PickRequest?>(null)
+
     // Compose 可观察，重唤起重建 VM 后自动重组
     private var _vm by mutableStateOf<FileManagerViewModel?>(null)
 
@@ -88,12 +92,17 @@ class FileManagerActivity : ComponentActivity() {
 
         setContent {
             ZalithLauncherTheme {
-                FileManagerRootScreen(
-                    initResult = initResult,
-                    vm = _vm,
-                    onExit = { finish() },
-                    onToggleOrientation = { toggleOrientation() }
-                )
+                val pick = pickReq
+                if (pick != null) {
+                    FmPickScreen(req = pick, onExit = { finish() })
+                } else {
+                    FileManagerRootScreen(
+                        initResult = initResult,
+                        vm = _vm,
+                        onExit = { finish() },
+                        onToggleOrientation = { toggleOrientation() }
+                    )
+                }
             }
         }
     }
@@ -116,9 +125,9 @@ class FileManagerActivity : ComponentActivity() {
 
         initResult = parseIntent()
 
-        // 重建 ViewModel
+        // 重建 ViewModel（挑选模式用独立轻量面，不建主 VM）
         viewModelStore.clear()
-        _vm = if (initResult is FileManagerInitResult.Ok) {
+        _vm = if (initResult is FileManagerInitResult.Ok && pickReq == null) {
             ViewModelProvider(this)[FileManagerViewModel::class.java]
         } else {
             null
@@ -133,6 +142,23 @@ class FileManagerActivity : ComponentActivity() {
         }
         rootPathStr = root
         currentPathStr = intent.getStringExtra(FileManagerLauncher.EXTRA_CURRENT_PATH)
+
+        // ★批 D：挑选模式参数（reqId 存在即进入；缺信箱目录视为参数错误退回普通模式）
+        val reqId = intent.getStringExtra(FileManagerLauncher.EXTRA_PICK_REQ_ID)
+        val box = intent.getStringExtra(FileManagerLauncher.EXTRA_PICK_BOX)
+        pickReq = if (reqId != null && !box.isNullOrBlank()) {
+            PickRequest(
+                box = File(box),
+                reqId = reqId,
+                save = intent.getStringExtra(FileManagerLauncher.EXTRA_PICK_SAVE) == "1",
+                startDir = currentPathStr?.let(::File)?.takeIf { it.isDirectory } ?: File(root),
+                rootDir = File(root),
+                exts = intent.getStringExtra(FileManagerLauncher.EXTRA_PICK_EXTS)
+                    .orEmpty().split(',').map { it.trim().lowercase() }.filter { it.isNotEmpty() }
+            )
+        } else {
+            null
+        }
         return FileManagerInitResult.Ok
     }
 
