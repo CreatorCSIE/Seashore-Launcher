@@ -18,7 +18,17 @@
   -->
 
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@color/ic_launcher_background"/>
+    <!-- ★系统 splash 不走 adaptive 遮罩：底色必须自带圆角（220dp×23.6%≈52dp，对齐 adaptive squircle 比例），
+         否则冷启动图标呈纯方块 -->
+    <item
+        android:width="220dp"
+        android:height="220dp"
+        android:gravity="center">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/ic_launcher_background"/>
+            <corners android:radius="52dp"/>
+        </shape>
+    </item>
     <item
         android:drawable="@drawable/ic_launcher_foreground"
         android:width="220dp"
