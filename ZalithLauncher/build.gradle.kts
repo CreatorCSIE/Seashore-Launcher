@@ -314,6 +314,16 @@ android {
     }
 }
 
+// ★Robolectric 逻辑冒烟：Android 运行期由 AssetManager 把 "/assets/**" 映射进
+// Class.getResourceAsStream，JVM 测试类路径无此映射——把 src/main 目录本身追加为
+// 单测 classpath 根（assets/game/… 按相对路径直达，免拷贝）。AGP 在配置期会覆写
+// classpath，故在 doFirst（执行期、动作前）追加。
+tasks.withType<Test>().configureEach {
+    doFirst {
+        classpath += files("src/main")
+    }
+}
+
 androidComponents {
     onVariants { variant ->
         variant.outputs.forEach { output ->
@@ -500,6 +510,7 @@ dependencies {
     //Test
     testImplementation(libs.junit)
     testImplementation(libs.mockwebserver3)
+    testImplementation(libs.robolectric)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))

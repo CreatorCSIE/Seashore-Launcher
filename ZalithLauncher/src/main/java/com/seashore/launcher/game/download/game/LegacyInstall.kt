@@ -76,7 +76,8 @@ object LegacyInstall {
             ?.use { it.bufferedReader().readText() }
             ?: throw IllegalStateException("Missing legacy_launch_template.json asset"))
             // ★先剥 _comment 行再做占位替换：注释若含占位符字面量，替换注入的引号会击穿 JSON
-            .replace(Regex("(?m)^\\s*\"_comment\":.*,\\n"), "")
+            // （★Robolectric 试点定罪：工作树 CRLF 检出时 `,\n` 尾锚不匹配=剥行失效，须 `\r?\n` 兼容）
+            .replace(Regex("(?m)^\\s*\"_comment\":.*,\\r?\\n"), "")
 
         val timeIso = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'+00:00'", Locale.US)
             .apply { timeZone = TimeZone.getTimeZone("UTC") }
