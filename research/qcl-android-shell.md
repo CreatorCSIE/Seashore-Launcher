@@ -2,10 +2,17 @@
 
 > 2026-10-28 自 Attic-Minecraft-Launcher 会话探讨落档（plan.md L339「Android 第三壳调研」条的展开，该条本体尚未改写，等崩溃界面落地闸门）。
 > 取证面：QCL 源码稀疏检出（分支 1.5.7）于 `<projects>/Attic-Minecraft-Launcher\reference\Quanta-Craft-Launcher`（blob:none + sparse，只含源码目录，JRE/so 资产未拉）；legacyfix 源码于同项目 `reference\legacyfix`（v3 @ 6ed9e82）。
+>
+> ★ **状态横幅（2026-12-29）**：本卷判据口径已被主账改写——**C 案（QCL 基座 + 减法特化）已被 ZL2 rebase
+> 路线取代**（主账=`zl2-rebase-delta.md`；QCL 基座线归档 `qcl-base`；现行 README 口径见 Q5：现代面随基座
+> 自然存在、非目标=不做施工承诺而非功能排除，「砍现代版本支持」的减法提案我方已不持有）。§0/§5/§6
+> 纪律条/§7 闸门二 的 C 案与减法论证**留档作历史，不再作现行口径**；§1-§4、§9 平台决策、§15 键盘缺口、
+> §16 LW 解耦定罪、§10 起渲染取证阶梯仍为本卷现行核心价值。QCL2（Alpha 1.0.0）首发判读见姊妹卷
+> `qcl2-android-shell.md`。
 
 ## 0. 结论一句话
 
-**C 案定方向**：继承 QCL 基座 + 减法特化（砍现代版本支持，同桌面端非目标）+ 独立新项目（即 Seashore-Launcher，与 Attic 桌面仓分仓）；UI 布局沿用 FCL 血脉（GPL-3.0 合法，可微调）；品牌身份（名/图标）自建。
+**C 案定方向**：继承 QCL 基座 + 减法特化（~~砍现代版本支持，同桌面端非目标~~→2026-12-29 改判：减法面已随 ZL2 rebase 换路线出清，见卷首状态横幅）+ 独立新项目（即 Seashore-Launcher，与 Attic 桌面仓分仓）；UI 布局沿用 FCL 血脉（GPL-3.0 合法，可微调；注：现行 UI 形态以批 5 MD3 重皮后为准，见 `batch5-md3-reskin.md`）；品牌身份（名/图标）自建。
 
 ## 1. QCL 画像（Quanta-Craft-Launcher，ALLEN201123/Quanta-Craft-Launcher）
 
@@ -56,7 +63,7 @@
 ## 7. 立项前两闸门
 
 1. **闸门一（-javaagent 晒状态表）**：`-javaagent:legacyfix.jar` 塞进 QCL/FCL 启动参数，跑 b1.7.3/infdev，读 `Patches:` 状态表——验证修复语义在 Android 的存活面（上轮"无人走过的路"修正为：路在，只是没人晒过状态表）。执行平台 = x86_64 AVD（见 §9）。
-2. **闸门二（减法可行性审计）**：确认现代/远古在启动主链的分支点（`LegacyArchiveInstallTask` 与 FCL 主干耦合深度），把"砍 10%"从文件数证据升级为依赖图证据。
+2. **闸门二（减法可行性审计）**：~~确认现代/远古在启动主链的分支点（`LegacyArchiveInstallTask` 与 FCL 主干耦合深度），把"砍 10%"从文件数证据升级为依赖图证据。~~ **2026-12-29 改判：随减法提案出清一并作废，无需收口**（ZL2 rebase 路线不做功能排除；依赖图证据的现役替代面=老版本通道 PoC，见主账）。
 
 ## 8. 与 Attic 桌面仓的通道关系
 
