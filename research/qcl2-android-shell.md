@@ -143,7 +143,13 @@
      测试脚手架/探针类）是提 PR 的硬前置。
 4. **基座纪律更新候选**：cherry-pick 源仍是 QCL1 活跃线（§6 纪律不变）；qcl2 仓对 Seashore 的价值收敛为
    ①qcl2zh 机制对照样本、②存档快照/选档协议的实现参照、③其保留的 QCL1 远古链（与 §16 坑同构，取用时
-   按 Seashore 解耦架构重接）。
+   按 Seashore 解耦架构重接）、④**可测性形态参照**（2026-12-30 补）：QCL2 纯 View/UI 栈使
+   Robolectric JVM 面板回归可行（BUILD.md L52 桌面 JVM×Robolectric 信箱协议测试；套件未入库，
+   使用事实=作者自述+2026-12-30 口头确认二手档，doc 配图即 Robolectric 渲染——详见工程 test 专卷 §2）；
+   我方新增远古特化 UI（选档面板/filemanager/L1 织入件启动器侧面板）优先 View 或「纯逻辑+薄 View」，
+   现代 Compose 面照旧不施工——载具选择决定付维护税还是测试税，专卷=
+  qcl2 侧 `_scratch/research/qcl2-engineering-tests-20261230.md`（工程 test 卷，2026-12-30 自
+  qcl2zh-vs-lmc 卷 §7.7 拆出独立成卷）。
 5. **待验证面（挂账，未实测禁写成事实）**：
    - [ ] qcl2zh JVMTI 断点在捆绑 jre8 上的实际开销/死锁面（断点挂起语义在 Pojav fork 进程的表现）——待活体。
          2026-12-30 加注：本挂账升为**敏感面 issue 的证据件**（替换论证的开销基线），优先级随替换提案走。
@@ -172,7 +178,21 @@
   文本腿自灭）——LMC 接文本 + qcl2zh 退居 mode 8 的共存形态零改造可用，且两腿注入面正交
   （断点入口 early-return 先于织入钩，文本腿二选一，其余共存无冲突）；
   ④ 敏感面纪律不变：意愿探水 issue 先行，本判决暂不落任何对外文本。
-  ⑤ **选档域修正（2026-12-30 用户点名，实锤）**：选档实为**两脸**——列表/存读链（listmaps.jsp 死）对应
+  ⑤ **拆分工作开工（2026-12-30 用户拍板）**：§7.5 过度整合诊断落为拆分设计专卷
+  （qcl2 侧 `_scratch/research/qcl2zh-split-design-20261230.md`）——六耦合点实码锚、刀 0-4 序列
+  （构建粒度→数据/代码分离→jar 分域→native 分域→Catalog 行分域）、issue 升级为**两级阶梯**
+  （首选文本腿→LMC／备选三域拆构件，机制全留）。定性：拆分≠替换，敏感度更低且刀 0/1 为两案共同前置；
+  意愿未明禁 PR 纪律不变。
+  ⑥ **落地精简形态拍板（2026-12-30 用户，同日改定）**：LMC 上 QCL2=引擎面全保
+  （FrTransformer+ASM+profile 路由+Unifont）、语言面 26→2（zh_CN+zh_TW，zh_TW 963 OK 零翻译债）、
+  词典**三类注释面必剔**（`#` 行+src_keys 治理注记列+class 裁决列——案卷号直引散布列值内，
+  只扫行首挡不住=案卷经构件泄漏红线；过滤只剔行与列不改值）。**LMC 仓原样不动**——
+  精简发生在拷贝进 qcl2 侧的动作（2026-12-30 用户口径校准：落地形态=**「给仓丢一个 reference」**，
+  形态类比 appletfix_src——游戏侧 jar 惯例，归属定性见记账⑧改错注；上游演进**手动重拷即可**，
+  脚本化工具=可选升级非前置）。**语言扩展口必留**：
+  机制全保只裁数据、词典禁编译期内嵌、两列 tsv=语言扩展 ABI
+  （加语=过滤出件零引擎改动）——对外形态=「随包两语、可扩 N 语的引擎」；详见 vs-lmc 卷 §5.5。
+  ⑦ **选档域修正（2026-12-30 用户点名，实锤）**：选档实为**两脸**——列表/存读链（listmaps.jsp 死）对应
   **legacyfix-attic `LevelListHandler/LevelLoadHandler/LevelSaveHandler` 三件套**（URL 层，
   `LevelListHandler` 回 `<gameDir>/levels/levels.txt`；`IndevAntiPiracyHandler` 并覆盖在线校验脸），
   非仅 QCL2 自有 saveslist jar；文件对话框死窗对应 indev_saveload_fix ↔ QCL2 `tools/cacio_patch`。
@@ -193,8 +213,54 @@
   但载具捆错（帧入口断点=每帧 VM 挂起，织入+形状指纹可零 NDK 同效）——我方选档 javaagent 等价件
   靶形改定：**取 L1 层位、换 LMC 载具**，不移植断点+信箱协议本体。
   → 选档腿理论上也存在整条退役路径（两脸交既有更便宜通道合成），但 Level* 三件套同挂 legacyfix 链
-  （未拍板敏感线），策略雷扩大不缩小：issue 主张仍**硬限文本腿→LMC**，选档两脸对应物清单只作内部弹药。
+  （未拍板敏感线），策略雷扩大不缩小：issue 主张**硬限文本腿**（换引擎或拆构件两级阶梯，见上⑤），
+  选档两脸对应物清单只作内部弹药。
   详案卷 `_scratch/research/qcl2zh-vs-lmc-20261230.md` §7.6 修正段。
+  ⑧ **拆分模块命名定谳（2026-12-30 用户拍板）**：构件层三谱=**text / saves / audio**，
+  **zh 只留伞层**（目录名、日志 tag、doc 品牌）。text 论据三条：构件层 zh 历来=三域整体
+  （assets/qcl2zh/ 装全部、单 .so 担三域——tag 层的「ZH 只挂文本面」不覆盖构件层）；
+  改名在刀 2/3 零成本（拆分 diff 自带全部触点，刀 0/1 阶段禁独立改名 commit）；
+  **语言中立匹配⑥的语言扩展口**——zh 名历史准确（QCL1 legacy_cn 原搬、词典未换、只有中文），
+  但构件叫 zh 会把「只有中文」焊死，与「随包两语、可扩 N 语」叙事矛盾。
+  saves 保留裸名（legacysaves 讨论过、目前不动；oldsaves 否——作者「旧版」英文词通篇 legacy 零处 old，
+  域歧义由补丁伞语境承担，一代 qcl_saves_*.jar 裸名先例无指代事故）。
+  刀 0 build 目标第一天即用终态词（--text/--saves/--audio/--all），后续零改名。
+  LMC 源码件目录=**l10n_src/（仓根）**——名随构件名 l10n-agent.jar 词根（用户改定：
+  appletfix_src↔qcl_appletfix.jar 的配对规则=目录名跟构件名，legacymc_src 配项目名破例，否）。
+  ★依据改错（2026-12-30 用户点名+QCL1 复核）：
+  appletfix_src QCL1 1.4.0 就在场（reference 仓 git log f0e0ed9）、AlphaVanillaTweaker 系作者自家编写
+  （§26「QCL 自编」脱罪段）——「外来源码披露先例」定性作废；成立的是**机械形态**类比=作者对
+  **游戏侧注入 jar** 的惯例（仓根裸源码+仓外自编+烘焙件进 assets/game/ 消费），LMC agent jar
+  同款消费路径直接套用，归属差异由包名原样+出处声明承担；外来代码真正先例=PojavLauncher/
+  （Gradle 模块形，LMC 不宜——JRE8 目标/游戏侧消费）。third_party_sources/=纯许可 notices 面排除，
+  tools/legacymc/ 无先例排除。详拆分卷 §4.5（含仓根源码模块区实扫、tag 按域锚、[QCL2-ASSETS] 归属）。
+  ⑨ **刀 0 本机原型完成（2026-12-30，未 push）**：`pr/qcl2zh-build-targets` @ d2f52cc 单文件 +48/-29——
+  build.py 步骤级门控（--text/--saves/--audio→jar+Payload 零 NDK、--native→.so×4、默认 --all 向后兼容、
+  NDK 前置校验），验证五面绿。★附带取证：javac 复现性坐实（13/13 条目内容全同）；
+  **bridge.jar 容器字节=zlib 敏感**（三个 zlib 均复现不出，条目 CRC 全同仅 deflate 异）——
+  作者 --check 环境自洽≠跨环境可核，同时是刀 1（数据/代码分离）最强实证论据。详拆分卷 §5。
+  ⑩ **PR-A 上线（2026-12-31，三态=草案 PR）**：ALLEN201123/QCL2 **#1** draft——刀 0 域目标单文件件，
+  正文动机/改动/已知事项（zlib 主动披露）/验证（作者环境预期+外部机器实跑双轨）/范围声明五段，
+  红线自检过单（提交树仅 build.py）。沟通面并行（用户直谈）；**转 ready/被拒/merged 各自记账**，
+  合了即删分支。后续：#1 有回应→落收窄 issue+刀 1 原型追加或另单。
+  ⑪ **刀 1 上线并入 PR-A（2026-12-31，三态仍=草案 PR）**：commit `8285552` 追加至 #1 分支——
+  co-locate 零 native 路落地（§5.5 定谳原样执行）：build.py jar 只装 classes+两数据件出 jar 成独立
+  asset（Payload 键 5→7）、Bridge.setup 改兄弟文件读（两闸保留）、AgentFiles 抽 stage+新增 coinstall、
+  README 复核句同步。**zh.c/.so×4/option 格式/check_alpha 零改动**（提交树核验 8 文件、零私有件）。
+  验证：check_alpha --classic-only PASS 830（ClassicSmoke 即兄弟文件路径等价覆盖）、--check --text
+  自洽往返、新 jar 26829B（11 条目无数据件）、AgentFiles javac 类型检查过。**PR 标题同步改为覆盖
+  双刀**（原默认取首 commit 名——用户点名问题）+正文重写为动机/两 commit 改动/已知事项（zlib+
+  作者再生诉求+LIMIT 117KB 余量提示）/双轨验证/范围出处五段。真机回归（五局活验）未做，随挂账⑤。
+  ⑫′ **PR-A 真机回归补做（2026-12-31，arm64 实体机，in-20100223 一局）**：刀 1 co-locate 装载链
+  真机闭合——option 串 jar 摘要目录=新值 `75d6e7e2…`、`[QCL2-ZH] font data ready; mode=1`+
+  `[QCL2-SAVES] ready`+`[QCL2-AUDIO] effects=476 skipped=0 limit=false` 三腿全中（代理域同串生效）。
+  噪音定性：图标路 NPE×2=appletfix 注入器面，与 qcl2zh 无关（细节见拆分卷 §5.6）。
+  工程注记：小米系拦 USB install（push+手装绕过）；游戏默认目录=公有 `QCL2/.minecraft`、
+  agent 根=私有 `app_qcl2_classic/`、日志=Android/data debug。
+  ⑫ **PR-A 转 ready（2026-12-31，三态=送审待批）**：私域预沟通到位（用户确认「可以转 Open」）→
+  `gh pr ready` 落痕，#1 进入正式评审通道（draft→ready=两段式第二段完成）。后续记账点：merged/被拒/
+  评审意见（若要求补真机证据→五局活验升为前置）；转正时技术闸门全绿（双 commit 在位、MERGEABLE、
+  提交树零私有件）。
 
 ## 5. 参与维护开工账（2026-12-30）
 
