@@ -174,4 +174,22 @@ class LegacyInstallTest {
         val (_, manifest) = compose("pc-132011")
         assertTrue(manifest.arguments.game.isEmpty())
     }
+
+    /** ★Bug12 回归锁：a1.0.6 前 alpha 无 Minecraft.main()，必须合成 AppletLauncher 容器 */
+    @Test
+    fun `early alpha below a106 composes as applet launcher container`() {
+        val (json, manifest) = compose("a1.0.1_01")
+        assertEquals("uk.betacraft.legacyfix.applet.AppletLauncher", manifest.mainClass)
+        // 容器形态：禁 DeAWT disable（Applet 必走 DeAWT）+ 候选表命中，不注 --appletClass
+        assertFalse(json.contains("-Dlf.deawt.disable"))
+        assertFalse(manifest.minecraftArguments.contains("--appletClass"))
+    }
+
+    /** ★Bug12 断代对照钉：a1.0.6+ alpha 有 main，维持主类直启 */
+    @Test
+    fun `alpha a106 and later stays direct Minecraft mainclass`() {
+        val (json, manifest) = compose("a1.2.6")
+        assertEquals("net.minecraft.client.Minecraft", manifest.mainClass)
+        assertTrue(json.contains("-Dlf.deawt.disable"))
+    }
 }

@@ -673,3 +673,12 @@ compare API 的 300 文件是「历史触碰面」，**tag 间净 diff 才是真
   - ②`FileTest.testCalculateFileSha1`/`MurmurHash2IncrementalTest.testTwoWay`：上游作者私机路径地雷（硬编码 `F:\Download\geckolib-*.jar`）→fixture 化（空文件已知向量 `da39a3…`+大块随机内容对 JDK MessageDigest 互证；murmur 双向法自生成含剔除字节跨块界数据），彻底断外部依赖。
   - ③`EventWaitNativeTest`：环境探测假阳性——assume 只探「有编译器」，本机 mingw64 gcc 在但缺 GLFW 源码树头文件→编译炸。修法=非 Linux 编译失败降级 assume 跳过，Linux CI 硬失败纪律原样保留。
 - **挂账**：观感回归（Roborazzi/Paparazzi）与设置持久化/Compose 行为轮各标独立案，未拍不施工；多人能力探测门（§10 追加裁定）施工时烘焙表 `multiplayer` 位的烘焙期物化逻辑可同型入本测试链。
+
+## 14. Bug12：早期 alpha「找不到主类 Minecraft」——a1.0.6 断代定罪与烘焙表改判（2026-12-31，用户活体报障）
+
+- **现象**：装机 a1.0.1_01 启动失败=找不到主类 Minecraft。疑点=合成 json 主类错（用户预期 MinecraftApplet 路）。
+- **★取证链（verification-analysis 树 grep `static void main`，文件锚）**：`src-minecraft-alpha-v1.0.1_01` 与 `src-minecraft-alpha-v1.0.5` 的 Minecraft.java **无 main**；`src-minecraft-alpha-v1.0.6_01/net/minecraft/client/Minecraft.java` **有 main**（a1.1.0/a1.1.1/a1.1.2/a1.2.6 同有）→ **断代=a1.0.6 引入 `Minecraft.main()`**。a1.0.1_01 树在场 `net/minecraft/client/MinecraftApplet.java`（Applet 路可行）。
+- **数据面定罪**：BC `.info` 对 a1.0.x 照抄 `launch-method:indev`（curl 实测 a1.0.1_01/a1.0.3/a1.0.5_01/a1.2.6 皆然）→ bake 表导 `net.minecraft.client.Minecraft` 直启。BC 桌面 v1 靠 `Wrapper.loadClass` 兜底探测救回（Attic wrapperDetector.ts L45 注释「v1 同构语义」自证），**我方显式合成 json 无兜底=必炸**。bake.js 原注释「alpha 信任 Minecraft.main（挂账复核）」的挂账假设本轮被活体证伪。
+- **修法（数据化，零安装期探测）**：a1.0.6 前 alpha=7 条（a1.0.1_01/a1.0.2_01/a1.0.2_02/a1.0.3/a1.0.4/a1.0.5-2149/a1.0.5_01）mainClass→`uk.betacraft.legacyfix.applet.AppletLauncher`，appletClass 不注（候选表首项 `net.minecraft.client.MinecraftApplet`，AppletLauncher.java L13；GameClasses.findMinecraftAppletClass 以 fields>0 过滤空壳 L35；经 legacyfix 名映射命中混淆 jar）。纯混淆 jar（a.class 系）按名 zip 探测不可行→用版本界数据规则（bake.js §4.5 节+树锚注记），烘焙表直改 7 条同步落库。LegacyInstall 侧 DeAWT 条件挂载自动翻正（AppletLauncher 前缀→不注 deawt.disable）。
+- **回归锁（批 R 链）**：LegacyInstallTest +2 案（a1.0.1_01=容器形态+无 --appletClass；a1.2.6=直启+deawt.disable 在场），11/11 绿。
+- **待活体**：a1.0.1_01 真机装机复测（改判后首装或删 json 重装）；a1.0.6 本体树不在场（06_01 有 main 推定同族，标待验）。Attic 同数据同缺陷（其 probe 对混淆 jar 回 null 维持直启）——可提 issue 候选，随对外节奏。

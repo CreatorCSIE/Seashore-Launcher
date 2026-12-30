@@ -157,7 +157,8 @@ const ASSET_INDEX = {
   url: 'https://launchermeta.mojang.com/v1/packages/3d8e55480977e32acd9844e545177e69a52f594b/pre-1.6.json',
 };
 
-/** 探测集：这些 era 必须下 jar 做 zip 条目探测；alpha+ 信任 Minecraft.main（beta/release 实证，挂账复核）。
+/** 探测集：这些 era 必须下 jar 做 zip 条目探测；beta+ 信任 Minecraft.main（实证）。
+ *  ★alpha 不可信任（Bug12 定罪，见 4.5 节）：a1.0.6 前无 main，界内条目走 AppletLauncher 容器。
  *  另按 id 前缀补探 in-/inf- 系——ERA_TABLE 日期分桶会把 inf-20100627+ 划进 alpha 桶（Attic 同源边界），
  *  该代 jar 形态仍可能仅 Applet，必须探测归位。 */
 const PROBE_ERAS = new Set(['pre-classic', 'classic', '4k', 'indev', 'infdev']);
@@ -377,6 +378,27 @@ async function main() {
       } else {
         throw new Error(`${e.ref.id} (${era}): neither Minecraft nor MinecraftApplet class`);
       }
+    }
+  }
+
+  // 4.5 ★Bug12（2026-12-31 活体定罪）：早期 alpha（<a1.0.6）无 Minecraft.main()——
+  //     BC .info 对 a1.0.x 也照抄 launch-method:indev（→表导 Minecraft 直启），
+  //     BC 桌面 v1 靠 Wrapper.loadClass 兜底探测救回，我方显式合成 json 无兜底
+  //     → 装机启动报「找不到主类 Minecraft」。断代锚（verification-analysis 树，grep main）：
+  //     src-minecraft-alpha-v1.0.5/net/minecraft/src/Minecraft.java=无 main；
+  //     src-minecraft-alpha-v1.0.6_01/net/minecraft/client/Minecraft.java L?=有 main。
+  //     修法=改走 AppletLauncher 容器：候选表首项 net.minecraft.client.MinecraftApplet
+  //     （AppletLauncher.java L13；GameClasses.findMinecraftAppletClass 以 fields>0 过滤，L35）
+  //     经 legacyfix 名映射命中混淆 jar 对应类，无需 --appletClass。
+  //     纯混淆 jar（a.class）按名 zip 探测不可行，故用版本界数据规则而非 jar 探测。
+  for (const e of entries) {
+    if (e.ref.era !== 'alpha') continue;
+    const m = /^a(\d+)\.(\d+)(?:\.(\d+))?/.exec(e.ref.id);
+    if (!m) continue;
+    const v = [Number(m[1]), Number(m[2] || 0), Number(m[3] || 0)];
+    if (v[0] === 1 && v[1] === 0 && v[2] < 6) {
+      e.mainClass = 'uk.betacraft.legacyfix.applet.AppletLauncher';
+      e.appletClass = undefined; // 候选表自动，勿显式注入（a1.0.x Applet 类名可候选命中）
     }
   }
 

@@ -1768,7 +1768,7 @@
    "id": "a1.0.1_01",
    "era": "alpha",
    "launchMethod": "indev",
-   "mainClass": "net.minecraft.client.Minecraft",
+   "mainClass": "uk.betacraft.legacyfix.applet.AppletLauncher",
    "jar": {
     "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.1_01.jar",
     "sha1": "02c57723da508aab36455782904bfd6e3e1023e6",
@@ -1786,7 +1786,7 @@
    "id": "a1.0.2_01",
    "era": "alpha",
    "launchMethod": "indev",
-   "mainClass": "net.minecraft.client.Minecraft",
+   "mainClass": "uk.betacraft.legacyfix.applet.AppletLauncher",
    "jar": {
     "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.2_01.jar",
     "sha1": "7457e763ad81eee1e63628d628647f53806dab7c",
@@ -1804,7 +1804,7 @@
    "id": "a1.0.2_02",
    "era": "alpha",
    "launchMethod": "indev",
-   "mainClass": "net.minecraft.client.Minecraft",
+   "mainClass": "uk.betacraft.legacyfix.applet.AppletLauncher",
    "jar": {
     "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.2_02.jar",
     "sha1": "4f9ce27cfc6394af533fde11a90b6a233dd908bf",
@@ -1822,7 +1822,7 @@
    "id": "a1.0.3",
    "era": "alpha",
    "launchMethod": "indev",
-   "mainClass": "net.minecraft.client.Minecraft",
+   "mainClass": "uk.betacraft.legacyfix.applet.AppletLauncher",
    "jar": {
     "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.3.jar",
     "sha1": "31e9736457ef3e0bfea69c720137a1bd8ba7caae",
@@ -1840,7 +1840,7 @@
    "id": "a1.0.4",
    "era": "alpha",
    "launchMethod": "indev",
-   "mainClass": "net.minecraft.client.Minecraft",
+   "mainClass": "uk.betacraft.legacyfix.applet.AppletLauncher",
    "jar": {
     "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.4.jar",
     "sha1": "c4a1074d4b82b4409cd58c7f9eab2023740c4488",
@@ -1860,7 +1860,7 @@
    "id": "a1.0.5-2149",
    "era": "alpha",
    "launchMethod": "indev",
-   "mainClass": "net.minecraft.client.Minecraft",
+   "mainClass": "uk.betacraft.legacyfix.applet.AppletLauncher",
    "jar": {
     "url": "http://files.betacraft.uk/launcher/assets/versions/a1.0.5-2.jar",
     "sha1": "fe189e91a3e7166d46fad8ce53ba0ce34b4c5f97",
@@ -1879,7 +1879,7 @@
    "id": "a1.0.5_01",
    "era": "alpha",
    "launchMethod": "indev",
-   "mainClass": "net.minecraft.client.Minecraft",
+   "mainClass": "uk.betacraft.legacyfix.applet.AppletLauncher",
    "jar": {
     "url": "https://launcher.mojang.com/v1/objects/73f569bf5556580979606049204835ae1a54f04d/client.jar",
     "sha1": "73f569bf5556580979606049204835ae1a54f04d",
