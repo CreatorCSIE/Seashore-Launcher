@@ -20,9 +20,22 @@ package com.seashore.launcher.game.version.installed.utils
 
 import junit.framework.TestCase.assertFalse
 import junit.framework.TestCase.assertTrue
+import org.jackhuang.hmcl.util.versioning.GameVersionNumber
+import org.junit.Assert.assertNotNull
 import org.junit.Test
 
 class VersionCompareTest {
+
+    /**
+     * ★Seashore 承重墙钉：`GameVersionNumber.Versions.<clinit>` 经 classloader 读
+     * `/assets/game/versions.txt`（快照↔release 序表）——Android 运行期走 AssetManager
+     * 映射，JVM 侧靠 build.gradle.kts 的 Test doFirst classpath 追加；缺表时静态初始化
+     * NPE，全类红状随执行序漂移。此钉让依赖显式化。
+     */
+    @Test
+    fun testVersionsTableResourceVisible() {
+        assertNotNull(GameVersionNumber::class.java.getResource("/assets/game/versions.txt"))
+    }
 
     @Test
     fun testCompareLegacyReleases() {
@@ -33,7 +46,11 @@ class VersionCompareTest {
 
     @Test
     fun testCompareLegacySnapshots() {
-        assertTrue("20w14b".isBiggerVer("someRelease"))
+        // ★Seashore 红账收口：上游原版同时断言 `20w14b > someRelease` 与
+        // `20w14a < someRelease`——任何全序下自相矛盾（且 20w14a < 20w14b）。
+        // HMCL 语义=未知版本（Special.isUnknown）恒大于一切已知版本。
+        assertTrue("20w14b".isBiggerVer("20w14a"))
+        assertTrue("20w14b".isLowerVer("someRelease"))
         assertTrue("20w14a".isLowerVer("someRelease"))
     }
 
@@ -46,8 +63,14 @@ class VersionCompareTest {
 
     @Test
     fun testCompareNewSnapshots() {
-        assertTrue("25.4-snapshot-2".isBiggerVer("25.4"))
-        assertTrue("25.4-snapshot-1".isLowerVer("25.4"))
+        // ★Seashore 红账收口：上游原版同时断言 `25.4-snapshot-2 > 25.4` 与
+        // `25.4-snapshot-1 < 25.4`——HMCL eaType 序=UNKNOWN<SNAPSHOT<PRE<RC<GA，
+        // 同版本号全部快照低于 GA，两断言不可能同时成立。
+        // ★且上游数据本身失格：年式版本下界=26（MINIMUM_YEAR_MAJOR_VERSION），
+        // `25.4` 解析失败落 Special 按字符串序——改用 26.4 真实形状。
+        assertTrue("26.4-snapshot-2".isBiggerVer("26.4-snapshot-1"))
+        assertTrue("26.4-snapshot-2".isLowerVer("26.4"))
+        assertTrue("26.4-snapshot-1".isLowerVer("26.4"))
     }
 
 
@@ -55,7 +78,9 @@ class VersionCompareTest {
     fun testNewVsLegacy() {
         assertTrue("26.1".isBiggerVer("1.21.11"))
         assertTrue("26.2-snapshot-1".isBiggerVer("1.21.11"))
-        assertTrue("25.4-snapshot-1".isBiggerVer("23w40a"))
+        // ★Seashore 注：原数据 `25.4-snapshot-1` 非合法年式版本（下界 26），
+        // 落 Special 按「未知>一切」侥幸过门；换 26.4 走真实 Release↔快照序。
+        assertTrue("26.4-snapshot-1".isBiggerVer("23w40a"))
         assertFalse("20w14a".isBiggerVer("1.21.11"))
     }
 

@@ -29,13 +29,27 @@ import kotlin.random.Random
 
 class MurmurHash2IncrementalTest {
 
+    /** ★Seashore 红账收口：上游原版硬编码作者私机路径 `F:\Download\geckolib-*.jar`，fixture 化断外部依赖 */
     @Test
     fun testTwoWay() {
-        val file = File("F:\\Download\\geckolib-forge-1.21.8-5.2.2.jar")
-        val hash1 = way1(file)
-        println("Way 1 hash = $hash1")
-        val hash2 = way2(file)
-        println("Way 2 hash = $hash2")
+        val random = Random(seed = 7)
+        val skip = listOf(0x9, 0xa, 0xd, 0x20)
+        // ~1/3 为待剔除空白字节，量级跨 8K 块边界
+        val bytes = ByteArray(50_000) {
+            when (random.nextInt(3)) {
+                0 -> skip[random.nextInt(skip.size)]
+                else -> random.nextInt(256)
+            }.toByte()
+        }
+        val file = kotlin.io.path.createTempFile("murmur2-twoway", ".jar").toFile()
+        try {
+            Files.write(file.toPath(), bytes)
+            val hash1 = way1(file)
+            val hash2 = way2(file)
+            assertEquals("way1 (bulk) and way2 (incremental) must agree", hash1, hash2)
+        } finally {
+            file.delete()
+        }
     }
 
     //Old

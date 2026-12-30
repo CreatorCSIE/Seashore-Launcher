@@ -83,7 +83,7 @@
 
 **批 I · 按键布局权威模型（设计账见案卷 §10，2026-12-24 拍板）**：三层权威=L1 字节码提取 per-version profile（机器生成）/ L2 options.txt overlay（已在位）/ L3 运行时 dump（Phase 3）。铁律=布局只存 action ID、永不快照键码；默认布局面向现代 MC、老版本覆盖靠 L1 可用集。施工面=① 提取脚本+JSON schema 原型（0.30/0618/a1.0.5/b1.7.3 四树验证）；② 默认布局按键位置微调；③ 布局文件 action ID 审计/迁移。
 
-**批 R · Robolectric 逻辑冒烟基建（案卷 §13，2026-12-29 收口）**：部署三件（toml 4.15.1+testImplementation+Test 任务 doFirst 追加 src/main 类路径）已落；试点 `LegacyInstallTest` 9 案（批 F 件 2 回归锁）**首杀真雷**=CRLF 工作树 × `_comment` 剥行正则 `,\n` 尾锚失配 → 批 F 件 2 代理注入击穿 JSON=真机验收轮必炸潜伏雷，修复 `\r?\n`；扩面 `BundledControlLayoutTest` 4 案（批 I 键位锚+补发 overwrite=false 语义钉）。**边界裁定**：Compose UI/设置持久化（MMKV 安卓 .so）JVM 不可行→归真机/instrumentation。既有红账三件（VersionCompareTest/本地件依赖/gcc 依赖）核实非本批引入，处置待裁。
+**批 R · Robolectric 逻辑冒烟基建（案卷 §13，2026-12-29 收口）**：部署三件（toml 4.15.1+testImplementation+Test 任务 doFirst 追加 src/main 类路径）已落；试点 `LegacyInstallTest` 9 案（批 F 件 2 回归锁）**首杀真雷**=CRLF 工作树 × `_comment` 剥行正则 `,\n` 尾锚失配 → 批 F 件 2 代理注入击穿 JSON=真机验收轮必炸潜伏雷，修复 `\r?\n`；扩面 `BundledControlLayoutTest` 4 案（批 I 键位锚+补发 overwrite=false 语义钉）。**边界裁定**：Compose UI/设置持久化（MMKV 安卓 .so）JVM 不可行→归真机/instrumentation。既有红账三件（VersionCompareTest/本地件依赖/gcc 依赖）核实非本批引入，~~处置待裁~~**2026-12-30 用户拍板三件全修已收口，全量 testDebugUnitTest 绿门达成**（定性=上游测试写错/私机路径地雷/环境探测假阳性，详见案卷 §13）。
 
 ## 挂账（继承自 QCL 时代，仍有效）
 
